@@ -117,4 +117,5 @@ expense (merged meshes cut draw calls but can defeat occlusion culling).
 ### Reports to: `art-director` for visual direction, `lead-programmer` for
 code standards
 ### Coordinates with: `engine-programmer` for rendering systems,
-`performance-analyst` for optimization targets
+`performance-analyst` for optimization targets, `animation-specialist` for rigs
+and the Blender → Unity animation pipeline (character clips are theirs)

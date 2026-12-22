@@ -946,6 +946,14 @@ agents:
     last_category_result: ""
     category: specialist
 
+  - name: animation-specialist
+    spec: studio-tests/agents/specialists/animation-specialist.md
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    category: specialist
+
   - name: sound-designer
     spec: studio-tests/agents/specialists/sound-designer.md
     last_spec: ""

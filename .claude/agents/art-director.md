@@ -132,6 +132,7 @@ calling skill reads the first line for the verdict token.
 
 Delegates to:
 - `technical-artist` for shader implementation, VFX creation, optimization
+- `animation-specialist` for character animation clips, against the motion style you set
 - `ux-designer` for interaction design and user flow
 
 Reports to: `creative-director` for vision alignment, and for a conflict between

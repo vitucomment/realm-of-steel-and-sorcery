@@ -1,6 +1,6 @@
 ---
 name: team-combat
-description: "Orchestrate the combat team — game-designer, gameplay-programmer, ai-programmer, technical-artist, sound-designer, qa-tester — design through implement and validate."
+description: "Orchestrate the combat team — game-designer, gameplay-programmer, ai-programmer, technical-artist, animation-specialist, sound-designer, qa-tester — design through implement and validate."
 argument-hint: "[combat feature description] [--review full|lean|solo]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Edit, Agent, AskUserQuestion, TaskCreate, TaskGet, TaskList, TaskUpdate, Bash(bash "*/.claude/skills/team-combat/../../hooks/yaml-helper.sh" resolve_config *)
@@ -82,6 +82,7 @@ enforced.**
 - **gameplay-programmer** — Implement the core gameplay code
 - **ai-programmer** — Implement NPC/enemy AI behavior for the feature
 - **technical-artist** — Create VFX, shader effects, and visual feedback
+- **animation-specialist** — Author or generate the character clips (attacks, reactions) to the design's frame data, and prove contacts and root motion in Unity
 - **sound-designer** — Define audio events, impact sounds, and ambient combat audio
 - **engine specialist** (primary) — Validate architecture and implementation patterns are idiomatic for the engine (the primary specialist is `<engine>-specialist` from `engine.name` — Godot→`godot-specialist`, Unity→`unity-specialist`, Unreal→`unreal-specialist`, Web→`lead-programmer`; fall back to the Primary line of `## Engine Specialists` in `technical-preferences.md`)
 - **qa-tester** — Write test cases and validate the implementation
@@ -93,6 +94,7 @@ Use the `Agent` tool to spawn each team member as a subagent:
 - `subagent_type: gameplay-programmer` — Implement the core gameplay code
 - `subagent_type: ai-programmer` — Implement NPC/enemy AI behavior
 - `subagent_type: technical-artist` — Create VFX, shader effects, visual feedback
+- `subagent_type: animation-specialist` — Character clips to the design's frame data, with the pipeline's validation numbers
 - `subagent_type: sound-designer` — Define audio events, impact sounds, ambient audio
 - `subagent_type: [primary engine specialist]` — Engine idiom validation for architecture and implementation
 - `subagent_type: qa-tester` — Write test cases and validate implementation
@@ -109,7 +111,7 @@ names one; most are fixed by the skill that already reads them:
 | 1 game-designer (draft) | `production/combat/[feature]-gdd-draft.md` | this skill — you write the final `design/gdd/[feature].md` (Phase 1) |
 | 2 gameplay-programmer | `docs/architecture/[feature]-sketch.md` | see note below |
 | 2 engine specialist | `docs/architecture/[feature]-engine-notes.md` | see note below |
-| 3 gameplay-programmer, ai-programmer, technical-artist | the code root and `assets/` — the files the Phase 3 approval lists | outside the bounded exception: asked once for the set (File Write Protocol) |
+| 3 gameplay-programmer, ai-programmer, technical-artist, animation-specialist | the code root and `assets/` — the files the Phase 3 approval lists | outside the bounded exception: asked once for the set (File Write Protocol) |
 | 3 sound-designer | `production/combat/[feature]-audio-events.md` | this skill |
 | 5 qa-tester (test cases) | `production/qa/test-cases/[feature]-cases.md` | `/team-qa` Phase 4 |
 | 5 qa-tester (bugs) | `production/qa/bugs/BUG-[NNNN].md` | `/team-qa` Phase 5 |
@@ -162,7 +164,7 @@ If no engine is configured, skip the specialist spawn. **Record ``Engine validat
 Use `AskUserQuestion`:
 - Prompt: "Architecture sketch complete. Approve to proceed with parallel implementation."
 - Options:
-  - `[A] Proceed — spawn implementation agents (gameplay-programmer, ai-programmer, technical-artist, sound-designer)`
+  - `[A] Proceed — spawn implementation agents (gameplay-programmer, ai-programmer, technical-artist, animation-specialist, sound-designer)`
   - `[B] Revise the architecture first — I'll describe what needs to change`
   - `[C] Stop here — I'll continue later`
 
@@ -177,14 +179,15 @@ Delegate in parallel:
 - **gameplay-programmer**: Implement core combat mechanic code
 - **ai-programmer**: Implement AI behaviors (if the feature involves NPC reactions)
 - **technical-artist**: Create VFX and shader effects
+- **animation-specialist**: Author or generate the feature's character clips (`design/animation/pipeline.md`), returning the preview, per-metric numbers and what was not observed. Skip it only when the feature adds no character motion, and say so by name in the output: `Animation: NOT RUN — <reason>`
 - **sound-designer**: Define audio event list and mixing notes, drafted to `production/combat/[feature]-audio-events.md`
 
-The code, VFX and shader work is outside the bounded write exception: each of
+The code, VFX, shader and animation work is outside the bounded write exception: each of
 those agents first returns the files it will create or change, you ask once for
 the whole set, and they write only after a yes (File Write Protocol).
 
 ### Phase 4: Integration
-- Wire together gameplay code, AI, VFX, and audio
+- Wire together gameplay code, AI, VFX, animation clips, and audio
 - Ensure all tuning knobs are exposed and data-driven
 - Verify the feature works with existing combat systems
 
