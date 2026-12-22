@@ -81,3 +81,51 @@ Decisões de Victor ao revisar a análise do Skyrim (`design/analise-skyrim/`), 
    **Revisão das decisões anteriores:** os "tetos" do combate (furtivo 3–4x, armadura com retorno decrescente) e os "bônus somados com teto" do crafting passam a valer só para o **básico, sem build**. Com a build certa (perks, itens, skills), os multiplicadores podem ir muito além.
 
 **Frente 5 concluída.**
+
+## 6. Mundo e masmorras (2026-12-21, em andamento)
+
+**Proposta apresentada:** região densa (1 cidade-hub, várias masmorras com regra elemental própria, chefes, lugares médios e pequenos, marcos altos), masmorras terminando em equipamento lendário/único, eventos aleatórios nos espaços entre lugares, masmorras em kit modular.
+
+**Decidido:**
+1. **Marcadores como no Skyrim** (lugares e missões marcados no mapa e na bússola).
+2. **Mundo aberto 3D de verdade, estilo Skyrim / Elden Ring, com viagem rápida.** Não é mapa pequeno: o protótipo começa com uma região, e o jogo cresce região por região.
+3. **Regiões com trava de progresso:** só se avança para a próxima região depois de cumprir um objetivo na atual (conquistar uma masmorra, matar um chefe específico, fazer uma missão ou achar um item). A transição entre regiões é pelo próprio mundo aberto, sem tela de fase.
+4. **Cada região tem vários chefes, várias masmorras e várias missões.** O jogo se expande por regiões.
+5. **Primeira região: Strada** (grafia confirmada: S-T-R-A-D-A)..
+6. **Viagem rápida por totens** (estilo Elden Ring / Dark Souls): só entre totens em pontos específicos de cada região, ativados ao serem descobertos.
+   - **Totens revelam o mapa:** ativar um totem tira a névoa do mapa-múndi naquela área e revela os pontos de interesse ao redor (missões, NPCs pedindo ajuda, marcos, colecionáveis). Estilo torres de Ubisoft / Breath of the Wild. **Aceito:** eventos aleatórios e alguns segredos ficam fora da revelação, para ainda haver descoberta a pé.
+7. **Só a pé por enquanto:** sem montaria e sem voo (Victor cogitou voo com asas/equipamento e descartou por ora). Totens cuidam do deslocamento.
+8. **Masmorras únicas, com história própria, guiadas pelo chefe e pelo tema da masmorra.** O elemento pode aparecer quando a história pede, mas não é obrigatório nem fixo. A identidade vem da história e do chefe.
+
+**Frente 6 concluída.**
+
+## 7. Narrativa e protagonista (2026-12-21, em andamento)
+
+**Proposta apresentada:** protagonista meio-termo (aparência e build livres, motivação e personalidade escritas, falas em texto sem dublagem), facções com exclusividade parcial, 5 a 8 grandes decisões por região com efeito visível, missões escritas à mão.
+
+**Decidido:**
+1. **Três origens (backgrounds) à escolha do jogador**, para começar no mundo: **O Forjador de Ruínas**, **O Mensageiro sem Selo** e **A Dívida da Brasa** (ver `analise-skyrim/07-narrativa-protagonista.md`). No começo, histórias mais simples; aprofundadas à mão com o tempo.
+2. **Criação de personagem:** sexo, aparência e raça. Raças com afinidade por certas classes/estilos (como elfos e magia/arco no Skyrim), com raças originais.
+
+**Proposta do Igris (aceita por Victor):**
+- Origens no modelo de Cyberpunk 2077 / Dragon Age Origins: cada uma tem um prólogo curto próprio, um bônus inicial, falas e reações exclusivas e um fio de missão pessoal; todas convergem para a Strada e o mundo é o mesmo.
+- Raças: desenhar agora (dados e bônus), mas o protótipo usa só humanos, porque cada raça custa modelo, animação e equipamento ajustado. Bônus de raça como peça de build (sinergia), sem prender classe.
+   - **Refinado por Victor:** as raças entram já com a parte mecânica (atributos, status, afinidades, interferência na build), usando o modelo humano como provisório; os modelos visuais de cada raça vêm depois.
+3. **Sem companheiros:** o protagonista anda sozinho (nada de seguidores estilo Skyrim nem grupo estilo Baldur's Gate 3).
+4. **As ações do jogador transformam a região:** escolhas e conquistas mudam o mapa, a história e a evolução de cidades, vilas e regiões.
+5. **Laço de libertação:** postos avançados, vilas e cidades tomados por bandidos (ou outros inimigos). Libertar um lugar libera missões, NPCs, equipamentos e serviços novos, e a vila evolui visivelmente. Pilar do loop de exploração, ao lado das masmorras.
+   *(facções com exclusividade parcial: não discutido diretamente; segue a proposta até o brainstorm)*
+
+**Frente 7 concluída.**
+
+## 8. Interface e controles (2026-12-21, em andamento)
+
+**Proposta apresentada:** HUD do Skyrim (barras que somem, bússola com marcadores, ícone além de cor), inventário moderno (filtros, busca, ordenação, comparação), roda radial em câmera lenta no lugar de favoritos que pausam, mãos independentes nos cliques/gatilhos, combate legível (telegrafia, aviso de golpe perigoso, hit-stop, números opcionais), mira travada opcional e mira livre para arco/magia, elementos por teclas 1–5 segurando a mão de magia.
+
+**Decidido:**
+1. **Só terceira pessoa.**
+2. **Combate mais frenético, um pouco hack and slash:** o ritmo puxa para Phantom Blade Zero (combos rápidos e fluidos) sobre a base Sekiro (parry, esquiva, postura). Atualiza a frente 2. *(implicação: cadeias de combo por arma, cancelamento de animação em esquiva/parry, e o limite de atacantes simultâneos pode subir com inimigos fracos em grupo)*
+3. **Roda radial para trocar no meio da luta** (estilo Crimson Desert), com o tempo desacelerado: alterna armas, cajados, feitiços e magias equipados.
+4. **Acessibilidade básica desde o começo:** teclas totalmente reconfiguráveis, legendas e opção de daltonismo (ícone além de cor). O resto (dificuldade, tempo de parry, texto, tremor de câmera) entra aos poucos.
+
+**Frente 8 concluída. Revisão das 8 frentes concluída em 2026-12-21; próximo passo: /brainstorm.**
