@@ -1,0 +1,72 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estudo de espada · Passo à frente</title>
+<style>
+body{background:#10151c;color:#ece8dc;font:16px system-ui;margin:auto;width:min(94%,1050px)}
+h1{font:2rem Georgia;margin:.3em 0}header{margin:4vh 0 2vh}small{letter-spacing:.16em;color:#efbe77}
+canvas{width:100%;border-radius:12px;background:#19232f}input{width:100%;accent-color:#efbe77;margin:16px 0}
+button,select{background:#263442;color:inherit;border:1px solid #425161;padding:10px 15px;border-radius:8px;font:inherit}
+button:hover,button:focus-visible{border-color:#efbe77}nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+output{margin-left:auto;font-variant-numeric:tabular-nums}p{color:#abc1ce}label{display:flex;gap:6px;align-items:center}
+</style>
+<header><small>UNITY HUMANOID · ROOT MOTION</small><h1 id="title">Espada de uma mão, com passo</h1><span id="subtitle">Golpe fraco com passo curto, golpe forte com avanço · 30 fps</span></header>
+<canvas id="screen" width="1200" height="560"></canvas>
+<input id="seek" aria-label="Quadro" type="range" min="0" value="0">
+<nav><button id="play">Reproduzir</button><span id="jumps"></span>
+<select id="rate" aria-label="Velocidade"><option>1</option><option>0.5</option><option>0.25</option></select>×
+<label><input type="checkbox" id="follow"> Câmera segue</label><output id="info"></output></nav>
+<p>Rastro dourado: ponta da espada nos últimos oito quadros. Pegadas: pé plantado (claro) ou no ar (vazado). O losango verde no chão é a raiz do GameObject movida por root motion. Réguas a cada 25 cm. Sem alvo nem colisão nesta prévia.</p>
+<script>
+const data=DATA_HERE, N=data.frames.length, S=184, FLOOR=508;
+const c=document.getElementById('screen').getContext('2d'), el=id=>document.getElementById(id);
+const idx=n=>data.names.indexOf(n), get=(n,t)=>data.frames[t][idx(n)];
+const planted=(foot,f)=>data.contacts[foot].some(([a,b])=>f+1>=a&&f+1<=b);
+let frame=0,run=false,last=0;
+el('seek').max=N-1;if(data.title){el('title').textContent=data.title;document.title=data.title}if(data.follow)el('follow').checked=true;if(data.subtitle)el('subtitle').textContent=data.subtitle;
+for(const [name,f] of Object.entries(data.events)){const b=document.createElement('button');
+ b.textContent=(name==='Light'?'Fraco':'Forte')+' · '+f;b.onclick=()=>jump(f-1);el('jumps').append(b,' ')}
+function jump(n){run=false;frame=n;draw()}
+function draw(){
+ const i=Math.floor(frame), cam=el('follow').checked?data.root[i].z:0;
+ el('seek').value=i;el('play').textContent=run?'Pausar':'Reproduzir';
+ el('info').textContent='Quadro '+(i+1)+' / '+N+' · '+(i/30).toFixed(2)+' s · avanço '+(data.root[i].z*100).toFixed(0)+' cm';
+ c.clearRect(0,0,1200,560);c.lineCap='round';
+ for(const side of [0,1]){
+  const X=p=>side?680+(p.z-cam)*S:300+p.x*S, P=p=>[X(p),FLOOR-p.y*S];
+  const line=(a,b,w,col)=>{c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(...a);c.lineTo(...b);c.stroke()};
+  const bone=(a,b,w,col)=>line(P(get(a,i)),P(get(b,i)),w,col);
+  const blue='#8bbed2',white='#e6f3f5',gold='#ffc472',dim='#628398';
+  c.save();c.beginPath();c.rect(600*side,0,600,560);c.clip();
+  c.fillStyle=blue;c.font='18px system-ui';c.fillText(side?'LATERAL · frente →':'FRONTAL',32+600*side,38);
+  for(let y=0;y<5;y++)line([600*side,FLOOR-y*92],[600*side+600,FLOOR-y*92],1,'#36434f');
+  if(side){for(let z=-2;z<=10;z++){const x=680+(z*.25-cam)*S;line([x,FLOOR],[x,FLOOR+(z%4?8:16)],z%4?1:2,'#56697a');
+   if(z%4===0){c.fillStyle='#7d93a3';c.font='13px system-ui';c.fillText(z*25+' cm',x+4,FLOOR+30)}}}
+  for(const foot of ['LeftFoot','RightFoot']){const p=get(foot,i),down=planted(foot,i);
+   c.strokeStyle=c.fillStyle=foot==='LeftFoot'?dim:white;c.lineWidth=2;c.beginPath();
+   c.ellipse(X(p),FLOOR+3,side?16:9,4,0,0,7);down?c.fill():c.stroke()}
+  const r=data.root[i];c.fillStyle='#7fd49a';c.beginPath();const rx=side?680+(r.z-cam)*S:300+r.x*S;
+  c.moveTo(rx,FLOOR-7);c.lineTo(rx+7,FLOOR);c.lineTo(rx,FLOOR+7);c.lineTo(rx-7,FLOOR);c.fill();
+  if(!data.noSword)for(let k=Math.max(1,i-7);k<=i;k++)line(P(get('Tip',k-1)),P(get('Tip',k)),4,'rgba(255,183,80,'+(1-(i-k)/8)+')');
+  bone('Hips','Spine',46,blue);bone('Spine','Neck',54,blue);
+  const h=P(get('Head',i));line(h,[h[0],h[1]-18],35,white);
+  for(const s of ['Left','Right']){const col=s==='Left'?dim:white;
+   for(const [a,b,w] of [['UpperLeg','LowerLeg',28],['LowerLeg','Foot',21],['Shoulder','UpperArm',23],['UpperArm','LowerArm',21],['LowerArm','Hand',15]])bone(s+a,s+b,w,col);
+   bone('Hips',s+'UpperLeg',28,blue);bone('Neck',s+'Shoulder',20,blue)}
+  if(data.noSword){} else if(data.grip){ // two-handed: handle, guard and pommel, hands closing on the grip
+   const s=get('Sword',i),t=get('Tip',i),L=data.grip.blade,g=data.grip.gap;
+   const at=k=>({x:s.x+(t.x-s.x)*k/L,y:s.y+(t.y-s.y)*k/L,z:s.z+(t.z-s.z)*k/L});
+   const pommel=P(at(-g-.07)),guardP=P(at(.07)),tip=P(t),grips=[at(0),at(-g)];
+   line(pommel,guardP,9,'#8a6a45');line(guardP,tip,7,gold);
+   const dx=tip[0]-guardP[0],dy=tip[1]-guardP[1],len=Math.hypot(dx,dy)||1,ux=-dy/len*14,uy=dx/len*14;
+   line([guardP[0]-ux,guardP[1]-uy],[guardP[0]+ux,guardP[1]+uy],6,gold);
+   c.fillStyle=gold;c.beginPath();c.arc(...pommel,6,0,7);c.fill();
+   [['RightHand',white],['LeftHand',dim]].forEach(([h,col],k)=>{line(P(get(h,i)),P(grips[k]),16,col)});
+  } else {bone('Sword','Tip',7,gold);bone('RightHand','Sword',14,gold);}
+  c.restore();
+ }
+}
+el('play').onclick=()=>{run=!run;if(frame>=N-1)frame=0;last=performance.now();draw()};
+el('seek').oninput=e=>jump(+e.target.value);el('follow').onchange=draw;
+function tick(t){if(run){frame+=Math.min(t-last,100)*.03*+el('rate').value;if(frame>=N){frame=N-1;run=false}draw()}last=t;requestAnimationFrame(tick)}
+draw();requestAnimationFrame(tick);
+</script></html>

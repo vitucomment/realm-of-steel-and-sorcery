@@ -1,0 +1,49 @@
+﻿<!doctype html><html lang="pt-BR"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Strada · Estudo de espada</title>
+<style>
+body{background:#10151c;color:#ece8dc;font:16px system-ui;margin:auto;width:min(94%,1050px)}
+h1{font:2rem Georgia;margin:.3em 0}header{margin:4vh 0 2vh}small{letter-spacing:.16em;color:#efbe77}
+canvas{width:100%;border-radius:12px;background:#19232f}input{width:100%;accent-color:#efbe77;margin:16px 0}
+button,select{background:#263442;color:inherit;border:1px solid #425161;padding:10px 15px;border-radius:8px;font:inherit}
+button:hover{border-color:#efbe77}nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center}output{margin-left:auto;font-variant-numeric:tabular-nums}p{color:#abc1ce}
+</style>
+<header><small>STRADA · UNITY HUMANOID</small><h1>Espada de uma mão</h1>Golpe fraco e golpe forte · 30 fps</header>
+<canvas id="screen" width="1200" height="560"></canvas>
+<input id="seek" aria-label="Quadro" type="range" min="0" max="72" value="0">
+<nav><button id="play">Reproduzir</button><button onclick="jump(12)">Fraco · 13</button><button onclick="jump(50)">Forte · 51</button>
+<select id="rate" aria-label="Velocidade"><option>1</option><option>0.5</option><option>0.25</option></select>×<output id="info"></output></nav>
+<p>O rastro dourado mostra a ponta da espada nos últimos oito quadros. Os marcadores indicam contatos planejados. Não há alvo ou colisão nesta prévia.</p>
+<script>
+const data=DATA_HERE;
+const c=document.querySelector('canvas').getContext('2d'), el=id=>document.getElementById(id);
+let frame=0,run=false,last=0;
+function jump(n){run=false;frame=n;draw()}
+function draw(){
+ const i=Math.floor(frame),pts=data.frames[i],get=(name,t=i)=>data.frames[t][data.names.indexOf(name)];
+ el('seek').value=i;el('play').textContent=run?'Pausar':'Reproduzir';
+ el('info').textContent='Quadro '+(i+1)+' / 73 · '+(i/30).toFixed(2)+' s';
+ c.clearRect(0,0,1200,560);c.lineCap='round';
+ for(const side of [0,1]){
+ const project=p=>[side?800+p.z*184:300+p.x*184,508-p.y*184];
+ function line(a,b,w,color){c.strokeStyle=color;c.lineWidth=w;c.beginPath();c.moveTo(...a);c.lineTo(...b);c.stroke()}
+ function bone(a,b,w,col){line(project(get(a)),project(get(b)),w,col)}
+ const blue='#8bbed2',white='#e6f3f5',gold='#ffc472';
+ c.fillStyle=blue;c.font='18px system-ui';c.fillText(side?'LATERAL':'FRONTAL',32+600*side,38);
+ for(let y=0;y<5;y++)line([24+600*side,508-y*92],[576+600*side,508-y*92],1,'#36434f');
+ for(let k=Math.max(1,i-7);k<=i;k++)line(project(get('Tip',k-1)),project(get('Tip',k)),4,'rgba(255,183,80,'+(1-(i-k)/8)+')');
+ bone('Hips','Spine',46,blue);bone('Spine','Neck',54,blue);
+ const h=project(get('Head'));line(h,[h[0],h[1]-18],35,white);
+ for(const s of ['Left','Right']){
+ const col=s==='Left'?'#628398':white;
+ for(const [a,b,w] of [['UpperLeg','LowerLeg',28],['LowerLeg','Foot',21],['Shoulder','UpperArm',23],['UpperArm','LowerArm',21],['LowerArm','Hand',15]])bone(s+a,s+b,w,col);
+ bone('Hips',s+'UpperLeg',28,blue);bone('Neck',s+'Shoulder',20,blue);
+ }
+ bone('Sword','Tip',7,gold);bone('RightHand','Sword',14,gold);
+ }
+}
+el('play').onclick=()=>{run=!run;if(frame>=72)frame=0;last=performance.now();draw()};
+el('seek').oninput=e=>jump(+e.target.value);
+function tick(t){if(run){frame=(frame+Math.min(t-last,100)*.03*+el('rate').value)%73;draw()}last=t;requestAnimationFrame(tick)}
+draw();requestAnimationFrame(tick);
+</script></html>
