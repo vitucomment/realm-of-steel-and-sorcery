@@ -2,12 +2,12 @@
 
 | Field | Value |
 |-------|-------|
-| **Engine Version** | Unity 6.3 LTS |
-| **Installed at pin time** | NOT DETERMINED — `/setup-engine` §3 probes the installed editor and records the result here. |
-| **Release Date** | December 2025 |
-| **Latest editor on the pinned line** | 6000.3.26f1 (Oct 8, 2026) |
-| **Project Pinned** | 2026-02-13 |
-| **Last Docs Verified** | 2026-10-17 (release timeline, newer releases, latest 6.3 LTS editor); 2026-02-13 (rest of directory) |
+| **Engine Version** | Unity 6.7 LTS (6000.7.1f1) |
+| **Installed at pin time** | 6000.7.1f1 — matches the pin (probed 2026-12-22: `Unity.exe -version` under `C:/Program Files/Unity/Hub/Editor/6000.7.1f1`) |
+| **Release Date** | 6.7 LTS first editor 6000.7.0f1 on 2026-12-09; 6000.7.1f1 on 2026-12-17 (Unity release API, stream LTS, `recommended: true`) |
+| **Latest editor on the pinned line** | 6000.7.1f1 (2026-12-17), the newest editor in the LTS stream and the one marked recommended |
+| **Project Pinned** | 2026-12-22 (6000.7.1f1; before that this directory pinned 6.3 LTS, 2026-02-13) |
+| **Last Docs Verified** | 2026-12-22 (6.7 pin, editor release dates, 6.6 → 6.7 upgrade guide, 6.7 What's new — the last two read only in part, see Sourcing note); 2026-10-17 (6.4–6.6 timeline); 2026-02-13 (rest of directory, written for 6.3 LTS and not re-checked against 6.7) |
 | **LLM Knowledge Cutoff** | May 2025 |
 
 ## Knowledge Gap Warning
@@ -34,20 +34,20 @@ version-qualified claim** — `NOT DETERMINED` means the gap is unknown, not abs
 |---------|---------|------------|-----------|
 | 6.2 | Aug 2025 | MEDIUM | Supported Update release: Unity AI (beta) in the Editor, Mesh LOD, World Space UI for UI Toolkit, Graph Toolkit, Android XR hand mesh |
 | 6.3 LTS | Dec 2025 | HIGH | First LTS since 6.0 (two years of support): Platform Toolkit, Nintendo Switch 2 support, Android XR, desktop screen reader support, Shader Build Settings |
+| 6.7 LTS | Dec 2026 | HIGH | Final release of the Unity 6 family and the current pin: Playables Delay removed, Input System and Localization become core packages, Surface Cache GI replaces Enlighten in URP, Build Destination in build profiles, Character Controller as an Entities core package (6.7 What's new and upgrade guide) |
 
-## Newer Releases After the Pin (6.4 to 6.7)
+## Releases Between 6.3 LTS and the Pin (6.4 to 6.6)
 
-**The pin does not change: it stays Unity 6.3 LTS, the newest LTS.** These are
-Supported Update releases that shipped after it. Nothing else in this directory
-covers their APIs, so treat any 6.4+ API as unconfirmed until checked against
-Unity's docs for that release. 6.0 LTS support ended in October 2026.
+**The pin is now Unity 6.7 LTS (2026-12-22).** The 6.4, 6.5 and 6.6 releases are the
+path from the old 6.3 LTS pin to it. Nothing else in this directory covers their
+APIs, so treat any 6.4–6.6 API as unconfirmed until checked against Unity's docs for
+that release. 6.0 LTS support ended in October 2026.
 
-| Version | Release | Status (2026-10-17) | Key Theme |
-|---------|---------|---------------------|-----------|
+| Version | Release | Status (2026-10-17, not re-checked) | Key Theme |
+|---------|---------|--------------------------------------|-----------|
 | 6.4 | Mar 2026 | Reached end of life | ECS (Entities, Collections, Mathematics, Entities Graphics) ships as Core packages, Project Auditor built into the Editor, DirectStorage on Windows, `EntityId` replaces `InstanceID`, URP Compatibility Mode removed in favor of Render Graph |
 | 6.5 | Jun 2026 | Reached end of life | Entity unification (`InstanceID` to `EntityId`), Editor Lifecycle API toward a CoreCLR Editor, 2D (custom lights and shadows, `RenderSprite` API, Physics Core 2D), on-tile post-processing for mobile, Built-In Render Pipeline deprecated |
-| 6.6 | Sep 2026 | Supported until 6.7 ships | Final supported release of the Unity 6 family: Play Mode skips domain reloads by default for new projects, Content Directories, Build Analysis window, WebGPU as a production Web option |
-| 6.7 | Beta | Not released | 6000.7.0b1 on Sep 17, 2026, latest 6000.7.0b5 on Oct 15, 2026; Unity's 6.6 post calls it the 6.7 LTS |
+| 6.6 | Sep 2026 | Superseded by 6.7 | Last supported release before 6.7 LTS: Play Mode skips domain reloads by default for new projects, Content Directories, Build Analysis window, WebGPU as a production Web option |
 
 Dates and status, verified 2026-10-17: 6.4 (announced Mar 17, 2026; editor
 6000.4.0f1 Mar 18) https://discussions.unity.com/t/unity-6-4-is-now-available/1713245
@@ -62,9 +62,7 @@ supported "until the next release - in this case 6.7 - arrives" and that it
 "brings you one step closer to the 6.7 LTS". Editor versions and release dates
 come from Unity's release API
 https://services.api.unity.com/unity/editor/release/v1/releases (6.3 LTS first
-editor 6000.3.0f1 on Dec 3, 2025; latest 6000.3.26f1 on Oct 8, 2026). Upgrading
-the pin is a decision for when 6.7 LTS ships and `/setup-engine` re-pins; until
-then new projects stay on 6.3 LTS.
+editor 6000.3.0f1 on Dec 3, 2025; latest 6000.3.26f1 on Oct 8, 2026). 
 
 ## Unity 6 Releases Before the Cutoff
 
@@ -84,6 +82,12 @@ Release dates verified 2026-10-17 against Unity's announcements: 6.0
 6.3 LTS (Dec 4, 2025) https://unity.com/blog/unity-6-3-lts-is-now-available.
 Support windows: https://unity.com/releases/unity-6/support (6.0 LTS through
 October 2026, 6.3 LTS until December 2027).
+
+## Sourcing note (2026-12-22)
+
+The 6.7 rows come from https://docs.unity.com/en-us/engine/6000.7/manual/whats-new/unity67 and https://docs.unity.com/en-us/engine/6000.7/manual/upgrade-guides/upgrade-guide-unity67. The agent that fetched them read only the first ~40k characters of each (What's new is ~146k, the upgrade guide ~68k); anything below marked *(summary)* came from a model summary of the unread part. The support end date of 6.7 LTS is **NOT SOURCEABLE** — it is not stated at https://unity.com/releases/unity-6/support, which does not list 6.7 at all. Editor release dates come from https://services.api.unity.com/unity/editor/release/v1/releases (stream LTS).
+
+The sections below were written for 6.3 LTS and have **not** been re-verified against 6.7, except where `breaking-changes.md`, `deprecated-apis.md` and `current-best-practices.md` carry a `6.6 → 6.7` section.
 
 ## Major Changes from 2022 LTS to Unity 6.3 LTS
 
@@ -122,4 +126,6 @@ October 2026, 6.3 LTS until December 2027).
 - Unity 6.5 announcement: https://discussions.unity.com/t/unity-6-5-is-now-available/1723176
 - Unity 6.6 announcement: https://discussions.unity.com/t/unity-6-6-is-now-available/1735357
 - Editor release API: https://services.api.unity.com/unity/editor/release/v1/releases
+- Unity 6.7 What's new: https://docs.unity.com/en-us/engine/6000.7/manual/whats-new/unity67
+- Unity 6.7 upgrade guide: https://docs.unity.com/en-us/engine/6000.7/manual/upgrade-guides/upgrade-guide-unity67
 - C# API reference: https://docs.unity3d.com/6000.0/Documentation/ScriptReference/index.html

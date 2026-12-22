@@ -152,3 +152,32 @@ When upgrading from 2022 LTS to Unity 6.3 LTS:
 **Sources:**
 - https://docs.unity3d.com/6000.0/Documentation/Manual/upgrade-guides.html
 - https://docs.unity3d.com/Packages/com.unity.entities@1.3/manual/upgrade-guide.html
+
+---
+
+## 6.6 → 6.7 (Unity 6.7 LTS, added 2026-12-22)
+
+**Last verified:** 2026-12-22 — from the 6.7 upgrade guide (https://docs.unity.com/en-us/engine/6000.7/manual/upgrade-guides/upgrade-guide-unity67). Only the first ~40k of its ~68k characters were read verbatim; items marked *(summary)* come from a summary of the rest. **6.3 → 6.6 breaking changes are NOT SOURCEABLE here** — they were not read; see the theme list in `VERSION.md` and check Unity's upgrade guides for 6.4, 6.5 and 6.6 before migrating older code.
+
+### Compile errors in 6.7 (APIs removed)
+- **Playables Delay removed.** `PlayableExtensions.SetDelay/GetDelay/IsDelayed`, `PlayableBehaviour.OnBehaviourDelay`, `FrameData.effectiveParentDelay` and `PlayState.Delayed` no longer compile. Use a `PlayableBehaviour` that handles the delay, inserted as the parent playable.
+- **Audio:** APIs obsolete since before Unity 6 are now errors. `AudioClip.isReadyToPlay` → `AudioClip.loadState`; `AudioSettings.SetDSPBufferSize` → `GetConfiguration`/`Reset`; `AudioReverbFilter`/`AudioReverbZone.roomRolloffFactor` removed with no replacement.
+- **Entities:** `PlaybackPolicy` and its `EntityCommandBuffer` constructors removed; managed-component APIs obsolete; `SubScene` → `SubSceneReference`; `PostLoadCommandBuffer` → `RequestSceneLoaded.ImportEntity`.
+- **Netcode for Entities 7.0.0** is an independent package again: `World` → `NetcodeWorld`, namespace `NetCode` → `Netcode`.
+- **Navigation:** `UnityEngine.Experimental.AI` obsolete; `NavMeshQuery` → `NavWorld` + `NavQueryBuffer` in `Unity.AI.Navigation.LowLevel`.
+- **Hierarchy:** several `HierarchyExtensions` methods are errors (for example `GetEntityId` → `Hierarchy.GetEntityIdFromNode`, `HierarchyWindow.InitializingView` → `BindView`).
+- **Android:** `TouchScreenKeyboard.Android.consumesOutsideTouches` and `closeKeyboardOnOutsideTap` are errors; several Android Java types and methods are no longer public. iOS minimum is 16.0. (Not relevant to a Windows PC target, listed for completeness.)
+- **XR:** `PlayerSettings.Android.ARCoreEnabled` and `PlayerLoop.ARCoreUpdate` are errors.
+
+### Behavior changes
+- **Windows** now links the C runtime dynamically.
+- **Diagnostic data** is set per build profile and is enabled by default for Unity Cloud-linked projects.
+- *(summary)* **UI Toolkit:** theme style sheet selectors now override built-in styles regardless of specificity; a "Legacy theme priority" setting restores the old behavior.
+- *(summary)* `ProjectSettings/PackageManager.policy` is created on first open.
+- *(summary)* **Input System** is now a core package that matches the Editor version; projects coming from 6.6 or earlier should keep the 1.x package.
+
+**Not stated at https://docs.unity.com/en-us/engine/6000.7/manual/upgrade-guides/upgrade-guide-unity67:** anything about Humanoid, Animation Jobs (`IAnimationJob`), `AnimationClipPlayable` or foot IK. The project's animation scripts (`tools/animation/`) compiled and ran on 6000.7.1f1 on 2026-12-22, which is evidence for those APIs, not a source.
+
+**Sources:**
+- https://docs.unity.com/en-us/engine/6000.7/manual/upgrade-guides/upgrade-guide-unity67
+- https://docs.unity.com/en-us/engine/6000.7/manual/whats-new/unity67

@@ -373,3 +373,21 @@ Debug.Log($"Player {playerName} scored {score} points");
 - https://docs.unity3d.com/6000.0/Documentation/Manual/BestPracticeGuides.html
 - https://docs.unity3d.com/Packages/com.unity.entities@1.3/manual/index.html
 - https://docs.unity3d.com/Packages/com.unity.inputsystem@1.11/manual/index.html
+
+---
+
+## Unity 6.7 LTS additions (added 2026-12-22)
+
+**Last verified:** 2026-12-22 — from https://docs.unity.com/en-us/engine/6000.7/manual/whats-new/unity67 (first ~40k of ~146k characters read verbatim; *(summary)* marks the rest). These are what the release notes state as new, not tested recommendations; 6.3 → 6.6 additions are **NOT SOURCEABLE** here.
+
+- **Animation:** the Animation window's Clip menu has a search bar, Curves mode edits tangents on several keyframes at once, and the Animator window edits several transitions at once.
+- **Entities:** Character Controller ships as a core package; memory budgets for archetypes and queries; `id=` search filter.
+- **Audio:** scriptable audio effects, seekable generators, Enhanced Audio Foundation, Quad+ ambisonic decoder.
+- **Builds:** a "Build Destination" setting in build profiles; a Headless Linux Editor in Docker; the Unity Data Library. Build Analysis includes the Addressables report.
+- **Graph Toolkit:** state machine tools, set-variable nodes, custom node UI, polymorphic ports.
+- *(summary)* **URP:** GTAO is the default ambient occlusion; Tile-Only Mode with Deferred rendering; Light2D/Shadow2D Shader Graph templates; dynamic branching for more keyword sets.
+- *(summary)* **Input System and Localization** become core packages; UI Toolkit gains gradients, `z-index` and an experimental grid layout, plus in-scene UI authoring; a Steam platform entry appears.
+
+**Sources:**
+- https://docs.unity.com/en-us/engine/6000.7/manual/whats-new/unity67
+- https://docs.unity.com/en-us/engine/6000.7/manual/upgrade-guides/upgrade-guide-unity67

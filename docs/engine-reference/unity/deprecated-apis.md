@@ -154,3 +154,25 @@ rootVisualElement.Q<Label>("score-label").text = "Score: 100";
 **Sources:**
 - https://docs.unity3d.com/6000.0/Documentation/Manual/deprecated-features.html
 - https://docs.unity3d.com/Packages/com.unity.inputsystem@1.11/manual/Migration.html
+
+---
+
+## 6.6 → 6.7 (added 2026-12-22)
+
+**Last verified:** 2026-12-22 — from https://docs.unity.com/en-us/engine/6000.7/manual/upgrade-guides/upgrade-guide-unity67 (partly read, see `breaking-changes.md` § 6.6 → 6.7).
+
+| Deprecated | Replacement | Notes |
+|------------|-------------|-------|
+| `PlayerSettings.gpuSkinning` | `PlayerSettings.meshDeformation` | `false` → `MeshDeformation.CPU`, `true` → `MeshDeformation.GPUBatched` |
+| `ProcessorInstance.CreationParameters` | `GeneratorInstance.CreationParameters` or `RootOutputInstance.CreationParameters` | |
+| Entities write groups (`WriteGroup`, `EntityQueryOptions.FilterWriteGroup`, related) | none direct | deprecated |
+| `HierarchySearchProvider` | not stated | deprecated |
+| Baked occlusion culling | not stated | deprecated |
+| Enlighten Realtime GI | Surface Cache GI (URP) | "will be removed in a future release"; Static Batching is off by default in new URP/HDRP projects and is not compatible with Surface Cache GI *(What's new, summary)* |
+| Oculus XR Plugin | Unity OpenXR: Meta | |
+
+**Removed in 6.7 (compile errors, not just deprecated):** Playables Delay, old Audio APIs, `PlaybackPolicy` and others — see `breaking-changes.md` § 6.6 → 6.7.
+
+**Sources:**
+- https://docs.unity.com/en-us/engine/6000.7/manual/upgrade-guides/upgrade-guide-unity67
+- https://docs.unity.com/en-us/engine/6000.7/manual/whats-new/unity67
