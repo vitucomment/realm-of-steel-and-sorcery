@@ -41,6 +41,9 @@ engine:
   rendering: "URP"
   physics: "PhysX"
   path: "C:/Program Files/Unity/Hub/Editor/6000.7.1f1/Editor/Unity.exe"
+  # The Unity project lives in a subfolder, created by Unity Hub on 2026-12-22.
+  code_root: "realm-of-steel-and-sorcery/Assets"
+  test_root: "realm-of-steel-and-sorcery/Assets/Tests"
 
 specialists:
   code: "unity-specialist"
@@ -58,10 +61,12 @@ naming:
   scenes: PascalCase
 
 commands:
-  build: '"C:/Program Files/Unity/Hub/Editor/6000.7.1f1/Editor/Unity.exe" -batchmode -quit -projectPath . -buildWindows64Player Builds/Win64/RealmOfSteelAndSorcery.exe'
-  test: '"C:/Program Files/Unity/Hub/Editor/6000.7.1f1/Editor/Unity.exe" -batchmode -runTests -projectPath . -testPlatform EditMode -testResults test-results/editmode.xml'
+  # UNVERIFIED: whether Unity resolves the relative build and -testResults paths
+  # from the shell's folder or from -projectPath. Check on the first real build.
+  build: '"C:/Program Files/Unity/Hub/Editor/6000.7.1f1/Editor/Unity.exe" -batchmode -quit -projectPath realm-of-steel-and-sorcery -buildWindows64Player Builds/Win64/RealmOfSteelAndSorcery.exe'
+  test: '"C:/Program Files/Unity/Hub/Editor/6000.7.1f1/Editor/Unity.exe" -batchmode -runTests -projectPath realm-of-steel-and-sorcery -testPlatform EditMode -testResults ../test-results/editmode.xml'
   run: "Builds/Win64/RealmOfSteelAndSorcery.exe -screen-width 1280 -screen-height 720 -screen-fullscreen 0"
-  smoke: '"C:/Program Files/Unity/Hub/Editor/6000.7.1f1/Editor/Unity.exe" -batchmode -quit -projectPath . -logFile -'
+  smoke: '"C:/Program Files/Unity/Hub/Editor/6000.7.1f1/Editor/Unity.exe" -batchmode -quit -projectPath realm-of-steel-and-sorcery -logFile -'
 
 platform:
   multiplayer: false

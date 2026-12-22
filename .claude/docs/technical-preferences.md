@@ -12,6 +12,7 @@
 
 - **Engine**: Unity 6000.7.1f1 (Unity 6.7 LTS)
 - **Language**: C#
+- **Project folder**: `realm-of-steel-and-sorcery/` (Unity project created by Unity Hub, 2026-12-22); code root `realm-of-steel-and-sorcery/Assets`, tests `realm-of-steel-and-sorcery/Assets/Tests/{EditMode,PlayMode}`
 - **Rendering**: URP
 - **Physics**: PhysX
 
