@@ -1,6 +1,6 @@
 # Frame data e arbitragem de ações
 
-> **Status**: In Review
+> **Status**: Approved (revalidado 2026-12-24)
 > **Creative Director Review (CD-GDD-ALIGN)**: APPROVED 2026-12-24 (autoaplicado sob delegação; fantasia ↔ regras 9–11 coerentes com o Pilar 2; sem stamina mantido)
 > **Author**: Victor + Igris (decisões delegadas a Igris em 2026-12-24)
 > **Last Updated**: 2026-12-24

@@ -1,6 +1,6 @@
 # Bootstrap e estados de jogo
 
-> **Status**: In Review
+> **Status**: Approved (revalidado 2026-12-24)
 > **Author**: Victor + Igris (decisões delegadas a Igris em 2026-12-24)
 > **Last Updated**: 2026-12-24
 > **Last Verified**: 2026-12-24

@@ -26,28 +26,28 @@ São **58 sistemas**, em seis grupos:
 
 | # | System Name | Category | Priority | Status | Design Doc | Depends On |
 |---|-------------|----------|----------|--------|------------|------------|
-| 59 | Bootstrap e estados de jogo (inferido) | Core | MVP | In Review | [bootstrap-e-estados-de-jogo.md](bootstrap-e-estados-de-jogo.md) | — (suave: Banco de dados) |
-| 6 | Banco de dados de conteúdo (inferido) | Core | MVP | In Review | [banco-de-dados-de-conteudo.md](banco-de-dados-de-conteudo.md) | — (inicializado pelo Bootstrap) |
-| 4 | Controlador de animação e estados de ação | Core | MVP | In Review | [controlador-de-animacao.md](controlador-de-animacao.md) | Bootstrap, Banco de dados |
-| 2 | Câmera de terceira pessoa e lock-on | Core | MVP | In Review | [camera-e-lock-on.md](camera-e-lock-on.md) | Bootstrap (suave: Banco de dados) |
-| 10 | VFX e partículas (inferido) | Core | MVP | In Review | [vfx-e-particulas.md](vfx-e-particulas.md) | Bootstrap, Banco de dados, Controlador de animação (suave: Câmera) |
-| 5 | Frame data e arbitragem de ações | Core | MVP | In Review | [frame-data-e-arbitragem.md](frame-data-e-arbitragem.md) | Controlador de animação, Banco de dados, Bootstrap (suave: Câmera, VFX) |
-| 1 | Input e controlador do jogador (inferido) | Core | MVP | In Review | [input-e-controlador-do-jogador.md](input-e-controlador-do-jogador.md) | Câmera, Bootstrap, Frame data (suave: Banco de dados) |
-| 3 | Locomoção com root motion (inferido) | Core | MVP | In Review | [locomocao.md](locomocao.md) | Controlador de animação, Frame data, Input/IA (intenção), Bootstrap (suave: Câmera, Atributos, Impacto) |
-| 58 | Atributos, modificadores e recursos (inferido) | Core | MVP | In Review | [atributos-modificadores-e-recursos.md](atributos-modificadores-e-recursos.md) | Banco de dados |
-| 35 | Inventário (inferido) | Economy | MVP | In Review | [inventario.md](inventario.md) | Banco de dados (suave: Bootstrap, Input, Atributos) |
-| 56 | Debug e balanceamento (inferido) | Meta | MVP | In Review | [debug-e-balanceamento.md](debug-e-balanceamento.md) | Frame data, Banco de dados, Bootstrap, Input |
-| 15 | Dano e pipeline de acerto | Gameplay | MVP | In Review | [dano-e-pipeline-de-acerto.md](dano-e-pipeline-de-acerto.md) | Frame data, Atributos (contratos de estágio: Defesa, Postura, Impacto) |
-| 36 | Equipamento modular visível | Economy | MVP | In Review | [equipamento-modular-visivel.md](equipamento-modular-visivel.md) | Controlador de animação, Banco de dados, Inventário, Atributos, Frame data |
-| 12 | Ataque corpo a corpo | Gameplay | MVP | In Review | [ataque-corpo-a-corpo.md](ataque-corpo-a-corpo.md) | Locomoção, Controlador de animação, Frame data, Banco de dados, Dano, Equipamento modular |
-| 13 | Defesa: esquiva, parry e bloqueio | Gameplay | MVP | In Review | [defesa-esquiva-parry-e-bloqueio.md](defesa-esquiva-parry-e-bloqueio.md) | Frame data, Ataque corpo a corpo, Dano, Input |
-| 16 | Postura e quebra de postura | Gameplay | MVP | In Review | [postura.md](postura.md) | Defesa, Dano, Atributos, Frame data |
-| 18 | Impacto: hit-stop e reação ao golpe | Gameplay | MVP | In Review | [impacto-hit-stop-e-reacao.md](impacto-hit-stop-e-reacao.md) | Frame data, Dano, Controlador de animação (suave: Atributos, Câmera, VFX, Áudio) |
-| 20 | IA de inimigos, navegação, percepção e arquétipos reutilizáveis | Gameplay | MVP | In Review | [ia-de-inimigos.md](ia-de-inimigos.md) | Locomoção, Controlador de animação, Frame data, Ataque corpo a corpo, Defesa; Carregamento de zonas a partir do 1A (no MVP, NavMesh da arena) |
-| 21 | Chefes: fases, ponto fraco, golpe perigoso (revanche repetível no Nível 1B) | Gameplay | MVP | In Review | [chefes.md](chefes.md) | Postura, IA de inimigos, Dano, Ataque corpo a corpo, Frame data |
-| 37 | Loot desenhado ("o que veste deixa cair") | Economy | MVP | In Review | [loot-desenhado.md](loot-desenhado.md) | IA de inimigos, Equipamento modular, Inventário, Dano (suave: Chefes, Input) |
-| 50 | HUD de combate (inferido) | UI | MVP | In Review | [hud-de-combate.md](hud-de-combate.md) | Câmera, Dano, Postura, Chefes, Atributos (suave: Ataque, Input, Loot); Efeitos de estado e Magia de combate a partir do 1A |
-| 52 | Áudio | Audio | MVP | In Review | [audio.md](audio.md) | Controlador de animação, Dano, Banco de dados, Bootstrap (suave: Impacto, VFX, Frame data) |
+| 59 | Bootstrap e estados de jogo (inferido) | Core | MVP | Approved | [bootstrap-e-estados-de-jogo.md](bootstrap-e-estados-de-jogo.md) | — (suave: Banco de dados) |
+| 6 | Banco de dados de conteúdo (inferido) | Core | MVP | Approved | [banco-de-dados-de-conteudo.md](banco-de-dados-de-conteudo.md) | — (inicializado pelo Bootstrap) |
+| 4 | Controlador de animação e estados de ação | Core | MVP | Approved | [controlador-de-animacao.md](controlador-de-animacao.md) | Bootstrap, Banco de dados |
+| 2 | Câmera de terceira pessoa e lock-on | Core | MVP | Approved | [camera-e-lock-on.md](camera-e-lock-on.md) | Bootstrap (suave: Banco de dados) |
+| 10 | VFX e partículas (inferido) | Core | MVP | Approved | [vfx-e-particulas.md](vfx-e-particulas.md) | Bootstrap, Banco de dados, Controlador de animação (suave: Câmera) |
+| 5 | Frame data e arbitragem de ações | Core | MVP | Approved | [frame-data-e-arbitragem.md](frame-data-e-arbitragem.md) | Controlador de animação, Banco de dados, Bootstrap (suave: Câmera, VFX) |
+| 1 | Input e controlador do jogador (inferido) | Core | MVP | Approved | [input-e-controlador-do-jogador.md](input-e-controlador-do-jogador.md) | Câmera, Bootstrap, Frame data (suave: Banco de dados) |
+| 3 | Locomoção com root motion (inferido) | Core | MVP | Approved | [locomocao.md](locomocao.md) | Controlador de animação, Frame data, Input/IA (intenção), Bootstrap (suave: Câmera, Atributos, Impacto) |
+| 58 | Atributos, modificadores e recursos (inferido) | Core | MVP | Approved | [atributos-modificadores-e-recursos.md](atributos-modificadores-e-recursos.md) | Banco de dados |
+| 35 | Inventário (inferido) | Economy | MVP | Approved | [inventario.md](inventario.md) | Banco de dados (suave: Bootstrap, Input, Atributos) |
+| 56 | Debug e balanceamento (inferido) | Meta | MVP | Approved | [debug-e-balanceamento.md](debug-e-balanceamento.md) | Frame data, Banco de dados, Bootstrap, Input |
+| 15 | Dano e pipeline de acerto | Gameplay | MVP | Approved | [dano-e-pipeline-de-acerto.md](dano-e-pipeline-de-acerto.md) | Frame data, Atributos (contratos de estágio: Defesa, Postura, Impacto) |
+| 36 | Equipamento modular visível | Economy | MVP | Approved | [equipamento-modular-visivel.md](equipamento-modular-visivel.md) | Controlador de animação, Banco de dados, Inventário, Atributos, Frame data |
+| 12 | Ataque corpo a corpo | Gameplay | MVP | Approved | [ataque-corpo-a-corpo.md](ataque-corpo-a-corpo.md) | Locomoção, Controlador de animação, Frame data, Banco de dados, Dano, Equipamento modular |
+| 13 | Defesa: esquiva, parry e bloqueio | Gameplay | MVP | Approved | [defesa-esquiva-parry-e-bloqueio.md](defesa-esquiva-parry-e-bloqueio.md) | Frame data, Ataque corpo a corpo, Dano, Input |
+| 16 | Postura e quebra de postura | Gameplay | MVP | Approved | [postura.md](postura.md) | Defesa, Dano, Atributos, Frame data |
+| 18 | Impacto: hit-stop e reação ao golpe | Gameplay | MVP | Approved | [impacto-hit-stop-e-reacao.md](impacto-hit-stop-e-reacao.md) | Frame data, Dano, Controlador de animação (suave: Atributos, Câmera, VFX, Áudio) |
+| 20 | IA de inimigos, navegação, percepção e arquétipos reutilizáveis | Gameplay | MVP | Approved | [ia-de-inimigos.md](ia-de-inimigos.md) | Locomoção, Controlador de animação, Frame data, Ataque corpo a corpo, Defesa; Carregamento de zonas a partir do 1A (no MVP, NavMesh da arena) |
+| 21 | Chefes: fases, ponto fraco, golpe perigoso (revanche repetível no Nível 1B) | Gameplay | MVP | Approved | [chefes.md](chefes.md) | Postura, IA de inimigos, Dano, Ataque corpo a corpo, Frame data |
+| 37 | Loot desenhado ("o que veste deixa cair") | Economy | MVP | Approved | [loot-desenhado.md](loot-desenhado.md) | IA de inimigos, Equipamento modular, Inventário, Dano (suave: Chefes, Input) |
+| 50 | HUD de combate (inferido) | UI | MVP | Approved | [hud-de-combate.md](hud-de-combate.md) | Câmera, Dano, Postura, Chefes, Atributos (suave: Ataque, Input, Loot); Efeitos de estado e Magia de combate a partir do 1A |
+| 52 | Áudio | Audio | MVP | Approved | [audio.md](audio.md) | Controlador de animação, Dano, Banco de dados, Bootstrap (suave: Impacto, VFX, Frame data) |
 | 7 | Carregamento de zonas | Core | Vertical Slice | Not Started | — | — |
 | 8 | Estado do mundo | Persistence | Vertical Slice | Not Started | — | Banco de dados |
 | 9 | Save/load com versão de formato | Persistence | Vertical Slice | Not Started | — | Estado do mundo |
