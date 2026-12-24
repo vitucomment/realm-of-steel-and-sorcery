@@ -1,6 +1,6 @@
 # HUD de combate
 
-> **Status**: Designed (pending review)
+> **Status**: In Review
 > **Author**: Victor + Igris (decisões delegadas a Igris em 2026-12-24)
 > **Last Updated**: 2026-12-24
 > **Last Verified**: 2026-12-24
@@ -53,13 +53,13 @@ Serve o **Pilar 2 (Golpe com peso)** pela regra da art bible: "sinal no inimigo,
    - Contexto: item em foco e prompt (Loot 37), avisos (Inventário 35, Equipamento 36).
 3. **Barras.**
    - Vida: barra cheia com uma **barra de perda** atrás que desce até o valor novo depois de `atraso_perda` (mostra o tamanho do golpe recebido);
-   - Postura: barra que esvazia (Postura 16); **pisca** abaixo de 25% (prestes a quebrar) no máximo 2 vezes por segundo (piso de flashes da art bible);
+   - Postura: barra que esvazia (Postura 16); **pisca** entre 0% e 25% (extremos excluídos) (prestes a quebrar) no máximo 2 vezes por segundo (piso de flashes da art bible);
    - Recuperação de postura: a barra sobe suavemente (interpolação, F1).
 4. **Alvo travado.** Marcador sobre o ponto de trava (forma de anel partido, art bible 3.4, cor neutra); barras finas de vida e postura sobre a cabeça do inimigo comum travado. Chefe travado: só o marcador (a barra do chefe está no topo).
 5. **Chefe.** Ao "combate ativo" do chefe (Chefes 21, IA percebeu o jogador), a barra entra deslizando (≤ 150 ms) com o nome em placa gravada. Marca de fase na barra. Some ao morrer o chefe, depois do golpe final (com a lentidão, Impacto 18), substituída pela tela de evento "chefe derrotado" (≈ 2,5 s, art bible 7.A).
 6. **Slots.** Ícone gravado; preenchimento radial da recarga; ícone escurecido em recarga; pulso curto (1 vez) ao ficar pronto.
 7. **Contexto.** Prompt de coleta com ícone do botão do esquema ativo e nome do item; avisos curtos (2,5 s) com fila de até 3.
-8. **Visibilidade por estado.** Jogando sem pausa: tudo. Pausa e menus: HUD oculto (o menu cobre). Carregando, Derrota, Menu principal: HUD oculto. Fora de combate (VS): só contexto e jogador esmaecido.
+8. **Visibilidade por estado.** Jogando sem pausa: blocos conforme gatilhos. Ameaça fora da tela mantém aviso sonoro (52), sem seta no MVP. Avaliar legenda direcional no VS. Pausa e menus: HUD oculto (o menu cobre). Carregando, Derrota, Menu principal: HUD oculto. Fora de combate (VS): só contexto e jogador esmaecido.
 9. **Sem decisão.** O HUD nunca altera estado de jogo; não há botões clicáveis no HUD.
 10. **Desempenho.** ≤ `teto_hud` ms por quadro; zero alocação por quadro.
 11. **Acessibilidade.** Contraste ≥ 4,5:1 contra o fundo (placa de fundo semitransparente); texto ≥ 24 px de corpo a 1080p; nada só por cor (a postura baixa pisca **e** muda o contorno); escala de UI; opção de reduzir flashes (o piscar vira contorno fixo).
@@ -105,15 +105,15 @@ The barra_exibida formula is defined as:
 | tau_perda | — | s | 0,1–0,5 | Padrão 0,25 |
 | dt_real | — | s | — | Tempo real de interface (a barra anda mesmo em câmera lenta) |
 
-**Example:** jogador perde 72 de vida (200 → 128): a barra principal chega a 128 em ~0,2 s; a barra de perda fica em 200 por 0,5 s e desce até 128 em ~0,75 s, mostrando o tamanho do golpe.
+**Example:** após 200 → 128, com tempos padrão, a barra principal indica 129,12 em 0,25 s. A barra de perda fica em 200 até 0,5 s e indica 154,49 em 0,75 s desde o golpe.
 
 ### F2. Tamanho mínimo e contraste
 
 The legibilidade_hud formula is defined as:
 
-`altura_texto_px = 24 × (altura_tela / 1080) × escala_ui ≥ 24 × 0,8 × (altura_tela / 1080)`; `contraste(texto, placa) ≥ 4,5`
+`altura_texto_px = ceil(24 × altura_tela / 1080 × max(1, escala_ui))` com `contraste(texto, placa) ≥ 4,5`. Abaixo de 100%, encolhem ícones e espaçamentos, preservando o piso do texto.
 
-**Example:** 1080p com escala 1,0 → 24 px; 1440p → 32 px; 720p com escala 0,8 daria 12,8 px, abaixo do confortável; por isso, em 720p a escala mínima fica travada em 1,0 (16 px).
+**Example:** nas escalas 0,8 e 1,0, o texto mede 24 px em 1080p e 32 px em 1440p. Em 720p, a escala mínima de todo o HUD é 1,0 e o texto mede 16 px.
 
 ### F3. Custo do HUD
 
@@ -149,7 +149,7 @@ The custo_hud formula is defined as:
 | escala_ui ★ | 1,0 | 0,8–1,5 (720p: mín. 1,0) | Legibilidade |
 | atraso_perda / tau_perda | 0,5 / 0,25 s | — | Leitura do tamanho do golpe |
 | Limiar de alerta de postura | 25% | 15–40% | Aviso de quebra |
-| Frequência do piscar | 2 Hz | ≤ 3 Hz | Piso de flashes da art bible |
+| Frequência do piscar | 2 Hz | ≤ 2 Hz | Piso de flashes da art bible |
 | Duração dos avisos | 2,5 s | 1–5 | — |
 | reduzir_flashes ★ | não | sim/não | Piscar vira contorno fixo |
 
@@ -200,8 +200,8 @@ Este GDD é o próprio requisito de UI. Layout de referência (1080p, escala 1,0
 
 **[Auto]** = PlayMode com view models falsos; **[Shot]** = captura de tela retida em `production/qa/evidence/`; **[Play]** = playtest.
 
-1. **[Auto]** (F1) **GIVEN** vida 200 → 128, **THEN** a barra principal chega a 128 em ≤ 0,25 s e a barra de perda começa a descer depois de 0,5 s.
-2. **[Auto]** (regra 3) **GIVEN** postura abaixo de 25%, **THEN** a barra pisca a 2 Hz e o contorno muda; com `reduzir_flashes`, só o contorno muda.
+1. **[Auto]** (F1) **GIVEN** vida 200 → 128 e tempos padrão, **THEN** após 0,25 s a diferença para 128 é ≤ 2 unidades. A barra de perda fica em 200 até 0,5 s e chega a 154,49 ± 0,1 em 0,75 s (amostras exatas a 60 Hz).
+2. **[Auto]** (regra 3) **GIVEN** postura positiva abaixo de 25%, **THEN** a barra pisca a 2 Hz e o contorno muda; com `reduzir_flashes`, só o contorno muda.
 3. **[Auto]** (regra 4) **GIVEN** trava num inimigo comum, **THEN** marcador e barras finas sobre ele; **GIVEN** sem trava, **THEN** nenhuma barra sobre inimigos.
 4. **[Auto]** (regra 5) **GIVEN** combate ativo com o chefe, **THEN** a barra do chefe entra em ≤ 150 ms com o nome e a marca de 50%.
 5. **[Auto]** (regra 6) **GIVEN** técnica em recarga de 8 s com 3 s passados, **THEN** o preenchimento mostra 37,5%.
@@ -209,7 +209,7 @@ Este GDD é o próprio requisito de UI. Layout de referência (1080p, escala 1,0
 7. **[Auto]** (regra 9) **GIVEN** qualquer execução, **THEN** o HUD não escreve em nenhum sistema (verificação por interfaces só de leitura).
 8. **[Auto]** (F3) **GIVEN** chefe e alvo travado, **THEN** custo ≤ 0,5 ms e zero alocações por quadro.
 9. **[Auto]** (Edge Cases) **GIVEN** troca do esquema com um prompt aberto, **THEN** o ícone troca no mesmo quadro.
-10. **[Shot]** Capturas do HUD em 720p, 1080p e 1440p, com o chefe e um alvo travado: texto legível e nenhuma sobreposição de blocos.
+10. **[Shot]** Capturas do HUD em 720p, 1080p e 1440p, com o chefe e um alvo travado: nas escalas mínima e máxima, texto com pelo menos 16, 24 e 32 px respectivamente e nenhuma sobreposição de blocos.
 11. **[Shot]** Contraste medido ≥ 4,5:1 nas barras e textos sobre a arena clara e escura.
 12. **[Play]** Nível 0: depois da luta com o chefe, Victor diz o quanto de postura tinha "quase quebrando" pelo menos uma vez e não reclama de o HUD cobrir o inimigo.
 

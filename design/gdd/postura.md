@@ -1,6 +1,6 @@
 # Postura
 
-> **Status**: Designed (pending review)
+> **Status**: In Review
 > **Author**: Victor + Igris (decisões delegadas a Igris em 2026-12-24)
 > **Last Updated**: 2026-12-24
 > **Last Verified**: 2026-12-24
@@ -56,7 +56,7 @@ Serve o **Pilar 2 (Golpe com peso)**: o ritmo do combate vem de postura, recuper
 3. **Multiplicadores.** `postura_golpe = dano_postura_golpe (ficha) × mult_dano_postura (de quem causa, 58) × mult_situacao_postura`, com `mult_situacao_postura` = `mult_contra_postura` se o alvo estava em preparação ou ativa de um ataque (F3 do Dano 15). No parry, "quem causa" é o defensor.
 4. **Recuperação.** Depois de `atraso_regen` segundos de tempo de jogo sem perder postura, o atual sobe `taxa_regen × postura_max × mult_regen_postura` por segundo (F2). Perder postura zera o contador. A recuperação não acontece em `quebrado` nem em `bloqueio_impacto`.
 5. **Quebra.** Quando uma perda leva o atual a 0, a Postura envia ao Frame data (5) o pedido forçado **Quebra de postura** (prioridade logo abaixo de Morte; ignora super armor, regra 8 do 5). O ator toca `quebrado_<tipo>` com duração `dur_quebra(tipo)`.
-6. **Durante a quebra.** O Dano (15) aplica `mult_quebra` aos acertos no ator. O Ataque (12) libera a execução a até `alcance_execucao`. Novas perdas de postura não fazem nada (já está em 0). Um acerto durante a quebra não interrompe a ação `quebrado` com reação (a quebra vence reações; o Impacto 18 só faz o tranco aditivo).
+6. **Durante a quebra.** O Dano (15) aplica `mult_quebra` aos acertos no ator. O Ataque (12) libera a execução a até `alcance_execucao`. Novas perdas de postura não fazem nada (já está em 0). Um acerto durante a quebra não interrompe a ação `quebrado` com reação (a quebra vence reações; o Impacto 18 só faz o tranco aditivo). A reserva de execução (12, regra 5) mantém a quebra até a resolução do contato ou liberação sem acerto.
 7. **Fim da quebra.** Ao terminar `quebrado` (ou ser interrompido por Morte), a postura volta a `postura_max`. Se o ator foi executado, a execução já terminou a quebra (a ação de execução força no alvo a reação `executado`, definida pelo 18).
 8. **Morte vence quebra.** Se o mesmo acerto zera vida e postura, só a Morte vale (prioridade do 5).
 9. **Jogador.** O jogador quebra igual (guarda quebrada), com `dur_quebra(jogador)` mais curta. No MVP, inimigos não executam o jogador: atacam o jogador quebrado com golpes normais (com `mult_quebra`).
@@ -106,7 +106,7 @@ perda = postura_golpe × { 1 (nenhuma) | mult_postura_bloqueio (bloqueio) | mult
 | mult_postura_bloqueio | — | número | 0,5–2 | Padrão 1,0 (Defesa 13) |
 | mult_parry | — | número | 1–5 | Padrão 2,5 |
 
-**Output Range:** ≥ 0. **Example:** o soldado (mult 1,0) dá um forte (postura 30); o jogador apara → o soldado perde 30 × 1,0 × 2,5 = **75**. Com `postura_max` 60, o soldado **quebra**. O jogador bloqueia o mesmo forte → perde **30** (124 de máximo).
+**Output Range:** ≥ 0. **Example:** forte do soldado (postura 30) aparado pelo guerreiro → 30 × 1,08 × 2,5 = **81** calculados pelo multiplicador do defensor. Com 60 atuais o soldado perde 60 e quebra. No bloqueio vale o multiplicador 1,0 do soldado e o jogador perde 30.
 
 ### F2. Recuperação
 
@@ -134,7 +134,7 @@ The golpes_para_quebrar formula is defined as:
 |---|---|---|
 | Inimigo comum | 60 | 1 parry de forte, ou 2 parries de fraco, ou ~6 fracos seguidos sem pausa |
 | Chefe do Nível 0 | 400 | 3–5 parries de golpes fortes, intercalados com golpes; nunca só com fracos sem parry em menos de 30 s |
-| Jogador (guerreiro) | 124 | 4 bloqueios de forte do soldado seguidos |
+| Jogador (guerreiro) | 124 | 5 bloqueios de forte do soldado seguidos |
 
 **Example:** guerreiro contra comum, fracos (10 × 1,08 = 10,8) → ceil(60 / 10,8) = **6** fracos.
 
@@ -185,7 +185,7 @@ The golpes_para_quebrar formula is defined as:
 - **Pressão compensa:** manter a ofensiva impede a recuperação (1,5 s).
 - **O parry pesa na postura:** um parry de forte quebra um inimigo comum.
 - **A quebra é um momento:** 2 s abertos no comum, 3 s no chefe; tempo para uma execução, não para um combo infinito.
-- **Bloquear tudo perde:** 4 bloqueios de forte seguidos quebram o jogador.
+- **Bloquear tudo perde:** 5 bloqueios de forte seguidos quebram o jogador.
 
 ## UI Requirements
 
@@ -207,8 +207,8 @@ O HUD (50) mostra a postura do jogador (barra sob a vida), a do alvo travado (fi
 
 Lente qa-lead aplicada. **[Auto]** = EditMode/PlayMode com fichas de teste; **[Play]** = playtest.
 
-1. **[Auto]** (F1) **GIVEN** um forte de postura 30 do soldado aparado pelo jogador, **THEN** o soldado perde 75 e o jogador 0.
-2. **[Auto]** (F1) **GIVEN** o mesmo forte bloqueado, **THEN** o jogador perde 30.
+1. **[Auto]** (F1) **GIVEN** um forte de postura 30 do soldado aparado pelo jogador, **THEN** perda calculada 81 (guerreiro 1,08), o soldado com postura cheia perde 60 e o jogador 0.
+2. **[Auto]** (F1) **GIVEN** o mesmo forte bloqueado, **THEN** o jogador perde 30. Sem recuperação a partir de 124, restam 4 após quatro bloqueios e o quinto quebra.
 3. **[Auto]** (F1) **GIVEN** um fraco do guerreiro (postura 10, mult 1,08) entrando num alvo em preparação de ataque, **THEN** perda 13,5.
 4. **[Auto]** (F2) **GIVEN** postura 50/124, **WHEN** 1,5 s sem perdas, **THEN** começa a subir a 24,8/s e fica cheia em 4,5 s ± 1 passo desde a última perda.
 5. **[Auto]** (regra 4) **GIVEN** recuperando, **WHEN** perde postura, **THEN** a recuperação para e o contador zera.

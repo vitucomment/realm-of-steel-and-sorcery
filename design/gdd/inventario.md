@@ -1,6 +1,6 @@
 # Inventário
 
-> **Status**: Designed (pending review)
+> **Status**: In Review
 > **Author**: Victor + Igris (decisões delegadas a Igris em 2026-12-24)
 > **Last Updated**: 2026-12-24
 > **Last Verified**: 2026-12-24
@@ -59,7 +59,7 @@ Serve o **Pilar 1 (O mundo é a fonte do poder)**: "alguns chefes e inimigos ún
 
 ### States and Transitions
 
-O inventário não tem estados de jogo. Cada instância passa por: **Nova** (adicionada, não vista) → **Vista** → **Equipada** (referenciada pelo 36) ↔ **Vista** → **Removida**. Só Nova → Vista depende da UI; as demais vêm da API.
+Uma instância existe de sua adição até sua remoção. Duas marcas independentes descrevem seu uso. `novo` começa verdadeiro e só a primeira exibição da entrada na tela do inventário limpa essa marca. `equipada` começa falso, fica verdadeiro ao ocupar um espaço e volta a falso na retirada ou substituição. Pegar e equipar diretamente pode deixar as duas marcas verdadeiras. Um pedido pendente não altera nenhuma delas. Remover exige `equipada = falso` (regra 5).
 
 ### Interactions with Other Systems
 
@@ -96,7 +96,7 @@ The pilhas formula is defined as:
 
 The custo_inventario formula is defined as:
 
-`adicionar/remover = O(1)` com índice por instância e por definição; `consultar por categoria = O(n_categoria)`; orçamento ≤ 0,05 ms por operação com 2000 instâncias (estimativa generosa para a campanha toda).
+`adicionar/remover = O(k)` em média, com índices por instância e definição e k instâncias criadas, alteradas ou removidas. Para uma operação unitária, k = 1. A consulta por categoria é `O(n_categoria)`. Meta com 2000 instâncias de partida, uma alteração unitária ou uma consulta que devolva 300 entradas por vez, ≤ 0,05 ms por operação.
 
 **Example:** 2000 instâncias, consulta "armaduras" com 300 → lista de 300 em ≤ 0,05 ms.
 
@@ -179,9 +179,10 @@ Lente qa-lead aplicada. **[Auto]** = EditMode com catálogo de teste; **[Play]**
 6. **[Auto]** (regra 9) **GIVEN** um view model assinando o inventário, **WHEN** um item é adicionado, **THEN** exatamente um evento com as instâncias novas.
 7. **[Auto]** (regra 12) **GIVEN** o guerreiro nascendo, **THEN** o inventário tem os itens de `inventario_inicial` com origem "equipamento inicial".
 8. **[Auto]** (regra 10) **WHEN** o gesto "inventário" é recebido em Jogando, **THEN** o Bootstrap recebe pedido de pausa "menu de jogo"; ao fechar, o pedido é retirado.
-9. **[Auto]** (F2) **GIVEN** 2000 instâncias, **THEN** adicionar, remover e consultar uma categoria custam ≤ 0,05 ms cada.
+9. **[Auto]** (F2) **GIVEN** 2000 instâncias antes de cada teste, **THEN** adicionar uma instância, remover uma instância e consultar uma categoria de 300 entradas custam ≤ 0,05 ms cada, medidos separadamente.
 10. **[Auto]** (regra 14) **GIVEN** dois Play Mode seguidos sem domain reload, **THEN** o segundo começa só com o inventário inicial.
 11. **[Play]** Nível 0: Victor derrota o chefe, pega a armadura, abre o inventário e acha a peça antiga com a origem "equipamento inicial" e a nova com o nome do chefe, sem ajuda.
+12. **[Auto]** **GIVEN** jogador Livre, **WHEN** segura E sobre a couraça sem abrir o inventário, **THEN** `novo` e `equipada` são verdadeiros e remover falha. Exibir a entrada limpa apenas `novo`. Desequipar limpa apenas `equipada` e permite remover.
 
 ## Open Questions
 

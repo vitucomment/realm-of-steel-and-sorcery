@@ -1,6 +1,6 @@
 # Bootstrap e estados de jogo
 
-> **Status**: Designed (aguardando `/design-review` em sessão nova)
+> **Status**: In Review
 > **Author**: Victor + Igris (decisões delegadas a Igris em 2026-12-24)
 > **Last Updated**: 2026-12-24
 > **Last Verified**: 2026-12-24
@@ -53,7 +53,7 @@ O que essa fantasia exige do resto do design: uma meta de tempo de retentativa m
 6. **Dono único do estado global.** Só o Bootstrap muda o estado de jogo. Os outros sistemas fazem **pedidos de transição** (carregar cena, derrota, encerrar) e ouvem o **evento de mudança de estado** (estado anterior, estado novo, motivo).
 7. **Fila de transições.** Os pedidos de transição são processados uma vez por quadro, num ponto fixo do ciclo, antes da lógica de jogo. Se vários chegam no mesmo quadro, vence a maior prioridade: **Encerrar > Erro > Derrota > Carregar cena > pedidos de pausa**. Os perdedores são descartados com registro no log, exceto Encerrar, que nunca se perde.
 8. **Pausa por pedidos.** Pausar não é uma troca de estado: é um pedido com um **motivo** (menu de pausa, menu de jogo, perda de foco da janela, controle desconectado — Input 1, debug). O jogo fica pausado enquanto houver pelo menos um pedido ativo. Cada pedido é retirado pelo mesmo dono que o fez. A pausa só é aceita no estado Jogando.
-9. **Relógio de jogo.** O Bootstrap publica dois relógios. O **tempo de jogo** para na pausa e obedece à escala de tempo (F1). O **tempo real de interface** nunca para. Combate, IA, animação de personagens, física, efeitos de estado e timers de hit-stop usam o tempo de jogo. Menus, fades e telas de transição usam o tempo real de interface.
+9. **Relógio de jogo.** O Bootstrap publica dois relógios. O **tempo de jogo** para na pausa e obedece à escala de tempo (F1). O **tempo real de interface** nunca para. Em desenvolvimento, só o Bootstrap pode conceder um passo manual (Debug 56). Em Jogando com pausa exclusiva de debug, cada solicitação F5 concede 1/60 s a toda a simulação, preservando o bloqueio do input de gameplay e a escala contínua zero. Pedidos incompatíveis com o estado ou motivos de pausa são descartados no próprio quadro. Combate, IA, animação de personagens, física, efeitos de estado e timers de hit-stop usam o tempo de jogo. Menus, fades e telas de transição usam o tempo real de interface.
 10. **Dono único da escala de tempo.** Nenhum sistema altera a escala de tempo global da engine diretamente. Quem precisa de câmera lenta global (impacto 18, debug 56) faz um **pedido de lentidão** com valor e duração. O Bootstrap combina os pedidos pela fórmula F1. A duração de um pedido de lentidão conta em tempo de jogo, então não corre durante a pausa.
 11. **Input por estado.** Cada estado ativa um conjunto de mapas de ação do Input System, definido em dados. Em Jogando sem pausa: mapa de gameplay e o atalho de pausa. Com pausa ativa: mapa de interface. Em Carregando: nenhum mapa, exceto o atalho do sistema para fechar a janela. Ao entrar em pausa, o buffer de pedidos do combate (Frame data, 5) fica **congelado** automaticamente, porque a validade dos pedidos conta em tempo da ação, que para com o tempo de jogo. Teclas apertadas durante a pausa vão para o mapa de interface e nunca viram pedidos. Ao despausar, o buffer retoma com o que já tinha antes da pausa.
 12. **Transição de cena.** Todo carregamento segue a mesma sequência: fade de saída → descarregar a cena anterior → carregar a nova → esperar os **participantes de prontidão** → fade de entrada → Jogando (ou Menu principal). Se a carga passa do limiar F2, aparece a tela de carregamento, que fica no mínimo `t_min_tela`.
@@ -129,7 +129,7 @@ The escala_tempo_jogo formula is defined as:
 
 The t_transicao formula is defined as:
 
-`t_transicao = t_fade_saida + t_espera + t_fade_entrada`, com `t_espera = (t_carga ≤ limiar_tela) ? t_carga : max(t_carga, t_min_tela)`
+`t_transicao = t_fade_saida + t_espera + t_fade_entrada`, com `t_espera = (t_carga ≤ limiar_tela) ? t_carga : max(t_carga, t_exibicao + t_min_tela)`
 
 **Variables:**
 | Variable | Type | Range | Source | Description |
@@ -137,11 +137,12 @@ The t_transicao formula is defined as:
 | t_fade_saida | float (s) | 0.1–1.0 | data file | Escurecer a tela. Padrão 0.35 s |
 | t_fade_entrada | float (s) | 0.1–1.5 | data file | Clarear a tela. Padrão 0.5 s (um pouco mais longo, para o jogador se orientar) |
 | t_carga | float (s) | 0–timeout_carregamento | calculated | Descarregar, carregar e esperar a prontidão, medido em tempo real |
-| limiar_tela | float (s) | 0.2–1.0 | data file | Abaixo dele não aparece tela de carregamento, só o fade. Padrão 0.5 s |
+| limiar_tela | float (s) | 0.2–1.0 | data file | Até esse limite inclusive, só o fade. Padrão 0.5 s |
+| t_exibicao | float (s) | ≥ limiar_tela | medido | Tempo desde o início da carga até o primeiro quadro visível da tela, na mesma origem de t_carga |
 | t_min_tela | float (s) | 0.5–2.0 | data file | Tempo mínimo da tela de carregamento quando ela aparece, para não piscar. Padrão 1.0 s |
 
-**Output Range:** de 0.85 s (carga instantânea) até ~31 s (carga no limite do timeout). Há um salto intencional logo acima do limiar: uma carga de 0.51 s espera 1.0 s. Isso troca meio segundo por não mostrar uma tela que pisca e some.
-**Example:** recarga da arena com t_carga = 0.6 s → acima do limiar → t_espera = max(0.6, 1.0) = 1.0 → t_transicao = 0.35 + 1.0 + 0.5 = **1.85 s**. Uma carga de 0.3 s → t_espera = 0.3 → **1.15 s**, sem tela de carregamento.
+**Output Range:** com os padrões, de 0.85 s (carga instantânea) até ~31 s (carga no limite do timeout). Acima do limiar, uma carga de 0.51 s espera no mínimo 1.5 s para a tela permanecer visível por 1.0 s.
+**Example:** carga de 0.6 s e tela visível a partir de 0.5 s → t_espera = max(0.6, 0.5 + 1.0) = 1.5 s → t_transicao = 0.35 + 1.5 + 0.5 = **2.35 s**. Uma carga de 0.3 s → t_espera = 0.3 s → **1.15 s**, sem tela.
 
 ### F3. Tempo de retentativa (morte → controle de volta)
 
@@ -154,13 +155,13 @@ The t_retentativa formula is defined as:
 |----------|------|-------|--------|-------------|
 | t_tela_derrota | float (s) | t_derrota_min–t_derrota_auto | calculated | Quanto a tela de derrota ficou: até o jogador apertar "continuar" ou até o automático |
 | t_derrota_min | float (s) | 0.5–3.0 | data file | Antes disso "continuar" é ignorado, para quem está martelando ataque não pular a tela sem querer. Padrão 1.5 s |
-| t_derrota_auto | float (s) | t_derrota_min–6.0 | data file | Continua sozinho. Padrão 3.0 s (ler a derrota e respirar) |
+| t_derrota_auto | float (s) | t_derrota_min–6.0 | data file | Continua sozinho. Padrão 2.5 s (ler a derrota e respirar) |
 | t_transicao | float (s) | F2 | calculated | Da fórmula F2 |
 | meta_retentativa | float (s) | 5.0 | constant (meta de design) | Teto do MVP para o caminho automático, derivado de "tentar de novo rápido" |
 
 **Output Range:** de ~2.35 s (o jogador aperta em 1.5 s e a carga é instantânea) até t_derrota_auto + F2.
-**Example:** caminho automático com a recarga da arena em 0.6 s → 3.0 + 1.85 = **4.85 s** ≤ 5.0. O jogador apertando em 1.5 s → 1.5 + 1.85 = **3.35 s**.
-**Consequência para o orçamento:** para cumprir a meta no caminho automático, `t_carga` da arena ≤ meta_retentativa − t_derrota_auto − t_fade_saida − t_fade_entrada = 5.0 − 3.0 − 0.35 − 0.5 = **1.15 s**. Esse vira o orçamento de recarga da arena do MVP (critério de aceitação). A partir do Vertical Slice, a meta da volta ao santuário é do sistema 26.
+**Example:** no caso de F2 com carga de 0.6 s, o caminho automático leva 2.5 + 2.35 = **4.85 s**. Apertando em 1.5 s, leva 1.5 + 2.35 = **3.85 s**.
+**Consequência para o orçamento:** `t_espera ≤ meta_retentativa − t_derrota_auto − t_fade_saida − t_fade_entrada` = 5.0 − 2.5 − 0.35 − 0.5 = **1.65 s**. A arena do MVP deve carregar em até 1.65 s e, quando houver tela, exibi-la até 0.65 s após iniciar a carga. O automático foi ajustado de 3.0 para 2.5 s para preservar a meta de 5 s com 1 s completo de exibição. A partir do Vertical Slice, a meta da volta ao santuário é do sistema 26.
 
 ### F4. Limites de espera
 
@@ -247,7 +248,7 @@ Todos ficam no asset de configuração do Bootstrap (dados, nunca no código).
 | limiar_tela | 0.5 s | 0.2–1.0 | Fade longo e escuro sem indicação de carga | Tela de carregamento piscando | t_min_tela |
 | t_min_tela | 1.0 s | 0.5–2.0 | Espera artificial em toda carga média | Tela pisca | limiar_tela |
 | t_derrota_min | 1.5 s | 0.5–3.0 | O jogador sente que o jogo segura ele | Pula a tela sem querer martelando ataque | t_derrota_auto (precisa ser ≤) |
-| t_derrota_auto | 3.0 s | t_derrota_min–6.0 | Quebra a meta de 5 s (F3) | Não dá tempo de ler a derrota | Orçamento de carga da arena (F3) |
+| t_derrota_auto | 2.5 s | t_derrota_min–6.0 | Quebra a meta de 5 s (F3) | Não dá tempo de ler a derrota | Orçamento de carga da arena (F3) |
 | timeout_carregamento | 30 s | 10–120 | Travamento longo antes do Erro | Erro falso em disco lento | — |
 | timeout_encerramento | 5 s | 1–15 | Janela demora a fechar | Save cortado no meio (VS) | Tempo de gravação do 9 |
 | pausar_ao_perder_foco | ligado | ligado/desligado | — | — | Exposto ao jogador nas Configurações (53, VS) |
@@ -269,7 +270,7 @@ Categoria Core: seção opcional, preenchida por ter retorno ao jogador. Lente a
 
 - **Pausa no mesmo quadro:** do aperto de Esc até o tempo de jogo parar, no máximo 1 quadro (≤ 16,7 ms a 60 fps). O menu pode aparecer depois, com animação, mas o mundo para antes.
 - **Despausa limpa:** o primeiro quadro depois da pausa é idêntico ao último antes dela, sem tranco de física nem salto de animação.
-- **Retentativa:** a meta F3 (≤ 5 s no caminho automático, ~3,4 s apertando) é uma meta de *feel*, não só técnica. Se no playtest do Nível 0 a retentativa parecer longa, os primeiros knobs a mexer são t_derrota_auto e t_fade_entrada.
+- **Retentativa:** a meta F3 (≤ 5 s no caminho automático, ~3,9 s apertando) é uma meta de *feel*, não só técnica. Se no playtest do Nível 0 a retentativa parecer longa, os primeiros knobs a mexer são t_derrota_auto e t_fade_entrada.
 - **Sem input fantasma:** nenhuma ação sai de uma tecla apertada durante pausa, carga ou derrota.
 
 ## UI Requirements
@@ -324,14 +325,15 @@ Lente qa-lead aplicada: um critério por regra principal e por fórmula, limites
 17. **[Auto]** **GIVEN** um sistema qualquer, **WHEN** ele tenta mudar a escala de tempo da engine por fora do Bootstrap, **THEN** um teste de varredura do código não encontra nenhuma escrita direta fora do Bootstrap.
 
 **Carga e derrota**
-18. **[Auto]** (F2) **GIVEN** t_carga = 0.3 s, **THEN** nenhuma tela de carregamento aparece e t_transicao = 1.15 s (± 1 quadro). **GIVEN** t_carga = 0.6 s, **THEN** a tela aparece por 1.0 s e t_transicao = 1.85 s (± 1 quadro). **GIVEN** t_carga = 0, **THEN** t_transicao = 0.85 s.
-19. **[Auto]** (F3) **GIVEN** a tela de derrota, **WHEN** "continuar" é apertado em 1.0 s, **THEN** é ignorado. **WHEN** é apertado em 1.6 s, **THEN** a recarga começa. **WHEN** ninguém aperta, **THEN** a recarga começa em 3.0 s.
-20. **[Play]** (F3, entre sistemas: 15 → 59 → arena) **GIVEN** a arena do MVP na RTX 4050 Laptop, **WHEN** o jogador morre para o chefe e não aperta nada, **THEN** o controle volta em ≤ 5.0 s, e a recarga da arena (t_carga) mede ≤ 1.15 s no log.
+18. **[Auto]** (F2) **GIVEN** cargas de 0, 0.3 e 0.5 s, **THEN** sem tela e transições de 0.85, 1.15 e 1.35 s. **GIVEN** carga de 0.6 s com primeiro quadro visível em 0.5 ou 0.55 s, **THEN** a tela aparece por 1.0 s e a transição dura 2.35 ou 2.40 s, respectivamente (± 1 quadro).
+19. **[Auto]** (F3) **GIVEN** a tela de derrota, **WHEN** "continuar" é apertado em 1.0 s, **THEN** é ignorado. **WHEN** é apertado em 1.6 s, **THEN** a recarga começa. **WHEN** ninguém aperta, **THEN** a recarga começa em 2.5 s.
+20. **[Play]** (F3, entre sistemas: 15 → 59 → arena) **GIVEN** a arena do MVP na RTX 4050 Laptop, **WHEN** o jogador morre para o chefe e não aperta nada, **THEN** o controle volta em ≤ 5.0 s, e o log registra t_espera ≤ 1.65 s, incluindo a duração mínima da tela quando exibida.
 21. **[Auto]** **GIVEN** o jogador e o chefe morrem no mesmo quadro, **WHEN** os eventos são processados, **THEN** o estado vai para Derrota e, após a recarga, o chefe está vivo e não há drop na arena.
 22. **[Tela]** Capturas do menu de pausa, da tela de derrota, da de carregamento e da de erro, retidas em `production/qa/evidence/`, mostrando: derrota dessaturada, com vinheta e sem vermelho (art bible, Seção 2), e a cena visível por trás da pausa.
 
 **Encerrar**
 23. **[Auto]** **GIVEN** um ouvinte de encerramento que leva 10 s e `timeout_encerramento` = 5 s, **WHEN** chega Encerrar, **THEN** o processo fecha aos 5 s (± 1 quadro).
+24. **[Auto]** Em Jogando, pausar apenas por debug. F5 injeta um passo de 1/60 s sem liberar gameplay. Com perda de foco simultânea, F5 não avança nem deixa pedido para a volta do foco.
 
 *Lacunas apontadas pela lente QA:* a regra 2 (ordem dos serviços do VS) só é testável quando 53, 9 e 7 existirem; o critério 20 depende do Dano (15) publicar o evento de morte; o critério 16 é de feel e fica como playtest.
 

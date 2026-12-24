@@ -321,6 +321,7 @@ constants:
     source: design/gdd/defesa-esquiva-parry-e-bloqueio.md
     referenced_by:
       - design/gdd/defesa-esquiva-parry-e-bloqueio.md
+      - design/gdd/ia-de-inimigos.md
     value: 10
     unit: quadros de referência (janela [1, 10])
     added: 2026-12-24

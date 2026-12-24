@@ -1,6 +1,6 @@
 # VFX e partículas
 
-> **Status**: Designed (aguardando `/design-review` em sessão nova)
+> **Status**: In Review
 > **Author**: Victor + Igris (decisões delegadas a Igris em 2026-12-24)
 > **Last Updated**: 2026-12-24
 > **Last Verified**: 2026-12-24
@@ -60,7 +60,7 @@ O que essa fantasia exige do resto do design: sinais que nunca são cortados nem
    - **Parry:** anel fino com 4 pontas, branco-frio, **brilho instantâneo** na arma do inimigo (osso `arma`), durando a janela de parry inteira.
    - **Ponto fraco:** losango ou mira amarelo-quente no osso do ponto fraco, **pulso rápido** (período `periodo_pulso_fraco`) enquanto a janela durar.
 6. **Sinal nunca é cortado.** A classe Sinal não entra na disputa de orçamento (F2), não sofre redução por distância (F3) e não tem limite de quantidade. O som de assinatura de cada sinal é do Áudio (52), disparado pelo mesmo evento do 5.
-7. **Sinal legível.** O glifo tem um **tamanho mínimo na tela** (F4) e a escala de acessibilidade multiplica esse tamanho. Ele é desenhado **por cima** da geometria (sem oclusão) enquanto o inimigo estiver engajado com o jogador e dentro do raio de lock-on (20 m, da câmera 2). O perigo nunca fica escondido atrás de uma coluna fina.
+7. **Sinal legível.** O glifo tem um **tamanho mínimo na tela** (F4) e a escala de acessibilidade multiplica esse tamanho. Ele é desenhado **por cima** da geometria (sem oclusão) enquanto o inimigo estiver engajado com o jogador e dentro do raio de lock-on (10–40 m, padrão 20 m, medido do jogador ao alvo pela Câmera 2). O perigo nunca fica escondido atrás de uma coluna fina.
 8. **Orçamento.** O VFX mantém o custo total por quadro abaixo de `teto_vfx` e o número de partículas vivas abaixo de `teto_particulas`. Quando um pedido novo estoura o orçamento, descarta-se primeiro o efeito vivo da menor classe e, na mesma classe, o mais antigo (F2). Se o pedido novo for da menor classe presente, ele mesmo não nasce.
 9. **Distância.** Efeitos das classes Ação, Elemento e Decorativo reduzem a densidade com a distância da câmera e não nascem além de `d_corte` (F3). Impacto reduz, mas sempre nasce até `raio_lockon`. Sinal e o brilho de **Poder** (fontes âmbar no horizonte, art bible 1.2 A) não reduzem.
 10. **Cores reservadas validadas.** Na validação do Banco de dados (6), as `cores_emissivas` de cada definição `vfx` são checadas contra as faixas da art bible (4.2). Só efeitos do canal correspondente podem usar vermelho-perigo, branco-frio ou amarelo-quente. **Nenhum** efeito pode ter emissão com S < 45% e V > 80% fora do canal parry (regra da zona do parry). O âmbar só pode ter pulso de período ≥ 2 s. Violação = erro de validação, build bloqueado.
@@ -81,7 +81,7 @@ Por efeito:
 | **Congelado** (modificador) | Velocidade do dono ou tempo de jogo = 0 | Tocando | Velocidade > 0 |
 | **Terminando** | Fim pedido | No pool | Partículas restantes morreram, ou `t_max_terminando` |
 
-Sinais não passam por Terminando: somem no quadro do fim da janela, porque "o sinal ainda visível depois da janela" ensinaria o tempo errado.
+Sinais não passam por Terminando: somem no quadro do fim da janela visual (respeitando o mínimo de tela em Edge Cases), porque "o sinal ainda visível depois da janela" ensinaria o tempo errado.
 
 ### Interactions with Other Systems
 
@@ -106,7 +106,7 @@ Sinais não passam por Terminando: somem no quadro do fim da janela, porque "o s
 
 The custo_vfx formula is defined as:
 
-`custo_vfx = Σ custo(e) para todo efeito e Tocando, com custo_vfx ≤ teto_vfx e particulas_vivas ≤ teto_particulas`
+`custo_vfx = Σ custo(e) ≤ teto_vfx` inclui sinais, efeitos tocando, congelados e terminando. Para cada instância reservar seu pico de partículas até a devolução ao pool. A soma das reservas limita `particulas_vivas ≤ teto_particulas`.
 
 **Variables:**
 | Variable | Type | Range | Source | Description |
@@ -121,7 +121,7 @@ The custo_vfx formula is defined as:
 
 ### F2. Descarte por orçamento
 
-`se custo_vfx + custo(novo) > teto_vfx: descartar o efeito vivo de menor classe; empate → o mais antigo; repetir até caber. Se a menor classe viva ≥ classe(novo), o novo não nasce. Sinal nunca é descartado nem entra na soma.`
+Reservar dentro dos dois tetos o pico simultâneo dos sinais de cada encontro (incluindo duração visual mínima). Validar no build e rejeitar combinações acima do teto. Sinais usam só a reserva e nunca são expulsos. Para os demais, simular a entrada contra o saldo dos dois tetos. Selecionar apenas instâncias de classe inferior, da menor classe e mais antiga primeiro. Se couber, limpar imediatamente as partículas das selecionadas e devolver ao pool antes da entrada. Se não couber, recusar sem alterar as instâncias vivas.
 
 **Variables:**
 | Variable | Type | Range | Source | Description |
@@ -130,7 +130,7 @@ The custo_vfx formula is defined as:
 | idade | float (s) | 0–∞ | calculated | Tempo desde o nascimento |
 
 **Output Range:** o efeito novo nasce ou não nasce; zero ou mais efeitos vivos descartados. **Example:** orçamento cheio com 4 poeiras de ambiente (classe 1) e chega uma faísca (classe 3) → descarta a poeira mais antiga e a faísca nasce. Chega outra poeira com o orçamento cheio só de impactos → a poeira não nasce.
-**Boundaries checados:** só sinais vivos → a soma é 0 (sinais fora da soma), então qualquer efeito novo cabe se o seu custo couber sozinho. Custo de um efeito sozinho > teto → não nasce, com aviso no log de desenvolvimento.
+**Boundaries checados:** um pedido comum acima do saldo total das classes comuns é recusado mesmo sem efeitos vivos. Uma cauda em Terminando ainda ocupa sua reserva.
 
 ### F3. Densidade por distância
 
@@ -146,7 +146,7 @@ The densidade formula is defined as:
 | d_corte | float (m) | 25–80 | data file | Além disso, não nasce (Ação, Elemento, Decorativo). Padrão 40 m |
 | dens_min | float | 0.1–0.5 | data file | Piso de densidade antes do corte. Padrão 0.25 |
 
-**Output Range:** 0.25 a 1, ou não nasce. Impacto usa a mesma curva, mas sempre nasce até `raio_lockon` (20 m). Sinal e Poder ficam sempre em 1.
+**Output Range:** 0.25 a 1, ou não nasce. Impacto usa a mesma curva, mas sempre nasce até `raio_lockon` (20 m por padrão, distância jogador–alvo). Sinal e Poder ficam sempre em 1.
 **Example:** poeira a 30 m → 1 − (30 − 15)/(40 − 15) = 1 − 0.6 = **0.4** das partículas. A 38 m → max(0.25, 0.08) = **0.25**.
 **Boundaries checados:** d_corte = d_cheio daria divisão por zero, por isso a validação exige d_corte ≥ d_cheio + 10.
 
@@ -161,11 +161,11 @@ The tamanho_glifo formula is defined as:
 |----------|------|-------|--------|-------------|
 | tam_base_glifo | float (m) | 0.2–0.6 | data file | Tamanho no mundo de perto. Padrão 0.35 m |
 | frac_min_tela | float | 0.02–0.06 | data file | Fração mínima da altura da tela. Padrão 0.035 (≈ 38 px a 1080p) |
-| d | float (m) | 0–20 | calculated | Distância da câmera ao glifo |
+| d | float (m) | > 0 | calculated | Profundidade do glifo no eixo da câmera. Fora do campo de visão, não projetar. Independe do raio de aquisição. |
 | fov_vertical | float (°) | 45–75 | Câmera (2) | Campo de visão atual |
 | escala_acess | float | 1–2 | Configurações (53) | Escala de acessibilidade. Padrão 1 |
 
-**Output Range:** de 0.35 m (perto) até ~1.5 m (inimigo a 20 m com escala 2). **Example:** chefe travado a 8.4 m com fov 55° → altura visível 8.75 m × 0.035 = 0.31 m < 0.35 → **0.35 m** (vale o tamanho de base). Inimigo a 18 m → altura visível 18.74 m × 0.035 = **0.66 m**. Com escala 1.5 → **0.98 m**.
+**Limites:** piso de `tam_base_glifo × escala_acess`. Com profundidade 20 m, FOV 75°, fração 0,06 e escala 2, chega a 3,68 m. **Example:** chefe travado a 8.4 m com fov 55° → altura visível 8.75 m × 0.035 = 0.31 m < 0.35 → **0.35 m** (vale o tamanho de base). Inimigo a 18 m → altura visível 18.74 m × 0.035 = **0.66 m**. Com escala 1.5 → **0.98 m**.
 **Por que 0.035:** um glifo com menos de ~35 px a 1080p deixa de ser lido como forma no meio da luta, e a regra "a forma sozinha comunica o sinal" (art bible 3.4) depende disso. O valor é provisório e será calibrado no playtest do Nível 0.
 
 ### F5. Atenuação perto de um sinal
@@ -190,7 +190,7 @@ The tamanho_glifo formula is defined as:
 - **Se a janela do sinal começa e termina no mesmo quadro** (janela de 1 quadro de referência): o sinal aparece por **pelo menos 2 quadros de tela** (`min_quadros_sinal`). Um sinal invisível não é um sinal. O fim real da janela continua sendo do 5; só o visual dura mais.
 - **Se o inimigo morre com um sinal ativo**: o sinal some no quadro da morte, sem Terminando.
 - **Se o hit-stop local congela o inimigo durante a janela**: o sinal congela junto, e a janela também (o tempo da ação do 4 está parado). O sinal continua coerente com a janela.
-- **Se o inimigo sinalizado está fora da tela, mas engajado**: o glifo não aparece (está fora do quadro). Indicar ataque fora da tela é questão aberta para o HUD (50).
+- **Se o inimigo sinalizado está fora da tela, mas engajado**: o glifo não aparece (está fora do quadro). O som permanece. HUD (50) sem seta no MVP, legenda direcional em avaliação no VS.
 - **Se o jogador ativa a predefinição de cor para tritanopia**: só a cor muda. Forma, movimento e som continuam iguais, e a cor nova é validada contra as faixas das famílias (art bible 4.5).
 
 **Orçamento**
@@ -301,7 +301,7 @@ O VFX não desenha interface 2D. Ele **fornece** os glifos de sinal no mundo e l
 | Raio de lock-on (20 m), campo de visão | Câmera (2) | Regra 7, F4 | Designed (2026-12-24) |
 | Janelas de sinal | Frame data (5) | Regra 5 | Designed (2026-12-24) |
 | Ponto fraco | Chefes (21) | Regra 5 | Designed (2026-12-24); ligado por janela `ponto_fraco` |
-| Acerto por material | Dano (15), Impacto (18) | Efeitos de impacto | 15 Designed (2026-12-24): pacote com `material_atingido` e normal; 18 não escrito |
+| Acerto por material | Dano (15), Impacto (18) | Efeitos de impacto | 15 Designed (2026-12-24): pacote com `material_atingido` e normal; 18 Designed (2026-12-24) |
 | Cores reservadas, zona do parry, faixa quente, elementos | Art bible 4.2 | Regras 5 e 10 | Aprovada |
 | Forma dos sinais; reforço por forma, movimento e som | Art bible 3.4 e 4.7 | Regras 5 e 12 | Aprovada |
 | Hierarquia das formas-herói | Art bible 3.5 | Regra 11, F5 | Aprovada |
@@ -316,7 +316,7 @@ Lente qa-lead aplicada. **[Auto]** = teste automatizado; **[Build]** = validaç�
 2. **[Auto]** **GIVEN** o orçamento estourado com 50 impactos, **WHEN** o 5 pede um sinal de imbloqueável, **THEN** o sinal aparece no quadro e nenhum sinal ativo é descartado.
 3. **[Auto]** **GIVEN** uma janela de 1 quadro de referência, **WHEN** o sinal é pedido, **THEN** ele fica visível por 2 quadros de tela.
 4. **[Auto]** **GIVEN** um hit-stop local de 0.1 s no inimigo durante a janela de parry, **WHEN** medido, **THEN** o anel não avança a animação durante o hit-stop e some só no fim da janela, em tempo da ação.
-5. **[Auto]** (F4) **GIVEN** fov 55° e escala 1, **WHEN** o glifo está a 18 m, **THEN** tamanho = 0.66 m (± 0.01). A 8.4 m, **THEN** 0.35 m. Com escala 1.5 a 18 m, **THEN** 0.98 m.
+5. **[Auto]** (F4) **GIVEN** fov 55° e escala 1, **WHEN** o glifo está a 18 m, **THEN** tamanho = 0.66 m (± 0.01). A 8.4 m, **THEN** 0.35 m. Com escala 1.5 a 18 m, **THEN** 0.98 m. Com trava a 40 m e profundidade medida de 42 m, a 55° e escala 1, esperar 1,53 ± 0,01 m.
 6. **[Auto]** **GIVEN** um inimigo engajado atrás de uma coluna, **WHEN** um sinal é pedido, **THEN** o glifo é desenhado por cima da coluna.
 7. **[Auto]** (F5) **GIVEN** um sinal ativo, **WHEN** uma faísca nasce a 1 m do inimigo sinalizado, **THEN** a emissão dela é 0.6 × a base. A 4 m, **THEN** 1.0.
 
@@ -325,6 +325,8 @@ Lente qa-lead aplicada. **[Auto]** = teste automatizado; **[Build]** = validaç�
 9. **[Auto]** (F3) **GIVEN** uma poeira de ambiente a 30 m, **THEN** densidade 0.4. A 38 m, **THEN** 0.25. A 41 m, **THEN** não nasce. **GIVEN** um Impacto a 19 m, **THEN** nasce.
 10. **[Auto]** **GIVEN** uma luta de 60 s na arena do MVP, **WHEN** medida, **THEN** nenhuma instância de efeito é criada nem destruída fora do pré-aquecimento (pool).
 11. **[Auto]** (F1) **GIVEN** a arena do MVP na RTX 4050 Laptop, **WHEN** medido no Profiler por 60 s de luta com o chefe, **THEN** o custo médio do VFX ≤ 1.5 ms (meta ~0.6 ms) e as partículas vivas ≤ 20 000.
+
+**Teste adicional F2 [Auto].** Reservar 10 partículas para sinal e ocupar as 19.990 restantes com impactos, incluindo uma cauda em Terminando. Com tempo livre, pedir simultaneamente poeira de 20 e sinal de 10. Recusar a poeira, preservar os impactos e exibir o sinal.
 
 **Tempo e cena (regras 4, 14)**
 12. **[Auto]** **GIVEN** um rastro preso ao jogador, **WHEN** o hit-stop local do jogador é 0, **THEN** o rastro congela. **WHEN** a poeira do mundo está no ar ao mesmo tempo, **THEN** ela continua (efeito solto, tempo de jogo).
@@ -348,7 +350,7 @@ Lente qa-lead aplicada. **[Auto]** = teste automatizado; **[Build]** = validaç�
 | Pergunta | Dono | Resolver até |
 |---|---|---|
 | Tecnologia: VFX Graph, Particle System ou os dois (por exemplo, Particle System para efeitos pequenos e VFX Graph para os grandes). A referência da engine diz que o Particle System foi descontinuado, mas isso não foi confirmado para o 6.7. | `/architecture-decision` (ADR do VFX) | Antes do código do MVP |
-| Indicador de ataque vindo de fora da tela (inimigo engajado atrás do jogador). | GDD do HUD (50) | Ao escrever o 50 |
+| Indicador de ataque vindo de fora da tela (inimigo engajado atrás do jogador). | GDD do HUD (50) | VS, avaliar legenda com Áudio 52 |
 | Cores alternativas das predefinições de daltonismo: valores exatos, sem cair nas faixas das famílias. | art-director + ux-designer (`design/accessibility-requirements.md`) | Pre-Production |
 | O bloom pode empurrar a cor final para uma faixa reservada: teto de intensidade de bloom por canal? | technical-artist | Calibração do Nível 0 |
 | Faixa final dos elementos (raio, gelo, terra, proibida) fecha no GDD de magia (22). | GDD da Magia (22) | Vertical Slice |

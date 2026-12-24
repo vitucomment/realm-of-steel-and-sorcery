@@ -1,6 +1,6 @@
 # Áudio
 
-> **Status**: Designed (pending review)
+> **Status**: In Review
 > **Author**: Victor + Igris (decisões delegadas a Igris em 2026-12-24)
 > **Last Updated**: 2026-12-24
 > **Last Verified**: 2026-12-24
@@ -51,14 +51,14 @@ Serve o **Pilar 2 (Golpe com peso)**: o som é metade do peso do golpe e um ter�
 1. **Evento por ID.** Todo som é tocado por `tocar(id_evento, âncora)`, com âncora = posição no mundo, osso de um ator (segue o ator) ou "2D" (UI). Nenhum sistema toca arquivos diretamente.
 2. **Definição do evento** (`som.<categoria>.<nome>` no Banco 6): `variacoes` (lista de clipes), `barramento`, `prioridade` (0–100), `volume` e `variacao_volume`, `tom` e `variacao_tom`, `espacial` (2D/3D), `dist_min`/`dist_max` (atenuação), `limite_repeticao` (máx. instâncias em `janela_repeticao`), `licenca` e `origem` por clipe (obrigatórios).
 3. **Barramentos.** Master → { Sinais, Impacto, Ações, Ambiente, Música, UI }. Volumes por barramento (Configurações 53, VS). No MVP: Música vazio.
-4. **Sinais de combate.** Eventos do barramento Sinais (imbloqueável, janela de parry, ponto fraco, prestes a quebrar no chefe) têm prioridade 100, **nunca são cortados** pelo limite de vozes nem pelo limite de repetição, e tocam **no mesmo passo** do pedido de sinal visual (VFX 10), pedidos pela mesma origem (Frame data 5 / Chefes 21). Enquanto tocam, aplicam ducking de `ducking_db` nos barramentos Impacto, Ações e Ambiente.
+4. **Sinais de combate.** Eventos do barramento Sinais (imbloqueável, janela de parry, ponto fraco, prestes a quebrar no chefe) têm prioridade 100, **nunca são cortados** pelo limite de vozes nem pelo limite de repetição, e tocam **no mesmo passo** do pedido de sinal visual (VFX 10), pedidos pela mesma origem (Frame data 5 / Chefes 21). Para o aviso de postura, Áudio observa a fração publicada por Postura (16) no chefe ativo. Disparar uma vez ao passar de ≥ 25% para (0%, 25%), rearmar ao voltar a ≥ 25%. Ao cair direto para zero, tocar apenas a quebra. Enquanto tocam, aplicam ducking de `ducking_db` nos barramentos Impacto, Ações e Ambiente.
 5. **Assinaturas.** Cada sinal da art bible 4.7 tem um som único e reconhecível de olhos fechados:
    - imbloqueável: agudo crescente e áspero, curto;
    - parry (janela aparável no inimigo): sino metálico curto e limpo;
    - parry bem-sucedido (Impacto 18): "tinido" brilhante, o som mais limpo do jogo;
    - ponto fraco: pulso duplo agudo.
 6. **Variação.** A cada disparo, escolhe uma variação sem repetir a última (round-robin embaralhado) e aplica variação de tom e volume.
-7. **Limite de vozes.** No máximo `vozes_max` fontes ao mesmo tempo. Ao passar, a voz de menor prioridade (empate: a mais distante, depois a mais antiga) é cortada com fade de 30 ms. Sinais nunca são cortados (regra 4).
+7. **Limite de vozes.** Pool normal de `vozes_max` fontes, todas emprestáveis. Se cheio, reutilizar imediatamente a fonte comum escolhida por F2. Fade de 30 ms só em encerramento voluntário com fonte disponível. Reservar mais 4 fontes exclusivas para saturação por sinais. Validar no build que o pico simultâneo de sinais de cada encontro cabe em `vozes_max + 4`, incluindo reaberturas e duração máxima dos clipes.
 8. **Repetição.** Um evento não toca mais de `limite_repeticao` vezes em `janela_repeticao` (ex.: o giro acertando 5 alvos toca 3 impactos, não 5).
 9. **Tempo.** Os sons tocam em tempo real: hit-stop e câmera lenta não alteram tom nem velocidade. **Pausa:** barramentos de jogo pausados (fontes pausam e retomam de onde estavam); UI continua. **Derrota:** sons de jogo com fade-out de 0,5 s; o som da derrota (UI) toca.
 10. **Ouvinte.** O ouvinte fica na câmera, com a atenuação calculada a partir do personagem para os sons de combate próximos (híbrido: posição da câmera, distância do jogador), para que os golpes perto do personagem não fiquem baixos com a câmera recuada (chefe).
@@ -112,7 +112,7 @@ The volume_final formula is defined as:
 
 The voz_cortada formula is defined as:
 
-`cortar = argmin( prioridade, então −distância, então −idade )` entre as vozes **não-Sinais**, quando `ativas ≥ vozes_max`
+`cortar = argmin(prioridade, −distância, −idade)` entre as comuns do pool normal cheio, incluindo o pedido se comum (em empate completo, rejeitar o novo). Se só houver sinais, recusar o comum ou usar a reserva para sinal. Esgotar também a reserva é erro de conteúdo, registrar falha sem interromper sinais ativos.
 
 **Example:** 32 vozes ativas, chega um impacto (prioridade 60): a voz cortada é um passo distante (prioridade 20, a 14 m).
 
@@ -120,9 +120,9 @@ The voz_cortada formula is defined as:
 
 The latencia_audio formula is defined as:
 
-`latência = 1 passo (pedido → fonte) + buffer DSP` ≤ **1 quadro + 20 ms**
+`passo_envio = passo_evento_visual`. Medir separadamente `latência = instante_saída_audível − instante_pedido` em tempo real, meta ≤ 1 quadro + 20 ms.
 
-**Example:** a 60 fps, ≤ 16,7 + 20 ≈ **37 ms** do evento de quadro ao som. O buffer DSP fica no "melhor latência" do mixer da Unity no PC.
+**Example:** a 60 fps, ≤ 36,7 ms do pedido à saída. Comparar o registro do pedido com a captura da saída no mesmo relógio. O tamanho do buffer sozinho não comprova a meta.
 
 ### F4. Custo
 
@@ -132,7 +132,7 @@ The custo_audio formula is defined as:
 
 ## Edge Cases
 
-- **Se um sinal e 31 outros sons estão tocando e chega outro sinal**: os sinais nunca são cortados; outra voz não-sinal é cortada (F2). Se todas as vozes forem sinais (impossível no MVP), o novo sinal ainda toca (o limite tem folga reservada de 4 vozes para sinais).
+- **Com 31 sons comuns e 1 sinal**, outro sinal substitui o comum de menor prioridade. Com 32 sinais, o próximo usa a primeira fonte exclusiva. Nenhum sinal ativo é interrompido.
 - **Se o pedido de sinal chega com o jogo pausado**: impossível (passo não roda).
 - **Se o ator âncora é destruído com um som tocando**: o som continua na última posição até o fim.
 - **Se uma definição tem um clipe sem licença**: erro de build (regra 11).
@@ -155,7 +155,7 @@ The custo_audio formula is defined as:
 
 | Knob | Padrão | Faixa | Efeito | Interage com |
 |---|---|---|---|---|
-| vozes_max | 32 (4 reservadas a sinais) | 24–64 | Densidade sonora vs. custo | F2 |
+| vozes_max | 32 (+4 exclusivas para sinais) | 24–64 | Densidade sonora vs. custo | F2 |
 | ducking_db ★ | 4 dB | 0–10 | Sinais destacados | Regra 4 |
 | limite_repeticao / janela | 3 / 50 ms | 1–6 / 30–150 ms | Grupos sem "metralhadora" | Regra 8 |
 | variacao_tom | ± 5% | 0–10% | Anti-repetição | Regra 6 |
@@ -164,7 +164,7 @@ The custo_audio formula is defined as:
 
 ## Visual/Audio Requirements
 
-Este GDD é o requisito de áudio. **Lista mínima de eventos do MVP** (provisórios): passos (terra, pedra) do jogador, do soldado e do chefe; corte no ar (fraco, forte, giro); impactos por material (carne, metal, madeira) × variantes (normal, ponto fraco, bloqueio, parry, imune, final); sinais (imbloqueável, janela de parry, ponto fraco); parry bem-sucedido; quebra de postura; esforço e dor (jogador, soldado, chefe); alerta do soldado; urro do chefe; morte; pegar e equipar (couro, metal); UI (slot pronto, barra do chefe, aviso); derrota. Cada evento com 3–5 variações.
+Este GDD é o requisito de áudio. **Lista mínima de eventos do MVP** (provisórios): passos (terra, pedra) do jogador, do soldado e do chefe; corte no ar (fraco, forte, giro); impactos por material (carne, metal, madeira) × variantes (normal, ponto fraco, bloqueio, parry, imune, final); sinais (imbloqueável, janela de parry, ponto fraco, postura baixa do chefe); parry bem-sucedido; quebra de postura; esforço e dor (jogador, soldado, chefe); alerta do soldado; urro do chefe; morte; pegar e equipar (couro, metal); UI (slot pronto, barra do chefe, aviso); derrota. Cada evento com 3–5 variações.
 
 📌 **Asset Spec** — rodar `/asset-spec system:audio` (ou `/team-audio`) para a lista detalhada com fontes e licenças.
 
@@ -195,8 +195,8 @@ Sem interface própria no MVP. Configurações (53, VS) terão os volumes por ba
 
 **[Auto]** = PlayMode com eventos de teste; **[Build]** = validação; **[Play]** = playtest.
 
-1. **[Auto]** (regra 4) **GIVEN** o pedido de sinal imbloqueável no passo N, **THEN** o som começa no passo N (e o VFX também).
-2. **[Auto]** (regra 4, F2) **GIVEN** 32 vozes ativas, **WHEN** um sinal é pedido, **THEN** ele toca e uma voz não-sinal de menor prioridade é cortada.
+1. **[Auto]** (regra 4) **GIVEN** o pedido de sinal imbloqueável no passo N, **THEN** som e VFX são solicitados no passo N. **[Play]** Medir saída em até 36,7 ms a 60 fps.
+2. **[Auto]** (F2) Com 32 comuns, um sinal substitui o comum de menor prioridade no mesmo passo. Com 32 sinais, mais quatro usam a reserva. **[Build]** Rejeitar encontro com pico de 37 sinais simultâneos no padrão.
 3. **[Auto]** (regra 4) **GIVEN** um sinal tocando, **THEN** os barramentos Impacto, Ações e Ambiente estão 4 dB abaixo; ao fim, voltam.
 4. **[Auto]** (regra 8) **GIVEN** 5 pedidos do mesmo impacto em 10 ms, **THEN** 3 instâncias tocam.
 5. **[Auto]** (regra 6) **GIVEN** 10 disparos de um evento com 4 variações, **THEN** nenhuma variação se repete em disparos consecutivos.
@@ -205,6 +205,7 @@ Sem interface própria no MVP. Configurações (53, VS) terão os volumes por ba
 8. **[Build]** (regra 11) **GIVEN** um clipe sem `licenca`, **THEN** erro de build.
 9. **[Auto]** (F4) **GIVEN** 32 vozes, **THEN** custo de CPU do áudio ≤ 0,5 ms por quadro.
 10. **[Play]** Nível 0: de olhos fechados (ou de costas), Victor distingue o som do imbloqueável, do parry e do ponto fraco em 9 de 10 tentativas, depois de 5 minutos de jogo.
+11. **[Auto]** Postura do chefe 30 → 24 → 20 → 25 → 23% produz dois avisos. A queda 30 → 0% produz apenas quebra.
 
 ## Open Questions
 

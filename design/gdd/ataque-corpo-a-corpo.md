@@ -1,6 +1,6 @@
 # Ataque corpo a corpo
 
-> **Status**: Designed (pending review)
+> **Status**: In Review
 > **Author**: Victor + Igris (decisões delegadas a Igris em 2026-12-24)
 > **Last Updated**: 2026-12-24
 > **Last Verified**: 2026-12-24
@@ -46,19 +46,19 @@ Serve o **Pilar 2 (Golpe com peso)**: "A fluidez vem de cancelamentos desenhados
 
 1. **Conjunto de golpes.** Definição `golpes.<arma>` no Banco (6): nós de sequência, golpes de contexto, técnica de slot padrão e conjunto desarmado da classe. A arma equipada (36) aponta para um conjunto; sem arma, vale o desarmado.
 2. **Nós de sequência.** Cada nó é uma ação (`acao.*`, com ficha no Frame data 5) e duas saídas: `prox_fraco` e `prox_forte` (ou nenhuma). A raiz tem `fraco` → primeiro fraco e `forte` → forte de abertura. Máximo de 4 golpes por sequência.
-3. **Tradução de pedido.** Ao receber uma categoria (`fraco`, `forte`, `slot_n`) de um ator, o Ataque escolhe a ação (F1) e a entrega ao buffer do Frame data (5) como pedido voluntário com a ação concreta. O Frame data aceita ou não (cancelamento de combo ou Livre).
+3. **Tradução de pedido.** Ao receber uma categoria (`fraco`, `forte`, `slot_n`) de um ator, o Ataque escolhe a ação (F1) e a entrega ao buffer do Frame data (5) como pedido voluntário com a ação concreta. O Frame data aceita ou não (cancelamento de combo ou Livre). Para um chefe, a categoria pode trazer `acao_prevista` do padrão (21). Nesse caso substituir a escolha de F1 pela ação declarada somente se pertencer ao conjunto e à fase, com ligação válida desde o nó atual. Revalidar no aceite. Rejeição ou expiração encerra o padrão sem substituição automática.
 4. **Avanço e reinício da sequência.** O nó atual avança quando o Frame data **aceita** uma ação da sequência. A sequência reinicia (volta à raiz) quando: a ação termina sem ligação (ator volta a Livre); o ator entra em Reagindo, Quebrado ou Morto; uma ação fora da sequência é aceita (esquiva, defesa).
 5. **Golpes de contexto.** Têm prioridade sobre a raiz quando a condição vale no momento do pedido:
    - `fraco` com Locomoção em corrida (regime Livre com `correndo` e velocidade ≥ 80% de `vel_corrida`) → **investida**;
    - `fraco` até `janela_pos_esquiva` quadros depois do fim da invencibilidade de uma esquiva → **contra-golpe de esquiva** (aceito na janela de cancelamento da esquiva, ficha do 13);
-   - `forte` com o alvo em postura quebrada a até `alcance_execucao` → **execução** (ação longa com invencibilidade; dano com `mult_quebra`, Dano 15).
+   - `forte` com o alvo em postura quebrada a até `alcance_execucao` → **execução** (ação longa com invencibilidade; dano com `mult_quebra`, Dano 15). No aceite, reservar exclusivamente o alvo e manter a quebra e seu bônus até resolver o primeiro contato [40, 44]. Só esse alvo recebe o golpe. Após o dano, encerrar a quebra e sincronizar a reação com o trecho restante (18). Se o executor for interrompido, o alvo morrer ou a janela fechar sem contato, liberar a reserva sem dano adicional e concluir a quebra se já expirou.
 6. **Técnicas.** Uma técnica é uma ação com ficha e **recarga** (segundos de tempo de jogo, F3). Fontes: o último nó de uma sequência (ex.: fraco-fraco-forte → corte giratório) e os slots 1–4 (técnicas equipadas). A técnica por sequência não tem recarga (o custo é o compromisso da sequência); a de slot tem. Pedido de slot em recarga é descartado aqui (não chega ao 5) e o HUD (50) mostra o tempo restante.
 7. **Hitboxes.** Cada ação de golpe lista volumes (cápsula ou esfera) presos a ossos da arma ou do corpo, com o intervalo da janela `golpe` em que ficam ativos. Fora da janela, inexistentes.
 8. **Hurtboxes.** Cada ator de combate tem hurtboxes (cápsulas nos ossos principais: tronco, cabeça, membros) e, nos chefes, hurtboxes marcadas `ponto_fraco` (Chefes 21), que podem ser ligadas e desligadas por fase.
 9. **Varredura.** A cada passo com janela `golpe` ativa, cada hitbox é varrida da pose do passo anterior para a atual, com subpassos (F2). Hitboxes que já estavam ativas no passo anterior varrem; as que acabaram de ligar testam só a pose atual. Na primeira avaliação, o intervalo de janela é avaliado como `(anterior, atual]` (regra 15 do 5).
 10. **Pacote de acerto.** Ao encostar numa hurtbox de um ator de outra facção, emite ao Dano (15) o pacote: `golpe_id` (atribuído quando a janela abre), `mult_golpe`, `dano_postura_golpe`, `nivel_impacto`, `tipo_dano` e flags da ficha, ponto de contato, normal, material da hurtbox, `parte_atingida` (`ponto_fraco` se a hurtbox for marcada; vale a melhor parte se houver várias no mesmo passo).
 11. **Um golpe por alvo.** Cada alvo é acertado no máximo uma vez por `golpe_id`. Golpes com várias janelas `golpe` na mesma ação (ex.: giro duplo) têm um `golpe_id` por janela.
-12. **Ordem no passo.** A varredura roda depois da Locomoção (posições atualizadas) e antes do pipeline do Dano (regra 14 do 5).
+12. **Ordem no passo.** A varredura roda depois da Locomoção (posições atualizadas) e antes do pipeline do Dano (regra 15 do 5).
 13. **Genérico por ator.** Jogador e inimigos usam o mesmo sistema; o inimigo pede categorias pela IA (20) e o seu conjunto vem do arquétipo ou da arma equipada.
 14. **Conteúdo do guerreiro no MVP.** Espada de uma mão (`golpes.espada`):
 
@@ -248,6 +248,7 @@ Lente qa-lead aplicada. **[Auto]** = PlayMode com ator e alvo de teste, passo fi
 12. **[Auto]** (Dano F2) **GIVEN** o conteúdo da regra 14 e o inimigo comum do MVP, **THEN** o comum cai com 4–6 golpes fracos do guerreiro inicial.
 13. **[Auto]** (desempenho) **GIVEN** 10 atores com hitbox ativa e 20 hurtboxes, **THEN** varredura ≤ 0,5 ms por passo.
 14. **[Play]** Nível 0: Victor executa fraco-fraco-forte (corte giratório) e fraco-forte (estocada) por escolha, sem saída acidental, em 9 de 10 tentativas depois de 5 minutos de prática.
+15. **[Auto]** **GIVEN** 5 quadros restantes de quebra, **WHEN** execução aceita a 2 m e contato no quadro 40, **THEN** aplicar o bônus de quebra uma vez e liberar a reserva. Sem contato até o fim de 44, liberar sem dano.
 
 ## Open Questions
 

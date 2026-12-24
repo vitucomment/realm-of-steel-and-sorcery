@@ -1,6 +1,6 @@
 # Controlador de animação e estados de ação
 
-> **Status**: Designed (aguardando `/design-review` em sessão nova)
+> **Status**: In Review
 > **Author**: Victor + Igris (decisões delegadas a Igris em 2026-12-24)
 > **Last Updated**: 2026-12-24
 > **Last Verified**: 2026-12-24
@@ -63,7 +63,7 @@ O que essa fantasia exige do resto do design: o tempo da ação vem da animaçã
 4. **Relógio.** O tempo da ação avança com o **tempo de jogo** do Bootstrap (59). Pausa e câmera lenta global valem para todos os atores automaticamente. A velocidade de cada ator ainda é multiplicada pela **velocidade local** e pela velocidade da ação (F1).
 5. **Velocidade local.** Qualquer sistema autorizado pode pedir uma velocidade local para um ator, com duração. É assim que o hit-stop local do Impacto (18) congela atacante e alvo sem parar o mundo. Vários pedidos ao mesmo tempo → vale o menor. A duração conta em tempo de jogo.
 6. **Ordem de tocar.** O Frame data (5), depois de arbitrar, manda "toque a ação X". O controlador começa X no quadro 0 e mistura a partir da pose atual com a `mistura_entrada` de X, ou com a mistura de cancelamento, se o 5 informar que é um cancelamento (F3). O controlador nunca recusa uma ordem: a arbitragem já foi feita.
-7. **Eventos nunca pulam.** A cada passo, o controlador dispara, em ordem de quadro, **todos** os eventos de quadro com quadro no intervalo (quadro anterior, quadro atual] (F4). Uma queda de quadros que pula do quadro 10 para o 14 dispara os eventos 11, 12, 13 e 14, nessa ordem. Eventos de uma ação interrompida que ainda não chegaram não disparam.
+7. **Eventos nunca pulam.** A cada passo, o controlador dispara, em ordem de quadro, **todos** os eventos de quadro com quadro no intervalo (quadro anterior, quadro atual] (F4). Uma queda de quadros que pula do quadro 10 para o 14 dispara os eventos 11, 12, 13 e 14, nessa ordem. Eventos de uma ação interrompida que ainda não chegaram não disparam. Em loop, usar o intervalo absoluto de F4, incluindo as viradas de ciclo.
 8. **Fim da ação.** Uma ação sem loop termina quando o tempo chega ao fim do clipe. Então o controlador avisa "ação terminou" e volta à **pose neutra** do ator: locomoção ou guarda parada. O Frame data (5) pode encadear outra ação antes disso, nas janelas de cancelamento.
 9. **Root motion.** Se a ação usa root motion, o controlador extrai a cada passo o deslocamento horizontal (XZ) e o giro em Y do clipe, multiplica por `escala_root` e entrega à Locomoção (3) como delta. **A altura não vem do clipe** (assada, como no pipeline STEP). A Locomoção aplica o delta com colisão. Se uma parede bloqueia, o corpo para e a animação continua: ela não acelera nem trava para compensar.
 10. **Locomoção é uma ação contínua.** Na pose neutra, o controlador toca a mistura de locomoção a partir da **intenção de movimento** que a Locomoção (3) publica: velocidade e direção relativas ao ator (nota TD A4). No MVP: parado, andar, correr, partida e parada. Viradas no lugar e passos laterais de guarda entram quando o GDD do 3 pedir.
@@ -88,7 +88,7 @@ Estados de **reprodução** por ator (não são estados de combate; esses são d
 | **Morto** | Fim da ação de morte | Inativo | Ator removido, ou o ragdoll assume (19, VS) | Último quadro mantido |
 | **Inativo** | Ator removido ou desativado | — | — | Nada |
 
-Ponto decidido: **o tempo da ação começa no quadro 0 no momento da ordem**, mesmo durante a mistura. Assim o quadro 6 de um golpe é sempre 6/60 s depois do aperto, misturado ou não, e o Frame data nunca precisa descontar a mistura.
+Ponto decidido: **o tempo da ação começa no quadro 0 no momento da ordem**, mesmo durante a mistura. Assim o quadro 6 de um golpe chega 0,10 s de jogo após a ordem a 1× ou 0,08 s a 1,25×, sem congelamento, misturado ou não, e o Frame data nunca precisa descontar a mistura.
 
 ### Interactions with Other Systems
 
@@ -112,7 +112,7 @@ Ponto decidido: **o tempo da ação começa no quadro 0 no momento da ordem**, m
 
 The delta_t_acao formula is defined as:
 
-`delta_t_acao = delta_t_jogo × vel_local × vel_acao`, com `vel_acao = clamp(velocidade_base × mod_velocidade, vel_min_acao, vel_max_acao)`
+`delta_t_acao = delta_t_jogo × vel_local × vel_acao`, com `vel_acao = clamp(velocidade_base × mod_velocidade, vel_min_acao, vel_max_acao)` Aplicar ainda o teto de velocidade da preparação quando definido na ficha (1× para golpe perigoso, Chefes 21).
 
 **Variables:**
 | Variable | Type | Range | Source | Description |
@@ -172,7 +172,7 @@ The mistura_efetiva formula is defined as:
 | quadro_atual | int | 0–N | calculated | quadro_ref deste passo (F2) |
 | quadro(e) | int | 0–N | data file (eventos_quadro da ação) | Quadro de referência do evento |
 
-**Output Range:** de 0 a todos os eventos restantes num passo. **Example:** queda de quadros de 10 → 14 com eventos em 12 (som de corte) e 14 (contato do pé) → disparam **12, depois 14**, no mesmo passo.
+**Output Range:** de 0 a todos os eventos restantes num passo. **Example:** queda de quadros de 10 → 14 com eventos em 12 (som de corte) e 14 (contato do pé) → disparam **12, depois 14**, no mesmo passo. Em loop de N quadros, aceitar eventos e em [0,N) e emitir cada ocorrência k × N + e dentro do intervalo absoluto (anterior, atual], com k inteiro ≥ 0. Preservar a ordem mesmo em vários ciclos e acumular o root motion dos trechos atravessados. Exemplo com N = 48 e avanço de 46 até 50, os eventos locais 47, 0 e 2 ocorrem em 47, 48 e 50.
 
 ### F5. Root motion entregue
 
@@ -326,8 +326,8 @@ Lente qa-lead aplicada. **[Auto]** = teste automatizado (PlayMode com PlayableGr
 
 **Tempo e eventos (regras 3, 4, 7; F1, F2, F4)**
 1. **[Auto]** **GIVEN** uma ação de 24 quadros de clipe a 30 fps, **WHEN** tocada a velocidade 1 até o fim, **THEN** o aviso "ação terminou" chega em t_acao = 0.8 s (± 1/60 s) e o último quadro_ref reportado é 48 (F2).
-2. **[Auto]** **GIVEN** eventos nos quadros 0, 12 e 14, **WHEN** a ação é avançada com passos que vão de 10 direto para 14, **THEN** disparam 0 (no início), depois 12 e 14 no mesmo passo, nessa ordem (F4).
-3. **[Auto]** (F1) **GIVEN** velocidade_base 1 e mod_velocidade 1.4, **THEN** vel_acao = 1.25. **GIVEN** mod 0, **THEN** vel_acao = 0.8. **GIVEN** um pedido de velocidade local 0 por 0.1 s, **THEN** t_acao não avança por 0.1 s de tempo de jogo e depois retoma.
+2. **[Auto]** **GIVEN** eventos nos quadros 0, 12 e 14, **WHEN** a ação é avançada com passos que vão de 10 direto para 14, **THEN** disparam 0 (no início), depois 12 e 14 no mesmo passo, nessa ordem (F4). Em loop de 48 quadros, congelar em 46 e avançar até 50 após retomar. Exigir silêncio durante a pausa e eventos 47, 0 e 2 uma vez cada, nessa ordem.
+3. **[Auto]** (F1) **GIVEN** velocidade_base 1 e mod_velocidade 1.4, **THEN** vel_acao = 1.25. **GIVEN** mod 0, **THEN** vel_acao = 0.8. **GIVEN** um pedido de velocidade local 0 por 0.1 s, **THEN** t_acao não avança por 0.1 s de tempo de jogo e depois retoma. A 1,25× sem teto adicional ou pausa, o quadro 6 chega em 0,08 s de jogo (± um passo).
 4. **[Auto]** **GIVEN** o Bootstrap com pausa ativa por 5 s no quadro 20 de uma ação, **WHEN** despausa, **THEN** a ação continua do quadro 20 e nenhum evento disparou durante a pausa.
 5. **[Auto]** **GIVEN** uma ação interrompida no quadro 30 que tinha um evento no quadro 40, **WHEN** a nova ação começa, **THEN** o evento 40 nunca dispara.
 

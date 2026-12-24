@@ -1,6 +1,6 @@
 # Atributos, modificadores e recursos
 
-> **Status**: Designed (pending review)
+> **Status**: In Review
 > **Author**: Victor + Igris (decisões delegadas a Igris em 2026-12-24)
 > **Last Updated**: 2026-12-24
 > **Last Verified**: 2026-12-24
@@ -50,7 +50,7 @@ Serve o **Pilar 3 (Poder conquistado não tem teto)** e protege o **Pilar 2 (Gol
    | `vida_max` | Máximo do recurso vida | — | ≥ 1 | 15, 50 |
    | `mana_max` | Máximo do recurso mana (mago, VS) | 0 | ≥ 0 | 22, 50 |
    | `postura_max` | Máximo do recurso postura | — | ≥ 1 | 16, 50 |
-   | `dano_fisico` | Dano base físico do golpe (soma da arma) | 0 | ≥ 0 | 15 |
+   | `dano_fisico` | Dano base físico do golpe (arma ou base desarmada da classe, nunca ambas). Guerreiro sem arma usa 8 no MVP, antes de Força | 0 | ≥ 0 | 15 |
    | `dano_magico` | Dano base mágico | 0 | ≥ 0 | 15, 22 |
    | `mult_dano_fisico` / `mult_dano_magico` | Multiplicador de dano por tipo | 1 | ≥ 0 | 15 |
    | `mult_dano_postura` | Multiplicador do dano à postura que este ator causa | 1 | ≥ 0 | 16 |
@@ -68,7 +68,7 @@ Serve o **Pilar 3 (Poder conquistado não tem teto)** e protege o **Pilar 2 (Gol
 6. **Cache e recálculo.** O valor final fica em cache. Adicionar ou remover um modificador marca só as chaves afetadas como sujas; elas são recalculadas na próxima leitura. Ler um atributo não aloca memória nem percorre modificadores.
 7. **Evento de mudança.** Quando o valor final de uma chave exibida muda, a ficha publica "atributo mudou (ator, chave, antes, depois)". O HUD (50) e o inventário (35/51) leem por view models que assinam esse evento.
 8. **Recursos.** Vida, mana e postura são recursos: `(atual, chave do máximo)`. A API é `alterar(recurso, delta, fonte, motivo)`. O atual fica limitado entre 0 e o máximo. Publica "recurso mudou" e, ao chegar a 0, "recurso zerou". Este sistema **não** decide morte, quebra de postura ou falta de mana: o Dano (15), a Postura (16) e a Magia (22) assinam os eventos e decidem.
-9. **Máximo muda.** Quando o máximo de um recurso muda, o atual mantém a proporção (F4). Um atual acima de zero nunca vira zero por mudança de máximo.
+9. **Máximo muda.** Quando o máximo de um recurso muda, o atual mantém a proporção (F4). Um atual acima de zero nunca vira zero se o novo máximo for positivo. Mana com máximo zero fica em zero e permanece vazia ao recuperar capacidade.
 10. **Nascimento e retorno.** Ao nascer, os recursos começam cheios (vida e postura no máximo; mana no máximo). Recarregar a arena (Bootstrap 59) recria as fichas.
 11. **Genérico por ator.** Jogador e inimigos usam a mesma ficha e a mesma API. A diferença é só a origem da base (primários ou arquétipo).
 12. **Leitura por outros sistemas.** O Dano (15) lê os atributos do atacante e do alvo **no instante do acerto**; nenhum sistema guarda cópia de um valor final entre quadros.
@@ -115,7 +115,7 @@ The valor_final formula is defined as:
 | multiplicadores | — | número | > 0 | Raros (efeitos fortes); multiplicam entre si |
 | mín, máx | — | número | por chave e tipo de ator | Só onde a regra 2 define |
 
-**Output Range:** sem teto, salvo as chaves limitadas. **Example:** `dano_fisico` do guerreiro: base 0 + espada 30 (plano) + anel 5 (plano) = 35; percentuais: Força +12% e conjunto +20% → × 1,32 = **46,2**; sem multiplicadores; sem limite → 46,2.
+**Output Range:** sem teto, salvo as chaves limitadas. **Example:** espada 30 + anel 5 = 35 em `dano_fisico`. Força +12% e conjunto +20% entram apenas em `mult_dano_fisico` de base 1 → 1,32. O Dano (15) combina as duas chaves uma única vez, produzindo 46,2 antes dos demais fatores.
 
 ### F2. Primários → base dos derivados (jogador)
 
@@ -159,7 +159,7 @@ The mult_resistencia formula is defined as:
 
 The atual_novo formula is defined as:
 
-`atual_novo = (atual > 0) ? max(1, arred(atual × max_novo / max_antigo)) : 0`
+`atual_novo = (atual > 0 e max_antigo > 0 e max_novo > 0) ? max(1, arred(atual × max_novo / max_antigo)) : 0`
 
 **Variables:**
 | Variable | Symbol | Type | Range | Description |
@@ -256,12 +256,12 @@ O sistema não desenha interface. Fornece por view model: valor final de cada ch
 
 Lente qa-lead aplicada. **[Auto]** = teste de unidade (EditMode) com catálogo de teste injetado; **[Play]** = playtest.
 
-1. **[Auto]** (F1) **GIVEN** base 0, planos 30 e 5, percentuais 0,12 e 0,20, **THEN** `dano_fisico` = 46,2 ± 0,01.
-2. **[Auto]** (F1) **GIVEN** um multiplicador 1,5 além do caso 1, **THEN** 69,3. **GIVEN** o multiplicador removido, **THEN** volta a 46,2.
+1. **[Auto]** (F1) **GIVEN** espada 30, anel 5, Força +12% e conjunto +20%, **THEN** dano físico 35, multiplicador 1,32 e bruto 46,2 num fraco neutro. Só com espada 20 e F14, esperar 20 × 1,12 = 22,4.
+2. **[Auto]** (F1) **GIVEN** um multiplicador 1,5 sobre a chave de multiplicador físico além do caso 1, **THEN** bruto 69,3. **GIVEN** o multiplicador removido, **THEN** volta a 46,2.
 3. **[Auto]** (F2) **GIVEN** guerreiro F14 V12 D10 I6, **THEN** vida_max 200, postura_max 124, percentual de dano físico +0,12.
 4. **[Auto]** (regra 2) **GIVEN** `mult_vel_acao` com percentuais somando +0,6, **THEN** valor final 1,25 e a marca "no limite" ligada.
 5. **[Auto]** (F3) **GIVEN** jogador com resist_fogo 0,9, **THEN** mult_recebido 0,25. **GIVEN** inimigo com 1,0, **THEN** 0. **GIVEN** −1,5, **THEN** 2,0.
-6. **[Auto]** (F4) **GIVEN** vida 150/200, **WHEN** `vida_max` vai a 250, **THEN** atual 188. **WHEN** volta a 200, **THEN** atual 150.
+6. **[Auto]** (F4) **GIVEN** vida 150/200, **WHEN** `vida_max` vai a 250, **THEN** atual 188. **WHEN** volta a 200, **THEN** atual 150. Mana 10/20 → 0/0 → 0/20 ao retirar e devolver capacidade.
 7. **[Auto]** (regra 4) **GIVEN** uma fonte com 4 modificadores, **WHEN** `remover_fonte`, **THEN** os 4 saem e as chaves afetadas voltam ao valor sem a fonte.
 8. **[Auto]** **GIVEN** a mesma fonte adicionando o mesmo modificador duas vezes, **THEN** o valor conta uma vez.
 9. **[Auto]** (regra 8) **GIVEN** vida 10, **WHEN** `alterar(vida, −25)`, **THEN** atual 0 e um único evento "vida zerou". **WHEN** `alterar(vida, +500)` num ator vivo com máximo 200, **THEN** atual 200.

@@ -1,6 +1,6 @@
 # IA de inimigos, navegação, percepção e arquétipos reutilizáveis
 
-> **Status**: Designed (pending review)
+> **Status**: In Review
 > **Author**: Victor + Igris (decisões delegadas a Igris em 2026-12-24)
 > **Last Updated**: 2026-12-24
 > **Last Verified**: 2026-12-24
@@ -49,18 +49,18 @@ Serve o **Pilar 2 (Golpe com peso)**: "O inimigo também se compromete e telegra
 
 ### Core Rules
 
-1. **Mesmas saídas que o jogador.** A IA produz só: intenção de movimento `(direção, intensidade, correndo)` para a Locomoção (3), alvo de guarda, e pedidos por categoria (`fraco`, `forte`, `slot_n`, `parry`, `bloqueio`, `fim_bloqueio`, `esquiva`) para o Ataque (12) e a Defesa (13), que viram pedidos ao Frame data (5).
+1. **Mesmas saídas que o jogador.** A IA produz só: intenção de movimento `(direção, intensidade, correndo)` para a Locomoção (3), alvo de guarda, e pedidos por categoria (`fraco`, `forte`, `slot_n`, `parry`, `bloqueio`, `fim_bloqueio`, `esquiva`) para o Ataque (12) e a Defesa (13), que viram pedidos ao Frame data (5). Nos padrões do 21, anexar à categoria ofensiva o ID `acao_prevista` escolhido pelo padrão. Aguardar aceite do 12/5 antes de avançar o índice.
 2. **Ciclo de decisão.** A decisão roda a `taxa_decisao` (10 Hz) por inimigo, em tempo de jogo, com fase escalonada entre inimigos (não todos no mesmo quadro). Entre decisões, a última intenção continua valendo.
 3. **Percepção.**
    - **Visão:** jogador a até `raio_visao` e dentro de `cone_visao`, com linha de visão (raio contra o cenário) → percebido.
    - **Audição:** acerto, golpe ou corrida do jogador a até `raio_audicao` → percebido, mesmo sem visão.
    - **Memória:** sem perceber por `t_memoria`, volta a Ocioso (no MVP, a arena é fechada: depois de perceber, não esquece).
-4. **Leitura do jogador.** A IA consulta o Frame data (5) sobre a ação **pública** do jogador: categoria, fase (preparação, ativa, recuperação), quadros até o golpe e flags. Ela vê o estado `t_reacao` atrasado: decide sobre o que o jogador fazia `t_reacao` segundos atrás (buffer de observação). Nunca consulta o Input (1).
+4. **Leitura do jogador.** A IA consulta o Frame data (5) sobre a ação **pública** do jogador: categoria, fase (preparação, ativa, recuperação), quadros até o golpe, velocidade de reprodução observada, instante da amostra e flags. Ela vê o estado `t_reacao` atrasado: decide sobre o que o jogador fazia `t_reacao` segundos atrás (buffer de observação). Nunca consulta o Input (1).
 5. **Estados e transições.** Ver tabela em States and Transitions. Reagindo, Quebrado e Morto (do Frame data) suspendem a decisão.
 6. **Aproximar.** Pede ao NavMesh um caminho até um ponto a `dist_combate` do jogador; segue o caminho produzindo intenção na direção do próximo canto (intensidade 1, `correndo` se a distância > `dist_correr`). Recalcula o caminho a cada `t_recalculo` ou quando o jogador se move mais que `delta_recalculo`.
 7. **Guarda.** A `dist_combate` ± `folga_dist`, define o jogador como alvo de guarda (Locomoção 3) e circula: intenção lateral, trocando de lado a cada `t_troca_lado` (sorteado em faixa), ajustando a distância para dentro da faixa.
 8. **Atacar.** Se o jogador está dentro do alcance de algum golpe disponível (F4 do Ataque 12) e `t_desde_ultimo_ataque ≥ intervalo_ataque` (F1), escolhe o golpe por pesos (F2) e pede a categoria. Pode encadear o próximo nó da sequência com `chance_continuar_combo` em cada ligação.
-9. **Defender.** Se a leitura atrasada (regra 4) mostra o jogador em **preparação** de um golpe e o jogador está a até alcance + `folga_defesa`, a IA rola `chance_defesa` (F3). Sucesso: escolhe a resposta por pesos (`peso_bloqueio`, `peso_parry`, `peso_esquiva`), respeitando o golpe: imbloqueável → só esquiva. Parry é pedido mirando a janela: quando os quadros estimados até o contato ≤ `alvo_parry_quadros` (com erro sorteado ± `erro_parry_quadros`).
+9. **Defender.** Se a leitura atrasada (regra 4) mostra o jogador em **preparação** de um golpe e o jogador está a até alcance + `folga_defesa`, a IA rola `chance_defesa` (F3). Sucesso: escolhe a resposta por pesos (`peso_bloqueio`, `peso_parry`, `peso_esquiva`), respeitando o golpe: imbloqueável → só esquiva. Parry é pedido mirando a janela: quando os quadros estimados até o contato ≤ `alvo_parry_quadros` (com erro sorteado ± `erro_parry_quadros`). Sortear uma vez por execução observada. Agendar o pedido no passo de simulação indicado por F3, mesmo entre decisões de 10 Hz. Descartar se o defensor entrar em reação, quebra ou morte.
 10. **Recuar.** Se `postura atual < limiar_recuo × postura_max`, recua (intenção para longe, em guarda) até a postura voltar acima de `limiar_retorno` ou o jogador encostar; não ataca enquanto recua, mas defende.
 11. **Punição.** Se a leitura mostra o jogador em **recuperação** de um golpe e ao alcance, o intervalo de ataque é ignorado uma vez (`punir`), para que errar perto do inimigo tenha custo.
 12. **Arquétipos.** Definição `arquetipo.<nome>`: referência a `atributos.<arquetipo>` (58), `equipamento_inicial` (36), conjunto de golpes (12), pesos e tempos desta regra, percepção, `faccao` (15). Valores do **inimigo comum do MVP** (`arquetipo.soldado_couro`):
@@ -133,7 +133,7 @@ The intervalo_ataque formula is defined as:
 
 The escolha_golpe formula is defined as:
 
-`P(golpe g) = peso_g × [g no alcance] × [g disponível] / Σ`; desempate determinístico pelo gerador com semente
+`P(golpe g) = peso_g × [g no alcance] × [g disponível] / Σ`; desempate determinístico pelo gerador com semente Se a soma for zero, não sortear nem emitir ataque. Voltar à guarda na faixa de combate ou aproximar fora dela.
 
 **Example:** comum a 1,4 m: `fraco_1` (alcance 1,5, peso 0,7) e `forte` (alcance 1,8, peso 0,3) → 70% fraco, 30% forte. A 1,7 m: só o forte no alcance → 100% forte.
 
@@ -142,9 +142,11 @@ The escolha_golpe formula is defined as:
 The defesa_ia formula is defined as:
 
 ```
+se velocidade_observada ≤ 0 ou contato estimado já passou, aguardar nova amostra antes de sortear
 tenta = sortear() < chance_defesa × mult_tipo_golpe
 resposta = sortear_por_pesos(bloqueio, parry, esquiva) com imbloqueavel ⇒ esquiva
-quadro_parry_alvo = quadros_ate_contato_estimado − alvo_parry_quadros ± sortear(erro_parry_quadros)
+restantes = quadros_da_amostra − 60 × idade_da_amostra_em_segundos_de_jogo × velocidade_observada
+espera_em_segundos = max(0, restantes / velocidade_observada − alvo_parry_quadros + erro_sorteado) / 60
 ```
 
 **Variables:**
@@ -155,7 +157,7 @@ quadro_parry_alvo = quadros_ate_contato_estimado − alvo_parry_quadros ± sorte
 | alvo_parry_quadros | — | quadros | 2–8 | Padrão 5 (meio da janela [1, 10]) |
 | erro_parry_quadros | — | quadros | 0–8 | Comum 4 (parry falha ~30% das tentativas) |
 
-**Example:** jogador começa um forte (preparação de 22 quadros); 0,25 s depois (15 quadros) a IA vê; tenta com 0,35 × 1,2 = 42%; escolhe parry (15%); faltam 7 quadros → pede o parry entre 0 e 6 quadros depois (erro ±4 em torno de 2) → contato cai na janela em parte das vezes.
+**Example:** forte de 22 quadros a 1× observado no início. Com amostra de 0,25 s, restam 7 quadros. A chance é 0,35 × 1,2 = 42%. Se escolher parry (15%), o erro uniforme inteiro em [−4,4] dá espera de 0 a 6 quadros. Se a decisão só chegar em 0,30 s usando a mesma amostra, restam 4. Usar a idade efetiva desde o registro observado. Com velocidade observada zero ou contato já passado, aguardar nova observação sem sortear. O pedido sai no primeiro passo em que a espera termina.
 
 ### F4. Custo da IA
 
@@ -244,8 +246,8 @@ Lente qa-lead aplicada. **[Auto]** = PlayMode com semente fixa e jogador de test
 1. **[Auto]** (regra 3) **GIVEN** jogador a 14 m dentro do cone e com linha de visão, **THEN** percebido na próxima decisão. **GIVEN** atrás de uma parede, a 14 m, **THEN** não percebido; a 7 m dando um golpe, **THEN** percebido (audição).
 2. **[Auto]** (regra 4) **GIVEN** o jogador iniciando um forte no tempo T, **THEN** nenhum pedido defensivo da IA antes de T + 0,25 s.
 3. **[Auto]** (regra 4) **GIVEN** o Input do jogador recebendo um aperto que o Frame data recusa (sem ação iniciada), **THEN** a IA não reage.
-4. **[Auto]** (F2) **GIVEN** semente fixa e 1000 decisões de ataque a 1,4 m, **THEN** a proporção fraco/forte fica em 70/30 ± 3%.
-5. **[Auto]** (F3) **GIVEN** golpe imbloqueável do jogador e defesa sorteada, **THEN** a resposta é sempre esquiva.
+4. **[Auto]** (F2) **GIVEN** semente fixa e 1000 decisões de ataque a 1,4 m, **THEN** a proporção fraco/forte fica em 70/30 ± 3%. Com soma de pesos elegíveis zero e jogador na faixa de combate, exigir guarda e nenhum pedido de ataque.
+5. **[Auto]** (F3) **GIVEN** golpe imbloqueável do jogador e defesa sorteada, **THEN** a resposta é sempre esquiva. Com forte de 22 quadros a 1×, amostra inicial de idade 0,30 s e erro zero, exigir 4 quadros restantes e pedido imediato se sorteado parry. Com idade 0,25 s, exigir pedido 2 quadros depois sem esperar nova decisão.
 6. **[Auto]** (regra 10) **GIVEN** postura do inimigo abaixo de 25%, **THEN** entra em Recuar e não pede ataques até passar de 60%.
 7. **[Auto]** (regra 11) **GIVEN** o jogador em recuperação a 1,4 m, **THEN** a IA ataca mesmo com o intervalo não cumprido (uma vez).
 8. **[Auto]** (regra 14) **GIVEN** a mesma semente e o mesmo roteiro do jogador, **THEN** duas execuções produzem a mesma sequência de pedidos.

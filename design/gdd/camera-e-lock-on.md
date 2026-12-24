@@ -1,6 +1,6 @@
 # Câmera de terceira pessoa e lock-on
 
-> **Status**: Designed (aguardando `/design-review` em sessão nova)
+> **Status**: In Review
 > **Author**: Victor + Igris (decisões delegadas a Igris em 2026-12-24)
 > **Last Updated**: 2026-12-24
 > **Last Verified**: 2026-12-24
@@ -54,8 +54,8 @@ O que essa fantasia exige do resto do design: um enquadramento que cresce com o 
 5. **Enquadramentos.** A câmera tem enquadramentos (ver States). Cada um define distância, altura, deslocamento lateral do ombro, campo de visão e suavização. A troca entre eles é misturada em `t_mistura_enquadramento`.
 6. **Lock-on por candidatos.** Todo ator que pode ser travado se registra como **candidato** com um ou mais **pontos de trava** (peito por padrão; chefes grandes podem ter vários, como cabeça e ponto fraco, definidos pelo 21). Atores mortos, desativados ou marcados como "não travável" pelo dono (ex.: chefe trocando de fase) saem da lista.
 7. **Travar.** Ao apertar a tecla de trava, a câmera escolhe o candidato de **maior pontuação** (F1) entre os que estão a até `raio_lockon`, dentro de `ang_max_lockon` do centro da tela e com linha de visão do ponto de câmera. Se não houver candidato, a tecla **recentraliza** a câmera atrás do jogador. O modo da tecla (alternar ou segurar) vem das Configurações. Padrão: alternar.
-8. **Trocar de alvo.** Com a trava ativa, um gesto (mouse movido além de `limiar_gesto_mouse` em até 0.15 s, ou analógico direito além de `limiar_gesto_stick`) troca para o candidato mais próximo da **direção do gesto** na tela, dentro de um cone de `cone_troca` (F2). Gesto sem candidato no cone: nada acontece. Um gesto vale uma troca; é preciso soltar e gesticular de novo.
-9. **Alvo morre.** Se o alvo travado morre ou fica não travável, a trava passa ao candidato de maior pontuação **a até `raio_troca_auto` do jogador e visível na tela**. Se não houver, a trava solta e a câmera volta ao enquadramento de combate livre.
+8. **Trocar de alvo.** Com a trava ativa, um gesto (mouse movido além de `limiar_gesto_mouse` em até 0.15 s, ou analógico direito além de `limiar_gesto_stick`) troca para o candidato visível na tela e com linha de visão mais próximo da **direção do gesto** na tela, dentro de um cone de `cone_troca` (F2). Gesto sem candidato no cone: nada acontece. Um gesto vale uma troca; é preciso soltar e gesticular de novo.
+9. **Alvo morre.** A troca de fase do chefe travado tem precedência e solta a trava sem transferência. Nos demais casos, se o alvo travado morre ou fica não travável, a trava passa ao candidato de maior pontuação **a até `raio_troca_auto` do jogador e visível na tela**. Se não houver, a trava solta e a câmera volta ao enquadramento de combate livre.
 10. **Quebra da trava.** A trava solta se o alvo passa de `raio_quebra` ou se a linha de visão fica bloqueada por mais de `t_perda_visao` seguido. Apertar a tecla de trava de novo também solta.
 11. **Enquadramento travado.** Na trava, a câmera fica atrás do jogador, olhando para um ponto entre o jogador e o ponto de trava (`peso_alvo`). A distância cresce com o tamanho do alvo e com a separação (F3), para os dois caberem no quadro. A órbita horizontal do jogador fica desligada (o giro segue o alvo). A vertical fica limitada.
 12. **Colisão.** A câmera faz uma varredura em esfera do ponto de seguimento até a posição desejada e se aproxima se bater em geometria, nunca atravessando paredes. Ela volta à distância desejada com suavização (`tau_retorno_colisao`), mais devagar do que se aproxima, para não pulsar. Abaixo de `dist_fade_jogador`, o modelo do jogador fica semitransparente por dither, para não tapar a visão. **Com trava ativa**, a câmera também testa a linha até o ponto de trava. Se uma parede fica entre a câmera e o alvo, a câmera se aproxima do jogador ao longo da mesma linha, até ver o alvo ou chegar a `dist_min`. Se ainda assim não vê, vale a regra de quebra por `t_perda_visao` (regra 10).
@@ -119,7 +119,7 @@ The pontuacao_lockon formula is defined as:
 
 The candidato_gesto formula is defined as:
 
-`escolhido = argmin_c( angulo_tela(direcao_gesto, direcao_tela(c)) )`, só para `c ≠ alvo_atual`, `angulo_tela ≤ cone_troca / 2` e `d ≤ raio_lockon`
+`escolhido = argmin_c( angulo_tela(direcao_gesto, direcao_tela(c)) )`, só para pontos na tela com linha de visão e `c ≠ alvo_atual`, `angulo_tela ≤ cone_troca / 2` e `d ≤ raio_lockon`
 
 **Variables:**
 | Variable | Type | Range | Source | Description |
@@ -335,12 +335,12 @@ Lente qa-lead aplicada. **[Auto]** = teste automatizado em PlayMode com cena de 
 **Lock-on (regras 6–11; F1, F2, F3)**
 7. **[Auto]** (F1) **GIVEN** os candidatos A (5°, 12 m) e B (40°, 3 m), **WHEN** a trava é apertada, **THEN** trava em A. **GIVEN** A sem linha de visão, **THEN** trava em B.
 8. **[Auto]** **GIVEN** nenhum candidato a até 20 m, **WHEN** a trava é apertada, **THEN** a câmera recentraliza atrás do jogador e o alvo publicado é "nenhum".
-9. **[Auto]** (F2) **GIVEN** a trava em A, C a 20° e D a 50° para a direita, **WHEN** há um gesto para a direita acima do limiar, **THEN** a trava vai para C. **WHEN** o gesto fica abaixo do limiar, **THEN** nada muda.
+9. **[Auto]** (F2) **GIVEN** a trava em A, C a 20° e D a 50° para a direita, **WHEN** há um gesto para a direita acima do limiar, **THEN** a trava vai para C. **WHEN** o gesto fica abaixo do limiar, **THEN** nada muda. **WHEN** C fica atrás de uma parede e E está visível a 30°, **THEN** o gesto escolhe E.
 10. **[Auto]** **GIVEN** a trava em A e um candidato visível a 6 m, **WHEN** A morre, **THEN** a trava passa ao candidato no mesmo quadro. **GIVEN** só candidatos a mais de 8 m ou fora da tela, **THEN** a trava solta e o enquadramento vai para combate livre.
 11. **[Auto]** **GIVEN** a trava ativa, **WHEN** uma parede bloqueia a visão por 1.0 s e libera, **THEN** a trava continua. **WHEN** bloqueia por 1.6 s, **THEN** a trava solta.
 12. **[Auto]** **GIVEN** a trava ativa, **WHEN** o alvo passa de 25 m, **THEN** a trava solta. **WHEN** fica a 22 m, **THEN** continua.
 13. **[Auto]** (F3) **GIVEN** um alvo de 4 m a 5 m, **THEN** a distância travada converge para 8.4 m (± 0.1). **GIVEN** um alvo de 12 m a 6 m, **THEN** 12 m.
-14. **[Auto]** **GIVEN** o chefe travado, **WHEN** ele fica "não travável" e volta a ser travável, **THEN** a trava solta e não volta sozinha.
+14. **[Auto]** **GIVEN** o chefe travado e outro candidato visível a 6 m, **WHEN** o chefe em transição fica "não travável" e volta a ser travável, **THEN** a trava solta e não volta sozinha.
 
 **Publicação, tremor e estados (regras 3, 13–15; F5, F6)**
 15. **[Auto]** **GIVEN** a câmera com giro de 90°, **WHEN** o Input lê o giro publicado, **THEN** "para a frente" no analógico vira +X no mundo (entre sistemas, 2 → 1).

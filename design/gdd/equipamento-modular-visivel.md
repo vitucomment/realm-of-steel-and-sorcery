@@ -1,6 +1,6 @@
 # Equipamento modular visível
 
-> **Status**: Designed (pending review)
+> **Status**: In Review
 > **Author**: Victor + Igris (decisões delegadas a Igris em 2026-12-24)
 > **Last Updated**: 2026-12-24
 > **Last Verified**: 2026-12-24
@@ -53,8 +53,9 @@ Serve o **Pilar 1 (O mundo é a fonte do poder)**: "alguns chefes e inimigos ún
 3. **Equipar.** `equipar(ator, id_instancia)`:
    - valida F1;
    - se o ator está **Livre** (Frame data 5), aplica no mesmo passo; senão, guarda como **troca pendente** (uma por espaço; a mais recente substitui) e aplica no primeiro passo Livre;
-   - aplica em ordem: remover modificadores da peça anterior → trocar malha e máscara → aplicar modificadores da nova → se arma, avisar o Ataque (12) → publicar "equipamento mudou (ator, espaço, antes, depois)".
-4. **Desequipar.** `desequipar(ator, espaco)` segue a mesma regra de tempo; o espaço fica vazio e a região do corpo reaparece. Desequipar a arma ativa o conjunto desarmado.
+   - imediatamente antes de aplicar, inclusive após espera por malha, revalida F1 pela instância atual do inventário. Se falhar, descarta o pedido e avisa a UI do motivo. Preserva peça, máscara, golpes e atributos, sem emitir “equipamento mudou”;
+   - aplica em uma transação por espaço. Substitui as fontes antiga e nova nos Atributos (58) em lote, recalculando máximos e proporções uma única vez entre os valores inicial e final (F4 do 58). Atualiza malha, máscara e marcas do inventário, avisa o Ataque (12) se for arma e só então publica “equipamento mudou (ator, espaço, antes, depois)”.
+4. **Desequipar.** `desequipar(ator, espaco)` segue a mesma regra de tempo. O espaço fica vazio e a região do corpo reaparece. Ao retirar a arma, ativar o conjunto desarmado e a base física da classe (58) no mesmo lote. Ao armar, retirar essa base.
 5. **Instâncias do jogador.** O equipamento do jogador referencia instâncias do Inventário (35), marcadas como "equipadas" enquanto estiverem num espaço. A peça trocada volta a ser só uma instância no inventário.
 6. **Inimigos.** Inimigos não têm inventário. O arquétipo traz `equipamento_inicial` (ID de item por espaço); o ator nasce vestido. O equipamento do inimigo é a fonte que o Loot (37) lê no momento da morte.
 7. **Esqueleto e malhas.** Toda malha de peça usa ossos com os nomes do **esqueleto de referência** (o Humanoid do pipeline de animação). Ao equipar, a malha é ligada aos ossos do ator (mesma hierarquia). Pontos de fixação de arma: `mao_direita`, `mao_esquerda`, `costas` (guardada; VS).
@@ -97,7 +98,7 @@ Cada espaço de cada ator: **Vazio** ↔ **Ocupado**, com um sub-estado **Troca 
 
 The pode_equipar formula is defined as:
 
-`pode = (item.espaco definido) ∧ (ator é humano) ∧ (instância pertence ao ator ou é drop pego) ∧ (item.espaco = arma ⇒ conjunto_golpes existe para o esqueleto do ator)`
+`pode = (item.espaco definido) ∧ (ator é humano) ∧ (instância permanece no inventário do jogador se o ator é jogador, ou definição consta no equipamento do inimigo se o ator é inimigo) ∧ (item.espaco = arma ⇒ conjunto_golpes existe para o esqueleto do ator)`
 
 **Example:** guerreiro equipa `item.couraca_capitao` (espaço peito) → pode. Tentar equipar uma poção → `espaco` ausente → falha com motivo "não equipável".
 
@@ -184,7 +185,7 @@ Segue a art bible 5.1 e 8.A: gramática de material pano → couro → cota → 
 
 ## UI Requirements
 
-Na tela do Inventário (35): espaços com a peça atual, ação equipar/desequipar, comparação, aviso de troca pendente. No HUD (50): aviso curto "Equipado: Couraça do Capitão" ao pegar e equipar. **Debug (56):** painel por ator com as peças, máscaras e triângulos.
+Na tela do Inventário (35): espaços com a peça atual, ação equipar/desequipar, comparação, aviso de troca pendente. No HUD (50): aviso curto "Equipado: Couraça do Capitão" somente quando “equipamento mudou” confirmar a instância coletada. **Debug (56):** painel por ator com as peças, máscaras e triângulos.
 
 ## Cross-References
 
@@ -207,7 +208,7 @@ Lente qa-lead aplicada. **[Auto]** = PlayMode com itens de teste; **[Build]** = 
 1. **[Auto]** (regra 3) **GIVEN** o jogador Livre, **WHEN** equipa a couraça do chefe, **THEN** no mesmo passo: malha do peito trocada, região do tronco escondida, modificadores da peça antiga removidos e os da nova aplicados, evento "equipamento mudou" publicado.
 2. **[Auto]** (regra 3) **GIVEN** o jogador no quadro 10 de um golpe, **WHEN** equipa uma arma, **THEN** nada muda até o golpe terminar; no primeiro passo Livre a arma troca e o Ataque recebe o conjunto novo.
 3. **[Auto]** **GIVEN** duas trocas pendentes no peito, **THEN** só a última é aplicada.
-4. **[Auto]** (regra 4) **GIVEN** desequipar a arma, **THEN** o conjunto desarmado fica ativo e o fraco ainda funciona.
+4. **[Auto]** (regra 4) **GIVEN** desequipar a arma, **THEN** o conjunto desarmado fica ativo e o fraco com multiplicador 1,0 do guerreiro de Força 14 causa 9 de dano (8 × 1,12 arredondado) contra alvo sem defesa, resistência ou bônus situacionais. Reequipar espada 20 restaura base 20.
 5. **[Auto]** (regra 6) **GIVEN** um inimigo com `equipamento_inicial` de peito e arma, **THEN** nasce com as duas malhas e os modificadores aplicados; `equipamento_atual` devolve os dois IDs.
 6. **[Auto]** (regra 5) **GIVEN** uma peça equipada, **THEN** a instância está marcada "equipada" no Inventário; ao trocar, a antiga perde a marca.
 7. **[Build]** (regra 9) **GIVEN** uma malha com um osso fora do esqueleto de referência, **THEN** erro de build. **GIVEN** uma peça de peito com 5 000 triângulos, **THEN** erro (faixa 3–4 mil).
@@ -215,6 +216,8 @@ Lente qa-lead aplicada. **[Auto]** = PlayMode com itens de teste; **[Build]** = 
 9. **[Auto]** (F3) **GIVEN** as definições do MVP, **THEN** o ganho de dano da arma do chefe contra o inimigo comum é ≥ +30%.
 10. **[Auto]** (regra 13) **GIVEN** dois Play Mode seguidos sem domain reload, **THEN** o jogador começa com o equipamento inicial.
 11. **[Play]** Nível 0: depois de "pegar e equipar" a couraça, Victor vê a silhueta mudar e distingue, a 15 m, o inimigo comum vestido do jogador. Registro em captura de tela.
+12. **[Auto]** **GIVEN** troca pendente, **WHEN** a instância solicitada é removida antes de Livre, **THEN** a peça antiga, seus atributos e a malha permanecem intactos, a pendência some e nenhum evento de troca é publicado.
+13. **[Auto]** **GIVEN** vida 1/180 e máximo base 100, **WHEN** troca uma couraça de +80 por outra de +80, **THEN** a vida permanece 1/180 sem máximo intermediário de 100.
 
 ## Open Questions
 

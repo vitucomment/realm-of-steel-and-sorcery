@@ -1,6 +1,6 @@
 # Chefes: fases, ponto fraco e golpe perigoso
 
-> **Status**: Designed (pending review)
+> **Status**: In Review
 > **Author**: Victor + Igris (decisões delegadas a Igris em 2026-12-24)
 > **Last Updated**: 2026-12-24
 > **Last Verified**: 2026-12-24
@@ -17,7 +17,7 @@ Os chefes são inimigos com **fases**, **padrões** de golpes em dados, um **pon
 
 Um chefe é um inimigo que ensina uma prova. Ele usa tudo o que os outros inimigos usam (corpo, golpes, defesas, juiz, IA), mais quatro coisas:
 
-1. **Fases.** A vida do chefe é dividida em fases por limiares (ex.: 50%). Ao cruzar um limiar, o chefe fica imortal até a transição (`imortal_ate_fase`, Dano 15), toca uma ação de transição (urro, troca de postura) com invencibilidade, e passa a usar outro conjunto de padrões, pesos e super armor. A câmera marca o chefe como "não travável" durante a transição (Câmera 2) e o enquadra de baixo, como a art bible pede.
+1. **Fases.** A vida do chefe é dividida em fases por limiares (ex.: 50%). Ao cruzar um limiar, o chefe fica imortal até a transição (`imortal_ate_fase`, Dano 15), toca uma ação de transição (urro, troca de postura) com invencibilidade, e passa a usar outro conjunto de padrões, pesos e super armor. O chefe sinaliza a transição à Câmera (2), que solta a trava e volta ao combate livre. O enquadramento de baixo vale quando o jogador trava o chefe novamente.
 2. **Padrões.** Além de golpes soltos escolhidos por pesos (IA 20), o chefe tem **padrões**: sequências curtas e fixas de golpes (ex.: corte, corte, investida) que o jogador aprende. Cada fase lista os padrões e os seus pesos e condições (distância, lado do jogador).
 3. **Ponto fraco.** Uma hurtbox marcada `ponto_fraco` (Ataque 12), ligada só em janelas específicas da ficha de certos golpes (normalmente a recuperação do golpe perigoso) e sinalizada em amarelo-quente com forma e som (art bible 4.2). Acertá-la aplica `mult_ponto_fraco` (Dano 15). O ponto fraco é a recompensa de quem esquivou o golpe perigoso e chegou a tempo.
 4. **Golpe perigoso.** Pelo menos um golpe `imbloqueavel` por chefe, com sinal vermelho na preparação e tempo de leitura generoso. É o momento de prova da esquiva.
@@ -42,11 +42,11 @@ Serve o **Pilar 2 (Golpe com peso)**: "O inimigo também se compromete e telegra
 ### Core Rules
 
 1. **Definição.** `chefe.<nome>` no Banco (6): arquétipo base (IA 20), lista de **fases** (limiar de vida, super armor base, padrões, pesos, `int_ataque`, `dur_quebra`), ação de transição, golpe(s) perigoso(s), hurtboxes de ponto fraco, enquadramento (Câmera 2), tremores, drop (Loot 37), flag `chefe` (Impacto 18, golpe final).
-2. **Fases.** A fase ativa é a primeira cujo limiar está abaixo da vida atual. Ao chegar ao limiar da próxima fase, o Dano (15) mantém a vida em 1 acima do limiar (`imortal_ate_fase`) e publica "limiar de fase".
-3. **Transição.** Ao receber "limiar de fase": quando o chefe estiver Livre ou em reação (não no meio de um padrão: o padrão termina antes, até `t_max_espera_transicao`), pede a ação `transicao_<n>` (forçada, com invencibilidade total e onda de empurrão visual sem dano); a Câmera recebe "não travável" durante a ação; ao fim, aplica a fase nova (super armor, padrões, pesos) e libera a imortalidade.
-4. **Padrões.** Um padrão é uma lista de golpes com condições (distância mín./máx., ângulo do jogador). A IA do chefe escolhe entre "golpe solto" e "padrão" por pesos da fase. Dentro do padrão, cada golpe é pedido na janela de combo do anterior; o padrão não é interrompido por decisão da IA.
+2. **Fases.** Chefes (21) guarda a fase por ator, iniciando em 1. Havendo próxima fase, arma no Dano (15) a proteção `imortal_ate_fase` com seu limiar em pontos de vida. Quando o dano levaria a vida ao limiar ou abaixo dele, inclusive em golpe letal, o 15 fixa a vida no limiar + 1, descarta o excesso e publica "limiar de fase" uma única vez. Acertos adicionais durante a espera respeitam esse piso.
+3. **Transição.** Ao receber "limiar de fase": quando o chefe estiver Livre ou em reação (não no meio de um padrão: o padrão termina antes, até `t_max_espera_transicao`), pede a ação `transicao_<n>` (forçada, com invencibilidade total e onda de empurrão visual sem dano); a Câmera recebe "não travável" durante a ação; ao fim, avança a fase uma vez, aplica super armor, padrões e pesos e arma o próximo limiar ou remove a proteção na última fase.
+4. **Padrões.** Cada passo declara distância, ângulo, categoria e `acao_prevista` (12, regra 3). Validar conjunto, fase e ligação no Banco 6. A IA escolhe golpe solto ou padrão por pesos de fase. Solicita os próximos passos nas janelas de combo sem sortear outro golpe no meio. Só avança após aceite. Rejeição ou expiração encerra a sequência.
 5. **Ponto fraco.** Hurtboxes `ponto_fraco` ficam desligadas por padrão e ligadas por janelas `ponto_fraco` nas fichas de certos golpes do chefe (Frame data 5, campo novo da ficha do chefe). Enquanto ligadas, o VFX (10) desenha o sinal amarelo-quente no osso (classe Sinal) e o Áudio (52) toca o aviso.
-6. **Golpe perigoso.** Ao menos um golpe `imbloqueavel` por fase a partir da fase 2 (no MVP, também uma versão mais lenta na fase 1 como "aula"). Janela `sinal` vermelha desde o quadro 0 da preparação; preparação ≥ `prep_min_perigoso`.
+6. **Golpe perigoso.** Ao menos um golpe `imbloqueavel` por fase a partir da fase 2 (no MVP, também uma versão mais lenta na fase 1 como "aula"). Janela `sinal` vermelha desde o quadro 0 da preparação; preparação ≥ `prep_min_perigoso`. Limitar a velocidade de reprodução a 1× durante a preparação perigosa, mesmo com modificadores de aceleração.
 7. **Super armor.** Base por fase (Atributos 58 via modificador da fase) e janelas por golpe (Frame data 5).
 8. **Quebra.** A quebra de postura vale para o chefe (Postura 16) com `dur_quebra` da fase; a execução (Ataque 12) é permitida e tira `mult_quebra × 3,0` (ficha da execução). Uma quebra durante a transição não acontece (invencível).
 9. **Câmera.** O chefe tem enquadramento "travado (chefe)" (Câmera 2): mais recuado e de baixo; pontos de trava extras se ele for grande (MVP: um só).
@@ -106,9 +106,9 @@ Estados da IA (20) mais a camada de fase:
 
 The fase_ativa formula is defined as:
 
-`fase = min{ n : vida_atual / vida_max > limiar_{n+1} }`, com `limiar_1 = 1`, e o limiar da fase seguinte travando a vida (regra 2)
+Limiar em pontos = floor(vida_max × fração da próxima fase). A fase permanece N até concluir a transição pendente, quando passa a N + 1. Alterações de vida nunca recalculam a fase.
 
-**Example:** Capitão com limiar da fase 2 em 0,5: vida 420/800 = 0,525 → fase 1. Um golpe de 60 levaria a 360 (0,45) → a vida para em 401 (1 acima de 400), publica "limiar de fase", e o excesso é descartado.
+**Example:** Capitão com limiar da fase 2 em 0,5: vida 420/800 = 0,525 → fase 1. Um golpe de 60 levaria a 360 (0,45) → a vida para em 401 (1 acima de 400), publica "limiar de fase", e o excesso é descartado. Após a transição, a fase é 2 mesmo com 401 de vida.
 
 ### F2. Duração estimada da luta (ferramenta de balanceamento)
 
@@ -130,11 +130,11 @@ The leitura_perigoso formula is defined as:
 | prep_quadros | — | quadros | ≥ 33 | Preparação do golpe perigoso. Fase 1: 40; fase 2: 33 |
 | t_reacao_humana_ref | — | s | 0,25 | Referência de reação humana |
 
-**Example:** fase 1, 40 quadros = 0,67 s − 0,25 = **0,42 s**. Fase 2, 33 quadros = 0,55 s − 0,25 = **0,30 s** (no limite). Com 30 quadros daria 0,25 s e a validação recusaria; por isso o `giro_pesado_duplo` tem 33.
+**Example:** fase 1, 40 quadros = 0,67 s − 0,25 = **0,42 s**. Fase 2, 33 quadros = 0,55 s − 0,25 = **0,30 s** (no limite). Com 30 quadros daria 0,25 s e a validação recusaria; por isso o `giro_pesado_duplo` tem 33. Sem o teto, 33 quadros a 1,25× deixariam só 0,19 s de margem.
 
 ## Edge Cases
 
-- **Se o dano letal chega antes do limiar** (golpe de 500 com 600 de vida): a vida para no limiar + 1 (regra 2); a morte só acontece na última fase.
+- **Se o dano letal chega antes do limiar** (golpe de 700 com 600 de vida): a vida para no limiar + 1 (regra 2); a morte só acontece na última fase.
 - **Se o chefe está no meio de um padrão ao cruzar o limiar**: termina o padrão (até `t_max_espera_transicao` 3 s) e então transita.
 - **Se o chefe está quebrado ao cruzar o limiar**: a transição espera o fim da quebra (até o limite de 3 s; a quebra dura no máximo 3 s).
 - **Se o jogador morre durante a transição**: Derrota normal.
@@ -155,7 +155,7 @@ The leitura_perigoso formula is defined as:
 | Loot (37) | Obrigatória | Drop do chefe |
 | HUD (50) | Obrigatória | Barra do chefe e fases |
 
-**Bidirecionalidade:** o índice lista para o 21: Postura, IA. Devem entrar Dano, Ataque, Frame data. Já citam o 21: 2, 12, 15, 16, 18, 20, 58. 37 e 50 devem citar o 21.
+**Bidirecionalidade:** o índice do 21 registra Postura, IA, Dano, Ataque e Frame data. Loot (37) e HUD (50) consomem os dados do chefe.
 
 ## Tuning Knobs
 
@@ -207,12 +207,12 @@ O HUD (50) mostra a barra do chefe (nome, vida com a marca de 50%, postura) no t
 
 Lente qa-lead aplicada. **[Auto]** = PlayMode com o Capitão e um jogador de teste; **[Play]** = playtest.
 
-1. **[Auto]** (F1, regra 2) **GIVEN** o Capitão com 420/800, **WHEN** recebe 60 de dano, **THEN** a vida fica em 401 e "limiar de fase" é publicado.
+1. **[Auto]** (F1, regra 2) **GIVEN** o Capitão com 420/800, **WHEN** recebe 60 de dano, **THEN** a vida fica em 401 e "limiar de fase" é publicado. Repetir com dano 500 e novo acerto na espera. Exigir 401 de vida, um único evento e nenhuma morte.
 2. **[Auto]** (regra 3) **GIVEN** limiar alcançado com o Capitão no meio de um padrão, **THEN** a transição começa ao fim do padrão (≤ 3 s), com invencibilidade, e a Câmera recebe "não travável".
-3. **[Auto]** (regra 3) **GIVEN** fim da transição, **THEN** fase 2 ativa: intervalo 1,2–2,2 s, padrões novos, elmo removido.
-4. **[Auto]** (regra 5) **GIVEN** o `giro_pesado` na recuperação [20, 60], **THEN** a hurtbox das costas está ligada e o VFX recebe o sinal amarelo; fora dela, desligada.
+3. **[Auto]** (regra 3) **GIVEN** fim da transição, **THEN** fase 2 ativa: intervalo 1,2–2,2 s, padrões novos, elmo removido. Conferir que a fase 2 permanece ativa a 401 de vida e que o próximo golpe letal mata.
+4. **[Auto]** (regra 5) **GIVEN** o `giro_pesado` na recuperação [20, 60], **THEN** a hurtbox das costas está ligada e o VFX recebe o sinal amarelo; fora dela, desligada. **[Auto]** Selecionar `giro_pesado_duplo` na fase 2 e confirmar a ação exata. Na fase 1, rejeitar sem executar golpe alternativo.
 5. **[Auto]** (regra 6) **GIVEN** o `giro_pesado`, **THEN** a janela `sinal` vermelha começa no quadro 0 da preparação e o golpe tem `imbloqueavel`.
-6. **[Auto]** (F3) **GIVEN** as fichas do Capitão, **THEN** todo golpe perigoso tem t_leitura ≥ 0,3 s (validação).
+6. **[Auto]** (F3) **GIVEN** as fichas do Capitão, **THEN** todo golpe perigoso tem t_leitura ≥ 0,3 s (validação). Com modificador 1,25×, a preparação de 33 quadros dura no mínimo 0,55 s de jogo.
 7. **[Auto]** (regra 4) **GIVEN** um padrão iniciado, **THEN** a IA não pede outra coisa até o fim, salvo quebra, reação ou morte.
 8. **[Auto]** (regra 8) **GIVEN** o Capitão quebrado, **THEN** a execução é aceita e o dano respeita o limiar da fase.
 9. **[Auto]** (regra 10) **GIVEN** o golpe final, **THEN** lentidão global e o Loot recebe "ator morreu" do chefe.

@@ -1,6 +1,6 @@
 # Banco de dados de conteúdo
 
-> **Status**: Designed (aguardando `/design-review` em sessão nova)
+> **Status**: In Review
 > **Author**: Victor + Igris (decisões delegadas a Igris em 2026-12-24)
 > **Last Updated**: 2026-12-24
 > **Last Verified**: 2026-12-24
@@ -55,14 +55,14 @@ O que essa fantasia exige do resto do design: IDs que nunca mudam (Core Rules 2 
 2. **Formato do ID.** Minúsculas, sem acento, `tipo.nome` com `_` entre palavras e `.` entre níveis. Exemplos: `item.espada_longa_ferro`, `ator.chefe_arena`, `acao.guerreiro.fraco_1`, `evento.vila_libertada.pedravelha`. O prefixo é sempre o tipo. Tamanho máximo: 64 caracteres.
 3. **ID nunca muda e nunca é reaproveitado.** Corrigir um nome exibido muda só a chave de localização. Se for preciso trocar o ID (mudança de conceito), cria-se uma definição nova e o ID antigo entra na **tabela de apelidos** (regra 9). Um ID apagado entra na lista de **IDs aposentados** e nunca volta a ser usado.
 4. **Somente leitura em tempo de jogo.** Nenhum sistema altera uma definição durante o jogo. O que varia por instância (memória de arma, munição, estado de missão) mora no sistema dono, que referencia a definição pelo ID.
-5. **Tipos registrados.** Cada sistema dono registra o seu tipo: prefixo de ID, campos e regras de validação próprias. **Tipos do MVP:** `item` (35, 36, 37), `ator` (20, 21, 58), `acao` (4 para os campos de reprodução; 5 para as janelas; 12 e 13 para os golpes), `atributo` (58), `tag` (comum), `som` e `vfx` (52, 10: IDs de evento de áudio e efeito, não os arquivos), `config` (configurações de sistemas de jogo). Exceção: a configuração do Bootstrap (59) e a do próprio banco são lidas por referência direta, fora do catálogo, porque são necessárias antes de o banco existir (decisão do GDD do 59). **A partir do Vertical Slice:** `magia` (22), `efeito` (17), `evento` (8), `npc` e `dialogo` (47), `missao` (46), `receita` (38), `zona` (7).
-6. **Referências por ID.** Uma definição que aponta para outra (o chefe que deixa cair uma arma, a arma que usa um conjunto de golpes) guarda o ID da outra, nunca uma cópia dos dados dela.
+5. **Tipos registrados.** Cada sistema dono registra o seu tipo: prefixo de ID, campos e regras de validação próprias. **Tipos do MVP:** `item` (35, 36, 37), `ator` (identidade, 20, 21, 58), `arquetipo` (IA 20), `chefe` (fases e drops, 21), `locomocao` (3), `golpes` (conjunto armado ou desarmado, 12), `atributos` (ficha de jogador ou inimigo, 58, com inventário inicial do 35), `acao` (4 para os campos de reprodução; 5 para as janelas; 12 e 13 para os golpes), `atributo` (chave individual, 58), `tag` (comum), `som` e `vfx` (52, 10: IDs de evento de áudio e efeito, não os arquivos), `config` (configurações de sistemas de jogo). Exceção: a configuração do Bootstrap (59) e a do próprio banco são lidas por referência direta, fora do catálogo, porque são necessárias antes de o banco existir (decisão do GDD do 59). **A partir do Vertical Slice:** `magia` (22), `efeito` (17), `evento` (8), `npc` e `dialogo` (47), `missao` (46), `receita` (38), `zona` (7).
+6. **Referências por ID.** Uma definição que aponta para outra (o chefe que deixa cair uma arma, a arma que usa um conjunto de golpes) guarda o ID da outra, nunca uma cópia dos dados dela. Chaves locais como `arma.espada` em listas de tags ou `impacto.metal.ponto_fraco` no pedido do Impacto (18) são expandidas uma única vez pelo sistema dono antes de validar ou consultar. Exemplos de IDs completos são `tag.arma.espada`, `vfx.impacto.metal.ponto_fraco` e `som.impacto.metal.ponto_fraco`.
 7. **Validação bloqueia o build.** Antes de todo build, e sob demanda no Editor, o banco valida todas as definições. Qualquer **erro** bloqueia o build: ID duplicado, ID fora do formato, ID aposentado reutilizado, referência para um ID inexistente, tipo não registrado, campo obrigatório vazio, valor fora da faixa que o GDD dono declarou. **Avisos** não bloqueiam: chave de localização sem texto, tag registrada que ninguém usa, definição que nenhuma outra referencia.
 8. **Catálogo no boot.** O Bootstrap (59) inicializa o banco primeiro. O banco carrega os **metadados** de todas as definições e monta o catálogo indexado por ID. Depois disso, qualquer consulta por ID responde na hora, sem carregar nada do disco. **Assets pesados** (malha, textura, áudio, animação) não entram no catálogo: a definição guarda uma referência a eles, e quem carrega e descarrega é o sistema dono ou o Carregamento de zonas (7).
 9. **Tabela de apelidos.** Para cada ID que mudou, um registro `id_antigo → id_novo`. Toda consulta e todo save carregado passam por ela antes do catálogo. Apelidos encadeados (A → B → C) são resolvidos até o fim, com no máximo `max_cadeia_apelidos` saltos.
 10. **Consulta segura.** Pedir um ID que não existe nunca derruba o jogo. A consulta devolve "ausente", registra um erro no log com o ID e quem pediu, e o sistema dono decide o substituto (ver Edge Cases). Em build de desenvolvimento, o Debug (56) mostra o erro na tela.
 11. **Consulta por tag e por tipo.** Além do ID, o catálogo responde "todas as definições do tipo X" e "todas com a tag Y". Essas listas são montadas no boot, não a cada pergunta.
-12. **Ajuste no Editor.** No Play Mode do Editor, alterar uma definição muda o jogo na hora e grava no asset (comportamento da engine). Em build de release, os dados são somente leitura. O Debug (56) avisa na tela quando uma definição foi alterada durante o Play Mode, para ninguém commitar um ajuste sem querer.
+12. **Ajuste no Editor.** O asset editável é separado da cópia imutável usada pelo jogo. Durante o Play Mode, o Debug (56) avisa sobre alterações. `recarregar` constrói e valida um catálogo candidato com seus índices e apelidos. Se houver erros, mantém a versão ativa e lista os erros. Se passar, publica a nova versão entre dois passos. Ações em curso retêm a ficha antiga até terminar e as próximas usam a nova. A versão final do jogo não oferece recarga.
 
 ### States and Transitions
 
@@ -174,7 +174,7 @@ The custo_consultas formula is defined as:
 - **Se um sistema pede um ID inexistente** (só possível se a validação foi pulada, por exemplo num ajuste no Editor): a consulta devolve "ausente" e o log registra o ID e quem pediu. O dono decide o substituto. Regra por tipo no MVP: `item` → não aparece (o drop some, com log); `ator` → não nasce; `acao` → a ação não executa e o ator volta ao estado neutro; `som`/`vfx` → silêncio ou nada visível. Nunca um objeto genérico no lugar, que poderia ser confundido com conteúdo real.
 - **Se alguém consulta antes do banco ficar Pronto**: devolve "ausente" e registra "consulta antes do boot", sempre um erro de programação. A ordem do Bootstrap (59) existe para isso não acontecer.
 - **Se um sistema tenta alterar uma definição em tempo de jogo**: em build de desenvolvimento, erro no log e a alteração é recusada. Em release, as definições já são somente leitura.
-- **Se uma definição é alterada durante o Play Mode no Editor**: a mudança vale na hora e grava no asset (regra 12). O Debug mostra um aviso permanente na tela até o fim do Play Mode.
+- **Se uma definição é alterada durante o Play Mode no Editor**: o Debug mantém o aviso de edição até o fim do Play Mode. O jogo só usa a mudança após recarga validada (regra 12).
 
 **Saves e versões (a partir do Vertical Slice)**
 - **Se um save traz um ID com apelido**: o apelido é resolvido ao carregar e o save passa a usar o ID novo na próxima gravação.
@@ -275,6 +275,10 @@ Lente qa-lead aplicada. **[Auto]** = teste automatizado; **[Build]** = verificad
 
 **Localização**
 17. **[Auto]** **GIVEN** uma definição cuja `chave_nome` não tem texto em inglês, **WHEN** o idioma ativo é inglês, **THEN** o nome aparece em pt-BR. **GIVEN** que nem pt-BR existe, **THEN** a validação já tinha emitido o aviso e o build de desenvolvimento mostra `[chave]`.
+
+**Integração e recarga**
+18. **[Build]** Validar `atributos.jogador.guerreiro` com `item.espada`, `golpes.espada`, `golpes.desarmado` e respectivas ações `acao.*`, um `chefe.*` ligado a `arquetipo.*`, ficha e `locomocao.*`, e eventos `vfx.*` e `som.*` de impacto. Todos devem resolver com esquemas válidos. Trocar o prefixo de um conjunto para um tipo desconhecido deve bloquear o build.
+19. **[Auto]** Alterar uma ação durante um golpe. Uma recarga inválida mantém a ficha e os índices anteriores. Corrigir e recarregar preserva o golpe em curso e muda a próxima execução.
 
 *Lacunas apontadas pela lente QA:* a migração de save (apelidos e aposentados num save real) só é testável com o Save/load (9) no Vertical Slice; o comportamento de substituição por tipo (Edge Cases) é verificado nos GDDs donos.
 

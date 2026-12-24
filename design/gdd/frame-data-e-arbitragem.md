@@ -1,6 +1,6 @@
 # Frame data e arbitragem de ações
 
-> **Status**: Designed (pending review)
+> **Status**: In Review
 > **Creative Director Review (CD-GDD-ALIGN)**: APPROVED 2026-12-24 (autoaplicado sob delegação; fantasia ↔ regras 9–11 coerentes com o Pilar 2; sem stamina mantido)
 > **Author**: Victor + Igris (decisões delegadas a Igris em 2026-12-24)
 > **Last Updated**: 2026-12-24
@@ -92,7 +92,7 @@ O que essa fantasia exige do resto do design: fases e janelas explícitas e vali
     3. o Controlador (4) avança o tempo, dispara eventos e entrega root motion;
     4. os sistemas de golpe (12, 22) testam a forma de acerto nas janelas `golpe` ativas e emitem acertos;
     5. o Dano (15) roda o pipeline;
-    6. os pedidos forçados gerados por esses acertos entram na arbitragem do **próximo** passo.
+    6. após os contatos, consumir a soltura de guarda (13) fora do buffer e iniciar `fim_bloqueio` se ainda no loop e sem impacto pendente. Durante impacto, marcar saída ao fim do clipe. Na pausa, registrar a soltura sem avançar o relógio. Os pedidos forçados gerados por esses acertos entram na arbitragem do **próximo** passo.
 
     Essa última regra evita que um acerto e a sua reação aconteçam no mesmo passo de forma dependente da ordem dos atores.
 
@@ -195,8 +195,8 @@ The vantagem_acerto formula is defined as:
 | quadro_contato | int | — | calculated | Quadro do golpe em que o acerto aconteceu |
 | hit_stop | — | — | — | Não entra na conta: congela os dois atores igualmente |
 
-**Output Range:** negativo = o atacante ainda está em recuperação quando o alvo já pode agir (punível); positivo = o atacante age primeiro. Para combos garantidos, a ligação de combo precisa vir dentro da vantagem.
-**Example:** fraco_1 com fim_acao 34, contato no quadro 12, reação leve de 28 quadros → 28 − (34 − 12) = **+6**: o guerreiro tem 6 quadros de vantagem. Se o `cancelamento_combo` do fraco_1 abre no quadro 16 e o fraco_2 tem preparação de 8, o fraco_2 acerta no quadro 16 + 8 = 24 do fraco_1, ou seja, 12 quadros depois do contato, dentro dos 28 da reação → **combo garantido**. O Ataque (12) e a IA (20) usam essa conta para desenhar e reagir.
+**Output Range:** vantagem positiva indica fim da ação antes do fim da reação completa. Para garantir combo, comparar o contato seguinte ao primeiro instante em que o alvo pode iniciar defesa, inclusive por cancelamento. Converter os tempos dos dois atores à mesma linha de tempo com suas velocidades e hit-stop. Classificar como garantido apenas o contato estritamente anterior com alcance confirmado. No empate, a arbitragem da defesa precede a varredura e a proteção depende da ficha.
+**Example:** em velocidades iguais, contato no 12 e fim no 34 contra reação leve de 28 dão +6. A defesa abre em 12 + 20 = 32. O segundo fraco entra 10 quadros após a ligação. Ligando em 16, acerta em 26. Ligando em 26, acerta em 36, quando a esquiva iniciada em 32 já protege.
 **Boundaries checados:** reação 0 (super armor) → vantagem negativa grande: correto, golpe absorvido deixa o atacante exposto.
 
 ### F5. Latência de defesa
@@ -343,7 +343,7 @@ Lente qa-lead aplicada. **[Auto]** = teste automatizado com ações de teste e a
 15. **[Auto]** **GIVEN** uma invencibilidade [5, 5] (1 quadro), **WHEN** a taxa cai e o passo pula do quadro 4 para o 7, **THEN** um acerto avaliado nesse passo é tratado como invencível (avaliação por intervalo).
 16. **[Auto]** **GIVEN** um inimigo e o jogador com as mesmas fichas e os mesmos pedidos, **THEN** as decisões da arbitragem são idênticas.
 17. **[Auto]** **GIVEN** a IA perguntando "quantos quadros até poder esquivar?" no quadro 10 de uma ação com `cancelamento_defesa` em 20, **THEN** a resposta é 10.
-18. **[Auto]** (F4) **GIVEN** fraco_1 (fim 34, contato 12) e reação leve de 28, **THEN** a ferramenta de balanceamento calcula vantagem +6 e marca a ligação fraco_1 → fraco_2 como combo garantido.
+18. **[Auto]** (F4) **GIVEN** fraco_1 (fim 34, contato 12) e reação leve de 28, **THEN** a ferramenta de balanceamento calcula vantagem +6 e com velocidades iguais e alcance confirmado marca ligação em 16 como garantida, em 22 (empate) e 26 como não garantidas.
 19. **[Play]** Playtest do Nível 0: Victor descreve, depois de 10 minutos, quando consegue esquivar no meio de um combo, sem explicação prévia. O compromisso é legível.
 
 *Lacunas apontadas pela lente QA:* os números das fichas são dos donos (12, 13, 18) e são provisórios até o Nível 0 (risco aceito no gate de 2026-12-24); os critérios testam o mecanismo, não o balanceamento.
@@ -352,8 +352,8 @@ Lente qa-lead aplicada. **[Auto]** = teste automatizado com ações de teste e a
 
 | Pergunta | Dono | Resolver até |
 |---|---|---|
-| Esquiva de recuperação no fim de uma reação ("tech")? Torna o combate mais permissivo. | GDD do Impacto (18) e da Defesa (13) | Ao escrever o 13 e o 18 |
-| Níveis de super armor (0–3) e a tabela contra níveis de impacto. | GDD do Impacto (18) | Ao escrever o 18 |
+| Esquiva de recuperação especial | Impacto (18) | Resolvido, ausente no MVP |
+| Super armor 0–3 | Impacto (18) | Resolvido pela F1 e regra 7 |
 | Editor visual de linha do tempo para as fichas. | tools-programmer | Vertical Slice, se o Inspector ficar lento |
-| Dono da "skill ativa" (combo fraco/forte que solta skill + slots): 12 ou 22 (nota CD-SYSTEMS). O 5 executa as ligações de combo de qualquer forma. | GDD do Ataque (12) | Ao escrever o 12 |
+| Técnicas e slots | Ataque (12) | Resolvido, técnicas no 12 e magias no 22 |
 | Pipeline de acerto e este sistema como 1º estágio precisam do ADR crítico do pipeline (nota TD A3). | `/architecture-decision` | Após os GDDs de Fundação e Núcleo |

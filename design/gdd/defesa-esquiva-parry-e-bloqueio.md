@@ -1,6 +1,6 @@
 # Defesa: esquiva, parry e bloqueio
 
-> **Status**: Designed (pending review)
+> **Status**: In Review
 > **Author**: Victor + Igris (decisões delegadas a Igris em 2026-12-24)
 > **Last Updated**: 2026-12-24
 > **Last Verified**: 2026-12-24
@@ -52,16 +52,16 @@ Serve o **Pilar 2 (Golpe com peso)**: "O inimigo também se compromete e telegra
    | `esquiva_<dir>` (frente, trás, esquerda, direita) | 36 | [2, 18] | — | [28, 36] | [19, 31] (só contra-golpe de esquiva, Ataque 12) | 3,0 m (trás 2,4 m) |
    | `parry` | 30 | — | `janela_parry` [1, 10] | [10, 30] (para bloqueio e esquiva) | — | 0 |
    | `parry_sucesso` | 24 | [0, 6] | — | [6, 24] | [6, 24] | 0 |
-   | `bloqueio` (loop) | contínua | — | `guarda` | sempre (esquiva, parry) | — | mobilidade 1,2 m/s |
+   | `bloqueio` (loop) | contínua | — | `guarda` | sempre (esquiva, parry), saída após contatos | — | mobilidade 1,2 m/s |
    | `bloqueio_impacto` | 14 | — | `guarda` | [8, 14] | — | recuo 0,3 m |
    | `fim_bloqueio` | 6 | — | — | — | — | 0 |
 
-2. **Pedidos.** O Input (1) emite: aperto de Defesa → `parry`; segurar (em `t_segurar`) → `bloqueio`; soltar → `fim_bloqueio`. Espaço/B → `esquiva` (direção = intenção). A IA (20) emite os mesmos pedidos.
+2. **Pedidos.** O Input (1) emite: aperto de Defesa → `parry`; segurar (em `t_segurar`) → `bloqueio`; soltar → `fim_bloqueio`. Espaço/B → `esquiva` (direção = intenção). A IA (20) emite os mesmos pedidos. `fim_bloqueio` cancela a entrada pendente em guarda sem ocupar o buffer. O 5 processa a saída após os contatos da regra 15. Se houver impacto de bloqueio, concluir o clipe de 14 quadros sem renovar a guarda e sair para `fim_bloqueio`. Morte e quebra prevalecem.
 3. **Direção da esquiva.** A direção da intenção, relativa à frente do corpo, é quantizada em 4 setores de 90° (F3). Sem intenção: `esquiva_tras`. Com alvo travado, a frente é a direção do alvo (guarda, Locomoção 3).
 4. **Esquiva gasta o golpe.** Um golpe que encontra o alvo invencível tem o seu `golpe_id` marcado para aquele alvo (Ataque 12): não acerta mais tarde, mesmo com a hitbox ainda ativa.
-5. **Parry — sucesso.** No estágio 2 do pipeline, o acerto é **aparado** se (F1): o defensor está na janela `janela_parry` no intervalo do acerto; o golpe é `parryavel`; o atacante está dentro do arco frontal `arco_parry`; e não é `imbloqueavel`. Resultado: `parry`. O Dano (15) zera o dano ao defensor; a Postura (16) aplica postura ao **atacante**; o Impacto (18) aplica ao atacante a reação `aparado` (nível de impacto do golpe + 1, até 3); o Frame data (5) recebe um pedido forçado `parry_sucesso` para o defensor, que já começa com cancelamentos abertos.
+5. **Parry — sucesso.** No estágio 2 do pipeline, o acerto é **aparado** se (F1): o defensor está na janela `janela_parry` no intervalo do acerto; o golpe é `parryavel`; o atacante está dentro do arco frontal `arco_parry`; e não é `imbloqueavel`. Resultado: `parry`. O Dano (15) zera o dano ao defensor; a Postura (16) aplica postura ao **atacante**; o Impacto (18) aplica ao atacante a reação `aparado` se super armor < 3, senão tranco (nível de impacto do golpe + 1, até 3); o Frame data (5) recebe um pedido forçado `parry_sucesso` para o defensor, com cancelamentos de defesa e combo nos quadros [6, 24].
 6. **Parry — tempo ruim.** Fora da janela, o `parry` é só uma ação com recuperação. Se o botão continua apertado, o pedido `bloqueio` entra pela janela de cancelamento de defesa do `parry` ([10, 30]) e a guarda começa sem esperar o fim da recuperação.
-7. **Bloqueio — sucesso.** No estágio 2, o acerto é **bloqueado** se (F2): o defensor está em `bloqueio` ou `bloqueio_impacto`; o atacante está dentro de `arco_bloqueio`; e o golpe não é `imbloqueavel`. Resultado: `bloqueio(fator_bloqueio)`. O Dano (15) multiplica o dano por `fator_bloqueio`; a Postura (16) aplica o dano de postura do golpe **ao bloqueador**, multiplicado por `mult_postura_bloqueio`; o Impacto (18) faz o bloqueador tocar `bloqueio_impacto` (não uma reação); se a postura do bloqueador zerar, a Postura (16) pede a quebra (guarda quebrada).
+7. **Bloqueio — sucesso.** No estágio 2, o acerto é **bloqueado** se (F2): o defensor está em `bloqueio` ou `bloqueio_impacto` com guarda ativa no início dos contatos; o atacante está dentro de `arco_bloqueio`; e o golpe não é `imbloqueavel`. Resultado: `bloqueio(fator_bloqueio)`. O Dano (15) multiplica o dano por `fator_bloqueio`; a Postura (16) aplica o dano de postura do golpe **ao bloqueador**, multiplicado por `mult_postura_bloqueio`; o Impacto (18) faz o bloqueador tocar `bloqueio_impacto` (não uma reação); se a postura do bloqueador zerar, a Postura (16) pede a quebra (guarda quebrada).
 8. **Imbloqueável.** Golpes `imbloqueavel` pulam o estágio 2 (Dano 15, regra 5): nem parry nem bloqueio. Só a esquiva (invencibilidade, estágio 1) evita.
 9. **Golpe pelas costas.** Fora de `arco_bloqueio` ou `arco_parry`, a defesa não vale: resultado `nenhuma`.
 10. **Mobilidade na guarda.** Em `bloqueio`, a janela `mobilidade` vale com `vel_mobilidade` 1,2 m/s (Locomoção 3, F5), e o corpo encara o alvo travado. Sem trava, encara a direção em que estava.
@@ -75,7 +75,7 @@ A Defesa não tem estados próprios além das ações no Frame data (5). Fluxo t
 
 `Livre --aperto--> parry --(t_segurar, ainda apertado)--> bloqueio --(acerto bloqueado)--> bloqueio_impacto --> bloqueio --(soltar)--> fim_bloqueio --> Livre`
 
-`parry --(acerto aparado na janela)--> parry_sucesso --(cancelamento)--> qualquer ação`
+`parry --(acerto aparado na janela)--> parry_sucesso --(quadros 6–24)--> defesa ou combo`
 
 ### Interactions with Other Systems
 
@@ -114,7 +114,7 @@ The parry_ok formula is defined as:
 
 The bloqueio_ok formula is defined as:
 
-`bloqueio_ok = ação ∈ {bloqueio, bloqueio_impacto}  ∧  ¬imbloqueavel  ∧  |ângulo(frente_defensor, direção_ao_atacante)| ≤ arco_bloqueio / 2`
+`bloqueio_ok = guarda_ativa_no_início_dos_contatos ∧ ação ∈ {bloqueio, bloqueio_impacto}  ∧  ¬imbloqueavel  ∧  |ângulo(frente_defensor, direção_ao_atacante)| ≤ arco_bloqueio / 2`
 `dano_bloqueado = dano_apos_resistencia × fator_bloqueio`; `postura_ao_bloqueador = dano_postura_golpe × mult_dano_postura_atacante × mult_postura_bloqueio`
 
 **Variables:**
@@ -124,7 +124,7 @@ The bloqueio_ok formula is defined as:
 | fator_bloqueio | — | fração | 0–0,5 | Padrão 0,2 (Dano 15) |
 | mult_postura_bloqueio | — | número | 0,5–2 | Padrão 1,0 |
 
-**Output Range:** dano ≥ 0. **Example:** forte do soldado (dano 36 sem bloqueio, postura 30) bloqueado pelo jogador → dano arred(36 × 0,2) = **7**, postura **30** no jogador (124 de máximo → 4 bloqueios de forte quebram a guarda, antes da recuperação da Postura 16).
+**Output Range:** dano ≥ 0. **Example:** golpe sintético (dano 36 sem bloqueio, postura 30) bloqueado pelo jogador → dano arred(36 × 0,2) = **7**, postura **30** no jogador (124 de máximo → 5 bloqueios de forte quebram a guarda, antes da recuperação da Postura 16).
 
 ### F3. Direção da esquiva
 
@@ -138,9 +138,9 @@ The direcao_esquiva formula is defined as:
 
 The cobertura_esquiva formula is defined as:
 
-`cobertura = dur_invencibilidade / dur_esquiva`; `abertura = dur_esquiva − fim_invencibilidade` (quadros vulneráveis sem poder cancelar em defesa até o início do cancelamento)
+`cobertura = dur_invencibilidade / dur_esquiva`; `abertura = max(0, inicio_cancelamento_defesa − fim_invencibilidade − 1)` (quadros vulneráveis sem poder cancelar em defesa até o início do cancelamento)
 
-**Example:** invencibilidade [2, 18] (17 quadros) em 36 → cobertura **47%**; vulnerável de 19 a 27 (9 quadros, **150 ms**) antes de poder esquivar de novo (28). Um inimigo que ataca exatamente 9 quadros depois de uma esquiva pune quem esquiva sem pensar: é a válvula contra o "spam" sem stamina.
+**Example:** invencibilidade [2, 18] (17 quadros) em 36 → cobertura **47%**; vulnerável de 19 a 27 (9 quadros, **150 ms**) antes de poder esquivar de novo (28). Um inimigo que ataca exatamente 9 quadros após o fim da invencibilidade pune quem esquiva sem pensar: é a válvula contra o "spam" sem stamina.
 
 ## Edge Cases
 
@@ -148,7 +148,7 @@ The cobertura_esquiva formula is defined as:
 - **Se dois golpes aparáveis chegam na mesma janela** (dois inimigos): os dois são aparados (o pipeline resolve em ordem, regra 9 do 15). O primeiro coloca o defensor em `parry_sucesso`, que tem invencibilidade [0, 6]: o segundo, se cair nesse intervalo, é tratado pelo estágio 1 (invencível), sem postura ao segundo atacante. Decisão: aparar dois de uma vez só acontece no mesmo passo.
 - **Se um golpe aparável vem pelas costas durante o parry**: fora do arco → `nenhuma` → dano total.
 - **Se o bloqueador perde toda a postura num bloqueio**: a Postura (16) pede quebra; a quebra vence o `bloqueio_impacto` (prioridade do 5); o golpe seguinte pega o defensor quebrado (× `mult_quebra` do 15).
-- **Se o jogador solta o botão no mesmo passo em que um golpe é bloqueado**: o acerto é avaliado antes do pedido `fim_bloqueio` ser aceito (ordem do passo do 5: pedidos são arbitrados antes dos acertos, mas `fim_bloqueio` só é aceito na janela). Decisão: o bloqueio vale naquele passo.
+- **Soltura e contato no mesmo passo:** aplicar o bloqueio nesse contato. A partir do passo seguinte, mesmo em `bloqueio_impacto`, a guarda solta não protege. Pausa registra a soltura antes de congelar e preserva a saída até retomar.
 - **Se a esquiva atravessa o atacante** (root motion pela frente): bloqueada pela cápsula (Locomoção 3, regra 12); o jogador para encostado e a invencibilidade continua valendo.
 - **Se a esquiva começa encostada numa parede**: o deslocamento é bloqueado; a invencibilidade é a mesma. A esquiva continua útil como invencibilidade.
 - **Se o inimigo apara o jogador**: simétrico; o jogador recebe `aparado` e postura (regra 12).
@@ -227,11 +227,11 @@ Sem interface própria. O HUD (50) mostra a postura do jogador (o custo do bloqu
 
 Lente qa-lead aplicada. **[Auto]** = PlayMode com atacante de teste e passo fixo; **[Play]** = playtest.
 
-1. **[Auto]** (F1) **GIVEN** `parry` iniciado e um golpe aparável frontal encostando no quadro 7, **THEN** resultado `parry`: dano 0 no defensor, postura aplicada ao atacante, atacante em `aparado`, defensor em `parry_sucesso`.
+1. **[Auto]** (F1) **GIVEN** `parry` iniciado e um golpe aparável frontal encostando no quadro 7, **THEN** resultado `parry`: dano 0 no defensor, postura aplicada ao atacante, atacante em `aparado`, defensor em `parry_sucesso`. Testar pedidos de esquiva nos quadros 0, 5 e 6 em ensaios separados. Os dois primeiros aguardam no buffer e todos saem no 6. Em F4, conferir 28 − 18 − 1 = 9.
 2. **[Auto]** (F1) **GIVEN** o mesmo golpe no quadro 12, **THEN** resultado `nenhuma` e dano total.
 3. **[Auto]** (F1) **GIVEN** contato no quadro 10 com o passo indo do 9 ao 11 (queda de quadros), **THEN** aparado (intervalo).
 4. **[Auto]** (regra 6) **GIVEN** Defesa apertada e mantida, **THEN** `parry` no quadro do aperto e `bloqueio` aceito no quadro 15 (t_segurar 0,25 s), sem esperar o quadro 30.
-5. **[Auto]** (F2) **GIVEN** bloqueio e um forte frontal de dano 36 / postura 30, **THEN** dano 7 e postura 30 no bloqueador; o bloqueador toca `bloqueio_impacto`.
+5. **[Auto]** (F2) **GIVEN** bloqueio e um forte frontal de dano 36 / postura 30, **THEN** dano 7 e postura 30 no bloqueador; o bloqueador toca `bloqueio_impacto`. Soltar no contato e repetir com novo golpe no passo seguinte, verificando dano integral. Repetir soltando durante o impacto e pausando. Ao fim do clipe, sair sem reativar guarda.
 6. **[Auto]** (regra 8) **GIVEN** bloqueio ou parry e um golpe `imbloqueavel`, **THEN** dano total.
 7. **[Auto]** (regra 9) **GIVEN** bloqueio e um golpe vindo a 120° da frente, **THEN** `nenhuma` (fora do arco de 150°).
 8. **[Auto]** (regra 4) **GIVEN** uma esquiva com invencibilidade [2, 18] e um golpe cuja hitbox fica ativa até o quadro 25 da esquiva, **THEN** nenhum dano.

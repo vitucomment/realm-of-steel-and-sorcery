@@ -1,6 +1,6 @@
 # Locomoção com root motion
 
-> **Status**: Designed (pending review)
+> **Status**: In Review
 > **Author**: Victor + Igris (decisões delegadas a Igris em 2026-12-24)
 > **Last Updated**: 2026-12-24
 > **Last Verified**: 2026-12-24
@@ -19,7 +19,7 @@ A Locomoção é quem desloca o corpo no mundo. Cada ator tem uma **cápsula cin
 
 O sistema trabalha em dois regimes, decididos pelo Frame data (5):
 
-- **Livre.** Sem ação em curso, a intenção vira velocidade por código, com aceleração e desaceleração curtas e giro rápido do corpo na direção do movimento. É o regime responsivo: o jogador anda, corre, contorna. Com um alvo travado pela Câmera (2), o ator entra em **guarda**: encara o alvo e anda de lado ou de costas em volta dele, mais devagar.
+- **Livre.** Sem ação em curso, a intenção vira velocidade por código, com aceleração e desaceleração curtas e giro rápido do corpo na direção da intenção. É o regime responsivo: o jogador anda, corre, contorna. Com um alvo travado pela Câmera (2), o ator entra em **guarda**: encara o alvo e anda de lado ou de costas em volta dele, mais devagar.
 - **Em ação.** Durante um golpe, uma esquiva ou uma reação, a intenção é ignorada e quem move o corpo é o **root motion** do clipe, entregue pelo Controlador de animação (4) como delta por passo. A intenção só volta a valer dentro de uma janela `mobilidade` da ficha. O giro do corpo durante a ação é permitido e limitado pelo Frame data (5); a Locomoção só o aplica.
 
 Em ambos os regimes, a Locomoção resolve colisão com o cenário e com outros atores, a gravidade e os empurrões externos (recuo de um golpe, vindo do Impacto 18). Ela publica ao Controlador de animação a velocidade e a direção locais, para a mistura de locomoção (parado, andar, trote, corrida, guarda em 4 direções).
@@ -47,7 +47,7 @@ Serve o **Pilar 2 (Golpe com peso)**: "A animação manda: ninguém ataca andand
 2. **Intenção de movimento.** Entrada do sistema: `(direção_mundo unitária no plano XZ, intensidade 0–1, correndo)`. Fonte: Input (1) para o jogador, IA (20) para inimigos. A Locomoção não sabe quem enviou.
 3. **Regime.** O Frame data (5) informa a cada passo se o ator está **Livre** ou **Em ação**, e, em ação, se há janela `mobilidade` (com a sua velocidade máxima) e o giro permitido.
 4. **Livre — velocidade alvo.** A intenção vira velocidade alvo pelas faixas de F1 (andar, trote, corrida), multiplicada pelo multiplicador de velocidade do ator (Atributos 58), limitado a `mult_vel_min`–`mult_vel_max`.
-5. **Livre — aceleração.** A velocidade atual se aproxima da alvo com `aceleracao` e `desaceleracao` (F2). A direção do movimento segue a intenção imediatamente (responsivo); o corpo gira em direção ao movimento a até `vel_giro_livre` (F3).
+5. **Livre — aceleração.** A velocidade atual se aproxima da alvo com `aceleracao` e `desaceleracao` (F2). A velocidade alvo segue a intenção imediatamente. O corpo gira em direção à intenção a até `vel_giro_livre` (F3).
 6. **Guarda.** Se a Câmera (2) publica um alvo travado para este ator (jogador) ou a IA (20) define um alvo de guarda (inimigos), e a marca `correndo` está desligada, o ator entra em **guarda**: o corpo encara o alvo (giro até `vel_giro_guarda`) e a velocidade alvo é a intenção × `vel_guarda`, em qualquer direção (F4). O Controlador de animação (4) toca a mistura de guarda em 4 direções.
 7. **Correr.** Com `correndo` e intensidade > 0, a velocidade alvo é `vel_corrida`, sempre em regime de movimento livre (sem guarda). Não há custo nem limite de tempo (sem stamina, decisão de 2026-12-24).
 8. **Em ação — root motion.** Durante uma ação, o deslocamento do passo é o delta de root motion do Controlador (4) (XZ e giro em Y), já escalado. A intenção é ignorada, salvo na janela `mobilidade`, que soma a intenção × `vel_mobilidade` da janela (F5). A velocidade livre acumulada é zerada ao entrar em ação, para que nenhum embalo da corrida carregue o golpe.
@@ -116,7 +116,7 @@ v_alvo = v_alvo × clamp(mult_vel, mult_vel_min, mult_vel_max)
 
 The aceleracao formula is defined as:
 
-`v_nova = v + limitar( v_alvo_vetor − v , taxa × dt )`, com `taxa = aceleracao` se |v_alvo| ≥ |v|, senão `desaceleracao`
+`v_nova = v + limitar( v_alvo_vetor − v , taxa × dt )`, com `taxa = aceleracao` se |v_alvo| ≥ |v|, senão `desaceleracao`. Se o produto escalar de v com a velocidade alvo for negativo, primeiro frear até zero por min(dt, |v| / desaceleracao), sem inverter o vetor durante a frenagem. Usar o tempo restante do passo para acelerar a partir do repouso na direção nova.
 
 **Variables:**
 | Variable | Symbol | Type | Range | Description |
@@ -126,13 +126,13 @@ The aceleracao formula is defined as:
 | desaceleracao | — | m/s² | 10–40 | Padrão 24 |
 | dt | — | s (tempo de jogo) | — | Duração do passo |
 
-**Output Range:** |v_nova| ≤ v_alvo. **Example:** parado, trote (3.8 m/s) → chega em 3.8/16 = **0.24 s**. Parada do trote: 3.8/24 = **0.16 s**. Inversão de 180° no trote: passa por zero em 0.16 s e chega ao trote oposto em mais 0.24 s.
+**Output Range:** |v_nova| ≤ max(|v|, |v_alvo_vetor|). **Example:** parado, trote (3.8 m/s) → chega em 3.8/16 = **0.24 s**. Parada do trote: 3.8/24 = **0.16 s**. Inversão de 180° no trote: passa por zero em 0.16 s e chega ao trote oposto em mais 0.24 s.
 
 ### F3. Giro do corpo no regime Livre
 
 The giro_livre formula is defined as:
 
-`Δψ = clamp( ângulo(frente_corpo, direção_movimento), −vel_giro_livre × dt, +vel_giro_livre × dt )`
+`Δψ = clamp( ângulo(frente_corpo, direção_intenção), −vel_giro_livre × dt, +vel_giro_livre × dt )` Se a intenção for nula, manter o giro atual.
 
 **Variables:**
 | Variable | Symbol | Type | Range | Description |
@@ -160,8 +160,8 @@ The guarda formula is defined as:
 
 The deslocamento_acao formula is defined as:
 
-`Δp = Δroot + direção_intenção × m × vel_mobilidade × dt × [em mobilidade] + v_emp(t) × dt`
-`v_emp(t) = v_emp0 × e^(−t / tau_empurrao)`
+`Δp = Δroot + direção_intenção × m × vel_mobilidade × dt × [em mobilidade] + v_emp(t) × tau_empurrao × (1 − exp(−dt_local / tau_empurrao))`
+`v_emp(t) = v_emp0 × e^(−t / tau_empurrao)` com t e dt_local em segundos de jogo escalados pela velocidade local do ator. Somar essa integral também nos regimes livre e guarda.
 
 **Variables:**
 | Variable | Symbol | Type | Range | Description |
@@ -276,13 +276,13 @@ Lente qa-lead aplicada. **[Auto]** = teste em PlayMode com ator de teste em cena
 
 1. **[Auto]** (F1) **GIVEN** intensidade 0.75 sem correr e mult_vel 1, **THEN** v_alvo = 2.7 m/s. **GIVEN** intensidade 0.5, **THEN** 1.6. **GIVEN** `correndo`, **THEN** 5.8.
 2. **[Auto]** (F1) **GIVEN** mult_vel 2.0, **THEN** v_alvo de trote = 3.8 × 1.3 = 4.94 m/s.
-3. **[Auto]** (F2) **GIVEN** ator parado e intenção de trote, **THEN** alcança 3.8 m/s em 0.24 s ± 1 passo. **WHEN** a intenção zera, **THEN** para em 0.16 s ± 1 passo.
+3. **[Auto]** (F2) **GIVEN** ator parado e intenção de trote, **THEN** alcança 3.8 m/s em 0.24 s ± 1 passo. **WHEN** a intenção zera, **THEN** para em 0.16 s ± 1 passo. Na inversão de +3,8 para −3,8 m/s, cruzar zero em 0,16 s e chegar ao trote oposto em 0,40 s desde o comando, tolerância de um passo.
 4. **[Auto]** (F3) **GIVEN** ator virado a norte e intenção para sul, **THEN** o corpo completa 180° em 0.25 s ± 1 passo e o movimento já aponta para sul quando a velocidade volta a subir.
 5. **[Auto]** (F4) **GIVEN** alvo travado a norte e intenção para leste, **THEN** o corpo permanece virado ao alvo (± 2°) e a velocidade é 2.2 m/s para leste; a direção local enviada ao 4 é (1, 0).
 6. **[Auto]** (regra 7) **GIVEN** alvo travado e `correndo`, **THEN** o regime é Livre, a velocidade é 5.8 m/s e o corpo gira para a direção do movimento.
 7. **[Auto]** (regra 8) **GIVEN** ator a 5.8 m/s, **WHEN** uma ação com root motion de 0.5 m começa, **THEN** o deslocamento total da ação é 0.5 m ± 0.01 (sem embalo).
 8. **[Auto]** (F5) **GIVEN** uma ação com janela `mobilidade` de 1.0 m/s por 0.5 s e intenção cheia, **THEN** o deslocamento extra nesse trecho é 0.5 m ± 0.02. **GIVEN** fora da janela, **THEN** a intenção não move o ator.
-9. **[Auto]** (F5) **GIVEN** empurrão de 4 m/s com tau 0.15, **THEN** o recuo total é 0.6 m ± 0.03.
+9. **[Auto]** (F5) **GIVEN** empurrão de 4 m/s com tau 0.15, **THEN** o recuo total é 0.6 m ± 0.03. Repetir a 30 e 60 Hz sem obstáculos e comparar o deslocamento em 0,5 s com 0,6 × (1 − exp(−0,5/0,15)) m, tolerância de 1 mm.
 10. **[Auto]** (regra 11) **GIVEN** um golpe com root motion de 1 m contra uma parede a 0.3 m, **THEN** o ator para a 0 m da parede, sem atravessar, e a animação termina no tempo normal.
 11. **[Auto]** (regra 12) **GIVEN** jogador e chefe (massa 10×) nascidos sobrepostos, **THEN** em ≤ 1 s não estão mais sobrepostos e o chefe moveu ≤ 10% da separação.
 12. **[Auto]** (regra 15) **GIVEN** pausa ativa, **THEN** nenhum ator se move. **GIVEN** hit-stop no ator, **THEN** Δroot e empurrão param e retomam depois.

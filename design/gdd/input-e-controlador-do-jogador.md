@@ -1,6 +1,6 @@
 # Input e controlador do jogador
 
-> **Status**: Designed (pending review)
+> **Status**: In Review
 > **Author**: Victor + Igris (decisões delegadas a Igris em 2026-12-24)
 > **Last Updated**: 2026-12-24
 > **Last Verified**: 2026-12-24
@@ -75,7 +75,7 @@ Serve o **Pilar 2 (Golpe com peso)**: "Cada ataque e cada feitiço tem animaçã
    | Pausa | Esc | Menu | pedido ao Bootstrap (pausa "menu de pausa") | 59 |
 
 8. **Pedidos voluntários.** Um pedido carrega (ator jogador, ação ou categoria, origem `input`, quadro de criação, direção da intenção no momento). O Input entrega o pedido ao Frame data (5) **no mesmo passo** em que o gesto foi reconhecido, antes da arbitragem (ordem do passo, regra 14 do 5). O Input não espera resposta.
-9. **Ordem no mesmo passo.** Se dois gestos são reconhecidos no mesmo passo, o Input entrega os pedidos na ordem do **carimbo de tempo do evento** do Input System. Empate exato: ordem fixa `esquiva > defesa > forte > fraco > slots > interagir`. Como o buffer do 5 guarda só o último pedido, o último entregue vence.
+9. **Ordem no mesmo passo.** Se dois gestos são reconhecidos no mesmo passo, o Input entrega os pedidos na ordem do **carimbo de tempo do evento** do Input System. Empate exato: entregar da menor para a maior prioridade, segundo a hierarquia `esquiva > defesa > forte > fraco > slots > interagir`. Como o buffer do 5 guarda só o último pedido, o último entregue vence.
 10. **Aperto fresco.** Quando um mapa de gameplay é (re)ligado (fim da pausa, fim do carregamento, volta da Derrota), botões que já estavam apertados **não** geram gesto até serem soltos e apertados de novo. A intenção de movimento, que é contínua, vale na hora.
 11. **Sinais de câmera.** Eixos de órbita (mouse delta e analógico direito) e a tecla de trava vão crus à Câmera (2), por esquema. Sensibilidade, inversão, gesto de troca de alvo e modo da trava (segurar ou alternar) são da câmera.
 12. **Controle desconectado.** Se o controle do esquema ativo desconecta em Jogando, o Input faz um pedido de pausa ao Bootstrap com motivo **"controle"**. O pedido é retirado quando qualquer dispositivo é usado de novo; o menu de pausa fica aberto (o jogador fecha).
@@ -232,7 +232,7 @@ The latencia_input formula is defined as:
 | zona_morta | 0.15 | 0.05–0.3 | Pequenos movimentos ignorados | Drift do analógico anda sozinho | F1 |
 | zona_externa | 0.05 | 0–0.15 | Corrida cheia cedo demais | Analógico gasto nunca chega a 1 | F1 |
 | intensidade_andar | 0.5 | 0.3–0.7 | Andar quase igual a correr | Andar lento demais | F4; Locomoção (3) |
-| t_segurar ★ | 0.25 s | 0.15–0.5 | Parry atrasado (sai na soltura) | Bloqueio sem querer ao tentar parry | F3; Defesa (13) |
+| t_segurar ★ | 0.25 s | 0.15–0.5 | Bloqueio atrasado | Bloqueio sem querer ao tentar parry | F3; Defesa (13) |
 | limiar_atividade | 0.3 | 0.1–0.5 | Troca de esquema não acontece | Drift troca o esquema sozinho | Regra 3 |
 | escala_vibracao ★ | 1.0 | 0–1 | — | 0 = desligada (acessibilidade) | Regra 13 |
 | vibracao_max | 0.8 | 0.3–1 | Desconfortável | Impacto sem retorno tátil | Impacto (18) |
@@ -247,7 +247,7 @@ Nenhum visual próprio. Os ícones de botão mostrados no HUD (50) seguem o esqu
 ## Game Feel
 
 - **Zero atraso próprio:** um golpe sai no aperto (F3), dentro de 1 quadro (F5).
-- **Defesa num botão só, sem atraso:** o parry sai no `aperto`; segurar o botão leva ao bloqueio pela janela de cancelamento do parry (GDD da Defesa 13). Resolvido em 2026-12-24; o risco original (parry na soltura, ~100 ms de atraso) não existe mais. Ainda é um teste do Nível 0: se o jogador apertar para bloquear e aparar sem querer, a tabela em dados permite separar em dois botões.
+- **Defesa num botão só, sem atraso:** o parry sai no `aperto`; segurar o botão leva ao bloqueio pela janela de cancelamento do parry, aberta a partir do quadro 6 (GDD da Defesa 13). Resolvido em 2026-12-24; o risco original (parry na soltura, ~100 ms de atraso) não existe mais. Ainda é um teste do Nível 0: se o jogador apertar para bloquear e aparar sem querer, a tabela em dados permite separar em dois botões.
 - **Diagonal sem vantagem** (F4) e **analógico com gradação** (F1): o guerreiro anda devagar quando o polegar pede devagar.
 - **Troca de dispositivo invisível:** pegar o controle no meio da luta não pede menu; só os ícones mudam.
 
@@ -286,7 +286,7 @@ Lente qa-lead aplicada. **[Auto]** = teste de unidade com dispositivo virtual do
 14. **[Auto]** (regra 15) **GIVEN** dois Play Mode seguidos sem domain reload, **THEN** nenhum reconhecedor mantém estado do primeiro (teste de estado limpo).
 15. **[Auto]** **GIVEN** uma busca no código do jogo, **THEN** zero usos de `UnityEngine.Input.` (classe legada).
 16. **[Auto]** (F5) **GIVEN** 1000 quadros com eventos injetados, **THEN** o custo médio do Input ≤ 0.1 ms por quadro no perfilador.
-17. **[Play]** Nível 0: Victor joga 10 minutos no teclado e 10 no controle e consegue fazer fraco-fraco-forte, esquiva e parry em cada um sem consultar a tabela depois de 2 minutos. Registrar se o parry na soltura parece atrasado (Game Feel).
+17. **[Play]** Nível 0: Victor joga 10 minutos no teclado e 10 no controle e consegue fazer fraco-fraco-forte, esquiva e parry em cada um sem consultar a tabela depois de 2 minutos. Registrar parries involuntários ao tentar bloquear e o tempo entre o aperto e a entrada efetiva em bloqueio em cada dispositivo.
 
 ## Open Questions
 

@@ -1,6 +1,6 @@
 # Impacto: hit-stop e reação ao golpe
 
-> **Status**: Designed (pending review)
+> **Status**: In Review
 > **Author**: Victor + Igris (decisões delegadas a Igris em 2026-12-24)
 > **Last Updated**: 2026-12-24
 > **Last Verified**: 2026-12-24
@@ -57,10 +57,10 @@ Serve o **Pilar 2 (Golpe com peso)**: "Cada ataque e cada feitiço tem animaçã
    | `reacao_media_<dir>` | 40 | [32, 40] | recuo ~0,6 m |
    | `reacao_pesada` (derrubada) | 70 | [62, 70] | cai e levanta; invencibilidade [40, 62] ao levantar |
    | `aparado` | 36 | [28, 36] | atacante aparado (Defesa 13) |
-   | `executado` | igual à execução do atacante | — | sincronizada com a `execucao` (Ataque 12) |
+   | `executado` | trecho restante após o contato | — | sincronizada com a `execucao` (Ataque 12) |
 
-   `reacao_leve` de 28 quadros é o valor usado no exemplo de combo garantido do Frame data (F4 do 5: vantagem +6).
-7. **Reações especiais.** Resultado `parry`: o **atacante** recebe `aparado` (sempre, se o super armor dele for < 3; chefes com super armor 3 tocam um tranco forte em vez de `aparado`, mas ainda perdem postura, Postura 16). Resultado `bloqueio`: o defensor toca `bloqueio_impacto` (Defesa 13), não uma reação. Execução: o alvo recebe `executado`. Alvo quebrado (Postura 16): só tranco (a quebra vence reações).
+   `reacao_leve` de 28 quadros é o valor usado no exemplo de combo antecipado garantido do Frame data (F4 do 5: vantagem +6).
+7. **Reações especiais.** Resultado `parry`: o **atacante** recebe `aparado` (sempre, se o super armor dele for < 3; chefes com super armor 3 tocam um tranco forte em vez de `aparado`, mas ainda perdem postura, Postura 16). Resultado `bloqueio`: o defensor toca `bloqueio_impacto` (Defesa 13), não uma reação. Execução: o alvo recebe `executado`. Demais golpes em alvo quebrado (Postura 16): só tranco (a quebra vence reações).
 8. **Morte.** Se o acerto vai matar (Dano 15 informa), o Impacto ainda faz hit-stop, tremor e efeitos, mas não pede reação (o 15 pede Morte).
 9. **Hit-stop.** Pede ao Controlador (4) velocidade local `vel_hitstop` para atacante e alvo, com duração F2 em tempo de jogo. Em acertos múltiplos do mesmo golpe no mesmo passo (giro em grupo), o atacante recebe **um** hit-stop com a maior duração entre os alvos, não a soma.
 10. **Lentidão global.** Só quando o acerto mata um ator marcado `chefe` (21): pedido de lentidão ao Bootstrap (59) com `valor_lentidao_final` e `dur_lentidao_final`.
@@ -98,7 +98,7 @@ The reacao formula is defined as:
 ```
 nivel_efetivo = min(3, nivel_impacto_golpe + (parry ? 1 : 0))      (no parry, aplicado ao atacante)
 super_armor   = max(janela_super_armor_do_alvo, nivel_super_armor_base_do_alvo)
-reage         = nivel_efetivo > super_armor
+reage         = nivel_efetivo > super_armor    (golpe comum apenas. No parry, a regra 7 prevalece e usa a armadura do atacante.)
 ```
 
 **Example:** chefe com super armor base 1 recebe um fraco (impacto 1) → 1 > 1? não → **tranco**. Recebe um forte (impacto 2) → 2 > 1 → **reação média**. O chefe ataca com super armor 2 na janela e recebe um forte → **tranco**, o golpe do chefe continua. O jogador apara um forte do chefe (impacto 2 + 1 = 3) e o chefe tem super armor 2 → 3 > 2 → **aparado**.
@@ -221,14 +221,14 @@ Lente qa-lead aplicada. **[Auto]** = PlayMode com atores de teste; **[Play]** = 
 
 1. **[Auto]** (F1) **GIVEN** chefe com super armor base 1, **WHEN** recebe um fraco (impacto 1), **THEN** tranco e nenhuma reação. **WHEN** recebe um forte (2), **THEN** `reacao_media`.
 2. **[Auto]** (F1) **GIVEN** um inimigo atacando com janela super armor 2, **WHEN** recebe um forte, **THEN** tranco e a ação continua.
-3. **[Auto]** (regra 7) **GIVEN** parry de um forte (efetivo 3) contra um atacante com super armor 2, **THEN** o atacante toca `aparado`. **GIVEN** super armor 3, **THEN** tranco.
+3. **[Auto]** (regra 7) **GIVEN** parry de um forte (efetivo 3) contra um atacante com super armor 2, **THEN** o atacante toca `aparado`. **GIVEN** super armor 3, **THEN** tranco. Repetir com fraco aparado (efetivo 2) e super armor 2, esperando `aparado`.
 4. **[Auto]** (F2) **GIVEN** um forte no ponto fraco, **THEN** hit-stop de 0,104 s ± 1 passo em atacante e alvo; os demais atores continuam se movendo.
 5. **[Auto]** (regra 9) **GIVEN** um giro acertando 3 alvos, **THEN** o atacante recebe um único hit-stop com a maior duração.
 6. **[Auto]** (regra 10) **GIVEN** o acerto final num chefe, **THEN** o Bootstrap recebe lentidão 0,3 por 0,6 s. **GIVEN** a morte de um inimigo comum, **THEN** nenhum pedido de lentidão.
 7. **[Auto]** (F4) **GIVEN** um golpe vindo da esquerda do alvo, **THEN** a reação é para a direita.
 8. **[Auto]** (regra 8) **GIVEN** um acerto que mata, **THEN** hit-stop e efeitos acontecem e nenhum pedido de reação é feito.
 9. **[Auto]** (Edge Cases) **GIVEN** um alvo em `reacao_pesada` antes da invencibilidade, **WHEN** acertado, **THEN** só tranco; a derrubada não reinicia.
-10. **[Auto]** (Frame data F4) **GIVEN** `fraco_1` acertando e `reacao_leve` de 28, **THEN** `fraco_2` ligado na janela acerta antes de o alvo poder se defender (combo garantido +6).
+10. **[Auto]** (Frame data F4) **GIVEN** contato no 12, velocidades iguais e reação leve de 28 com defesa em 20, **THEN** ligação em 16 acerta no 26 antes da defesa em 32. Ligação em 26 encontra no 36 a invencibilidade da esquiva iniciada em 32.
 11. **[Auto]** (regra 12) **GIVEN** um acerto em metal no ponto fraco, **THEN** o VFX recebe `impacto.metal.ponto_fraco` no ponto de contato com a normal.
 12. **[Auto]** (F3) **GIVEN** `config_tremor` 0, **THEN** a Câmera não treme e o resto do impacto acontece.
 13. **[Play]** Nível 0: Victor descreve o golpe como "pesado" e identifica, sem explicação, que o forte faz o chefe cambalear e o fraco não.

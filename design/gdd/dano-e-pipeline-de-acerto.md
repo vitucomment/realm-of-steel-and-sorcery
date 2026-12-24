@@ -1,6 +1,6 @@
 # Dano e pipeline de acerto
 
-> **Status**: Designed (pending review)
+> **Status**: In Review
 > **Author**: Victor + Igris (decisões delegadas a Igris em 2026-12-24)
 > **Last Updated**: 2026-12-24
 > **Last Verified**: 2026-12-24
@@ -46,32 +46,31 @@ Serve o **Pilar 2 (Golpe com peso)**: "Cada ataque e cada feitiço tem animaçã
 - *Tensões decididas (delegadas a Igris):* (1) **Sem crítico aleatório**, respondendo à pergunta aberta dos Atributos (58). (2) **Morte simultânea do jogador e do chefe = Derrota**: sem vitória póstuma; mais simples e honesto (a troca é rara). (3) **Inimigos não ferem inimigos** no MVP (facções; fogo amigo de magia em área fica para o 22). (4) **Dano de ambiente e de efeito contínuo entra direto no estágio 3**, sem invencibilidade nem defesa.
 
 ### Core Rules
-
-1. **Pacote de acerto.** Todo acerto é um pacote com: `atacante` (ator ou nenhum, para ambiente), `alvo`, `origem` (ID da ação e da janela de golpe), `golpe_id` (único por ativação da janela), `tipo_dano` (físico ou elemento), `mult_golpe` (da ficha da ação, ex.: fraco 1,0, forte 1,8), `dano_postura_golpe` (da ficha), `nivel_impacto` (0–3, da ficha), `flags` (`imbloqueavel`, `parryavel`, `sem_defesa`), `ponto_contato` e `normal`, `material_atingido`, `parte_atingida` (normal ou `ponto_fraco`), `quadro`.
+1. **Pacote de acerto.** Todo acerto é um pacote com: `atacante` (ator ou nenhum, para ambiente), `alvo`, `origem` (ID da ação e da janela de golpe), `golpe_id` (único por ativação da janela), `tipo_dano` (físico ou elemento), `mult_golpe` (da ficha da ação, ex.: fraco 1,0, forte 1,8), `dano_postura_golpe` (da ficha), `nivel_impacto` (0–3, da ficha), `flags` (`imbloqueavel`, `parryavel`, `sem_defesa`), `ponto_contato` e `normal`, `material_atingido`, `parte_atingida` (normal ou `ponto_fraco`), `quadro`. Com atacante ausente, exigir `dano_base` não negativo no pacote e usar `mult_tipo_atk = 1`.
 2. **Quem emite.** Só sistemas de golpe emitem pacotes (12, 22, e futuros 24, 25, 57) e efeitos contínuos e ambiente (17, cenário). Nenhum emissor aplica dano por fora do pipeline.
 3. **Um golpe, um acerto por alvo.** O mesmo `golpe_id` só resolve um acerto por alvo. Duplicatas no mesmo ou em passos seguintes são descartadas aqui (defesa em profundidade; o 12 também evita).
 4. **Facções.** Cada ator tem uma facção (dados). Acertos entre atores da mesma facção são descartados no MVP. Exceção futura: magias com flag `fogo_amigo` (22).
 5. **Ordem dos estágios.** Fixa e não configurável em jogo:
    1. **Invencibilidade (5):** se o alvo está invencível no intervalo avaliado (regra 15 do 5), resultado `invencivel`, fim.
    2. **Defesa (13/23):** o estágio devolve `nenhuma`, `bloqueio(fator)`, `parry` ou `contramagica` (VS). `parry` e `contramagica` encerram o dano ao alvo (mas seguem para os estágios 4 e 6, para a postura do atacante e o impacto do parry). `imbloqueavel` pula este estágio. `sem_defesa` pula os estágios 1 e 2.
-   3. **Dano (15):** calcula F1 e aplica `alterar(vida, −dano)` no alvo pelos Atributos (58).
+   3. **Dano (15):** calcula F1, limita a perda conforme regra 13 antes de emitir qualquer evento e aplica `alterar(vida, −dano)` no alvo pelos Atributos (58).
    4. **Postura (16):** recebe o pacote e o resultado da defesa; aplica postura ao alvo ou ao atacante (parry). Pode pedir quebra de postura ao Frame data (5).
    5. **Efeitos de estado (17, VS):** aplica os efeitos do golpe se o dano não foi zerado pela defesa.
    6. **Impacto (18):** hit-stop, pedido de reação ao Frame data (5), empurrão à Locomoção (3), pedidos de VFX (10) e Áudio (52).
 6. **Contrato dos estágios.** Cada estágio recebe o pacote e o resultado acumulado e devolve "seguir" (podendo anotar no resultado) ou "encerrar". Um estágio não altera o que um estágio anterior anotou. Os estágios rodam no mesmo passo, sem espera.
 7. **Morte.** Depois do estágio 6, se o alvo publicou "vida zerou" (Atributos 58) neste acerto, o 15 marca o alvo como **morto**, envia ao Frame data (5) o pedido forçado **Morte** (prioridade máxima; substitui a reação pedida no estágio 6) e publica "ator morreu (alvo, atacante, origem)". Um ator morto não recebe mais acertos nem dano.
 8. **Acerto resolvido.** Ao fim, publica "acerto resolvido" com: pacote, resultado de cada estágio, dano final, se matou. É a única fonte para HUD, VFX, Áudio, IA e (futuro) bestiário e Nêmesis.
-9. **Ordem entre acertos no mesmo passo.** Acertos do mesmo passo são resolvidos em ordem determinística: por `quadro`, depois por ID do atacante, depois por ID do alvo. Um alvo que morre num acerto descarta os acertos seguintes contra ele naquele passo. O atacante que morre no mesmo passo ainda tem os seus acertos já emitidos resolvidos (troca).
+9. **Ordem entre acertos no mesmo passo.** Acertos do mesmo passo são resolvidos em ordem determinística: por `quadro`, depois por ID do atacante, depois por ID do alvo e por `golpe_id`. Usar IDs estáveis de simulação, reservar 0 para o ambiente e atribuir `golpe_id` em ordem de ativação das janelas, antes das consultas físicas. Ver [ADR 001](../../docs/architecture/ADR-001-resolucao-de-acertos.md). Um alvo que morre num acerto descarta os acertos seguintes contra ele naquele passo. O atacante que morre no mesmo passo ainda tem os seus acertos já emitidos resolvidos (troca).
 10. **Morte do jogador.** "Ator morreu" com o jogador como alvo é o gatilho da Derrota (Bootstrap 59, regra 14). Se o jogador e o chefe morrem no mesmo passo, vale a Derrota (tensão 2).
 11. **Dano sem atacante.** Pacotes de ambiente ou de efeito contínuo têm `atacante = nenhum` e `sem_defesa`: usam F1 sem os multiplicadores do atacante, com a resistência do alvo.
 12. **Leitura no instante.** Todos os atributos (atacante e alvo) são lidos dos Atributos (58) no momento da resolução, nunca de cópias.
-13. **Modo deus e imortalidade.** O Debug (56) pode marcar um ator como imortal (vida não desce de 1, Atributos 58). Chefes podem ter a flag `imortal_ate_fase` (21) para transições de fase; nesse caso a vida para em 1 e o 15 publica "limiar de fase" em vez de morte.
+13. **Modo deus e imortalidade.** Debug (56) pode manter vida mínima 1. Em chefes, o 21 mantém a fase ativa e fornece o próximo limiar L enquanto houver transição obrigatória. Se vida − dano ≤ L, limitar a perda a max(0, vida − (L + 1)), inclusive para dano letal. Descartar excesso, ativar `imortal_ate_fase` e publicar "limiar de fase" uma vez. Durante a trava, perda de vida zero, sem morte prevista nem efeitos finais. O 21 avança a fase ao terminar a transição, libera a trava e fornece o próximo limiar, se houver.
 14. **Genérico por ator.** O jogador e os inimigos usam o mesmo pipeline, as mesmas fórmulas e os mesmos estágios.
 15. **Sem estado estático.** Serviço criado pelo Bootstrap; nada estático.
 
 ### States and Transitions
 
-O pipeline não tem estado entre acertos. Cada ator tem dois estados que o 15 controla: **Vivo** e **Morto** (definitivo até a recarga da cena). Para chefes com fases, **Vivo (limiar de fase)** é um sub-estado em que a vida fica travada em 1 até o 21 liberar a fase seguinte.
+O pipeline não tem estado entre acertos. Cada ator tem dois estados que o 15 controla: **Vivo** e **Morto** (definitivo até a recarga da cena). Para chefes com fases, **Vivo (limiar de fase)** é um sub-estado em que a vida fica travada em L + 1 até o 21 liberar a fase seguinte.
 
 ### Interactions with Other Systems
 
@@ -87,7 +86,7 @@ O pipeline não tem estado entre acertos. Cada ator tem dois estados que o 15 co
 | Bootstrap (59) | — | "Ator morreu" (jogador → Derrota) | 15 publica; 59 filtra |
 | Câmera (2) | — | "Ator morreu" (sai da trava) | 15 |
 | HUD (50), VFX (10), Áudio (52), IA (20) | — | "Acerto resolvido" | 15 |
-| Chefes (21) | `imortal_ate_fase` | "Limiar de fase" | 21 |
+| Chefes (21) | Próximo limiar e trava da fase ativa | "Limiar de fase" | 21 |
 | Loot (37) | — | "Ator morreu" (dispara o drop) | 15 |
 | Debug (56) | Imortalidade; acerto de teste | Log de acertos | 56 |
 
@@ -126,7 +125,7 @@ mult_situacao = (ponto_fraco ? mult_ponto_fraco : 1) × (contra ? mult_contra : 
 
 The golpes_para_matar formula is defined as:
 
-`golpes = ceil( vida_max_alvo / dano_final_medio )`
+`golpes = ceil( vida_max_alvo / dano_final_medio )` para média positiva. Se a média for zero, mostrar “sem dano neste padrão” e omitir a divisão.
 
 **Variables:**
 | Variable | Symbol | Type | Range | Description |
@@ -162,7 +161,7 @@ The custo_pipeline formula is defined as:
 - **Se o golpe é parado com parry**: dano 0 no alvo; o estágio 4 aplica postura ao **atacante**; o estágio 6 aplica a reação de parry ao atacante.
 - **Se um golpe `imbloqueavel` encontra um bloqueio**: estágio 2 pulado; dano total. A esquiva (invencibilidade, estágio 1) ainda funciona.
 - **Se a vida chega a 0 por efeito contínuo** (VS): morte normal, `atacante` = quem aplicou o efeito, para bestiário e loot.
-- **Se um chefe com `imortal_ate_fase` recebe dano letal**: vida fica em 1, publica "limiar de fase" e não morre; o excesso de dano é descartado.
+- **Se um chefe com `imortal_ate_fase` recebe dano letal**: vida permanece em L + 1, sem repetir o evento, e não morre; o excesso de dano é descartado.
 - **Se o atacante é destruído antes do pacote ser resolvido** (morreu e a cena removeu): o pacote não guarda cópias (regra 12), mas o ator morto continua existindo até o fim do passo (Atributos 58, Edge Cases), então a leitura funciona.
 - **Se `dano_atk` é 0** (arma sem dano, bug de dados): dano 0 (não há mínimo de 1 sem dano bruto); aviso no Debug.
 - **Se um acerto chega com o jogo pausado**: impossível; o passo não roda em pausa (Bootstrap 59).
@@ -241,9 +240,10 @@ Lente qa-lead aplicada. **[Auto]** = EditMode com estágios falsos injetados e f
 6. **[Auto]** (regra 5) **GIVEN** um pacote `imbloqueavel`, **THEN** o estágio 2 não é chamado. **GIVEN** `sem_defesa`, **THEN** nem o 1 nem o 2.
 7. **[Auto]** (regra 3) **GIVEN** o mesmo `golpe_id` acertando o mesmo alvo em dois passos, **THEN** só o primeiro resolve.
 8. **[Auto]** (regra 7) **GIVEN** um acerto que leva a vida a 0, **THEN** o Frame data recebe o pedido Morte, "ator morreu" é publicado uma vez, e acertos seguintes no alvo são descartados.
-9. **[Auto]** (regra 9) **GIVEN** três acertos no mesmo passo em ordem aleatória de chegada, **THEN** a ordem de resolução é sempre a mesma (quadro, atacante, alvo) em 100 execuções.
+9. **[Auto]** (regra 9) **GIVEN** três acertos no mesmo passo em ordem aleatória de chegada, **THEN** a ordem de resolução é sempre a mesma (quadro, atacante, alvo, golpe_id) em 100 execuções. Incluir empate dos três primeiros campos e pacote ambiental.
 10. **[Auto]** (regra 10) **GIVEN** jogador e chefe zerando a vida no mesmo passo, **THEN** o Bootstrap recebe a morte do jogador e entra em Derrota.
-11. **[Auto]** (regra 13) **GIVEN** chefe com `imortal_ate_fase` e dano letal, **THEN** vida 1, "limiar de fase" publicado, sem morte.
+11. **[Auto]** (regra 13) **GIVEN** vida 450 e limiar 400, **WHEN** dano 50 ou 900 em testes separados, **THEN** vida 401, um evento de limiar, sem morte. Outro golpe durante a trava mantém 401 sem novo evento. Após o 21 ativar a última fase, 401 de dano mata.
+11a. **[Auto]** **GIVEN** ambiente físico sem atacante, base 20, golpe 1, defesa 4 e resistência zero, **THEN** dano 16. Com imunidade, dano 0 e F2 sem divisão.
 12. **[Auto]** (regra 4) **GIVEN** dois inimigos da mesma facção, **WHEN** um acerta o outro, **THEN** o acerto é descartado.
 13. **[Auto]** (F3) **GIVEN** alvo na preparação de um ataque, **THEN** `contra` verdadeiro. **GIVEN** alvo na recuperação, **THEN** falso.
 14. **[Auto]** (regra 14) **GIVEN** jogador e inimigo com fichas idênticas trocando o mesmo golpe, **THEN** danos idênticos.

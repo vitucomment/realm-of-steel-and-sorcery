@@ -1,6 +1,6 @@
 # Debug e balanceamento
 
-> **Status**: Designed (pending review)
+> **Status**: In Review
 > **Author**: Victor + Igris (decisões delegadas a Igris em 2026-12-24)
 > **Last Updated**: 2026-12-24
 > **Last Verified**: 2026-12-24
@@ -40,7 +40,7 @@ Serve o **Pilar 2 (Golpe com peso)** como ferramenta: "A fluidez vem de cancelam
 ### Core Rules
 
 1. **Só desenvolvimento.** Todo o código fica num assembly com restrição de definição de build de desenvolvimento e Editor. O build final não contém o console, os painéis nem os comandos.
-2. **Mapa de debug.** O Input (1) tem o mapa `debug`, ligado pelo Bootstrap (59) em build de desenvolvimento junto do mapa ativo. Teclas: ` ou F1 abre o console; F2 alterna painéis; F3 alterna sobreposições; F4 pausa por debug; F5 avança um passo com a pausa de debug ativa.
+2. **Mapa de debug.** O Input (1) tem o mapa `debug`, ligado pelo Bootstrap (59) em build de desenvolvimento junto do mapa ativo. Teclas: ` ou F1 abre o console; F2 alterna painéis; F3 alterna sobreposições; F4 pausa por debug; F5 avança um passo sob pausa exclusiva de debug.
 3. **Console.** Abrir o console pede pausa com motivo "debug" ao Bootstrap (opção `pausar_no_console`, padrão ligada) e liga o mapa de interface para digitar. Comandos do MVP:
 
    | Comando | Efeito | Canal usado |
@@ -59,10 +59,10 @@ Serve o **Pilar 2 (Golpe com peso)** como ferramenta: "A fluidez vem de cancelam
    | `ajuda [comando]` | Lista comandos | — |
 
 4. **Painéis.** Cada painel lê um sistema por uma interface de leitura que o próprio sistema publica (view model de debug). Painéis do MVP: Frame data (linha do tempo por ator, buffer, último pedido aceito ou descartado; UI Requirements do 5), Atributos (ficha com parcelas), Acertos (últimos 50 acertos com estágios e termos de F1 do 15), Input (esquema, intenção, gestos, pedidos), Locomoção (regime, velocidade), Estado de jogo (estado, pedidos de pausa, escala de tempo), VFX (custo e instâncias), Desempenho (ms por sistema).
-5. **Sobreposições.** Gizmos desenhados no mundo: hitboxes ativas (vermelhas quando ativas, cinza quando fora da janela), janelas do ator selecionado como faixa sobre a cabeça, cápsulas, setas de intenção e velocidade, alvo travado e raio de lock-on. Cores fora da paleta reservada do combate (nada de vermelho de imbloqueável nem branco-frio de parry, para não confundir com sinais reais): hitbox em magenta, janelas em ciano.
+5. **Sobreposições.** Gizmos desenhados no mundo: hitboxes ativas (magenta quando ativas, cinza quando fora da janela), janelas do ator selecionado como faixa sobre a cabeça, cápsulas, setas de intenção e velocidade, alvo travado e raio de lock-on. Cores fora da paleta reservada do combate (nada de vermelho de imbloqueável nem branco-frio de parry, para não confundir com sinais reais): hitbox em magenta, janelas em ciano.
 6. **Selecionar ator.** Com as sobreposições ligadas, o alvo travado é o ator selecionado; sem trava, o jogador.
 7. **Recarga a quente.** `recarregar` relê as definições, roda a validação do Banco (6) e, se passar, troca o catálogo. Ações em curso terminam com a ficha antiga; ações iniciadas depois usam a nova. Se a validação falha, nada muda e o console mostra os erros.
-8. **Passo a passo.** Com a pausa de debug ativa, F5 avança exatamente um passo do Frame data (1/60 s de tempo de jogo), para inspecionar janelas quadro a quadro.
+8. **Passo a passo.** F5 solicita ao Bootstrap (59) um passo de simulação de 1/60 s em Jogando sob pausa exclusiva de debug. A escala contínua permanece em zero e o input de gameplay continua bloqueado. Outro motivo de pausa ou mudança de estado descarta o pedido sem acumular passos.
 9. **Log.** Erros e avisos que os outros sistemas mandam ao Debug (ID inexistente, intenção inválida, saída da área jogável) aparecem no console e no log do Unity, com o sistema de origem.
 10. **Custo.** Com painéis e sobreposições desligados, o Debug não custa nada além da leitura do mapa de teclas. Ligados, até `teto_debug` ms por quadro (fora do orçamento do jogo).
 11. **Sem estado estático.** Serviço criado pelo Bootstrap (último na ordem, só em desenvolvimento).
@@ -74,7 +74,7 @@ Serve o **Pilar 2 (Golpe com peso)** como ferramenta: "A fluidez vem de cancelam
 | Inativo | Nascimento; painéis e console fechados | Console aberto, Painéis, Sobreposições | Só escuta F1–F5 |
 | Console aberto | ` ou F1 | Inativo (fechar) | Pausa "debug" (se ligada); mapa de interface |
 | Painéis / Sobreposições | F2 / F3 | Inativo (alternar) | Leitura por quadro; podem ficar abertos juntos |
-| Passo a passo | F4 (pausa debug) | Jogo normal (F4 de novo) | F5 avança 1 passo |
+| Passo a passo | F4 (pausa debug) | Jogo normal (F4 de novo) | F5 solicita 1 passo sob pausa exclusiva de debug |
 
 ### Interactions with Other Systems
 
@@ -98,9 +98,9 @@ Serve o **Pilar 2 (Golpe com peso)** como ferramenta: "A fluidez vem de cancelam
 
 The passo_debug formula is defined as:
 
-`Δt_passo = 1 / taxa_referencia = 1/60 s` de tempo de jogo por aperto de F5
+`Δt_passo = 1 / taxa_referencia = 1/60 s` de tempo de jogo por pedido de F5 aceito pelo Bootstrap, zero quando recusado
 
-**Example:** F5 três vezes avança 3 quadros de referência; uma janela [30, 32] fica visível em exatamente 3 apertos a partir do quadro 29.
+**Example:** Sob pausa exclusiva de debug, sem hit-stop e com ação a 1×, F5 três vezes avança 3 quadros de referência; uma janela [30, 32] fica visível em exatamente 3 apertos a partir do quadro 29.
 
 ### F2. Teto de custo do Debug
 
@@ -159,7 +159,7 @@ Console (linha de entrada, histórico, autocompletar por Tab), painéis arrastá
 | Pausa "debug", multiplicador de tempo | Bootstrap (59) | Regras 2, 3; F1 do 59 | Designed (2026-12-24) |
 | Mapa de debug | Input (1) | Regra 2 | Designed (2026-12-24) |
 | Linha do tempo, passo | Frame data (5) | Regras 4, 8 | Designed (2026-12-24) |
-| Validação e recarga | Banco de dados (6) | Regra 7 | Designed (2026-12-24); recarga a quente é nova e deve entrar como requisito do 6 |
+| Validação e recarga | Banco de dados (6) | Regra 7 | Designed (2026-12-24); recarga validada pela regra 12 do 6 |
 | Fonte "debug", imortalidade, `dar`, teleporte | 58, 15, 35, 3 | Regra 3 | Designed (2026-12-24) |
 | Fábrica de atores, congelar IA | IA (20), Chefes (21) | Regra 3 | Designed (2026-12-24) |
 
@@ -173,10 +173,11 @@ Console (linha de entrada, histórico, autocompletar por Tab), painéis arrastá
 4. **[Auto]** **GIVEN** `tempo 0.5`, **THEN** a escala de tempo é 0,5; **GIVEN** uma pausa ativa, **THEN** 0.
 5. **[Auto]** (regra 7) **GIVEN** uma ação em curso e `recarregar` com uma janela alterada, **THEN** a ação em curso usa a ficha antiga e a próxima ativação usa a nova.
 6. **[Auto]** **GIVEN** `recarregar` com uma definição inválida, **THEN** o catálogo não muda e o erro aparece no console.
-7. **[Auto]** (F1) **GIVEN** pausa de debug no quadro 29 de uma ação, **WHEN** F5 três vezes, **THEN** o quadro da ação é 32.
+7. **[Auto]** (F1) **GIVEN** pausa exclusiva de debug no quadro 29, ação a 1× e sem hit-stop, **WHEN** F5 três vezes, **THEN** a ação chega ao quadro 32. Adicionar pausa por perda de foco e repetir mantém o quadro 32, inclusive ao recuperar o foco.
 8. **[Auto]** (regra 3) **GIVEN** `mod dano_fisico plano 100` e depois `remover` da fonte "debug", **THEN** o valor volta ao original.
 9. **[Auto]** (F2) **GIVEN** tudo desligado, **THEN** custo ≤ 0,01 ms. **GIVEN** tudo ligado com 20 atores, **THEN** ≤ 2,0 ms.
 10. **[Play]** Nível 0: Victor muda um número de ficha pelo arquivo, recarrega pelo console e testa de novo em menos de 10 s, sem sair do Play Mode.
+11. **[Play]** Inspecionar um ataque imbloqueável. Verificar hitbox magenta na janela ativa e cinza fora dela, com o vermelho reservado ao sinal de combate.
 
 ## Open Questions
 

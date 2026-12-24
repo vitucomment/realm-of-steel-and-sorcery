@@ -1,6 +1,6 @@
 # Loot desenhado ("o que veste deixa cair")
 
-> **Status**: Designed (pending review)
+> **Status**: In Review
 > **Author**: Victor + Igris (decisões delegadas a Igris em 2026-12-24)
 > **Last Updated**: 2026-12-24
 > **Last Verified**: 2026-12-24
@@ -18,9 +18,9 @@ Decide o que cai quando um inimigo morre e como o jogador pega. Regra central: *
 O Loot desenhado é a lei do conceito transformada em regra: "o que o NPC veste é o que ele deixa cair". Não existe tabela de sorteio de itens nem item gerado. Quando o Dano (15) publica "ator morreu", o Loot lê o **equipamento atual** do inimigo (Equipamento 36) e a definição dele e decide o drop:
 
 - **Chefe:** cai a lista `drop_fixo` da definição (itens que ele vestia, desenhados à mão), sempre, todos.
-- **Inimigo comum:** cai **uma** peça do que ele vestia, escolhida pela ordem de prioridade do arquétipo, **apenas se o jogador ainda não possui nenhuma instância daquela definição** (Inventário 35). Se já tem tudo o que aquele inimigo vestia, não cai nada de equipamento. Assim, o primeiro soldado de couro deixa o gibão; o décimo não deixa nada. O mundo não vira fazenda de itens (anti-pilar "sem grind").
+- **Inimigo comum:** cai **uma** peça do que ele vestia, escolhida pela ordem de prioridade do arquétipo, **apenas se o jogador ainda não possui nenhuma instância daquela definição** (Inventário 35). Se já tem tudo o que aquele inimigo vestia, não cai nada de equipamento. Assim, o primeiro soldado de couro deixa a espada curta e o segundo deixa o gibão quando a espada já foi coletada; o décimo não deixa nada. O mundo não vira fazenda de itens (anti-pilar "sem grind").
 
-O item cai como o **objeto real** no chão, perto do corpo, com um brilho discreto e o nome flutuando quando o jogador chega perto. Perto do item, aparece o prompt: **[E] Pegar** e **[segurar E] Pegar e equipar** (Input 1). Pegar adiciona ao Inventário (35) com a **origem** (o inimigo que o vestia). Pegar e equipar adiciona e equipa na hora (Equipamento 36), mostrando no HUD (50) "Equipado: Couraça do Capitão". É metade da hipótese central do MVP: pegar e vestir o drop do chefe.
+O item cai como o **objeto real** no chão, perto do corpo, com um brilho discreto e o nome flutuando quando o jogador chega perto. Perto do item, aparece o prompt: **[E] Pegar** e **[segurar E] Pegar e equipar** (Input 1). Pegar adiciona ao Inventário (35) com a **origem** (o inimigo que o vestia). Pegar e equipar adiciona e pede a troca ao Equipamento (36). Só a aplicação da troca exibe no HUD (50) "Equipado: Couraça do Capitão". É metade da hipótese central do MVP: pegar e vestir o drop do chefe.
 
 ## Player Fantasy
 
@@ -33,7 +33,7 @@ Serve o **Pilar 1 (O mundo é a fonte do poder)**: "alguns chefes e inimigos ún
 ## Detailed Design
 
 **Visão das lentes (aplicadas por Igris, sem agentes).** Linha Economy/loot:
-- *economy-designer:* fonte de itens determinística e finita: cada definição comum cai uma vez por campanha (por drop de inimigo); não há fluxo infinito para balancear. Materiais e moeda (VS) terão fontes próprias.
+- *economy-designer:* fonte de itens determinística e finita: cada definição comum cai no máximo uma vez por tentativa no MVP, enquanto mantida no chão ou no inventário; não há fluxo infinito para balancear. Materiais e moeda (VS) terão fontes próprias.
 - *game-designer:* o drop é legível pela roupa do inimigo (Visual Identity Anchor: a silhueta conta a força).
 - *ux-designer:* prompt único com dois gestos (toque e segurar), item mais próximo no centro da tela; nada de janela de saque.
 - *art-director:* o item no chão é a malha real; o realce não usa âmbar (reservado às fontes de poder) nem as cores do combate: brilho neutro claro que pulsa; lendários usam a própria emissão.
@@ -48,7 +48,7 @@ Serve o **Pilar 1 (O mundo é a fonte do poder)**: "alguns chefes e inimigos ún
 5. **Objeto no chão.** Cada drop vira um **objeto de coleta** com a malha do item, posto no chão perto do corpo (espalhados em até `raio_drop`, sem atravessar paredes), com realce neutro e nome visível a até `dist_nome`.
 6. **Coleta (MVP).** A até `alcance_coleta` do jogador e dentro do `cone_coleta` à frente (ou o mais próximo, se nenhum no cone), o item alvo mostra o prompt. Gestos (Input 1): `interagir` (toque E) → **pegar**; `pegar_e_equipar` (segurar E) → **pegar e equipar**.
 7. **Pegar.** `Inventário.adicionar(definição, 1, origem = ator que vestia)`; o objeto some; aviso no HUD (50) "Pegou: …".
-8. **Pegar e equipar.** Pegar (regra 7) e `Equipamento.equipar(jogador, instância)`; a troca segue o 36 (no mesmo passo se Livre; adiada se em ação). Aviso "Equipado: …". Itens não equipáveis: só pegar.
+8. **Pegar e equipar.** Pegar (regra 7) e pedir `Equipamento.equipar(jogador, instância)` se o item for equipável. Livre aplica no mesmo passo. Em guarda a troca pode esperar Livre. O HUD só confirma “Equipado” mediante “equipamento mudou” para aquela instância no jogador. Se a troca for imediata, consolidar os avisos em “Equipado”. Se ficar pendente, mostrar apenas “Pegou” até a confirmação. Morte, substituição ou invalidação do pedido cancelam a confirmação correspondente.
 9. **Sem ação de pegar em combate pesado.** Pegar não é uma ação com animação no MVP (instantâneo); o gesto só é aceito com o jogador Livre ou em guarda (Frame data 5), para não virar cancelamento.
 10. **Persistência do drop.** O objeto fica no chão até ser pego ou a cena ser descarregada. No VS, drops não pegos de chefes viram estado do mundo (8) e reaparecem; drops de comuns se perdem ao sair da zona.
 11. **Itens de chefe são únicos.** Itens de `drop_fixo` de chefe têm a marca `unico` (Inventário 35).
@@ -102,11 +102,11 @@ The foco_coleta formula is defined as:
 
 **Example:** espada a 1,2 m à frente e couraça a 0,9 m atrás → foco na **espada** (no cone). Virando, foco na couraça.
 
-### F3. Drops por campanha (ferramenta)
+### F3. Limite de drops comuns por tentativa do MVP (ferramenta)
 
 The drops_max formula is defined as:
 
-`drops_comuns_max = |definições distintas vestidas por inimigos comuns|` (cada uma cai no máximo uma vez por drop de inimigo)
+`drops_comuns ≤ |definições distintas vestidas por inimigos comuns|` enquanto cada item gerado permanecer no chão ou no inventário. O limite reinicia ao recarregar a arena. Não vale para uma campanha com descarte ou perda dos drops ao sair da zona.
 
 **Example (MVP):** o soldado de couro veste 2 definições → no máximo **2** drops de comuns na arena, por mais soldados que morram.
 
@@ -156,7 +156,7 @@ O item no chão é a malha do item (36) com realce neutro claro pulsante (nunca 
 ## Game Feel
 
 - **Pegar é imediato** e sem menu.
-- **Pegar e equipar** num gesto: a conquista vira silhueta na hora.
+- **Pegar e equipar** num gesto: a conquista vira silhueta no primeiro passo Livre.
 - **Confiança:** o que se vê no inimigo é o que se ganha; nada de sorte.
 
 ## UI Requirements
@@ -191,6 +191,8 @@ Prompt contextual "[E] Pegar · [segurar E] Pegar e equipar" com o nome do item 
 7. **[Auto]** (Edge Cases) **GIVEN** dois soldados morrendo no mesmo passo, **THEN** caem a espada e o gibão (um de cada), não duas espadas.
 8. **[Build]** **GIVEN** um `drop_fixo` com definição inexistente, **THEN** erro de build.
 9. **[Play]** Nível 0: Victor derrota o Capitão, segura E sobre a couraça e a espada sem instrução e comenta a mudança de silhueta.
+10. **[Auto]** **GIVEN** coleta em guarda com troca pendente, **THEN** aparece “Pegou”. Ao voltar a Livre, “Equipado” aparece uma vez para a instância aplicada. Repetir com morte ou substituição antes de Livre e verificar zero confirmações para o pedido cancelado.
+11. **[Auto, VS]** **GIVEN** espada comum no chão, **WHEN** o jogador sai da zona sem coletar e volta, **THEN** outro soldado pode soltar a mesma definição.
 
 ## Open Questions
 
