@@ -212,6 +212,20 @@ interfaces:
       - docs/architecture/ADR-002-execucao-de-acoes-e-animacao.md
     added: 2026-12-24
     revised: ""
+  - contract: hit_resolution_batch
+    status: active
+    pattern: direct_call
+    producer: ataque-corpo-a-corpo (12)
+    consumers:
+      - dano-e-pipeline-de-acerto (15)
+    adr: docs/architecture/ADR-001-resolucao-de-acertos.md
+    signal_signature: "Pacotes de acerto coletados na etapa 4; o 15 ordena pela chave da regra 9 e resolve um lote síncrono na etapa 5; nenhum assinante insere dano no lote corrente"
+    referenced_by:
+      - docs/architecture/ADR-001-resolucao-de-acertos.md
+      - docs/architecture/ADR-003-bootstrap-passo-de-simulacao-e-estados.md
+      - docs/architecture/architecture.md
+    added: 2026-12-24
+    revised: ""
 
 # Example:
 #
