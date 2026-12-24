@@ -172,6 +172,33 @@ formulas:
 # Required fields: name, status, source, referenced_by, value, unit, added
 
 constants:
+  - name: mult_parry
+    status: active
+    source: design/gdd/postura.md
+    referenced_by:
+      - design/gdd/postura.md
+    value: 2.5
+    unit: multiplicador
+    added: 2026-12-24
+    revised: ""
+  - name: atraso_regen_postura
+    status: active
+    source: design/gdd/postura.md
+    referenced_by:
+      - design/gdd/postura.md
+    value: 1.5
+    unit: s
+    added: 2026-12-24
+    revised: ""
+  - name: taxa_regen_postura
+    status: active
+    source: design/gdd/postura.md
+    referenced_by:
+      - design/gdd/postura.md
+    value: 0.2
+    unit: fração do máximo por s
+    added: 2026-12-24
+    revised: ""
   - name: janela_parry_fim
     status: active
     source: design/gdd/defesa-esquiva-parry-e-bloqueio.md

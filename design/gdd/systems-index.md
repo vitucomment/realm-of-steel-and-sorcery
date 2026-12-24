@@ -41,7 +41,7 @@ São **58 sistemas**, em seis grupos:
 | 36 | Equipamento modular visível | Economy | MVP | Designed | [equipamento-modular-visivel.md](equipamento-modular-visivel.md) | Controlador de animação, Banco de dados, Inventário, Atributos, Frame data |
 | 12 | Ataque corpo a corpo | Gameplay | MVP | Designed | [ataque-corpo-a-corpo.md](ataque-corpo-a-corpo.md) | Locomoção, Controlador de animação, Frame data, Banco de dados, Dano, Equipamento modular |
 | 13 | Defesa: esquiva, parry e bloqueio | Gameplay | MVP | Designed | [defesa-esquiva-parry-e-bloqueio.md](defesa-esquiva-parry-e-bloqueio.md) | Frame data, Ataque corpo a corpo, Dano, Input |
-| 16 | Postura e quebra de postura | Gameplay | MVP | Not Started | — | Defesa, Dano |
+| 16 | Postura e quebra de postura | Gameplay | MVP | Designed | [postura.md](postura.md) | Defesa, Dano, Atributos, Frame data |
 | 18 | Impacto: hit-stop e reação ao golpe | Gameplay | MVP | Not Started | — | Frame data, Dano |
 | 20 | IA de inimigos, navegação, percepção e arquétipos reutilizáveis | Gameplay | MVP | Not Started | — | Locomoção, Controlador de animação, Frame data, Ataque corpo a corpo, Defesa; Carregamento de zonas a partir do 1A (no MVP, NavMesh da arena) |
 | 21 | Chefes: fases, ponto fraco, golpe perigoso (revanche repetível no Nível 1B) | Gameplay | MVP | Not Started | — | Postura, IA de inimigos |
@@ -296,10 +296,10 @@ Sistemas independentes na mesma camada podem ser desenhados em paralelo. O 42 ex
 | Metric | Count |
 |--------|-------|
 | Total systems identified | 58 |
-| Design docs started | 15 |
+| Design docs started | 16 |
 | Design docs reviewed | 0 |
 | Design docs approved | 0 |
-| MVP systems designed | 15/22 |
+| MVP systems designed | 16/22 |
 | Vertical Slice systems designed | 0/22 |
 
 ---
