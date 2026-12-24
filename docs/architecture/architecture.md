@@ -1,12 +1,12 @@
 # Realm of Steel and Sorcery — Arquitetura-mestre
 
 ## Document Status
-- Version: 1.2 (v1.1: gates TD-ARCHITECTURE e LP-FEASIBILITY; v1.2: alinhada aos ADRs 007 e 008)
+- Version: 1.3 (v1.1: gates TD-ARCHITECTURE e LP-FEASIBILITY; v1.2: alinhada aos ADRs 007 e 008; v1.3: alinhada aos ADRs 009 e 010)
 - Last Updated: 2026-12-24
 - Engine: Unity 6000.7.1f1 (6.7 LTS), URP, C#, PC
 - Autor: Igris (Claude Code), por delegação de Victor (modo autônomo, 2026-12-24)
 - GDDs Covered: os 22 GDDs do MVP aprovados em 71a91c6 (sistemas 1, 2, 3, 4, 5, 6, 10, 12, 13, 15, 16, 18, 20, 21, 35, 36, 37, 50, 52, 56, 58, 59)
-- ADRs Referenced: ADR-001 a ADR-008 (todos Proposed)
+- ADRs Referenced: ADR-001 a ADR-010 (todos Proposed)
 - Linha de base de requisitos: [tr-baseline-provisorio.md](tr-baseline-provisorio.md) — 89 requisitos, IDs provisórios (registro TR vazio; `/architecture-review` dá os IDs permanentes)
 - TD-ARCHITECTURE: 2026-12-24 — CONCERNS na v1 (setas para cima não declaradas, coluna de consumo ambígua, 56 Debug referenciando todos, lacunas do registro). Itens 1–4 resolvidos na v1.1; itens 5 e 6 também aplicados. Item 7 (aceitação dos ADRs) segue o caminho normal.
 - LP-FEASIBILITY: 2026-12-24 — CONCERNS, sem INFEASIBLE. Volume de infraestrutura antes do primeiro golpe e APIs pós-corte não verificadas. Resposta: spike de verificação antes da aceitação e corte do MVP (seção "Viabilidade").
@@ -22,7 +22,7 @@ O modelo conhece a Unity até ~2022 LTS; a versão fixada (6.7, dezembro de 2026
 | HIGH | Input | Input System vira pacote do núcleo (6.7, resumo) | ADR-003 (bordas por callback) |
 | HIGH | Rendering | Render Graph obrigatório no URP (modo de compatibilidade saiu no 6.4); Surface Cache GI substitui Enlighten | ADR-006 (Renderer Feature em Render Graph) |
 | HIGH | Audio | APIs antigas viraram erro no 6.7 (`isReadyToPlay`, `SetDSPBufferSize`) | ADR-006 |
-| MEDIUM | Physics | `SimulationMode.Script`, `SyncTransforms` fora da referência local | ADR-003 (verificação) |
+| MEDIUM | Physics | `SimulationMode.Script`, `SyncTransforms` fora da referência local; `CharacterController.Move` com `Script`, `minMoveDistance = 0`, teleporte com `autoSyncTransforms` desligado | ADR-003 e ADR-010 (verificação) |
 | MEDIUM | Navigation | NavMesh não reverificado para 6.7 | ADR pendente (IA) |
 | MEDIUM | UI | UI Toolkit de runtime ganhou recursos no 6.7 (resumo) | ADR pendente (HUD) |
 | MEDIUM | Addressables/VFX Graph | Versões de pacote compatíveis com 6.7 não verificadas | ADR-004, ADR-006 (verificação) |
@@ -67,6 +67,7 @@ Correção registrada: a referência local confundia o "Legacy Particle System" 
 | Módulo | Owns | Exposes | Depende de | Engine APIs (risco) |
 |---|---|---|---|---|
 | 59 Bootstrap | Estado de jogo, fila de transições, relógios, pausa, lentidão, laço de simulação, interpolação, `GameTimeBridge` | `IGameState`, `IGameClock`, `ISimulationStep` (registro por etapa), `IReadinessParticipant` | `BootstrapConfig` (referência direta). Recebe Vitória/Derrota pela própria interface `IGameOutcomeSink`, que o 15 chama (seta para baixo) | `SceneManager.LoadSceneAsync` aditivo, `Physics.simulationMode`/`SyncTransforms` (MEDIUM, verificar), `RuntimeInitializeOnLoadMethod` (verificar), `AudioListener.pause` |
+| Registro de atores | `ActorId (Slot, Generation)`, slots ativos em ordem, filas de nascimento e liberação, contador de geração monotônico | `IActorRegistry`, `ISpawnResultSink`, `IActorLifecycleParticipant` (Abstractions) | Lista da arena, `ArenaSpawner` (pool por arquétipo) | Nenhuma direta (o spawner usa `Transform` contêiner inativo) |
 | 6 Catálogo | Definições, índices, apelidos, handles, versão | `IContentCatalog` | `CatalogManifest` | `ScriptableObject`, `Object.Instantiate`, `AssetReferenceT<T>` (MEDIUM), `IPreprocessBuildWithReport` (verificar), `TypeCache` (Editor) |
 | 4 Animação | `t_acao`, `quadro_ref`, cursor de eventos, trilhas de raiz e de combate em uso, grafo de pose | `IActionClock`, `IActionPlayer`, `ICombatSkeleton`, `RootMotionDelta`, lote de `FrameEvent` | Definições `acao` do 6, `IGameClock` do 59. Chamado por 5 (ordens), 3 (intenção) e 18 (velocidade local) pela própria API; essas chamadas não são dependências do 4 | `PlayableGraph` Manual, `AnimationClipPlayable`, `AnimationMixerPlayable`, `AnimationLayerMixerPlayable`, `AnimationScriptPlayable` (HIGH, verificar mixers e aditiva) |
 | 56 Debug | Console, painéis, sobreposições, pausa de debug, recarga | `IDevRegistry` (núcleo `Realm.Foundation.DevTools`) e extensões `*.DevTools` por módulo | O núcleo: `IGameClock`, `IContentCatalog`. Cada extensão: o próprio módulo (só pela `internal I<Módulo>DevView`) e o núcleo. Nada de runtime referencia `*.DevTools` | Gizmos/linhas em runtime; `defineConstraints UNITY_EDITOR \|\| DEVELOPMENT_BUILD` (ADR-007) |
@@ -75,9 +76,9 @@ Correção registrada: a referência local confundia o "Legacy Particle System" 
 
 | Módulo | Owns | Exposes | Depende de | Engine APIs (risco) |
 |---|---|---|---|---|
-| 5 Frame data | Buffer de pedidos por ator, estado de combate, arbitragem, consultas | `IActionArbiter` (pedir, consultar janelas, quadros restantes) | `IActionClock` (4), pedidos do 1/20, forçados do 15/16/18, `ICameraState` (instantâneo) | Nenhuma direta |
+| 5 Frame data | Buffer de pedidos por ator (idade inteira em quadros de ação), estado de combate, arbitragem com `forcedNext`/`forcedNow`, consultas por intervalo (prev,cur] | `IActionArbiter` (leitura, em Abstractions), `IActionRequestSink`, `IForcedRequestSink`, canal `CombatStateChanged` (ADR-009) | `IActionClock` e `ActionFinished` (4), pedidos do 1/20, forçados do 15/16/18, super armor decidida pelo 18, registro de atores | Nenhuma direta |
 | 1 Input | Buffers de bordas (gameplay e câmera), mapas por estado, instantâneo de entrada do passo | Pedidos por categoria ao 5, intenção ao 3 | Input System, `ICameraState.Yaw` | Input System (HIGH: pacote do núcleo) |
-| 3 Locomoção | Velocidade livre, empurrões, aplicação de movimento com colisão | Intenção publicada ao 4, posição da raiz | `RootMotionDelta` (4), intenção (1/20), mobilidade e giro (5) | `CharacterController.Move` (MEDIUM, fora do `FixedUpdate`) |
+| 3 Locomoção | Velocidade livre, empurrões (F5 analítica), aplicação de movimento com colisão, bloqueio e separação entre atores em C# (XZ), raiz atual e anterior | Intenção publicada ao 4, `ILocomotionReader`, `IPushSink`, `ILocomotionTeleport` (ADR-010) | `RootMotionDelta` (4), intenção (1/20), mobilidade e giro (5), empurrão do 18 | `CharacterController.Move` na camada `ActorBody` (MEDIUM, fora do `FixedUpdate`) |
 | 2 Câmera | Órbita, enquadramento, trava, colisão, tremor | `ICameraState`, `ICameraShake`, `LockOnRegistry` | Filho visual do jogador, `ILockOnCandidate` | `Camera`, `Physics.SphereCast`/`Linecast` NonAlloc |
 | 58 Atributos | Fichas por ator, modificadores, recursos (vida, mana, postura) | `IAttributeReader`, `IResourceReader`; escrita em `Realm.Core.Attributes.Writing` (`IResourceWriter`, `IModifierWriter`), referência restrita pela matriz; canais `AttributeChanged`/`ResourceChanged` | Definições `atributos` (6) por `IDataCatalog<T>`, Abstractions. Equipamento e efeitos empurram modificadores (seta para baixo) | Nenhuma (`noEngineReferences`, ADR-008) |
 | 15 Dano | Pipeline de acerto, ordem do lote, estado Vivo/Morto | Eventos de dano, morte e limiar de fase; interfaces de estágio próprias (`IDefenseStage`, `IPostureStage`, `IImpactStage`, `IPhaseThresholdProvider`) | 5, 58, `IGameOutcomeSink` do 59. Pacotes do 12 chegam pela API do 15; 13, 16, 18 e 21 implementam as interfaces de estágio e se registram (inversão) | Nenhuma |
@@ -86,11 +87,11 @@ Correção registrada: a referência local confundia o "Legacy Particle System" 
 
 | Módulo | Owns | Exposes | Depende de | Engine APIs (risco) |
 |---|---|---|---|---|
-| 12 Ataque | Seleção de golpe, hitboxes, varredura, `golpe_id` | Pacotes de acerto ao 15 | `ICombatSkeleton` (4), janelas (5), definições `golpes` (6) | `Physics.OverlapCapsuleNonAlloc`/`CapsuleCast` (MEDIUM) |
+| 12 Ataque | Seleção de golpe, hitboxes, varredura (F2), `golpe_id` | Pacotes de acerto ao 15, `ICombatShapeQuery` | `ICombatSkeleton` (4), raiz atual e anterior (3), janelas (5), definições `golpes` (6) | Nenhuma (cápsulas matemáticas sobre `ICombatSkeleton`, ADR-010) |
 | 13 Defesa | Regras de esquiva, parry, bloqueio | Respostas ao estágio 2 do 15 | Janelas (5), soltura de guarda (1) | Nenhuma |
 | 16 Postura | Regras de postura e quebra | Pedido forçado de quebra (5), canal de fração e estado | Postura (58) via `Writing`, decide a quebra pelo `ResourceChange`; resultado do 15 | Nenhuma |
-| 18 Impacto | Hit-stop, níveis de reação, super armor | Pedidos de velocidade local (4), reação (5), tremor (2), lentidão (59) | Resultado do 15 | Nenhuma |
-| 20 IA | Decisão, percepção, navegação, RNG por inimigo | Pedidos ao 5 e intenção ao 3 (mesmas saídas do jogador) | Consultas do 5 (atrasadas), raiz do jogador | NavMesh, consultas físicas (ADR pendente) |
+| 18 Impacto | Hit-stop, níveis de reação, super armor (decide por intervalo, ADR-009) | Pedidos de velocidade local (4), reação forçada (5), empurrão ao 3 (`IPushSink`), tremor (2), lentidão (59) | Resultado do 15, `GetSuperArmorLevel` (5) | Nenhuma |
+| 20 IA | Decisão, percepção, navegação, RNG por inimigo | Pedidos ao 5 e intenção ao 3 (mesmas saídas do jogador) | Consultas do 5 (atrasadas), raiz do jogador | NavMesh, consultas físicas nas camadas do ADR-010 (decisão no ADR-011) |
 | 21 Chefes | Fase por ator, padrões, ponto fraco | Próximo limiar ao 15, `IsLockable` ao 2 | IA (20), Dano (15), Postura (16) | Nenhuma |
 | 35 Inventário | Instâncias de item, marcas `novo`/`equipada` | API de instâncias e eventos | Catálogo (6) | Nenhuma |
 | 36 Equipamento | Peças equipadas, troca pendente, malhas | Evento "equipamento mudou" | Inventário (35), Atributos (58), Animação (4) | `SkinnedMeshRenderer` (ADR pendente) |
@@ -125,7 +126,7 @@ As setas são referências de código ("depende de"). Nenhuma aponta para camada
 | Observadores recebem mudanças do domínio | `IStepEventSink<T>` (Abstractions) | 50, 37, 21, DevTools assinam canais dos donos | ADR-008 |
 
 Não são inversões (setas para baixo): Equipamento, efeitos e conjuntos empurram modificadores ao 58 (`IModifierWriter`); cada extensão `*.DevTools` referencia o próprio módulo e o núcleo de debug (ADR-007). Contratos consumidos por módulos sem engine (`IActionClock`, `IGameOutcomeSink`, `ISimulationStep`, soltura de guarda, `IDataCatalog<T>`) moram em `Realm.Foundation.Abstractions` (ADR-007).
-| Feature pede efeitos à Presentation | `IPresentationQueue` (Foundation/59) | 10, 52 consomem | ADR-006 |
+| Feature pede efeitos à Presentation | `IPresentationQueue` (Abstractions, emenda do ADR-009) | 10, 52 consomem | ADR-006 |
 
 O ADR-007 transforma esta tabela em referências de assembly; uma referência fora dela é erro de compilação.
 
@@ -137,12 +138,13 @@ O ADR-007 transforma esta tabela em referências de assembly; uma referência fo
 Update (GameRoot, ordem mais cedo)
   fila de transições (59) → GameClock aplica F1 → acumulador
   para cada passo de 1/60:
+    0  Registro de atores aplica liberações e nascimentos pendentes (ADR-009)
     1  Input (1) consome bordas até o fim do passo → instantâneo de entrada (inclui Yaw e alvo travado da câmera)
        IA (20) decide (10 Hz escalonado) → pedidos
     2  Frame data (5): forçados do passo anterior, buffer → PlayAction (4)
-    3  ActionPlayer.Tick (4) por ActorId: t_acao, giro, RootMotionDelta → Locomoção (3) aplica com colisão; eventos em lote
+    3  ActionPlayer.Tick (4) por ActorId: t_acao, giro, RootMotionDelta → Locomoção (3): recorte XZ com divisão do vão → CC.Move → separação → Move curto; eventos em lote
     3b Physics.SyncTransforms
-    4  Ataque (12) varre hitboxes por ICombatSkeleton → pacotes
+    4  Ataque (12) varre hitboxes matemáticas por ICombatSkeleton ∘ raiz (atual e anterior), subpassos pela F2 → pacotes
     5  Dano (15) resolve lote (ADR-001) → 13, 16, 18, 58; publica dano/morte/limiar
     6  Soltura de guarda; forçados e pedidos do passo vão para o próximo
     6b Flush dos eventos de passo (ADR-008), canais em ordem dos dados, buffer duplo
@@ -255,18 +257,20 @@ public interface IStepEventSource<T> where T : unmanaged { SubscriptionToken Sub
 | ADR-006: VFX e áudio | ✅ | ✅ | ✅ | Nenhum | ✅ |
 | ADR-007: Estrutura de código | ✅ | ✅ | ✅ | Emenda ADR-003 (composição) e ADR-004 (Authoring) | ✅ |
 | ADR-008: Atributos, recursos e eventos de passo | ✅ | ✅ | ✅ | Emenda ADR-003 (6b) e GDD 58 regra 8 | ✅ |
+| ADR-009: Arbitragem e registro de atores | ✅ | ✅ | ✅ | Emenda ADR-002 (morte, `ActionFinished`), ADR-003 (pré-passo, LateUpdate), ADR-006 (assembly da fila), GDD 5 regra 8 | ✅ |
+| ADR-010: Física, camadas, cápsulas e empurrões | ✅ | ✅ | ✅ | Emenda a linha do Ataque, ADR-003 (exceção do `Teleport`), ADR-007 (`Float3`), GDD 3 (pergunta resolvida, regra 11) | ✅ |
 
 **ADR-001** foi escrito no Codex num formato curto, sem Engine Compatibility, dependências nem tabela de requisitos. A decisão continua válida e é usada por 002 e 003; precisa de `/architecture-decision retrofit docs/architecture/ADR-001-resolucao-de-acertos.md` antes da aceitação.
 
-**Cobertura.** De 89 requisitos provisórios, **61 cobertos** e **28 lacunas** (detalhe em [tr-baseline-provisorio.md](tr-baseline-provisorio.md)).
+**Cobertura.** De 89 requisitos provisórios, **64 cobertos** e **25 lacunas** (v1.3: ADR-009 cobre TR-framedata-004; ADR-010 cobre TR-locomocao-003 e -004) (detalhe em [tr-baseline-provisorio.md](tr-baseline-provisorio.md)).
 
 ## Required ADRs
 
 ### Antes de começar a programar (Foundation e Core)
 1. ✅ *Escrito (Proposed).* **ADR-007 Estrutura de código: assemblies por módulo, DevTools condicional e testes** — cobre TR-debug-001, TR-debug-004 e a regra "nenhuma seta sobe" desta arquitetura.
 2. ✅ *Escrito (Proposed).* **ADR-008 Atributos, recursos, eventos de passo e view models sem alocação** — cobre TR-atributos-001, TR-atributos-002, TR-postura-003, TR-inventario-001 (eventos), TR-hud-002.
-3. **ADR-009 Runtime de arbitragem do Frame data e registro de atores** — cobre TR-framedata-004 e fixa `IActionArbiter` e o `ActorId` do ADR-001.
-4. **ADR-010 Física: camadas de colisão, cápsulas de atores e empurrões** — cobre TR-locomocao-003, TR-locomocao-004; fixa a matriz de camadas usada por 2, 3, 12 e 20.
+3. ✅ *Escrito (Proposed).* **ADR-009 Runtime de arbitragem do Frame data e registro de atores** — cobre TR-framedata-004 e fixa `IActionArbiter` e o `ActorId` do ADR-001.
+4. ✅ *Escrito (Proposed).* **ADR-010 Física: camadas de colisão, cápsulas de atores e empurrões** — cobre TR-locomocao-003, TR-locomocao-004; fixa a matriz de camadas usada por 2, 3, 12 e 20 e tira a detecção de golpes do PhysX (emenda da linha do Ataque).
 5. **Retrofit do ADR-001** ao modelo completo.
 
 ### Antes do sistema correspondente
@@ -285,7 +289,7 @@ Alvo: 60 fps em PC, 16,6 ms. Valores de CPU na thread principal; GPU segue a bí
 
 | Fatia | Orçamento | Fonte | Estado |
 |---|---|---|---|
-| Simulação (até 2 passos no quadro típico: input, arbitragem, ação, física manual, golpes, dano) | 2,0 ms | Esta arquitetura (estimativa) | Medir no spike |
+| Simulação (até 2 passos no quadro típico: input, arbitragem, ação, física manual, golpes, dano) | 2,0 ms. Por passo: locomoção 0,5, varredura 0,5, arbitragem 0,15, atributos 0,2 (ADR-008/009/010). Com 2 passos no quadro, locomoção e varredura sozinhas ocupam os 2,0 ms: aceito, porque o pior caso já é um quadro atrasado e o ADR-003 limita os passos por quadro | Esta arquitetura e ADRs 008–010 | Medir no spike |
 | Pose dos atores visíveis com IK | 2,0 ms (≈0,15 ms por ator, ~0,9 ms com 6) | ADR-002, GDD 4 F6 | Medir no spike |
 | Câmera | 0,2 ms | ADR-005 | Medir no sprint 1 |
 | Apresentação: despachante, VFX (CPU), áudio | 1,0 ms (áudio 0,5) | ADR-006 | Medir no sprint 1 |
@@ -309,7 +313,7 @@ Alvo: 60 fps em PC, 16,6 ms. Valores de CPU na thread principal; GPU segue a bí
 
 **Plano B registrado:** se o spike mostrar custo ou instabilidade do grafo manual, usar o grafo manual só no jogador e no chefe e Mecanim com amostragem pelo relógio nos soldados. Só vale com revisão do ADR-002.
 
-**Entradas pendentes do registro** (entram com o ADR que as fixa): estado `combat_state` (5) com o ADR-009; recursos (58) com o ADR-008; Vivo/Morto (15) e interfaces de estágio com o retrofit do ADR-001. O contrato de lote de resolução de acertos do ADR-001 já está no registro (`hit_resolution_batch`).
+**Entradas pendentes do registro** (entram com o ADR que as fixa): Vivo/Morto (15) e interfaces de estágio com o retrofit do ADR-001. `combat_state`, `actor_identity` (ADR-009), recursos (ADR-008) e as entradas de física (ADR-010) já estão no registro. O contrato de lote de resolução de acertos do ADR-001 já está no registro (`hit_resolution_batch`).
 
 ## Architecture Principles
 

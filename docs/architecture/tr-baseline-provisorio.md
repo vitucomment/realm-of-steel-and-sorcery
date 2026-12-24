@@ -1,10 +1,10 @@
 # Baseline provisória de requisitos técnicos (TR) dos 22 GDDs do MVP
 
-Rascunho de 2026-12-24. IDs provisórios, ainda não registrados em docs/architecture/tr-registry.yaml. Coberturas avaliadas contra ADR-001 a ADR-006.
+Rascunho de 2026-12-24. IDs provisórios, ainda não registrados em docs/architecture/tr-registry.yaml. Coberturas avaliadas contra ADR-001 a ADR-006; atualizadas para ADR-009 e ADR-010 em 2026-12-24 (arquitetura v1.3).
 
 - Total de requisitos: 89
-- Cobertos: 61
-- GAP: 28
+- Cobertos: 64
+- GAP: 25
 
 | Req ID (provisional) | GDD | Requisito (uma linha, português do Brasil) | Domínio | Cobertura |
 |---|---|---|---|---|
@@ -33,15 +33,15 @@ Rascunho de 2026-12-24. IDs provisórios, ainda não registrados em docs/archite
 | TR-framedata-001 | frame-data-e-arbitragem | Janelas avaliadas pelo quadro de referência do relógio de ação, em tempo de ação do ator | Core | ADR-002 |
 | TR-framedata-002 | frame-data-e-arbitragem | Ordem fixa do passo de combate (pedidos, animação, locomoção, varredura, pipeline) por orquestrador | Core | ADR-003 |
 | TR-framedata-003 | frame-data-e-arbitragem | Validação das fichas de quadros (janelas, fases, ligações) no build | Core | ADR-004 |
-| TR-framedata-004 | frame-data-e-arbitragem | Runtime de arbitragem por ator: buffer único, aceitação, prioridade no mesmo passo, pedidos forçados e API de consulta (estado, janelas, quadros restantes) | Core | GAP |
+| TR-framedata-004 | frame-data-e-arbitragem | Runtime de arbitragem por ator: buffer único, aceitação, prioridade no mesmo passo, pedidos forçados e API de consulta (estado, janelas, quadros restantes) | Core | ADR-009 (Proposed) |
 | TR-input-001 | input-e-controlador-do-jogador | Leitura exclusiva pelo Input System, com mapas gameplay/interface/debug e troca automática de esquema | Input | ADR-003 |
 | TR-input-002 | input-e-controlador-do-jogador | Reconhecedor de gestos em tempo real de UI, entregando pedidos por carimbo de tempo no mesmo passo | Input | ADR-003 |
 | TR-input-003 | input-e-controlador-do-jogador | Serviço de vibração do controle com escala configurável e pedidos de outros sistemas | Input | GAP |
 | TR-input-004 | input-e-controlador-do-jogador | Remapeamento por rebinding com sobrescritas persistidas, tratamento de controle desconectado | Input | GAP |
 | TR-locomocao-001 | locomocao | Cápsula cinemática (CharacterController) movida só dentro do passo fixo de 60 Hz, estável a 30/60 Hz de render | Physics | ADR-003 |
 | TR-locomocao-002 | locomocao | Aplicação do delta de root motion com colisão e publicação de velocidade/regime ao animador | Physics | ADR-002 |
-| TR-locomocao-003 | locomocao | Colisão entre atores, separação suave e matriz de camadas físicas (cenário, atores, hurtboxes, câmera) | Physics | GAP |
-| TR-locomocao-004 | locomocao | Empurrões externos com decaimento aplicados em qualquer regime | Physics | GAP |
+| TR-locomocao-003 | locomocao | Colisão entre atores, separação suave e matriz de camadas físicas (cenário, atores, hurtboxes, câmera) | Physics | ADR-010 (Proposed) |
+| TR-locomocao-004 | locomocao | Empurrões externos com decaimento aplicados em qualquer regime | Physics | ADR-010 (Proposed) |
 | TR-atributos-001 | atributos-modificadores-e-recursos | Ficha por ator com modificadores (plano/percentual/multiplicador), cache com chaves sujas e leitura no instante | Core | GAP |
 | TR-atributos-002 | atributos-modificadores-e-recursos | Recursos (vida, mana, postura) com API alterar(delta, fonte), limites e eventos de mudança | Core | GAP |
 | TR-atributos-003 | atributos-modificadores-e-recursos | Catálogo de atributos e arquétipos como definições do banco, injetadas sem estático | Core | ADR-004 |

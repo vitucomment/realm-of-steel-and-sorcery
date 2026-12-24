@@ -82,6 +82,7 @@ alpha = acumulador / (1/60)   // para interpolação visual
 ```
 
 `Tick(dt)`:
+0. **Pré-passo do registro de atores** *(emenda do ADR-009)*: liberações e nascimentos pendentes são aplicados, na ordem da fila, antes de qualquer etapa.
 1. Input (1) e IA (20) criam pedidos (Input lê o que o Input System acumulou desde o último passo).
 2. Arbitragem (5): forçados e buffer, ordens ao 4.
 3. `ActionPlayer.Tick` de todos os atores em ordem de `ActorId` (ADR-002): tempo, giro, root motion aplicado pela Locomoção (3) com colisão, eventos em lote. A Locomoção também integra a velocidade livre dos atores em Livre nesta etapa.
@@ -101,7 +102,7 @@ Depois do laço, em `LateUpdate`, numa ordem fixa por `DefaultExecutionOrder` no
 2. Pose dos atores visíveis: `Pose(t_visual)` com `t_visual = t_acao_anterior + alpha × (t_acao_atual − t_acao_anterior)`, calculado aqui e passado ao ADR-002; a pose nunca escreve no núcleo.
 3. Peças de equipamento presas a ossos e efeitos que seguem ossos (leem a pose recém-escrita).
 4. Câmera própria (ADR-005), chamada aqui pelo orquestrador, seguindo o filho visual interpolado.
-5. Flush dos eventos de passo só se nenhum passo rodou neste quadro (ADR-008).
+5. Se nenhum passo rodou neste quadro: flush dos eventos de passo (ADR-008) → liberações → nascimentos do registro (ADR-009), nessa ordem.
 6. Despachante de apresentação (ADR-006): entrega ao VFX e ao Áudio os pedidos feitos nos passos deste quadro.
 
 **Passo manual de debug.** Sob pausa exclusiva de debug, cada F5 aceito executa exatamente um `Tick(1/60)` sem tocar o acumulador e sem ativar o mapa de gameplay; depois dele, `alpha = 1`. O acumulador é `double`.
@@ -158,7 +159,7 @@ public interface IInterpolated { void Capture(); void Interpolate(float alpha); 
 ### Implementation Guidelines
 - Todo sistema com tempo de jogo **must** rodar dentro de `ISimulationStep.Step` ou ler `IGameClock.GameTime`; **must never** usar `Time.deltaTime`, `Time.time`, `FixedUpdate` ou corrotinas com `WaitForSeconds` para lógica de jogo.
 - **Must never** alterar `Time.timeScale` nem `Time.fixedDeltaTime`; a escala é do `GameClock`.
-- A física **must** estar em `SimulationMode.Script` com `autoSyncTransforms` desligado; sincronização só na etapa 3b.
+- A física **must** estar em `SimulationMode.Script` com `autoSyncTransforms` desligado; sincronização só na etapa 3b. Exceção única (ADR-010): `ILocomotionTeleport` desliga e religa o `CharacterController` de um ator para escrever a raiz, na etapa 3 ou entre passos.
 - **Must never** guardar estado de jogo em campo `static`; o que for inevitável **must** ser zerado em `SubsystemRegistration`.
 - Serviços **must** ser C# puro injetado por construtor e testáveis em EditMode; MonoBehaviours são adaptadores finos.
 - A fila de transições **must** ser resolvida antes do laço de simulação no mesmo quadro.

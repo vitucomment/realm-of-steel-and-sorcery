@@ -79,7 +79,7 @@ O que essa fantasia exige do resto do design: fases e janelas explícitas e vali
    3. Reação a golpe (18), se o ator não tem super armor de nível suficiente;
    4. Pedido voluntário do buffer.
 
-   Os forçados não passam pelo buffer e não precisam de janela: interrompem a ação atual no passo em que chegam, respeitando só a super armor (regra 10). Assim o jogador nunca "escapa" de um golpe que já o acertou apertando esquiva no mesmo quadro.
+   Os forçados não passam pelo buffer e não precisam de janela: interrompem a ação atual a partir do passo seguinte ao que chegam (regra 15.6, ADR-009, 2026-12-24), respeitando só a super armor (regra 10). Assim o jogador nunca "escapa" de um golpe que já o acertou apertando esquiva no mesmo quadro.
 9. **Invencibilidade.** Durante a janela `invencibilidade`, o ator ignora acertos: o Dano (15) pergunta no primeiro estágio do pipeline e, se a resposta for sim, o acerto termina ali, sem dano, postura, efeito nem reação. É o que dá a esquiva com invencibilidade do conceito.
 10. **Super armor.** Durante a janela `super_armor` de nível N, reações a golpes de nível de impacto ≤ N são rebaixadas a um tranco aditivo (camada de reação do 4), sem interromper a ação. O dano e a postura **continuam valendo** (super armor não é invencibilidade). Os níveis de impacto e a tabela de comparação são do Impacto (18). A quebra de postura **ignora** a super armor.
 11. **Giro.** Fora de uma janela `giro`, o ator não gira durante uma ação. Dentro dela, gira em direção ao alvo travado (câmera 2) ou, sem trava, à direção do input (jogador) ou do alvo da IA, até `vel_giro` graus por segundo de tempo da ação (F3). Por padrão, golpes têm `giro` na preparação e **fecha no início da fase ativa**: compromisso.

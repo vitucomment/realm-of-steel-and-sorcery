@@ -63,6 +63,7 @@ state_ownership:
     referenced_by:
       - docs/architecture/ADR-002-execucao-de-acoes-e-animacao.md
       - docs/architecture/ADR-003-bootstrap-passo-de-simulacao-e-estados.md
+      - docs/architecture/ADR-009-arbitragem-e-registro-de-atores.md
     added: 2026-12-24
     revised: ""
   - state: game_state
@@ -116,6 +117,7 @@ state_ownership:
     write_access: "só via IModifierWriter (assembly Realm.Core.Attributes.Writing, matriz do ADR-007)"
     referenced_by:
       - docs/architecture/ADR-008-atributos-recursos-e-eventos-de-passo.md
+      - docs/architecture/ADR-009-arbitragem-e-registro-de-atores.md
     added: 2026-12-24
     revised: ""
   - state: actor_resources
@@ -126,6 +128,7 @@ state_ownership:
     write_access: "só via IResourceWriter.Alter: 15 vida, 16 postura, 22 mana (VS), DevTools"
     referenced_by:
       - docs/architecture/ADR-008-atributos-recursos-e-eventos-de-passo.md
+      - docs/architecture/ADR-009-arbitragem-e-registro-de-atores.md
     added: 2026-12-24
     revised: ""
   - state: posture_counters
@@ -146,6 +149,36 @@ state_ownership:
     write_access: "Inventário-only; contexto persistente (save no VS)"
     referenced_by:
       - docs/architecture/ADR-008-atributos-recursos-e-eventos-de-passo.md
+    added: 2026-12-24
+    revised: ""
+  - state: combat_state
+    status: active
+    owner_system: frame-data (5)
+    adr: docs/architecture/ADR-009-arbitragem-e-registro-de-atores.md
+    interface: "IActionArbiter.GetCombatState/GetCurrentAction/IsInvulnerable/GetSuperArmorLevel; canal CombatStateChanged"
+    write_access: "só o 5, na etapa 2 (forçado aplicado depois de PlayAction)"
+    referenced_by:
+      - docs/architecture/ADR-009-arbitragem-e-registro-de-atores.md
+    added: 2026-12-24
+    revised: ""
+  - state: actor_identity
+    status: active
+    owner_system: registro de atores (Foundation)
+    adr: docs/architecture/ADR-009-arbitragem-e-registro-de-atores.md
+    interface: "IActorRegistry.IsAlive/ActiveSlots/RequestSpawn/RequestRelease; ISpawnResultSink"
+    write_access: "só o registro, entre passos (pré-passo ou LateUpdate sem passo)"
+    referenced_by:
+      - docs/architecture/ADR-009-arbitragem-e-registro-de-atores.md
+    added: 2026-12-24
+    revised: ""
+  - state: locomotion_root
+    status: active
+    owner_system: locomocao (3)
+    adr: docs/architecture/ADR-010-fisica-camadas-capsulas-e-empurroes.md
+    interface: "ILocomotionReader (posição atual e anterior, velocidade, chão)"
+    write_access: "só CharacterController.Move na etapa 3 ou ILocomotionTeleport"
+    referenced_by:
+      - docs/architecture/ADR-010-fisica-camadas-capsulas-e-empurroes.md
     added: 2026-12-24
     revised: ""
 
@@ -198,6 +231,7 @@ interfaces:
     signal_signature: "PlayResult PlayAction(ActionId, bool isCancel)"
     referenced_by:
       - docs/architecture/ADR-002-execucao-de-acoes-e-animacao.md
+      - docs/architecture/ADR-009-arbitragem-e-registro-de-atores.md
     added: 2026-12-24
     revised: ""
   - contract: frame_events
@@ -211,6 +245,7 @@ interfaces:
     signal_signature: "IFrameEventSink.OnFrameEvents(ReadOnlySpan<FrameEvent>) em lote ordenado no fim da etapa 3"
     referenced_by:
       - docs/architecture/ADR-002-execucao-de-acoes-e-animacao.md
+      - docs/architecture/ADR-009-arbitragem-e-registro-de-atores.md
     added: 2026-12-24
     revised: ""
   - contract: root_motion_delta
@@ -306,6 +341,104 @@ interfaces:
       - docs/architecture/ADR-008-atributos-recursos-e-eventos-de-passo.md
     added: 2026-12-24
     revised: ""
+  - contract: action_arbiter_query
+    status: active
+    pattern: direct_call
+    producer: frame-data (5)
+    consumers:
+      - defesa (13)
+      - impacto (18)
+      - ia (20)
+      - hud (31)
+      - debug (56)
+    adr: docs/architecture/ADR-009-arbitragem-e-registro-de-atores.md
+    signal_signature: "IActionArbiter (leitura em Realm.Foundation.Abstractions)"
+    referenced_by:
+      - docs/architecture/ADR-009-arbitragem-e-registro-de-atores.md
+    added: 2026-12-24
+    revised: ""
+  - contract: action_request
+    status: active
+    pattern: queue
+    producer: input (1) e ia (20)
+    consumers:
+      - frame-data (5)
+    adr: docs/architecture/ADR-009-arbitragem-e-registro-de-atores.md
+    signal_signature: "IActionRequestSink.Request(ActorId, in ActionRequest): buffer único por ator, idade em quadros de ação"
+    referenced_by:
+      - docs/architecture/ADR-009-arbitragem-e-registro-de-atores.md
+    added: 2026-12-24
+    revised: ""
+  - contract: forced_request
+    status: active
+    pattern: queue
+    producer: impacto (18), dano (15)
+    consumers:
+      - frame-data (5)
+    adr: docs/architecture/ADR-009-arbitragem-e-registro-de-atores.md
+    signal_signature: "IForcedRequestSink.Force(ActorId, in ForcedRequest): melhor forçado do passo vale no passo seguinte"
+    referenced_by:
+      - docs/architecture/ADR-009-arbitragem-e-registro-de-atores.md
+    added: 2026-12-24
+    revised: ""
+  - contract: combat_state_changed
+    status: active
+    pattern: event_bus
+    producer: frame-data (5)
+    consumers:
+      - hud (31)
+      - ia (20)
+      - audio (52)
+      - debug (56)
+    adr: docs/architecture/ADR-009-arbitragem-e-registro-de-atores.md
+    signal_signature: "IStepEventSink<CombatStateChanged> na 6b"
+    referenced_by:
+      - docs/architecture/ADR-009-arbitragem-e-registro-de-atores.md
+    added: 2026-12-24
+    revised: ""
+  - contract: actor_lifecycle
+    status: active
+    pattern: direct_call
+    producer: registro de atores
+    consumers:
+      - atributos (58)
+      - frame-data (5)
+      - postura (16)
+      - animacao (4)
+      - locomocao (3)
+    adr: docs/architecture/ADR-009-arbitragem-e-registro-de-atores.md
+    signal_signature: "IActorLifecycleParticipant.OnSpawned/OnReleased em ordem definida por dados (58,5,16,4,3)"
+    referenced_by:
+      - docs/architecture/ADR-009-arbitragem-e-registro-de-atores.md
+    added: 2026-12-24
+    revised: ""
+  - contract: push
+    status: active
+    pattern: direct_call
+    producer: impacto (18)
+    consumers:
+      - locomocao (3)
+    adr: docs/architecture/ADR-010-fisica-camadas-capsulas-e-empurroes.md
+    signal_signature: "IPushSink.ApplyPush(ActorId, Vector3): substitui o anterior, decai pela F5 no tempo local"
+    referenced_by:
+      - docs/architecture/ADR-010-fisica-camadas-capsulas-e-empurroes.md
+    added: 2026-12-24
+    revised: ""
+  - contract: locomotion_read
+    status: active
+    pattern: direct_call
+    producer: locomocao (3)
+    consumers:
+      - animacao (4)
+      - ataque (12)
+      - ia (20)
+      - debug (56)
+    adr: docs/architecture/ADR-010-fisica-camadas-capsulas-e-empurroes.md
+    signal_signature: "ILocomotionReader; ILocomotionTeleport para registro e retorno fora da área"
+    referenced_by:
+      - docs/architecture/ADR-010-fisica-camadas-capsulas-e-empurroes.md
+    added: 2026-12-24
+    revised: ""
 
 # Example:
 #
@@ -392,6 +525,33 @@ performance_budgets:
       - docs/architecture/ADR-008-atributos-recursos-e-eventos-de-passo.md
     added: 2026-12-24
     revised: ""
+  - system: frame-data
+    status: active
+    budget_ms: 0.15
+    adr: docs/architecture/ADR-009-arbitragem-e-registro-de-atores.md
+    notes: "Arbitragem de 20 atores por passo (etapa 2)"
+    referenced_by:
+      - docs/architecture/ADR-009-arbitragem-e-registro-de-atores.md
+    added: 2026-12-24
+    revised: ""
+  - system: locomocao
+    status: active
+    budget_ms: 0.5
+    adr: docs/architecture/ADR-010-fisica-camadas-capsulas-e-empurroes.md
+    notes: "Por passo: 20 Move + 190 pares de separação + Move curto (etapa 3)"
+    referenced_by:
+      - docs/architecture/ADR-010-fisica-camadas-capsulas-e-empurroes.md
+    added: 2026-12-24
+    revised: ""
+  - system: ataque_varredura
+    status: active
+    budget_ms: 0.5
+    adr: docs/architecture/ADR-010-fisica-camadas-capsulas-e-empurroes.md
+    notes: "Por passo: 10 hitboxes x 20 alvos, F2 do GDD 12 (AC 13). Com 2 passos/quadro, locomoção+varredura ocupam os 2,0 ms de Simulação"
+    referenced_by:
+      - docs/architecture/ADR-010-fisica-camadas-capsulas-e-empurroes.md
+    added: 2026-12-24
+    revised: ""
 
 # Example:
 #
@@ -451,6 +611,7 @@ api_decisions:
     reason: "Consultas coerentes dentro do passo; sem corpos dinâmicos no MVP"
     referenced_by:
       - docs/architecture/ADR-003-bootstrap-passo-de-simulacao-e-estados.md
+      - docs/architecture/ADR-010-fisica-camadas-capsulas-e-empurroes.md
     added: 2026-12-24
     revised: ""
   - purpose: gameplay_input_read
@@ -491,6 +652,76 @@ api_decisions:
     reason: "Nenhum comando, painel ou console no build final (GDD 56)"
     referenced_by:
       - docs/architecture/ADR-007-estrutura-de-codigo-assemblies-debug-e-testes.md
+    added: 2026-12-24
+    revised: ""
+  - purpose: actor_id_slot_generation
+    status: active
+    api: "ActorId(Slot, Generation), menor slot livre, geração monotônica no processo"
+    not: "GetInstanceID, EntityId, ordem de cena"
+    adr: docs/architecture/ADR-009-arbitragem-e-registro-de-atores.md
+    reason: "Ordem determinística e IDs velhos nunca coincidem"
+    referenced_by:
+      - docs/architecture/ADR-009-arbitragem-e-registro-de-atores.md
+    added: 2026-12-24
+    revised: ""
+  - purpose: forced_requests_next_step
+    status: active
+    api: "Forçados acumulados em forcedNext e aplicados no passo seguinte, matriz de transição por estado"
+    not: "aplicar forçado no mesmo passo"
+    adr: docs/architecture/ADR-009-arbitragem-e-registro-de-atores.md
+    reason: "Ordem de atores não decide trocas de golpes (GDD 5 regra 15.6)"
+    referenced_by:
+      - docs/architecture/ADR-009-arbitragem-e-registro-de-atores.md
+    added: 2026-12-24
+    revised: ""
+  - purpose: super_armor_decided_by_impact
+    status: active
+    api: "Super armor lida por intervalo (prev,cur] e decidida pelo Impacto (18)"
+    not: "5 recusar forçado por super armor"
+    adr: docs/architecture/ADR-009-arbitragem-e-registro-de-atores.md
+    reason: "Uma decisão, um dono"
+    referenced_by:
+      - docs/architecture/ADR-009-arbitragem-e-registro-de-atores.md
+    added: 2026-12-24
+    revised: ""
+  - purpose: actor_capsule
+    status: active
+    api: "CharacterController clássico, minMoveDistance 0, Move só na etapa 3"
+    not: "Character Controller do Entities, Rigidbody"
+    adr: docs/architecture/ADR-010-fisica-camadas-capsulas-e-empurroes.md
+    reason: "Sem ECS; cinemático como pede o GDD 3"
+    referenced_by:
+      - docs/architecture/ADR-010-fisica-camadas-capsulas-e-empurroes.md
+    added: 2026-12-24
+    revised: ""
+  - purpose: actor_actor_collision
+    status: active
+    api: "Recorte com divisão do vão e separação em C# no plano XZ, ordem de slot"
+    not: "ActorBody x ActorBody na matriz"
+    adr: docs/architecture/ADR-010-fisica-camadas-capsulas-e-empurroes.md
+    reason: "Determinístico, com massa, independente da ordem"
+    referenced_by:
+      - docs/architecture/ADR-010-fisica-camadas-capsulas-e-empurroes.md
+    added: 2026-12-24
+    revised: ""
+  - purpose: hit_detection
+    status: active
+    api: "Cápsulas matemáticas sobre ICombatSkeleton composta com a raiz pós-Move (atual e anterior)"
+    not: "OverlapCapsuleNonAlloc, CapsuleCast, colliders de hurtbox"
+    adr: docs/architecture/ADR-010-fisica-camadas-capsulas-e-empurroes.md
+    reason: "Simulação nunca lê o desenho; sem ordem do PhysX"
+    referenced_by:
+      - docs/architecture/ADR-010-fisica-camadas-capsulas-e-empurroes.md
+    added: 2026-12-24
+    revised: ""
+  - purpose: physics_layers
+    status: active
+    api: "Camadas 6-10 espelhadas em PhysicsLayers, matriz só 6-8 e 7-8, validador de Editor"
+    not: "camada Default, edição manual do YAML do DynamicsManager"
+    adr: docs/architecture/ADR-010-fisica-camadas-capsulas-e-empurroes.md
+    reason: "Matriz mínima e verificável"
+    referenced_by:
+      - docs/architecture/ADR-010-fisica-camadas-capsulas-e-empurroes.md
     added: 2026-12-24
     revised: ""
 
@@ -661,6 +892,60 @@ forbidden_patterns:
     description: "Inscrever-se num IStepEventSource fora da composição."
     why: "Ordem de entrega deixa de ser determinística."
     adr: docs/architecture/ADR-008-atributos-recursos-e-eventos-de-passo.md
+    added: 2026-12-24
+  - pattern: actor_order_from_scene
+    status: active
+    description: "Derivar ordem de atores da hierarquia de cena ou da ordem de carga."
+    why: "Quebra o determinismo do Pilar 2."
+    adr: docs/architecture/ADR-009-arbitragem-e-registro-de-atores.md
+    added: 2026-12-24
+  - pattern: spawn_release_mid_stage
+    status: active
+    description: "Nascer ou liberar ator no meio de uma etapa."
+    why: "Slots mudariam durante a iteração."
+    adr: docs/architecture/ADR-009-arbitragem-e-registro-de-atores.md
+    added: 2026-12-24
+  - pattern: raw_slot_storage
+    status: active
+    description: "Guardar slot sem geração, ou ActorId além da duração de um lote fora da arena."
+    why: "Referência a ator reaproveitado."
+    adr: docs/architecture/ADR-009-arbitragem-e-registro-de-atores.md
+    added: 2026-12-24
+  - pattern: forced_same_step
+    status: active
+    description: "Aplicar um forçado no mesmo passo em que chega."
+    why: "A ordem de slot decidiria trocas de golpes."
+    adr: docs/architecture/ADR-009-arbitragem-e-registro-de-atores.md
+    added: 2026-12-24
+  - pattern: physics_hitbox_colliders
+    status: active
+    description: "Colliders ou triggers para hitbox e hurtbox."
+    why: "Leem a pose renderizada e a ordem do PhysX."
+    adr: docs/architecture/ADR-010-fisica-camadas-capsulas-e-empurroes.md
+    added: 2026-12-24
+  - pattern: default_layer_collider
+    status: active
+    description: "Collider de cena na camada Default."
+    why: "Matriz deixa de ser verificável."
+    adr: docs/architecture/ADR-010-fisica-camadas-capsulas-e-empurroes.md
+    added: 2026-12-24
+  - pattern: rigidbody_or_simulate_mvp
+    status: active
+    description: "Rigidbody, Physics.Simulate ou OnTrigger* para lógica de jogo no MVP."
+    why: "Custo e ordem fora do controle; não há corpos dinâmicos."
+    adr: docs/architecture/ADR-010-fisica-camadas-capsulas-e-empurroes.md
+    added: 2026-12-24
+  - pattern: euler_push_integration
+    status: active
+    description: "Integrar empurrão por Euler explícito."
+    why: "Recuo muda com a taxa; a F5 exige integral analítica."
+    adr: docs/architecture/ADR-010-fisica-camadas-capsulas-e-empurroes.md
+    added: 2026-12-24
+  - pattern: charactercontroller_move_outside_stage3
+    status: active
+    description: "CharacterController.Move fora da etapa 3, ou escrita direta de transform.position da raiz."
+    why: "Raiz fora do passo; Move desfaz teleporte sem sincronização."
+    adr: docs/architecture/ADR-010-fisica-camadas-capsulas-e-empurroes.md
     added: 2026-12-24
 
 # Example:

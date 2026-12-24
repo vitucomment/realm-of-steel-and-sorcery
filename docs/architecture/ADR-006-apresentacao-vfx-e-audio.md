@@ -93,6 +93,7 @@ LateUpdate: pose → câmera → PresentationDispatcher
 ### Key Interfaces
 
 ```csharp
+// Contrato em Realm.Foundation.Abstractions (emenda do ADR-009); a fila concreta continua neste módulo.
 public interface IPresentationQueue {
     void RequestVfx(DefHandle vfx, in Anchor anchor, ContinuousId? handle = null);
     void StopVfx(ContinuousId handle);

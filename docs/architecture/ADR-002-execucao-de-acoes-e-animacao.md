@@ -75,6 +75,8 @@ Cada ator tem um **ActionPlayer**, dividido em duas partes:
 
 **Sem reentrada.** Durante o `Tick`, assinantes de eventos de quadro e de `ActionFinished` não chamam `PlayAction` nem `RequestLocalSpeed` com efeito imediato. Esses pedidos entram numa fila e valem a partir do próximo passo, como os forçados do ADR-001. Os eventos de um passo são entregues em **lote ordenado** por (`ActorId`, quadro, índice na lista), ao fim da etapa 3, independente da ordem de atualização.
 
+**Morte e fim de ação** *(emenda do ADR-009, 2026-12-24)*: o 4 só marca o ator como Morto **depois** de tocar uma ação de categoria `morte`. O Frame data (5) chama `PlayAction(morte, isCancel: true)` antes de gravar Morto, e a partir daí o 4 devolve `IgnoredDead` para qualquer outra ordem. `ActionFinished` é emitido só no fim natural da ação corrente, nunca para uma ação cancelada por outra.
+
 ### Architecture Diagram
 
 ```
