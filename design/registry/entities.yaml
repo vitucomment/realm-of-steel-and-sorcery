@@ -54,7 +54,7 @@
 #   in any other shape is reported as unsupported layout, with its number.
 
 version: 1
-last_updated: ""
+last_updated: "2026-12-24"
 
 # ─── ENTITIES ────────────────────────────────────────────────────────────────
 # Named game-world objects: enemies, NPCs, characters, factions, bosses.
@@ -123,7 +123,22 @@ items: []
 #   output_range[min, max], added
 # Optional: expression (the actual formula), notes
 
-formulas: []
+formulas:
+  - name: escala_tempo_jogo
+    status: active
+    source: design/gdd/bootstrap-e-estados-de-jogo.md
+    referenced_by:
+      - design/gdd/bootstrap-e-estados-de-jogo.md
+    variables:
+      - pedidos_pausa
+      - menor_lentidao
+      - escala_min_lentidao
+      - mult_debug
+    output_range: [0, 4]
+    expression: "pedidos_pausa > 0 ? 0 : clamp(clamp(menor_lentidao, escala_min_lentidao, 1) * mult_debug, 0, 4)"
+    notes: "Única escala de tempo global. Impacto (18) e Debug (56) só fazem pedidos; ninguém escreve a escala da engine direto. 0..1 em jogo normal; até 4 só com debug."
+    added: 2026-12-24
+    revised: ""
 
 # Example:
 #
@@ -156,7 +171,25 @@ formulas: []
 #
 # Required fields: name, status, source, referenced_by, value, unit, added
 
-constants: []
+constants:
+  - name: meta_retentativa
+    status: active
+    source: design/gdd/bootstrap-e-estados-de-jogo.md
+    referenced_by:
+      - design/gdd/bootstrap-e-estados-de-jogo.md
+    value: 5.0
+    unit: s
+    added: 2026-12-24
+    revised: ""
+  - name: escala_min_lentidao
+    status: active
+    source: design/gdd/bootstrap-e-estados-de-jogo.md
+    referenced_by:
+      - design/gdd/bootstrap-e-estados-de-jogo.md
+    value: 0.05
+    unit: fator de escala de tempo
+    added: 2026-12-24
+    revised: ""
 
 # Example:
 #
