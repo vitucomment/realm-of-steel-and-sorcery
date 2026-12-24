@@ -311,7 +311,7 @@ A câmera não desenha interface. Ela **alimenta**:
 |---|---|---|---|
 | Tempo de jogo, tempo real de interface, pausa, Derrota | Bootstrap (59) | Regras 2, 4 e 15 | Designed (2026-12-24) |
 | Altura do ator e marca de alvo grande | Banco de dados (6), tipo `ator` | F3 | Designed; campos definidos pelo 20/21 |
-| Direção relativa à câmera | Input (1) | Giro publicado | GDD não escrito |
+| Direção relativa à câmera | Input (1) | Giro publicado | Designed (2026-12-24); F2 do Input confere o critério 15 |
 | Giro do golpe para o alvo | Frame data (5) | Alvo publicado | GDD não escrito |
 | "Engajado com o jogador"; candidatos | IA de inimigos (20) | Enquadramentos | GDD não escrito |
 | Pontos de trava do chefe; "não travável" | Chefes (21) | Regras 6 e 9 | GDD não escrito |

@@ -172,6 +172,15 @@ formulas:
 # Required fields: name, status, source, referenced_by, value, unit, added
 
 constants:
+  - name: t_segurar
+    status: active
+    source: design/gdd/input-e-controlador-do-jogador.md
+    referenced_by:
+      - design/gdd/input-e-controlador-do-jogador.md
+    value: 0.25
+    unit: segundos (tempo real de interface)
+    added: 2026-12-24
+    revised: ""
   - name: janela_buffer
     status: active
     source: design/gdd/frame-data-e-arbitragem.md

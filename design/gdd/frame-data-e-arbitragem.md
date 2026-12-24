@@ -11,7 +11,7 @@
 
 Juiz do combate: cada ação tem uma ficha de quadros (fases e janelas de golpe, cancelamento, invencibilidade, super armor, giro e sinal) e este sistema decide, a cada passo, qual pedido de ação vira ordem ao Controlador de animação. Dono do buffer de entrada (10 quadros), da prioridade entre ações forçadas e voluntárias e da consulta "invencível?" que abre o pipeline de acerto. Genérico por ator: jogador e inimigos seguem as mesmas regras.
 
-> **Quick reference** — Layer: `Foundation` · Priority: `MVP` · Key deps: `Controlador de animação (4); Banco de dados (6); Bootstrap (59)`
+> **Quick reference** — Layer: `Core` · Priority: `MVP` · Key deps: `Controlador de animação (4); Banco de dados (6); Bootstrap (59)`
 
 ## Overview
 
