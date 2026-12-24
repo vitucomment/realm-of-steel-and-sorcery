@@ -35,7 +35,7 @@ O jogo precisa de um dono único para o estado global, os relógios, a pausa e a
 | **Depends On** | ADR-001 (Proposed): ordem do lote de acertos dentro do passo. ADR-002 (Proposed): `ActionPlayer.Tick` é a etapa 3 do passo |
 | **Enables** | ADR-004 (catálogo: inicializado primeiro pelo Bootstrap); ADRs de câmera, VFX e áudio (relógios e interpolação) |
 | **Blocks** | Épicos de Bootstrap (59), Debug (56), Input (1) e de qualquer sistema com tempo de jogo |
-| **Ordering Note** | ADR-002 deixou o tamanho do passo para este ADR; aqui ele vira fixo. Os GDDs que testam a 30 e 60 Hz (Locomoção F2/F5) continuam válidos: a simulação é sempre 60 Hz, a taxa de renderização varia |
+| **Ordering Note** | Emendado pelo ADR-007 (composição por instaladores, Debug fora da lista). ADR-002 deixou o tamanho do passo para este ADR; aqui ele vira fixo. Os GDDs que testam a 30 e 60 Hz (Locomoção F2/F5) continuam válidos: a simulação é sempre 60 Hz, a taxa de renderização varia |
 
 ## Context
 
@@ -60,7 +60,7 @@ O GDD 59 exige um dono único do estado global, dois relógios (tempo de jogo e 
 ## Decision
 
 ### 1. Cena persistente e raiz de composição
-A cena `Bootstrap` é a primeira do build e nunca descarrega. Ela contém um único `GameRoot` (MonoBehaviour) que, em `Awake`, constrói os serviços em C# puro na ordem do asset `BootstrapConfig` e os injeta por construtor. Cenas de conteúdo entram e saem com `SceneManager.LoadSceneAsync(..., LoadSceneMode.Additive)`. Objetos de cena recebem dependências por um `SceneContext` da própria cena, que pede ao `GameRoot` os serviços registrados; nenhum `static` guarda estado de jogo. Campos estáticos inevitáveis são zerados num método `[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]`.
+A cena `Bootstrap` é a primeira do build e nunca descarrega. Ela contém um único `GameRoot` (MonoBehaviour) que, em `Awake`, cria os instaladores de módulo listados por tipo no asset `BootstrapConfig` (`IServiceInstaller`, ADR-007), roda os `Install` nessa ordem (cada um registra fábricas preguiçosas) e então resolve os serviços, injetados por construtor; ciclos são erro com diagnóstico. Só em Editor e build de desenvolvimento, depois disso, roda os `IDevInstaller` dos assemblies `*.DevTools` descobertos por atributo (ADR-007); o Debug (56) não está na lista do `BootstrapConfig`. *(Emendado pelo ADR-007, 2026-12-24.)* Cenas de conteúdo entram e saem com `SceneManager.LoadSceneAsync(..., LoadSceneMode.Additive)`. Objetos de cena recebem dependências por um `SceneContext` da própria cena, que pede ao `GameRoot` os serviços registrados; nenhum `static` guarda estado de jogo. Campos estáticos inevitáveis são zerados num método `[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]`.
 
 ### 2. Máquina de estados e fila de transições
 `GameStateMachine` (C# puro) é a única que muda o estado. Pedidos entram numa fila e são resolvidos uma vez por quadro de renderização, **antes** do laço de simulação, pela prioridade Encerrar > Erro > Derrota > Carregar cena > pausa. Publica `StateChanged(anterior, novo, motivo)`.
@@ -92,6 +92,8 @@ alpha = acumulador / (1/60)   // para interpolação visual
 
 A numeração 1–6 é a da regra 15 do GDD 5 e é o valor de `SimStage`; 3b é `SimStage.PhysicsSync`.
 
+**6b `SimStage.EventFlush`** *(emenda do ADR-008, 2026-12-24)*: depois de todos os participantes da etapa 6, o `SimulationLoop` esvazia os canais de eventos de passo (`IStepEventSink<T>`) na ordem fixada nos dados da composição, com buffer duplo (o que nasce em `OnEvents` sai no lote seguinte). Se nenhum passo rodou no quadro (pausa, menu, console), o mesmo flush roda no `LateUpdate`, antes do despachante de apresentação.
+
 A etapa 3 chama `ActionPlayer.Tick(double gameDelta, out RootMotionDelta)` do ADR-002, contrato congelado: este ADR só fornece `gameDelta = 1/60` e a ordem por `ActorId`.
 
 Depois do laço, em `LateUpdate`, numa ordem fixa por `DefaultExecutionOrder` no orquestrador (e não espalhada em scripts):
@@ -99,7 +101,8 @@ Depois do laço, em `LateUpdate`, numa ordem fixa por `DefaultExecutionOrder` no
 2. Pose dos atores visíveis: `Pose(t_visual)` com `t_visual = t_acao_anterior + alpha × (t_acao_atual − t_acao_anterior)`, calculado aqui e passado ao ADR-002; a pose nunca escreve no núcleo.
 3. Peças de equipamento presas a ossos e efeitos que seguem ossos (leem a pose recém-escrita).
 4. Câmera própria (ADR-005), chamada aqui pelo orquestrador, seguindo o filho visual interpolado.
-5. Despachante de apresentação (ADR-006): entrega ao VFX e ao Áudio os pedidos feitos nos passos deste quadro.
+5. Flush dos eventos de passo só se nenhum passo rodou neste quadro (ADR-008).
+6. Despachante de apresentação (ADR-006): entrega ao VFX e ao Áudio os pedidos feitos nos passos deste quadro.
 
 **Passo manual de debug.** Sob pausa exclusiva de debug, cada F5 aceito executa exatamente um `Tick(1/60)` sem tocar o acumulador e sem ativar o mapa de gameplay; depois dele, `alpha = 1`. O acumulador é `double`.
 
@@ -118,7 +121,8 @@ O Input System (pacote do núcleo no 6.7) mantém um `InputActionAsset` com mapa
 
 ```
 Cena Bootstrap (persistente)
-  GameRoot ── constrói por BootstrapConfig ──► Catálogo(6) → Input(1) → Áudio(52) → Debug(56)
+  GameRoot ── instaladores por BootstrapConfig ──► Catálogo(6) → Input(1) → Áudio(52) → …
+           └─ só Editor/dev: IDevInstaller descobertos ──► DevTools(56)   (ADR-007)
     ├ GameStateMachine (fila, prioridades, StateChanged)
     ├ GameClock (GameTime, UiTime, pausa, lentidão F1)
     ├ SceneTransitioner (fade, aditivo, prontidão, F2)

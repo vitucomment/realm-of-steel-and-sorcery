@@ -108,6 +108,46 @@ state_ownership:
       - docs/architecture/ADR-003-bootstrap-passo-de-simulacao-e-estados.md
     added: 2026-12-24
     revised: ""
+  - state: actor_attributes
+    status: active
+    owner_system: atributos (58)
+    adr: docs/architecture/ADR-008-atributos-recursos-e-eventos-de-passo.md
+    interface: "IAttributeReader.Get/GetFlags/GetBreakdown (somente leitura, O(1))"
+    write_access: "só via IModifierWriter (assembly Realm.Core.Attributes.Writing, matriz do ADR-007)"
+    referenced_by:
+      - docs/architecture/ADR-008-atributos-recursos-e-eventos-de-passo.md
+    added: 2026-12-24
+    revised: ""
+  - state: actor_resources
+    status: active
+    owner_system: atributos (58)
+    adr: docs/architecture/ADR-008-atributos-recursos-e-eventos-de-passo.md
+    interface: "IResourceReader.Get; canal ResourceChanged na etapa 6b"
+    write_access: "só via IResourceWriter.Alter: 15 vida, 16 postura, 22 mana (VS), DevTools"
+    referenced_by:
+      - docs/architecture/ADR-008-atributos-recursos-e-eventos-de-passo.md
+    added: 2026-12-24
+    revised: ""
+  - state: posture_counters
+    status: active
+    owner_system: postura (16)
+    adr: docs/architecture/ADR-008-atributos-recursos-e-eventos-de-passo.md
+    interface: "canal de fração e estado da postura"
+    write_access: "Postura-only; serviço do SceneContext da arena, por ActorId.Slot"
+    referenced_by:
+      - docs/architecture/ADR-008-atributos-recursos-e-eventos-de-passo.md
+    added: 2026-12-24
+    revised: ""
+  - state: inventory_instance_id_counter
+    status: active
+    owner_system: inventario (35)
+    adr: docs/architecture/ADR-008-atributos-recursos-e-eventos-de-passo.md
+    interface: "long monotônico, nunca reaproveitado"
+    write_access: "Inventário-only; contexto persistente (save no VS)"
+    referenced_by:
+      - docs/architecture/ADR-008-atributos-recursos-e-eventos-de-passo.md
+    added: 2026-12-24
+    revised: ""
 
 # Example:
 #
@@ -226,6 +266,46 @@ interfaces:
       - docs/architecture/architecture.md
     added: 2026-12-24
     revised: ""
+  - contract: resource_write
+    status: active
+    pattern: direct_call
+    producer: atributos (58)
+    consumers:
+      - dano-e-pipeline-de-acerto (15)
+      - postura (16)
+    adr: docs/architecture/ADR-008-atributos-recursos-e-eventos-de-passo.md
+    signal_signature: "ResourceChange Alter(ActorId, ResourceKey, float, SourceId, ResourceWriteReason); síncrono; referência restrita"
+    referenced_by:
+      - docs/architecture/ADR-008-atributos-recursos-e-eventos-de-passo.md
+    added: 2026-12-24
+    revised: ""
+  - contract: modifier_write
+    status: active
+    pattern: direct_call
+    producer: atributos (58)
+    consumers:
+      - equipamento-modular (36)
+    adr: docs/architecture/ADR-008-atributos-recursos-e-eventos-de-passo.md
+    signal_signature: "bool Add(ActorId, in Modifier); bool AddRange(...); void RemoveSource(ActorId, SourceId); capacidade fixa"
+    referenced_by:
+      - docs/architecture/ADR-008-atributos-recursos-e-eventos-de-passo.md
+    added: 2026-12-24
+    revised: ""
+  - contract: step_events
+    status: active
+    pattern: event_bus
+    producer: donos de domínio (58, 16, 15, 21, 2, 35, 37)
+    consumers:
+      - hud-de-combate (50)
+      - loot (37)
+      - chefes (21)
+      - debug-e-balanceamento (56)
+    adr: docs/architecture/ADR-008-atributos-recursos-e-eventos-de-passo.md
+    signal_signature: "IStepEventSink<T>.OnEvents(ReadOnlySpan<T>) na subetapa 6b ou no LateUpdate sem passo; buffer duplo; fusão por chave nos canais do 58"
+    referenced_by:
+      - docs/architecture/ADR-008-atributos-recursos-e-eventos-de-passo.md
+    added: 2026-12-24
+    revised: ""
 
 # Example:
 #
@@ -301,6 +381,15 @@ performance_budgets:
     notes: "CPU do AudioService; GPU de VFX limitada por teto_vfx do GDD 10"
     referenced_by:
       - docs/architecture/ADR-006-apresentacao-vfx-e-audio.md
+    added: 2026-12-24
+    revised: ""
+  - system: atributos
+    status: active
+    budget_ms: 0.2
+    adr: docs/architecture/ADR-008-atributos-recursos-e-eventos-de-passo.md
+    notes: "20 fichas com 10 trocas de modificador no mesmo passo (GDD 58, F5); medir em player de desenvolvimento"
+    referenced_by:
+      - docs/architecture/ADR-008-atributos-recursos-e-eventos-de-passo.md
     added: 2026-12-24
     revised: ""
 
@@ -382,6 +471,26 @@ api_decisions:
     reason: "Diffs legíveis, consulta O(1) e carregamento sob demanda"
     referenced_by:
       - docs/architecture/ADR-004-catalogo-de-conteudo.md
+    added: 2026-12-24
+    revised: ""
+  - purpose: code_structure
+    status: active
+    api: "Um asmdef por módulo (autoReferenced false, referências por nome), matriz tools/ci/assembly-matrix.json verificada por Check-Assemblies.ps1"
+    not: "Assembly-CSharp, asmdef por camada"
+    adr: docs/architecture/ADR-007-estrutura-de-codigo-assemblies-debug-e-testes.md
+    reason: "Impõe setas para baixo e propriedade do estado pelo compilador"
+    referenced_by:
+      - docs/architecture/ADR-007-estrutura-de-codigo-assemblies-debug-e-testes.md
+    added: 2026-12-24
+    revised: ""
+  - purpose: dev_only_code
+    status: active
+    api: "Assemblies *.DevTools com defineConstraints UNITY_EDITOR || DEVELOPMENT_BUILD, descobertos por DevInstallerAttribute"
+    not: "#if espalhado em módulos de runtime, namespaces terminados em Debug"
+    adr: docs/architecture/ADR-007-estrutura-de-codigo-assemblies-debug-e-testes.md
+    reason: "Nenhum comando, painel ou console no build final (GDD 56)"
+    referenced_by:
+      - docs/architecture/ADR-007-estrutura-de-codigo-assemblies-debug-e-testes.md
     added: 2026-12-24
     revised: ""
 
@@ -510,6 +619,48 @@ forbidden_patterns:
     description: "Sistemas de jogo chamando VisualEffect.Play, AudioSource.Play ou instanciando efeitos diretamente."
     why: "Pedidos passam pela IPresentationQueue com prioridades, orçamento e pool (ADR-006)."
     adr: docs/architecture/ADR-006-apresentacao-vfx-e-audio.md
+    added: 2026-12-24
+  - pattern: runtime_references_devtools_assembly
+    status: active
+    description: "Asmdef de runtime referenciando *.DevTools, *.Editor ou Realm.Tests.*."
+    why: "Embutiria debug no build final ou quebraria só no Player."
+    adr: docs/architecture/ADR-007-estrutura-de-codigo-assemblies-debug-e-testes.md
+    added: 2026-12-24
+  - pattern: code_in_assembly_csharp
+    status: active
+    description: "Arquivo .cs sob Assets/ fora de um asmdef Realm.*."
+    why: "Escapa da matriz e recompila tudo."
+    adr: docs/architecture/ADR-007-estrutura-de-codigo-assemblies-debug-e-testes.md
+    added: 2026-12-24
+  - pattern: static_service_lookup
+    status: active
+    description: "Resources.Load, FindObjectOfType/FindFirstObjectByType ou estático mutável para ligar módulos."
+    why: "Sem domain reload o estático vaza entre execuções; quebra a injeção do ADR-003."
+    adr: docs/architecture/ADR-007-estrutura-de-codigo-assemblies-debug-e-testes.md
+    added: 2026-12-24
+  - pattern: attribute_value_cached_across_steps
+    status: active
+    description: "Guardar um valor final de atributo entre passos."
+    why: "GDD 58 regra 12: ler no instante do uso."
+    adr: docs/architecture/ADR-008-atributos-recursos-e-eventos-de-passo.md
+    added: 2026-12-24
+  - pattern: resource_write_outside_writer
+    status: active
+    description: "Alterar recurso por outro caminho que IResourceWriter.Alter."
+    why: "Perde limites, F4, eventos e o registro de quem escreveu."
+    adr: docs/architecture/ADR-008-atributos-recursos-e-eventos-de-passo.md
+    added: 2026-12-24
+  - pattern: game_state_change_in_on_events
+    status: active
+    description: "Mudar estado de jogo de forma síncrona dentro de IStepEventSink.OnEvents ou guardar o ReadOnlySpan."
+    why: "Reentrada no lote; pedidos valem no passo seguinte."
+    adr: docs/architecture/ADR-008-atributos-recursos-e-eventos-de-passo.md
+    added: 2026-12-24
+  - pattern: subscribe_during_step
+    status: active
+    description: "Inscrever-se num IStepEventSource fora da composição."
+    why: "Ordem de entrega deixa de ser determinística."
+    adr: docs/architecture/ADR-008-atributos-recursos-e-eventos-de-passo.md
     added: 2026-12-24
 
 # Example:

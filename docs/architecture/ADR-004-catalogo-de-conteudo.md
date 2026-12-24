@@ -55,7 +55,7 @@ O GDD 6 define o contrato comum (`id`, `tipo`, `chave_nome`, `tags`, `versao_dad
 ## Decision
 
 ### 1. Uma definição = um ScriptableObject em texto
-Classe base abstrata `Definition : ScriptableObject` com o contrato comum (campos serializados privados, só getters). Cada sistema dono declara sua subclasse no próprio assembly (`ActionDefinition`, `ItemDefinition`, `AttributeSheetDefinition`...) e a registra com `[DefinitionType("acao", owner: "GDD 4/5")]`. O projeto usa **Asset Serialization: Force Text**, então cada definição é um YAML versionado. Pasta: `Assets/Content/Definitions/<tipo>/`.
+Classe base abstrata `Definition : ScriptableObject` com o contrato comum (campos serializados privados, só getters). Cada sistema dono declara sua subclasse no próprio assembly (`ActionDefinition`, `ItemDefinition`, `AttributeSheetDefinition`...) e a registra com `[DefinitionType("acao", owner: "GDD 4/5")]`. **Emenda do ADR-007 (2026-12-24), padrão Authoring:** para os módulos sem engine (5, 13, 15, 16, 58), a subclasse fica no assembly `Realm.<Camada>.<Módulo>.Authoring` e embrulha um DTO `[System.Serializable]` declarado no módulo (campos públicos, nomes congelados; migração por script de Editor). Na montagem do catálogo, o DTO é copiado para uma estrutura de runtime imutável, lida pelo módulo por `IDataCatalog<T>`. Isso adota a Alternativa 4 só para esses cinco módulos, onde o compilador não deixa o módulo ver `ScriptableObject`; os demais seguem com getters. O projeto usa **Asset Serialization: Force Text**, então cada definição é um YAML versionado. Pasta: `Assets/Content/Definitions/<tipo>/`.
 
 ### 2. Assets pesados por `AssetReference`
 Campos que apontam para malha, textura, clipe, prefab ou áudio **são** `AssetReferenceT<T>` do Addressables, nunca referência direta. Assim, carregar uma definição não puxa o asset. Quem carrega e libera é o sistema dono (ou o Carregamento de zonas, 7, no VS). Exceção: dados pequenos derivados que a lógica precisa sempre, como as trilhas de raiz e de combate do ADR-002, ficam **dentro** da definição `acao`, junto do hash do clipe de origem.
@@ -164,7 +164,7 @@ public interface IDefinitionValidator<in T> where T : Definition {
 - **Description**: Converter cada SO em um modelo C# imutável no boot.
 - **Pros**: Imutabilidade garantida pelo tipo.
 - **Cons**: Duplica cada esquema (SO + record) e o código de conversão para cada tipo.
-- **Rejection Reason**: Getters sem setters + cópias no Editor dão a mesma garantia prática com metade do código. Reavaliar se surgir mutação acidental.
+- **Rejection Reason**: Getters sem setters + cópias no Editor dão a mesma garantia prática com metade do código. Reavaliar se surgir mutação acidental. *Reavaliada pelo ADR-007: adotada só para os módulos sem engine (decisão 1).*
 
 ## Consequences
 
