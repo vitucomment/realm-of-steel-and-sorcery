@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Strada — Prancha de cor (art bible §4)</title>
+<style>
+body{margin:0;background:#141518;color:#E6DCC6;font:15px/1.4 Georgia,serif;padding:28px}
+h1{font-weight:normal;margin:0 0 4px}h2{font-weight:normal;color:#E3A23B;margin:32px 0 10px;border-bottom:1px solid #4A4D52;padding-bottom:4px}
+.sub{color:#A89F8C;margin-bottom:12px}.row{display:flex;flex-wrap:wrap;gap:14px}
+.sw{width:150px}.sw .c{height:90px;border-radius:4px;border:1px solid #333;display:flex;align-items:center;justify-content:center;font-size:40px}
+.sw b{display:block;margin-top:6px}.sw small{color:#A89F8C}
+.glow{box-shadow:0 0 22px currentColor}
+.scene{display:flex;gap:16px}.panel{flex:1;height:200px;border-radius:6px;position:relative;overflow:hidden}
+.panel span{position:absolute;bottom:8px;left:10px;background:#0008;padding:2px 8px;border-radius:3px}
+.sil{position:absolute;bottom:0;width:36px;height:110px;background:#111;border-radius:14px 14px 0 0}
+.filters{margin:8px 0}.filters button{background:#1C1E22;color:#E6DCC6;border:1px solid #4A4D52;padding:6px 12px;margin-right:6px;cursor:pointer;font:inherit}
+.filters button.on{border-color:#E3A23B;color:#E3A23B}
+#all{transition:filter .2s}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<filter id="protan"><feColorMatrix type="matrix" values="0.567 0.433 0 0 0 0.558 0.442 0 0 0 0 0.242 0.758 0 0 0 0 0 1 0"/></filter>
+<filter id="deutan"><feColorMatrix type="matrix" values="0.625 0.375 0 0 0 0.7 0.3 0 0 0 0 0.3 0.7 0 0 0 0 0 1 0"/></filter>
+<filter id="tritan"><feColorMatrix type="matrix" values="0.95 0.05 0 0 0 0 0.433 0.567 0 0 0 0.475 0.525 0 0 0 0 0 1 0"/></filter>
+</defs></svg>
+<h1>Realm of Steel and Sorcery — prancha de cor</h1>
+<div class="sub">Seção 4 da art bible (aprovada em 2026-12-22). Hex aproximados. Use os botões para simular daltonismo e preto e branco: os sinais de combate devem continuar legíveis pela forma.</div>
+<div class="filters"><button class="on" data-f="none">Normal</button><button data-f="url(#protan)">Protanopia</button><button data-f="url(#deutan)">Deuteranopia</button><button data-f="url(#tritan)">Tritanopia</button><button data-f="grayscale(1)">Preto e branco</button></div>
+<div id="all">
+<h2>Paleta do mundo</h2><div class="row" id="world"></div>
+<h2>Sinais de combate (reservados) e poder</h2><div class="row" id="signals"></div>
+<h2>Elementos mágicos (provisórios)</h2><div class="row" id="elements"></div>
+<h2>Famílias de criatura — cor de brilho</h2><div class="row" id="families"></div>
+<h2>Sangue × perigo</h2><div class="row" id="blood"></div>
+<h2>Interface</h2><div class="row" id="ui"></div>
+<h2>Placar da Strada — mesma cena, ocupada × libertada</h2>
+<div class="scene">
+ <div class="panel" style="background:linear-gradient(#6d7278,#4c5157 55%,#5a5248)"><div class="sil" style="left:40%"></div><div style="position:absolute;right:30px;bottom:60px;width:10px;height:90px;background:#E3A23B;box-shadow:0 0 18px #E3A23B"></div><span>Ocupada · S 12–20% · V 30–42% · 6500–7500 K</span></div>
+ <div class="panel" style="background:linear-gradient(#8fb3d6,#c9b27a 50%,#5F8A3E 60%,#6a5436)"><div class="sil" style="left:40%"></div><div style="position:absolute;right:30px;bottom:60px;width:10px;height:90px;background:#E3A23B;box-shadow:0 0 18px #E3A23B"></div><span>Libertada · S 26–38% · V 40–55% · 4800–5600 K</span></div>
+</div>
+</div>
+<script>
+const g={
+world:[["#5A5F66","Cinza-ferro","ocupação"],["#8A4B32","Ferrugem","decadência (S,V ≤ 55%)"],["#7A6248","Terra-ocre","base neutra"],["#4E6B3A","Musgo (ocupada)","vida apagada"],["#5F8A3E","Musgo (libertada)","vida plena"],["#3E5368","Azul-ardósia","sombra, noite"],["#D8CBB0","Pergaminho/osso","luz difusa, texto"]],
+signals:[["#FF2A2A","Imbloqueável","flash único","▲",1],["#EAF4FF","Janela de parry","brilho instantâneo","✦",1],["#FFD21F","Ponto fraco","pulso rápido","◆",1],["#E3A23B","Âmbar · poder","estável/lento","●",1]],
+elements:[["#F2711C","Fogo","línguas que sobem","🜂",1],["#5B8CFF","Raio","ziguezague","ϟ",1],["#2EC4D6","Água/gelo","gotas, cristais","❄",1],["#7A6248","Terra","sem brilho, lascas","▪",0],["#A3307A","Magia proibida","veios (cor própria)","≋",1]],
+families:[["#9DB33A","Mortos-vivos e vampiros","verde-necrótico",""],["#8C84B8","Assombrações","lilás-cinza",""],["#2a2622","Raças sombrias","sem brilho — forma",""],["#4a3d30","Feras e gigantes","sem brilho — escala",""],["#7B3BB8","Magos corrompidos","púrpura; veios = corrupção",""]],
+blood:[["#5a1210","Sangue seco","V ≤ 35%, sem brilho",""],["#8c1a16","Sangue fresco","V ≤ 55%, sem brilho",""],["#FF2A2A","Perigo","V ≥ 85%, brilha, ▲","▲",1]],
+ui:[["#1C1E22","Fundo de painel",""],["#4A4D52","Borda forjada",""],["#E6DCC6","Texto principal",""],["#A89F8C","Texto secundário",""],["#8E2A24","Vida","sem brilho, na borda"],["#E3A23B","Magia/pontos","âmbar"]]};
+for(const k in g){const el=document.getElementById(k);for(const [hex,n,d,sym,glow] of g[k]){
+ el.insertAdjacentHTML('beforeend',`<div class="sw"><div class="c ${glow?'glow':''}" style="background:${hex};color:${hex}"><span style="color:#111;text-shadow:0 0 2px #fff8">${sym||''}</span></div><b>${n}</b><small>${hex}${d?' · '+d:''}</small></div>`)}}
+document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.getElementById('all').style.filter=b.dataset.f});
+</script></body></html>
