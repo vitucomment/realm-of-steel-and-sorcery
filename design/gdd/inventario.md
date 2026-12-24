@@ -163,7 +163,7 @@ Tela do MVP (regra 11): lista por abas de categoria, navegação por teclado e c
 | Pausa por menu de jogo | Bootstrap (59) | Regra 10 | Designed (2026-12-24) |
 | Gesto "inventário" | Input (1) | Regra 10 | Designed (2026-12-24) |
 | Comparação de atributos | Atributos (58) | Regra 11 | Designed (2026-12-24) |
-| Espaços de equipamento, troca adiada | Equipamento (36) | Regras 5, 11; Edge Cases | GDD não escrito |
+| Espaços de equipamento, troca adiada | Equipamento (36) | Regras 5, 11; Edge Cases | Designed (2026-12-24) |
 | Pegar e equipar, origem | Loot (37) | Regra 4; Player Fantasy | GDD não escrito |
 | Sem peso, sem durabilidade | Game concept (anti-pilares) | Regra 7 | Aprovado |
 

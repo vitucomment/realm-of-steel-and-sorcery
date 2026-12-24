@@ -172,6 +172,16 @@ formulas:
 # Required fields: name, status, source, referenced_by, value, unit, added
 
 constants:
+  - name: meta_ganho_arma_chefe
+    status: active
+    source: design/gdd/equipamento-modular-visivel.md
+    referenced_by:
+      - design/gdd/equipamento-modular-visivel.md
+      - design/gdd/atributos-modificadores-e-recursos.md
+    value: 0.3
+    unit: fração de ganho de dano (mínimo)
+    added: 2026-12-24
+    revised: ""
   - name: mult_ponto_fraco
     status: active
     source: design/gdd/dano-e-pipeline-de-acerto.md
