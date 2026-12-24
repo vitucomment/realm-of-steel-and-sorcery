@@ -172,6 +172,60 @@ formulas:
 # Required fields: name, status, source, referenced_by, value, unit, added
 
 constants:
+  - name: t_reacao_min_ia
+    status: active
+    source: design/gdd/ia-de-inimigos.md
+    referenced_by:
+      - design/gdd/ia-de-inimigos.md
+    value: 0.2
+    unit: s
+    added: 2026-12-24
+    revised: ""
+  - name: t_reacao_comum
+    status: active
+    source: design/gdd/ia-de-inimigos.md
+    referenced_by:
+      - design/gdd/ia-de-inimigos.md
+    value: 0.25
+    unit: s
+    added: 2026-12-24
+    revised: ""
+  - name: chance_defesa_comum
+    status: active
+    source: design/gdd/ia-de-inimigos.md
+    referenced_by:
+      - design/gdd/ia-de-inimigos.md
+    value: 0.35
+    unit: fração
+    added: 2026-12-24
+    revised: ""
+  - name: vida_max_comum_mvp
+    status: active
+    source: design/gdd/ia-de-inimigos.md
+    referenced_by:
+      - design/gdd/ia-de-inimigos.md
+    value: 100
+    unit: pontos de vida
+    added: 2026-12-24
+    revised: ""
+  - name: postura_max_comum_mvp
+    status: active
+    source: design/gdd/ia-de-inimigos.md
+    referenced_by:
+      - design/gdd/ia-de-inimigos.md
+    value: 60
+    unit: pontos de postura
+    added: 2026-12-24
+    revised: ""
+  - name: dano_fisico_comum_mvp
+    status: active
+    source: design/gdd/ia-de-inimigos.md
+    referenced_by:
+      - design/gdd/ia-de-inimigos.md
+    value: 28
+    unit: dano base
+    added: 2026-12-24
+    revised: ""
   - name: base_hitstop_pesado
     status: active
     source: design/gdd/impacto-hit-stop-e-reacao.md
