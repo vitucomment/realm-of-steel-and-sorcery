@@ -172,6 +172,33 @@ formulas:
 # Required fields: name, status, source, referenced_by, value, unit, added
 
 constants:
+  - name: base_hitstop_pesado
+    status: active
+    source: design/gdd/impacto-hit-stop-e-reacao.md
+    referenced_by:
+      - design/gdd/impacto-hit-stop-e-reacao.md
+    value: 0.12
+    unit: s
+    added: 2026-12-24
+    revised: ""
+  - name: extra_hitstop_parry
+    status: active
+    source: design/gdd/impacto-hit-stop-e-reacao.md
+    referenced_by:
+      - design/gdd/impacto-hit-stop-e-reacao.md
+    value: 0.1
+    unit: s
+    added: 2026-12-24
+    revised: ""
+  - name: valor_lentidao_final
+    status: active
+    source: design/gdd/impacto-hit-stop-e-reacao.md
+    referenced_by:
+      - design/gdd/impacto-hit-stop-e-reacao.md
+    value: 0.3
+    unit: escala de tempo
+    added: 2026-12-24
+    revised: ""
   - name: mult_parry
     status: active
     source: design/gdd/postura.md

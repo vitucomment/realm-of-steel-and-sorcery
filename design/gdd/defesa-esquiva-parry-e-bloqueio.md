@@ -221,7 +221,7 @@ Sem interface própria. O HUD (50) mostra a postura do jogador (o custo do bloqu
 | Mobilidade na guarda | Locomoção (3) | Regra 10 | Designed (2026-12-24) |
 | Cores reservadas e flash de parry | Art bible 4.2 | Visual | Aprovado |
 | Postura do bloqueador e do atacante aparado | Postura (16) | Regras 5, 7 | Designed (2026-12-24); `mult_parry` 2,5 |
-| Reação `aparado`, `bloqueio_impacto` | Impacto (18) | Regras 5, 7 | GDD não escrito |
+| Reação `aparado`, `bloqueio_impacto` | Impacto (18) | Regras 5, 7 | Designed (2026-12-24) |
 
 ## Acceptance Criteria
 

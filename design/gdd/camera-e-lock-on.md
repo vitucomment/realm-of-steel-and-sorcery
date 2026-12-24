@@ -315,7 +315,7 @@ A câmera não desenha interface. Ela **alimenta**:
 | Giro do golpe para o alvo | Frame data (5) | Alvo publicado | GDD não escrito |
 | "Engajado com o jogador"; candidatos | IA de inimigos (20) | Enquadramentos | GDD não escrito |
 | Pontos de trava do chefe; "não travável" | Chefes (21) | Regras 6 e 9 | GDD não escrito |
-| Tremor | Impacto (18) | F6 | GDD não escrito |
+| Tremor | Impacto (18) | F6 | Designed (2026-12-24); amplitudes 0,1/0,25/0,45 |
 | Personagem com 1/3 da tela; chefe "enquadrado de baixo" | Art bible 5.4 e Seção 2 (linha Combate de chefe) | F5; enquadramento Travado (chefe) | Aprovada |
 | Câmera segue Transform alvo | Nota TD A4, índice de sistemas | Regra 1 | Aprovada |
 

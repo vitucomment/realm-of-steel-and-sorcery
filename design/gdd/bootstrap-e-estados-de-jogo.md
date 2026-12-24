@@ -94,7 +94,7 @@ Transições inválidas (pedido descartado com registro no log): pausa fora de J
 | Áudio (52) | — | Evento de mudança de estado e de pausa (o áudio aplica o snapshot de pausa e abafa a mixagem) | Bootstrap emite; 52 decide o som |
 | Debug (56) | Pedido de cena inicial, de recarga e de lentidão (multiplicador) | Tempo de jogo, estado atual | Bootstrap |
 | Dano (15) | Evento de morte do ator jogador | — | 15 publica o evento genérico por ator; Bootstrap filtra o jogador |
-| Impacto (18) | Pedido de lentidão global (se 18 optar por hit-stop global; ver Open Questions) | Tempo de jogo | Bootstrap |
+| Impacto (18) | Pedido de lentidão global (só no golpe final num chefe; o hit-stop é local, GDD do 18) | Tempo de jogo | Bootstrap |
 | Câmera (2), Locomoção (3), IA (20), Animação (4), Frame data (5) | — | Tempo de jogo (param na pausa) | Bootstrap |
 | HUD de combate (50) | — | Estado e pausa via view model (o HUD some em Carregando e Derrota) | Bootstrap expõe; 50 desenha |
 | Loot (37) | — | Nenhum direto no MVP; no reinício da arena o drop some com a cena | — |
@@ -287,7 +287,7 @@ Categoria Core: seção opcional, preenchida por ter retorno ao jogador. Lente a
 | Este documento cita | Sistema | O quê | Estado |
 |---|---|---|---|
 | Morte do ator jogador | Dano e pipeline de acerto (15) | Evento genérico por ator | Designed (2026-12-24): "ator morreu"; morte simultânea com o chefe = Derrota |
-| Pedido de lentidão | Impacto e hit-stop (18) | Hit-stop global ou local | GDD não escrito, ver Open Questions |
+| Pedido de lentidão | Impacto e hit-stop (18) | Hit-stop local; lentidão global só no golpe final de chefe (0,3 por 0,6 s) | Designed (2026-12-24) |
 | Buffer de pedidos | Frame data e arbitragem (5) | Validade em tempo da ação, congela na pausa | Designed (2026-12-24) |
 | Snapshot de pausa | Áudio (52) | Mixagem | GDD não escrito |
 | Destino após Derrota | Morte e retorno (26, VS) | Santuário | GDD não escrito |
@@ -339,7 +339,7 @@ Lente qa-lead aplicada: um critério por regra principal e por fórmula, limites
 
 | Pergunta | Dono | Resolver até |
 |---|---|---|
-| O hit-stop do Impacto (18) é global (usa o pedido de lentidão) ou local (congela só atacante e alvo)? O Bootstrap suporta os dois; o 18 decide. | GDD do 18 | Antes do GDD do 18 (ordem 19 no índice) |
+| ~~O hit-stop do Impacto (18) é global ou local?~~ Resolvido em 2026-12-24 no GDD do 18: local; lentidão global só no golpe final de chefe. | — | — |
 | Diálogo em texto (47) pausa o tempo de jogo ou só desliga o input de gameplay? Recomendação: só input, com o mundo seguindo (diálogos ficam em áreas seguras). | GDD do 47 | Vertical Slice |
 | Padrão de implementação: cena persistente aditiva, registro de serviços por injeção, reinício de estado sem recarga de domínio. | `/architecture-decision` (ADR do Bootstrap) | Antes do código do MVP |
 | A referência da engine não tem `modules/core.md`: o comportamento de Play Mode sem recarga de domínio no 6.7 (citado só para o 6.6) e a API de carga aditiva de cenas não foram confirmados contra a versão fixada. | technical-director | No ADR do Bootstrap |

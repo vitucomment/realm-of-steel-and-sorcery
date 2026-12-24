@@ -308,7 +308,7 @@ Nenhuma interface para o jogador. **Ferramenta de debug (56):** linha do tempo p
 | Alvo travado | Câmera (2) | Regra 11 | Designed (2026-12-24) |
 | Sinais | VFX (10) | Regra 13 | Designed (2026-12-24) |
 | Pipeline de acerto, invencibilidade como 1º estágio | Dano (15); índice de sistemas | Regra 9 | Designed (2026-12-24) |
-| Níveis de impacto, reações | Impacto (18) | Regra 10 | GDD não escrito |
+| Níveis de impacto, reações | Impacto (18) | Regra 10 | Designed (2026-12-24); tabela de super armor 0–3 |
 | Quebra de postura | Postura (16) | Regra 8 | GDD não escrito |
 | Conteúdo das fichas | Ataque (12), Defesa (13), Chefes (21) | Fichas e combos | GDDs não escritos |
 | Sem stamina; ritmo por postura, recuperação e parry | Índice de sistemas (2026-12-24) | Fantasia | Aprovado |

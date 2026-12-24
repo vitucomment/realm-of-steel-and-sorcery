@@ -200,7 +200,7 @@ O HUD (50) mostra a postura do jogador (barra sob a vida), a do alvo travado (fi
 | Resultados da defesa, postura do bloqueador | Defesa (13) | Regra 2 | Designed (2026-12-24) |
 | Quebra ignora super armor; prioridade | Frame data (5) | Regra 5 | Designed (2026-12-24) |
 | Execução | Ataque (12) | Regra 6 | Designed (2026-12-24) |
-| Reação `executado`, tranco na quebra | Impacto (18) | Regras 6, 7 | GDD não escrito |
+| Reação `executado`, tranco na quebra | Impacto (18) | Regras 6, 7 | Designed (2026-12-24) |
 | Duração da quebra por fase | Chefes (21) | Tuning | GDD não escrito |
 
 ## Acceptance Criteria
