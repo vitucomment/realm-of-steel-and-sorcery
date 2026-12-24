@@ -301,7 +301,7 @@ O VFX não desenha interface 2D. Ele **fornece** os glifos de sinal no mundo e l
 | Raio de lock-on (20 m), campo de visão | Câmera (2) | Regra 7, F4 | Designed (2026-12-24) |
 | Janelas de sinal | Frame data (5) | Regra 5 | GDD não escrito |
 | Ponto fraco | Chefes (21) | Regra 5 | GDD não escrito |
-| Acerto por material | Dano (15), Impacto (18) | Efeitos de impacto | GDD não escrito |
+| Acerto por material | Dano (15), Impacto (18) | Efeitos de impacto | 15 Designed (2026-12-24): pacote com `material_atingido` e normal; 18 não escrito |
 | Cores reservadas, zona do parry, faixa quente, elementos | Art bible 4.2 | Regras 5 e 10 | Aprovada |
 | Forma dos sinais; reforço por forma, movimento e som | Art bible 3.4 e 4.7 | Regras 5 e 12 | Aprovada |
 | Hierarquia das formas-herói | Art bible 3.5 | Regra 11, F5 | Aprovada |

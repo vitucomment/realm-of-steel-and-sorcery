@@ -307,7 +307,7 @@ Nenhuma interface para o jogador. **Ferramenta de debug (56):** linha do tempo p
 | Tempo de jogo, pausa | Bootstrap (59) | Buffer em tempo da ação | Designed (2026-12-24); corrigido para citar o 5 como dono do buffer |
 | Alvo travado | Câmera (2) | Regra 11 | Designed (2026-12-24) |
 | Sinais | VFX (10) | Regra 13 | Designed (2026-12-24) |
-| Pipeline de acerto, invencibilidade como 1º estágio | Dano (15); índice de sistemas | Regra 9 | GDD não escrito |
+| Pipeline de acerto, invencibilidade como 1º estágio | Dano (15); índice de sistemas | Regra 9 | Designed (2026-12-24) |
 | Níveis de impacto, reações | Impacto (18) | Regra 10 | GDD não escrito |
 | Quebra de postura | Postura (16) | Regra 8 | GDD não escrito |
 | Conteúdo das fichas | Ataque (12), Defesa (13), Chefes (21) | Fichas e combos | GDDs não escritos |

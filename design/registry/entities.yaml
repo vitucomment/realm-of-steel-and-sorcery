@@ -172,6 +172,60 @@ formulas:
 # Required fields: name, status, source, referenced_by, value, unit, added
 
 constants:
+  - name: mult_ponto_fraco
+    status: active
+    source: design/gdd/dano-e-pipeline-de-acerto.md
+    referenced_by:
+      - design/gdd/dano-e-pipeline-de-acerto.md
+    value: 1.5
+    unit: multiplicador
+    added: 2026-12-24
+    revised: ""
+  - name: mult_contra
+    status: active
+    source: design/gdd/dano-e-pipeline-de-acerto.md
+    referenced_by:
+      - design/gdd/dano-e-pipeline-de-acerto.md
+    value: 1.25
+    unit: multiplicador
+    added: 2026-12-24
+    revised: ""
+  - name: mult_quebra
+    status: active
+    source: design/gdd/dano-e-pipeline-de-acerto.md
+    referenced_by:
+      - design/gdd/dano-e-pipeline-de-acerto.md
+    value: 1.5
+    unit: multiplicador
+    added: 2026-12-24
+    revised: ""
+  - name: piso_defesa
+    status: active
+    source: design/gdd/dano-e-pipeline-de-acerto.md
+    referenced_by:
+      - design/gdd/dano-e-pipeline-de-acerto.md
+    value: 0.2
+    unit: fração
+    added: 2026-12-24
+    revised: ""
+  - name: fator_bloqueio_padrao
+    status: active
+    source: design/gdd/dano-e-pipeline-de-acerto.md
+    referenced_by:
+      - design/gdd/dano-e-pipeline-de-acerto.md
+    value: 0.2
+    unit: fração
+    added: 2026-12-24
+    revised: ""
+  - name: mult_golpe_forte
+    status: active
+    source: design/gdd/dano-e-pipeline-de-acerto.md
+    referenced_by:
+      - design/gdd/dano-e-pipeline-de-acerto.md
+    value: 1.8
+    unit: multiplicador
+    added: 2026-12-24
+    revised: ""
   - name: teto_resist_jogador
     status: active
     source: design/gdd/atributos-modificadores-e-recursos.md

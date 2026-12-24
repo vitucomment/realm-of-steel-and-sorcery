@@ -247,7 +247,7 @@ O sistema não desenha interface. Fornece por view model: valor final de cada ch
 | Multiplicador de velocidade 0,5–1,3 | Locomoção (3) | `mult_vel_movimento` | Designed (2026-12-24) |
 | Super armor por nível | Frame data (5) | `nivel_super_armor_base` | Designed (2026-12-24); tabela de níveis no 18 |
 | Definições por ID estável | Banco de dados (6) | Regras 1, 2 | Designed (2026-12-24); tipos novos `atributo`, `atributos` |
-| Pipeline de acerto e morte | Dano (15) | Regras 8, 12; F3 | GDD não escrito |
+| Pipeline de acerto e morte | Dano (15) | Regras 8, 12; F3 | Designed (2026-12-24); sem crítico aleatório |
 | Quebra de postura | Postura (16) | Regra 8 | GDD não escrito |
 | Sem durabilidade nem peso | Game concept (anti-pilares) | Tensão (4) | Aprovado; responde à pergunta aberta do GDD da Locomoção |
 | Sem nível de mundo | Game concept (anti-pilares) | Player Fantasy | Aprovado |

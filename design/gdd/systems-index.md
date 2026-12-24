@@ -37,7 +37,7 @@ São **58 sistemas**, em seis grupos:
 | 58 | Atributos, modificadores e recursos (inferido) | Core | MVP | Designed | [atributos-modificadores-e-recursos.md](atributos-modificadores-e-recursos.md) | Banco de dados |
 | 35 | Inventário (inferido) | Economy | MVP | Designed | [inventario.md](inventario.md) | Banco de dados (suave: Bootstrap, Input, Atributos) |
 | 56 | Debug e balanceamento (inferido) | Meta | MVP | Not Started | — | Frame data, Banco de dados |
-| 15 | Dano e pipeline de acerto | Gameplay | MVP | Not Started | — | Frame data, Atributos |
+| 15 | Dano e pipeline de acerto | Gameplay | MVP | Designed | [dano-e-pipeline-de-acerto.md](dano-e-pipeline-de-acerto.md) | Frame data, Atributos (contratos de estágio: Defesa, Postura, Impacto) |
 | 36 | Equipamento modular visível | Economy | MVP | Not Started | — | Controlador de animação, Banco de dados, Inventário |
 | 12 | Ataque corpo a corpo | Gameplay | MVP | Not Started | — | Locomoção, Controlador de animação, Frame data, Banco de dados, Dano, Equipamento modular |
 | 13 | Defesa: esquiva, parry e bloqueio | Gameplay | MVP | Not Started | — | Frame data, Ataque corpo a corpo |
@@ -296,10 +296,10 @@ Sistemas independentes na mesma camada podem ser desenhados em paralelo. O 42 ex
 | Metric | Count |
 |--------|-------|
 | Total systems identified | 58 |
-| Design docs started | 10 |
+| Design docs started | 11 |
 | Design docs reviewed | 0 |
 | Design docs approved | 0 |
-| MVP systems designed | 10/22 |
+| MVP systems designed | 11/22 |
 | Vertical Slice systems designed | 0/22 |
 
 ---

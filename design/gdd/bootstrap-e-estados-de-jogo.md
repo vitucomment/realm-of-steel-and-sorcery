@@ -286,7 +286,7 @@ Categoria Core: seção opcional, preenchida por ter retorno ao jogador. Lente a
 
 | Este documento cita | Sistema | O quê | Estado |
 |---|---|---|---|
-| Morte do ator jogador | Dano e pipeline de acerto (15) | Evento genérico por ator | GDD não escrito, contrato provisório |
+| Morte do ator jogador | Dano e pipeline de acerto (15) | Evento genérico por ator | Designed (2026-12-24): "ator morreu"; morte simultânea com o chefe = Derrota |
 | Pedido de lentidão | Impacto e hit-stop (18) | Hit-stop global ou local | GDD não escrito, ver Open Questions |
 | Buffer de pedidos | Frame data e arbitragem (5) | Validade em tempo da ação, congela na pausa | Designed (2026-12-24) |
 | Snapshot de pausa | Áudio (52) | Mixagem | GDD não escrito |
