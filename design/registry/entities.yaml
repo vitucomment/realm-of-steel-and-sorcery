@@ -172,6 +172,33 @@ formulas:
 # Required fields: name, status, source, referenced_by, value, unit, added
 
 constants:
+  - name: janela_parry_fim
+    status: active
+    source: design/gdd/defesa-esquiva-parry-e-bloqueio.md
+    referenced_by:
+      - design/gdd/defesa-esquiva-parry-e-bloqueio.md
+    value: 10
+    unit: quadros de referência (janela [1, 10])
+    added: 2026-12-24
+    revised: ""
+  - name: arco_bloqueio
+    status: active
+    source: design/gdd/defesa-esquiva-parry-e-bloqueio.md
+    referenced_by:
+      - design/gdd/defesa-esquiva-parry-e-bloqueio.md
+    value: 150
+    unit: graus
+    added: 2026-12-24
+    revised: ""
+  - name: arco_parry
+    status: active
+    source: design/gdd/defesa-esquiva-parry-e-bloqueio.md
+    referenced_by:
+      - design/gdd/defesa-esquiva-parry-e-bloqueio.md
+    value: 180
+    unit: graus
+    added: 2026-12-24
+    revised: ""
   - name: meta_ganho_arma_chefe
     status: active
     source: design/gdd/equipamento-modular-visivel.md

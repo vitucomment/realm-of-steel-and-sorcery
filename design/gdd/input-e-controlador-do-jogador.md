@@ -37,7 +37,7 @@ Serve o **Pilar 2 (Golpe com peso)**: "Cada ataque e cada feitiço tem animaçã
 - *game-designer:* o Input é burro de propósito. Toda regra de "pode ou não pode" fica no Frame data (5). O mapeamento de gestos para ações fica em dados, porque o risco "fraco/forte confuso no teclado" do conceito só se resolve testando.
 - *ux-designer:* esquemas padrão que já são convenção do gênero, troca automática de dispositivo, remapeamento total (tela no VS, Configurações 53), opção de alternar em vez de segurar e nenhum gesto que exija dois botões ao mesmo tempo no teclado.
 - *gameplay-programmer:* leitura em `Update`, antes da arbitragem; pedidos com carimbo do quadro; nenhum estado estático (Play Mode sem domain reload); nada de API legada `Input.*`.
-- *Tensões decididas (delegadas a Igris):* (1) **Defesa num botão só, com gesto**: toque = parry, segurar = bloqueio. A tabela é dos dados do GDD da Defesa (13); o Input só reconhece o gesto. (2) **Correr segurando**, sem stamina: correr não custa nada; a Locomoção (3) decide a velocidade e quando a corrida vale. (3) **Sem pulo no MVP** (não está no conceito nem no combate núcleo; pergunta aberta). (4) **Slots no controle por acorde** (segurar o modificador + botão frontal), porque o controle não tem teclas numéricas; no teclado, 1–4 diretos.
+- *Tensões decididas (delegadas a Igris):* (1) **Defesa num botão só, com gesto**: aperto = parry, segurar = bloqueio (revisto em 2026-12-24 pelo GDD da Defesa 13; antes, toque = parry na soltura). A tabela é dos dados do GDD da Defesa (13); o Input só reconhece o gesto. (2) **Correr segurando**, sem stamina: correr não custa nada; a Locomoção (3) decide a velocidade e quando a corrida vale. (3) **Sem pulo no MVP** (não está no conceito nem no combate núcleo; pergunta aberta). (4) **Slots no controle por acorde** (segurar o modificador + botão frontal), porque o controle não tem teclas numéricas; no teclado, 1–4 diretos.
 
 ### Core Rules
 
@@ -51,7 +51,8 @@ Serve o **Pilar 2 (Golpe com peso)**: "Cada ataque e cada feitiço tem animaçã
    A Locomoção (3) consome a intenção. O Frame data (5) decide se ela vale durante uma ação (janela `mobilidade`) e a usa como direção de giro sem trava (regra 11 do 5).
 5. **Correr.** Um botão de **correr** (segurar; alternar como opção de acessibilidade) acompanha a intenção como uma marca `correndo`. Sem stamina. Velocidades e regras são da Locomoção (3).
 6. **Gestos.** Cada botão de ação tem um reconhecedor de gesto, medido em **tempo real de interface** (é a mão do jogador, não o mundo):
-   - `toque`: apertou e soltou antes de `t_segurar`; o pedido é emitido **no aperto**, não na soltura (sem atraso), salvo se o botão tiver também um gesto `segurar` mapeado (então sai na soltura ou vira `segurar`, F3);
+   - `aperto`: emitido no instante do aperto, sempre (mesmo com `segurar` mapeado no botão);
+   - `toque`: apertou e soltou antes de `t_segurar`; o pedido é emitido **no aperto**, não na soltura (sem atraso), salvo se o botão tiver também um gesto `segurar` mapeado (então sai na soltura ou vira `segurar`, F3). Botões que precisam de resposta imediata e de segurar usam `aperto` em vez de `toque`;
    - `segurar`: continua apertado ao chegar em `t_segurar`;
    - `soltar`: soltou depois de um `segurar`.
 7. **Tabela gesto → pedido.** O que cada gesto pede vem de dados (definição `controle.guerreiro` no Banco de dados 6, dono do conteúdo: GDD do sistema que dá a ação). Padrão do MVP (guerreiro):
@@ -64,7 +65,7 @@ Serve o **Pilar 2 (Golpe com peso)**: "Cada ataque e cada feitiço tem animaçã
    | Golpe fraco | Botão esquerdo | X (oeste) | toque → `fraco` | 12 |
    | Golpe forte | Botão direito | Y (norte) | toque → `forte` | 12 |
    | Esquiva | Espaço | B (leste) | toque → `esquiva` (direção = intenção) | 13 |
-   | Defesa | Q | RB | toque → `parry`; segurar → `bloqueio`; soltar → `fim_bloqueio` | 13 |
+   | Defesa | Q | RB | aperto → `parry`; segurar → `bloqueio`; soltar → `fim_bloqueio` | 13 |
    | Contramágica | R | RT | toque → `contramagica` (mago, a partir do VS; reservado) | 23 |
    | Slots 1–4 | 1, 2, 3, 4 | LB + X/Y/B/A | toque → `slot_n` | 12/22 |
    | Interagir / pegar | E | A (sul) | toque → `interagir`; segurar → `pegar_e_equipar` | 27/37 |
@@ -149,7 +150,7 @@ The direcao_mundo formula is defined as:
 The gesto formula is defined as:
 
 `gesto = toque` se `t_solto − t_apertado < t_segurar`; `segurar` no instante `t_apertado + t_segurar` se ainda apertado; `soltar` na soltura depois de `segurar`.
-`instante_do_pedido(toque) = t_apertado` se o botão **não** tem `segurar` mapeado; senão `t_solto`.
+`instante_do_pedido(aperto) = t_apertado`, sempre. `instante_do_pedido(toque) = t_apertado` se o botão **não** tem `segurar` mapeado; senão `t_solto`.
 
 **Variables:**
 | Variable | Symbol | Type | Range | Description |
@@ -157,7 +158,7 @@ The gesto formula is defined as:
 | t_segurar | — | segundos (tempo real) | 0.15–0.5 | Limiar entre toque e segurar. Padrão 0.25 |
 | t_apertado, t_solto | — | segundos (tempo real) | — | Carimbos do evento do Input System |
 
-**Output Range:** um gesto por evento. **Example:** Defesa (tem `segurar`): apertou em 10.00 s e soltou em 10.12 s → `toque` emitido em 10.12 s → pedido `parry` (atraso de 120 ms, ver Game Feel). Fraco (sem `segurar`): apertou em 10.00 s → pedido `fraco` em 10.00 s, sem atraso.
+**Output Range:** um gesto por evento. **Example:** Defesa (usa `aperto` e `segurar`): apertou em 10.00 s → `aperto` em 10.00 s → pedido `parry` sem atraso; ainda apertada em 10.25 s → `segurar` → pedido `bloqueio`; soltou em 10.60 s → `fim_bloqueio`. Fraco (sem `segurar`): apertou em 10.00 s → `toque` → pedido `fraco` em 10.00 s, sem atraso.
 
 ### F4. Movimento pelo teclado
 
@@ -246,7 +247,7 @@ Nenhum visual próprio. Os ícones de botão mostrados no HUD (50) seguem o esqu
 ## Game Feel
 
 - **Zero atraso próprio:** um golpe sai no aperto (F3), dentro de 1 quadro (F5).
-- **Custo honesto da defesa num botão só:** como Defesa tem `segurar` (bloqueio), o parry sai na **soltura** do toque, em média ~80–120 ms depois do aperto. É o ponto mais delicado deste GDD. Mitigação: a janela de parry do GDD da Defesa (13) deve contar com esse atraso, ou o 13 pode separar parry e bloqueio em dois botões (a tabela está em dados, então a troca não muda código). **Primeiro teste do Nível 0.**
+- **Defesa num botão só, sem atraso:** o parry sai no `aperto`; segurar o botão leva ao bloqueio pela janela de cancelamento do parry (GDD da Defesa 13). Resolvido em 2026-12-24; o risco original (parry na soltura, ~100 ms de atraso) não existe mais. Ainda é um teste do Nível 0: se o jogador apertar para bloquear e aparar sem querer, a tabela em dados permite separar em dois botões.
 - **Diagonal sem vantagem** (F4) e **analógico com gradação** (F1): o guerreiro anda devagar quando o polegar pede devagar.
 - **Troca de dispositivo invisível:** pegar o controle no meio da luta não pede menu; só os ícones mudam.
 
@@ -263,7 +264,7 @@ O Input não desenha interface. Fornece ao HUD (50) o esquema ativo e o nome da 
 | Mapas por estado, pausa por motivo, foco | Bootstrap (59) | Regras 2, 10 e 12 | Designed (2026-12-24); motivo "controle" é novo e deve entrar na lista de motivos do 59 |
 | Definição de conteúdo `controle.<classe>` | Banco de dados (6) | Regra 7 | Designed (2026-12-24); tipo novo a registrar no 6 |
 | Input System, legado proibido | `docs/engine-reference/unity/modules/input.md` (escrito para 6.3) | Regra 1 | 6.7 torna o Input System core package (VERSION.md); API de rebinding não reverificada no 6.7 |
-| Parry e bloqueio | Defesa (13) | Tensão (1); Game Feel | GDD não escrito |
+| Parry e bloqueio | Defesa (13) | Tensão (1); Game Feel | Designed (2026-12-24): aperto → parry, segurar → bloqueio |
 
 ## Acceptance Criteria
 
@@ -273,7 +274,7 @@ Lente qa-lead aplicada. **[Auto]** = teste de unidade com dispositivo virtual do
 2. **[Auto]** (F2) **GIVEN** giro da câmera 90° e analógico para a frente, **THEN** direção no mundo = (1, 0, 0) ± 0.001.
 3. **[Auto]** (F4) **GIVEN** W + D, **THEN** direção (0.707, 0, 0.707) no mundo com giro 0° e intensidade 1. **GIVEN** W + S, **THEN** intensidade 0.
 4. **[Auto]** (F3) **GIVEN** o botão de fraco sem `segurar` mapeado, **WHEN** apertado no quadro 100, **THEN** o pedido `fraco` entra no buffer do 5 no quadro 100.
-5. **[Auto]** (F3) **GIVEN** Defesa com t_segurar 0.25 s, **WHEN** apertada e solta após 0.12 s, **THEN** sai um pedido `parry` na soltura. **WHEN** segurada 0.3 s, **THEN** sai `bloqueio` em 0.25 s e `fim_bloqueio` na soltura, e nenhum `parry`.
+5. **[Auto]** (F3) **GIVEN** Defesa com t_segurar 0.25 s, **WHEN** apertada e solta após 0.12 s, **THEN** sai um pedido `parry` no aperto e nada mais. **WHEN** segurada 0.3 s, **THEN** sai `parry` no aperto, `bloqueio` em 0.25 s e `fim_bloqueio` na soltura.
 6. **[Auto]** (regra 9) **GIVEN** fraco e esquiva com o mesmo carimbo, **THEN** os pedidos são entregues como fraco e depois esquiva, e o buffer fica com `esquiva`.
 7. **[Auto]** (regra 10) **GIVEN** fraco segurado durante a pausa, **WHEN** a pausa termina, **THEN** nenhum pedido sai até soltar e apertar de novo; a intenção de movimento de W segurado vale no primeiro quadro.
 8. **[Auto]** **GIVEN** o bloqueio segurado, **WHEN** a pausa entra, **THEN** `fim_bloqueio` é entregue no mesmo passo.
@@ -291,7 +292,7 @@ Lente qa-lead aplicada. **[Auto]** = teste de unidade com dispositivo virtual do
 
 | Pergunta | Dono | Resolver até |
 |---|---|---|
-| Parry e bloqueio no mesmo botão (atraso na soltura) ou em botões separados? | GDD da Defesa (13) + playtest | Nível 0 |
+| ~~Parry e bloqueio no mesmo botão?~~ Resolvido no GDD da Defesa (13): aperto → parry, segurar → bloqueio. Confirmar no playtest. | Playtest | Nível 0 |
 | Pulo existe? Não está no conceito nem no combate núcleo. | game-designer (Locomoção 3) | GDD da Locomoção |
 | Forte carregado (segurar) para alguma arma? Atrasaria o forte (F3). | GDD do Ataque (12) | Ao escrever o 12 |
 | Mira de magia (cajado) com mouse: precisa de um modo de mira? | GDD de Magia (22, VS) | VS |
