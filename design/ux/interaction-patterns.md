@@ -10,7 +10,7 @@
 > **UI Framework**: Unity UI Toolkit de runtime (HUD e menus; ADR-013 pendente) + Input System com remapeamento (ADR-015 pendente)
 > **Related Documents**:
 > - `design/art/art-bible.md` — paleta de UI (4.6), formas da UI (3.4), direção de UI/HUD (7)
-> - `design/accessibility-requirements.md` — compromissos de acessibilidade (nível Standard); **toda regra de acessibilidade daqui deriva de lá**
+> - `design/accessibility-requirements.md` — compromissos de acessibilidade (nível Basic (decisão de 2026-12-24)); **toda regra de acessibilidade daqui deriva de lá**
 > - `design/gdd/hud-de-combate.md` (50), `design/gdd/inventario.md` (35), `design/gdd/input-e-controlador-do-jogador.md` (1), `design/gdd/bootstrap-e-estados-de-jogo.md` (59), `design/gdd/vfx-e-particulas.md` (10), `design/gdd/audio.md` (52)
 > - `design/ux/[tela].md` — specs de tela que citam estes padrões (ainda não existem: `hud.md` e a tela do inventário são as primeiras)
 >
@@ -39,7 +39,8 @@ Esta biblioteca cobre a UI de um RPG de ação em PC com teclado e mouse como en
 | Voltar / cancelar | Esc | Clique direito *não* volta (evita acidente) | B (leste) |
 | Aba anterior / próxima | Q / E | Clique na aba | LB / RB |
 | Ação secundária da tela (ex.: equipar) | F | Botão na tela | X (oeste) |
-| Fechar o inventário | Tab ou I (mesmo gesto que abre, Inventário UI Requirements) | — | View |
+| Ação terciária da tela (ex.: desequipar) | R | Botão na tela | Y |
+| Fechar o inventário | Tab ou I (mesmo gesto que abre, Inventário UI Requirements); Esc / B (padrão Voltar) | — | View; Esc / B (padrão Voltar) |
 | Fechar o menu de pausa | Esc | — | Menu ou B |
 
 *Por que não Tab para ciclar foco:* Tab abre e fecha o inventário (Input regra 7) e o inventário fecha "no mesmo gesto". Usar Tab também para foco daria dois significados à tecla na mesma tela. A navegação é espacial por setas/WASD, como em jogos de PC com suporte a controle. *Alternativa considerada:* Tab cicla foco em telas que não são o inventário — rejeitada por inconsistência entre telas. Todas as teclas acima são remapeáveis (acessibilidade, Motor), com uma proteção: **o mouse sempre navega e o clique sempre confirma**, para que um remapeamento errado nunca tranque o jogador.
@@ -85,8 +86,8 @@ Esta biblioteca cobre a UI de um RPG de ação em PC com teclado e mouse como en
 | Barra de recurso | Game-Specific | Vida, postura (jogador, alvo, chefe) com barra de perda. | HUD blocos Jogador, Alvo, Chefe | Draft |
 | Barra do chefe | Game-Specific | Nome em placa gravada, vida com marca de fase, postura. | HUD bloco Chefe | Draft |
 | Marcador de trava | Game-Specific | Anel partido sobre o ponto de trava. | HUD bloco Alvo | Draft |
-| Prompt de ação contextual | Game-Specific | "[E] Pegar — Couraça", com segurar para equipar. | HUD bloco Contexto | Draft |
-| Indicador de sinal fora da tela | Game-Specific | Forma do sinal na borda da tela, na direção do inimigo. | HUD (VS) | Draft |
+| Prompt de ação contextual | Game-Specific | "[E] Pegar — Couraça", com "[segurar E] Pegar e equipar" e comparação ▲/▼. | HUD bloco Contexto | Draft |
+| Indicador de sinal fora da tela | Game-Specific | Forma do sinal na borda da tela, na direção do inimigo. Opcional (Basic). | HUD (VS) | Draft |
 | Número de dano (opcional) | Game-Specific | Número flutuante, desligado por padrão. | Combate (VS) | Draft |
 | Caixa de diálogo | Game-Specific | Fala com nome de quem fala; também é a legenda. | Diálogo (47, VS) | Draft |
 | Tela de evento | Game-Specific | Placa de ≈ 2–3 s ("Chefe derrotado"), sem interação. | Fim de chefe, libertação (VS) | Draft |
@@ -109,12 +110,17 @@ Removidos do índice do template por não se aplicarem: **Minimapa** (o jogo nã
 > Referência completa: `.claude/docs/templates/guidance/interaction-pattern-library-guide-standard-controls.md`. Valores de tempo seguem as Animation Standards abaixo (já ajustadas à art bible).
 
 **Linha de base de acessibilidade para todo controle de menu** (de `design/accessibility-requirements.md`), não repetida em cada padrão:
+
+*Obrigatório (Basic ou GDD):*
 - Operável por teclado, por mouse e por controle; foco **sempre visível** (borda mais grossa em pergaminho brilhante #F2EAD6, nunca branco-frio; art bible 4.6).
-- Rótulo de texto ≥ 24 px de corpo em 1080p a 100%, escala de texto 100–150% sem cortar; contraste ≥ 4,5:1.
+- Texto ≥ 24 px no HUD e em rótulos de controle / ≥ 20 px em texto corrido, em 1080p a 100%; escala de texto 100–150% sem cortar.
+- Contraste ≥ 4,5:1 para texto e ≥ 3:1 para barras (fronteira preenchido/vazio).
 - Estado nunca só por cor (forma, texto ou ícone junto).
-- Nome acessível = rótulo visível (prepara leitor de tela futuro, fora do Standard).
+
+*Opcional (acima do Basic):*
 - Com **movimento reduzido**: sem deslize nem escala; só fade ≤ 100 ms ou corte.
 - Alvo de clique ≥ 44 × 44 px em 1080p (não há toque, mas ajuda tremor e baixa precisão).
+- Nome acessível = rótulo visível (prepara leitor de tela futuro, fora do escopo).
 
 ---
 
@@ -333,6 +339,8 @@ Especificação a completar quando a primeira tela em grade for desenhada. Regra
 
 **Variante — conflito de tecla** (Input regra 14: conflito decidido só na tela): título "Tecla já usada", corpo "[Q] já está em Defesa.", três botões: **Trocar** (as duas ações trocam de tecla), **Usar mesmo assim** (desvincula a outra ação e a marca como "sem tecla", com aviso na lista), **Cancelar** (foco padrão).
 
+**Audio**: quando aberto por Botão (Destrutivo), o botão de confirmar toca `som.ui.confirmar_destrutivo` (não o confirmar do Primário).
+
 **Accessibility**: herda o Diálogo modal. Foco padrão em Cancelar é obrigatório.
 
 **Implementation Notes**: mesmo componente do modal com template UXML próprio.
@@ -417,13 +425,13 @@ Especificação a completar quando a primeira tela em grade for desenhada. Regra
 |-------|--------|-------|----------|----------|-------|
 | Default | Nome da ação + ícone/nome da tecla atual do esquema ativo | — | — | — | — |
 | Focused | Borda de foco | ↑/↓, D-pad | — | 80 ms | UI Foco |
-| Esperando tecla | Texto "Aperte a nova tecla… (Esc cancela no teclado, segure B 1 s no controle)" | Enter, A, clique | Abre a captura (só do dispositivo do esquema da coluna) | — | UI Confirmar |
+| Esperando tecla | Texto "Aperte a nova tecla… (Esc ou B cancela)" | Enter, A, clique | Abre a captura (só do dispositivo do esquema da coluna) | — | UI Confirmar |
 | Capturado | Tecla nova mostrada | Qualquer tecla/botão válido | Valida; se conflito, abre Diálogo de confirmação (variante conflito) | — | UI Sucesso |
-| Cancelado | Volta à tecla anterior | Esc / segurar B 1 s / 5 s sem entrada | Sem mudança | — | UI Cancelar |
+| Cancelado | Volta à tecla anterior | Esc / B (toque) / 5 s sem entrada | Sem mudança | — | UI Cancelar |
 | Tecla reservada | Mensagem em linha "Esta tecla não pode ser usada" | Teclas reservadas (a definir: tecla Windows, as do debug só existem em dev) | Continua esperando | — | UI Erro |
 | Sem tecla | Texto "— sem tecla —" com ícone de aviso | Resultado de "Usar mesmo assim" | Lista mostra aviso até resolver | — | — |
 
-**Accessibility**: Esc e B ficam capturáveis como tecla de ação? **Não** na primeira versão: Esc e B são a saída da captura; para remapear o próprio "voltar" há uma linha separada que usa "segurar" para sair. Duas colunas, teclado/mouse e controle, remapeadas separadamente (acessibilidade, Motor).
+**Accessibility**: **Regra fixa: Esc e B (toque) cancelam e não são capturáveis; não existe segurar B por 1 s.** Toda outra tecla ou botão é capturável dentro da captura, inclusive Tab e I. Esc e B são a saída garantida da captura e o "voltar" universal, por isso não entram no remapeamento por esta tela. Duas colunas, teclado/mouse e controle, remapeadas separadamente (acessibilidade, Motor).
 
 **Implementation Notes**: rebinding interativo do Input System (`PerformInteractiveRebinding`, **a verificar no 6.7**), com exclusão de controles e cancelamento configurados; sobrescritas salvas como JSON pelas Configurações (53). Detalhe no ADR-015.
 
@@ -486,6 +494,7 @@ Especificação a completar quando a primeira tela em grade for desenhada. Regra
 **Category**: Game-Specific
 **Status**: Draft
 **When to Use**: cada linha da lista do inventário do MVP (Inventário regra 11). Usa Item de lista como base.
+**When NOT to Use**: listas que não são de itens do jogador (opções de configuração, escolhas de diálogo): usar Item de lista puro.
 
 **States**:
 
@@ -494,6 +503,7 @@ Especificação a completar quando a primeira tela em grade for desenhada. Regra
 | Populado | Ícone 64 px (silhueta legível, Inventário Visual), nome, quantidade "×12" se empilhável, linha curta de origem | Ordem "mais recente primeiro" (Inventário, lente UX) |
 | Novo | **Selo em forma de ponto + texto "novo"** à direita do nome | Some na primeira exibição (Inventário regra 8); nunca só cor |
 | Equipado | Ícone de "equipado" (escudo pequeno) à esquerda + texto "Equipado" no Painel de detalhe | Marca `equipada` |
+| Troca pendente | Ampulheta estática no lugar do ícone de equipado + texto "Será equipado ao fim da ação" no Painel de detalhe | Sem animação (vale com ou sem movimento reduzido) |
 | Focado | Item de lista focado | Painel de detalhe com comparação |
 | Item de missão | Ícone de selo; ação descartar ausente | Não descartável (tensão 2) |
 | Raridade (VS) | Moldura do ícone diferente por nível (fosco, polido, gravado, emissivo) + nome do nível no painel | Nunca só cor (acessibilidade, auditoria de cor) |
@@ -511,6 +521,7 @@ Especificação a completar quando a primeira tela em grade for desenhada. Regra
 **Category**: Game-Specific
 **Status**: Draft
 **When to Use**: bloco Slots do HUD (até 4; um no MVP).
+**When NOT to Use**: itens consumíveis ou equipamento sem recarga; esses não ocupam slot de técnica no HUD.
 
 **States**:
 
@@ -532,6 +543,7 @@ Especificação a completar quando a primeira tela em grade for desenhada. Regra
 **Category**: Game-Specific
 **Status**: Draft
 **When to Use**: vida e postura do jogador (bloco Jogador), barras finas do alvo comum travado, vida e postura do chefe.
+**When NOT to Use**: progresso de carga ou de tarefa com fim definido (usar Barra de progresso); recarga de técnica (usar o preenchimento radial do Ícone de slot).
 
 **States and behaviors**:
 
@@ -545,7 +557,7 @@ Especificação a completar quando a primeira tela em grade for desenhada. Regra
 
 **Sem flash de dano na barra** (diferente do guia): a barra de perda já mostra o tamanho do golpe e evita mais um flash na tela (art bible 7.B).
 
-**Accessibility**: vida e postura se distinguem por posição fixa, espessura e ícone de rótulo, não só cor (acessibilidade, auditoria de cor). Valor numérico: não no HUD mínimo; disponível no menu de status (VS) — limitação aceita do padrão. Nenhuma barra usa as cores reservadas (HUD Visual).
+**Accessibility**: vida e postura se distinguem por posição fixa, espessura e ícone de rótulo, não só cor (acessibilidade, auditoria de cor). Valor numérico: não no HUD mínimo; disponível no menu de status (VS) — limitação aceita do padrão. Nenhuma barra usa as cores reservadas (HUD Visual). Fronteira preenchido/vazio ≥ 3:1 (WCAG 1.4.11, HUD regra 11); vida com trilho #A89F8C e contorno 1 px #E6DCC6; barras claras (postura #D8CBB0) com trilho escuro #1C1E22, porque #A89F8C dá só ≈ 1,6:1.
 
 **Implementation Notes**: duas camadas (principal e perda), interpolação em tempo real de interface (anda em câmera lenta, HUD F1); leitura por view model.
 
@@ -556,6 +568,7 @@ Especificação a completar quando a primeira tela em grade for desenhada. Regra
 **Category**: Game-Specific
 **Status**: Draft
 **When to Use**: bloco Chefe (topo central).
+**When NOT to Use**: inimigos comuns ou de elite sem luta de chefe declarada; esses usam as barras finas do alvo travado.
 
 | Event | Visual | Audio | Duration |
 |-------|--------|-------|---------|
@@ -565,6 +578,8 @@ Especificação a completar quando a primeira tela em grade for desenhada. Regra
 
 **Accessibility**: nome em fonte de título (decorativa permitida, art bible 7.C) com tamanho ≥ 32 px em 1080p, contraste ≥ 3:1 por ser título grande.
 
+**Implementation Notes**: reaproveita o componente da Barra de recurso para vida e postura; a marca de fase é um elemento fixo na posição 50% do trilho, lida do dado do chefe (Chefes 21), não calculada na UI.
+
 ---
 
 #### Marcador de trava
@@ -572,10 +587,13 @@ Especificação a completar quando a primeira tela em grade for desenhada. Regra
 **Category**: Game-Specific
 **Status**: Draft
 **When to Use**: sobre o ponto de trava do alvo (HUD regra 4).
+**When NOT to Use**: para indicar alvo de interação (item, porta) ou mira de projétil; o marcador é exclusivo da trava de combate.
 
 **States**: Sem trava (oculto); Travado (anel partido, cor neutra #E6DCC6 com contorno escuro); Troca de alvo (some no antigo e aparece no novo no mesmo quadro); Alvo morre (some no mesmo quadro).
 
 **Accessibility**: forma (anel partido, art bible 3.4), nunca branco-frio. Contorno escuro garante leitura sobre céu claro. Escala acompanha a `escala_ui`.
+
+**Implementation Notes**: posição projetada do ponto de trava do alvo (Câmera 2) para a tela a cada quadro, no `LateUpdate` depois da câmera, para não tremer um quadro atrasado.
 
 ---
 
@@ -583,7 +601,8 @@ Especificação a completar quando a primeira tela em grade for desenhada. Regra
 
 **Category**: Game-Specific
 **Status**: Draft
-**When to Use**: bloco Contexto, item em foco: "[E] Pegar — Couraça" e "Segure [E] Equipar".
+**When to Use**: bloco Contexto, item em foco: "[E] Pegar — Couraça" e "[segurar E] Pegar e equipar".
+**When NOT to Use**: avisos que não pedem ação (usar Aviso) ou ações de combate (golpes e defesa não têm prompt; o tutorial ensina).
 
 **States**:
 
@@ -593,6 +612,7 @@ Especificação a completar quando a primeira tela em grade for desenhada. Regra
 | Ocioso | Ícone da tecla atual do esquema ativo + verbo + nome do item | Ícone troca no mesmo quadro ao mudar de esquema (HUD critério 9) |
 | Segurando | Anel de progresso em volta do ícone da tecla, enche em `t_segurar` | Mostra que segurar faz outra coisa; respeita o `t_segurar` ★ |
 | Não pode | Verbo em #A89F8C + motivo curto em texto | Ex.: "Equipado" |
+| Comparação | ▲/▼ + sinal e número em texto do atributo principal contra a peça equipada, ao lado do nome | Só para arma e armadura (Loot 37, UI Requirements); nunca só cor |
 | Sumindo | Fade 100 ms | Saiu do foco |
 
 **Accessibility**: sempre texto + ícone; nunca cobre os blocos Jogador ou Slots (HUD Edge Cases: Contexto sobe acima de Slots em escala alta). Pegar com toque e equipar pelo inventário é a alternativa a segurar (acessibilidade, Motor).
@@ -604,8 +624,9 @@ Especificação a completar quando a primeira tela em grade for desenhada. Regra
 #### Indicador de sinal fora da tela
 
 **Category**: Game-Specific
-**Status**: Draft (VS)
+**Status**: Draft (VS). **Opcional (Basic); dono proposto: HUD (hud.md E11).** Desligado ou não implementado, vale o GDD 50 regra 8 (só som).
 **When to Use**: inimigo engajado com o jogador, dentro do raio de lock-on, inicia um sinal de combate fora do quadro (acessibilidade, Auditory). Padrão ligado ★.
+**When NOT to Use**: ameaças sem sinal de combate (passos, aproximação) nem inimigos fora do raio de lock-on ou não engajados.
 
 **States**:
 
@@ -617,7 +638,7 @@ Especificação a completar quando a primeira tela em grade for desenhada. Regra
 
 **Accessibility**: usa a mesma predefinição de cor e a mesma escala dos glifos; com redução de flashes, sem flash; forma sempre.
 
-**Implementation Notes**: ouve o mesmo evento de sinal da `IPresentationQueue.RequestSignal` (ADR-006) que o VFX e o Áudio. Dono (HUD ou VFX) em aberto.
+**Implementation Notes**: ouve o mesmo evento de sinal da `IPresentationQueue.RequestSignal` (ADR-006) que o VFX e o Áudio. Dono proposto: HUD (hud.md E11); falta confirmação do lead-programmer e do art-director.
 
 ---
 
@@ -626,12 +647,15 @@ Especificação a completar quando a primeira tela em grade for desenhada. Regra
 **Category**: Game-Specific
 **Status**: Draft (VS, opcional, desligado por padrão — Dano 15, HUD tensão 3)
 **When to Use**: só com a opção ligada.
+**When NOT to Use**: como único retorno de dano; com a opção desligada, a barra de perda e o hit-stop bastam.
 
 **Variants**: Normal (número tabular #E6DCC6 com contorno escuro); Ponto fraco / crítico (número maior **com ícone de losango**, não só cor); Aparado (texto "Aparado"); Bloqueado (número menor + ícone de escudo).
 
 **Behavior**: sobe 0,4 m e some em 0,6 s; no máximo 6 simultâneos; desloca para não se sobrepor; congela com o hit-stop do alvo.
 
 **Accessibility**: só complemento; o jogo é plenamente jogável sem eles.
+
+**Implementation Notes**: pool fixo de 6 elementos (sem alocação por quadro), disparado pelo evento de dano aplicado (Dano 15) e posicionado por projeção do ponto de impacto, como o Marcador de trava.
 
 ---
 
@@ -640,6 +664,7 @@ Especificação a completar quando a primeira tela em grade for desenhada. Regra
 **Category**: Game-Specific
 **Status**: Draft (VS, Diálogo 47)
 **When to Use**: toda fala com quem fala; é também a legenda.
+**When NOT to Use**: dicas de tutorial e textos de sistema sem falante (usar Aviso ou Painel de detalhe).
 
 **Structure**: nome de quem fala (sempre em texto), corpo, indicador "continuar" com a tecla atual, seta de direção se quem fala está fora da tela.
 
@@ -653,6 +678,8 @@ Especificação a completar quando a primeira tela em grade for desenhada. Regra
 
 **Accessibility**: **nunca avança sozinha**; contraste ≥ 7:1 com placa padrão; escala de texto se aplica; escolhas sem cronômetro. Pausável (acessibilidade, Cognitive).
 
+**Implementation Notes**: a revelação por caractere usa tempo de interface sem escala (não para em câmera lenta) e o texto completo já é diagramado no início da linha, para a caixa não mudar de altura durante a revelação.
+
 ---
 
 #### Tela de evento
@@ -660,10 +687,13 @@ Especificação a completar quando a primeira tela em grade for desenhada. Regra
 **Category**: Game-Specific
 **Status**: Draft
 **When to Use**: "Chefe derrotado" (HUD regra 5), libertação, magia nova nomeada (VS).
+**When NOT to Use**: itens comuns pegos ou equipados (usar Aviso); nada que peça decisão do jogador.
 
 **Behavior**: placa central com gravação "sendo forjada" em âmbar, ≈ 2–3 s, sem interação, sem bloquear pausa. Não carrega informação que exija ação (o que foi ganho também aparece no inventário/árvore).
 
 **Accessibility**: com redução de flashes, sem clarão; com movimento reduzido, a gravação aparece por fade. Texto como título (≥ 32 px).
+
+**Implementation Notes**: uma placa única reaproveitada; um segundo evento durante a exibição entra numa fila e aparece depois, nunca sobreposto.
 
 ---
 
@@ -727,7 +757,7 @@ Especificação a completar quando a primeira tela em grade for desenhada. Regra
 | PC (controle) | B | Igual a Esc. Menu também fecha a pausa. |
 | PC (mouse) | Botão "Voltar" visível em toda tela empilhada | Igual a Esc. Clique direito não volta. |
 
-**Rules**: nunca sobrescrever "voltar" com outra função. Telas sem saída (aviso de fotossensibilidade, Erro) mostram a placa "assentando" e não navegam. Na **Derrota**, Esc/B não fazem nada (a única ação é continuar, Bootstrap regra 14). Durante a captura de tecla, Esc/B cancelam a captura, não a tela. Cada spec de tela declara seu comportamento de Esc.
+**Rules**: nunca sobrescrever "voltar" com outra função. Telas sem saída (aviso de fotossensibilidade, Erro) mostram a placa "assentando" e não navegam. Na **Derrota**, Esc/B não fazem nada (a única ação é continuar, Bootstrap regra 14). Durante a captura de tecla, Esc/B (toque) cancelam a captura, não a tela, e não são capturáveis (Captura de tecla). Cada spec de tela declara seu comportamento de Esc.
 
 ---
 
@@ -876,8 +906,8 @@ Sons de UI tocam no barramento **UI** do Áudio (52), que continua ativo na paus
 | Como prender o foco num modal no UI Toolkit de runtime 6.7 (mecanismo nativo ou filtro próprio de eventos de navegação)? | ui-programmer | Antes da primeira tela com modal | Unresolved |
 | Cor de alerta para o Botão (Destrutivo) e mensagens de erro, fora das faixas reservadas do combate (art bible 4.2). | art-director | Antes da tela de Configurações | Unresolved |
 | Q/E como atalhos de aba e F/X como ação secundária em menus: confirmar no playtest que não geram parry/interação ao fechar o menu (Input regra 10, aperto fresco). | qa-tester | Primeira tela de inventário | Unresolved |
-| O inventário fecha com Tab/I; com o foco numa captura de tecla (VS), Tab deve ser capturável? Proposta: dentro da captura, toda tecla é capturável exceto Esc. | ux-designer | GDD das Configurações (53) | Unresolved |
-| Dono do Indicador de sinal fora da tela (HUD 50 ou VFX 10) e confirmação do padrão ligado com a direção de arte (ver `design/accessibility-requirements.md`). | ux-designer + art-director + lead-programmer | `/ux-design hud` | Unresolved |
+| O inventário fecha com Tab/I; com o foco numa captura de tecla (VS), Tab deve ser capturável? Proposta: dentro da captura, toda tecla é capturável exceto Esc. | ux-designer | GDD das Configurações (53) | Resolved (2026-12-24): dentro da captura, toda tecla é capturável (inclusive Tab e I) exceto Esc e B (toque), que cancelam; não existe segurar B por 1 s (Captura de tecla) |
+| Dono do Indicador de sinal fora da tela (HUD 50 ou VFX 10) e confirmação do padrão ligado com a direção de arte (ver `design/accessibility-requirements.md`). Opcional (Basic). | ux-designer + art-director + lead-programmer | `/ux-design hud` | Proposto: HUD desenha (hud.md E11); falta confirmação do lead-programmer e do art-director |
 | Velocidade de repetição de navegação (400 ms / 80 ms) e limite de som de foco (1 a cada 60 ms): validar no playtest. | ux-designer | Primeiro playtest de menus | Unresolved |
 | Fontes e licenças (art bible 7.A, NOT DECIDED) afetam as medições de tamanho e contraste de todos os padrões. | art-director | Antes do VS | Unresolved |
 | **Lacuna:** não existe `design/player-journey.md`; a tela de primeira abertura e a ordem de apresentação dos padrões ao jogador dependem dele. Autorar a partir de `.claude/docs/templates/player-journey.md`. | ux-designer + game-designer | Pre-Production | Unresolved |

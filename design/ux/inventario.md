@@ -10,7 +10,7 @@
 > **Escopo e prioridade**: Inventário (35), Equipamento (36) e Loot (37) são **MVP** no `design/gdd/systems-index.md` (Nível 0: "1 chefe que deixa equipamento que o jogador pega e veste"). A arquitetura-mestre (`docs/architecture/architecture.md`, linha de corte) deixa **Equipamento, Loot e Inventário fora do primeiro corte jogável**: esta tela só entra em implementação depois desse corte, ainda dentro do MVP. A tela completa (atributos detalhados, árvore, grimório) é dos Menus (51, Vertical Slice) e não está aqui.
 > **Arquitetura**: UI Toolkit de runtime (**ADR-013 pendente**); eventos de inventário, de atributos e de equipamento entregues pelos canais de passo `IStepEventSink<T>` (ADR-008), com flush no `LateUpdate` quando o jogo está pausado. Todo nome de API da Unity aqui está marcado **a verificar (ADR-013)**.
 >
-> **Fontes (aprovadas; esta spec não as contradiz, conflitos vão para Open Questions)**: `design/gdd/inventario.md` (35, fonte principal), `design/gdd/equipamento-modular-visivel.md` (36), `design/gdd/loot-desenhado.md` (37), `design/gdd/atributos-modificadores-e-recursos.md` (58), `design/gdd/bootstrap-e-estados-de-jogo.md` (59), `design/gdd/input-e-controlador-do-jogador.md` (1), `design/accessibility-requirements.md` (nível Standard), `design/ux/interaction-patterns.md` (padrões citados pelo nome), `design/art/art-bible.md` (3.4, 4.6, 7).
+> **Fontes (aprovadas; esta spec não as contradiz, conflitos vão para Open Questions)**: `design/gdd/inventario.md` (35, fonte principal), `design/gdd/equipamento-modular-visivel.md` (36), `design/gdd/loot-desenhado.md` (37), `design/gdd/atributos-modificadores-e-recursos.md` (58), `design/gdd/bootstrap-e-estados-de-jogo.md` (59), `design/gdd/input-e-controlador-do-jogador.md` (1), `design/accessibility-requirements.md` (nível do projeto: Basic (decisão de 2026-12-24); esta tela supera o Basic em escala de texto e movimento reduzido), `design/ux/interaction-patterns.md` (padrões citados pelo nome), `design/art/art-bible.md` (3.4, 4.6, 7).
 
 ---
 
@@ -218,7 +218,7 @@ Mapeando interações para: **teclado, mouse e controle** (Platform Target). O m
 | Lista | Mover foco | ↑/↓ ou W/S (repetição 400/80 ms; sem volta do fim ao começo) | Hover move o foco | D-pad ↑/↓ ou analógico esquerdo | Barra de foco 4 px em 80 ms; som UI Foco (máx. 1 a cada 60 ms) | Painel de detalhe atualiza (fade 80 ms) |
 | Lista | Rolar sem mover foco | — | Roda do mouse | Analógico direito | Barra de rolagem se move | Nenhum |
 | Lista | Passar aos botões | → ou D | — (clique direto no botão) | D-pad → | Foco no primeiro botão habilitado | — |
-| Entrada | Ativar | Enter ou Espaço | Clique duplo (clique simples só foca) | A | Escurecimento 60 ms; som UI Confirmar | **Nenhuma ação de jogo** (regra do padrão **Item de lista**: no inventário, equipar é ação secundária explícita) |
+| Entrada | Ativar | Enter ou Espaço | Clique duplo (clique simples só foca) | A | Escurecimento 60 ms; som UI Foco (ativar não executa ação) | **Nenhuma ação de jogo** (regra do padrão **Item de lista**: no inventário, equipar é ação secundária explícita) |
 | Entrada / Botão Equipar | Equipar | F (de qualquer região) | Clique no botão "Equipar" | X (de qualquer região) | Pressão 60 ms; som UI Confirmar — Secundário; depois UI Sucesso na confirmação ou UI Erro na falha | Pedido `equipar(jogador, id_instancia)` ao 36. Livre: aplicado na hora (fora do passo, ADR-008). Em ação: Troca pendente |
 | Entrada / Botão Desequipar | Desequipar | R (de qualquer região) | Clique no botão "Desequipar" | Y (de qualquer região) | Igual a Equipar | Pedido `desequipar(jogador, espaco)` ao 36. Arma: o painel avisa antes, em texto fixo sob o botão, "Sem arma, você luta desarmado." (sem modal: é reversível) |
 | Botões de ação | Mover entre botões | ←/→ ou A/D | Hover | D-pad ←/→ | Foco | ← no primeiro botão volta à lista |
@@ -347,7 +347,7 @@ Itens do template (seção 11 de `.claude/docs/templates/ux-spec.md`). Marcado s
 
 ## Accessibility
 
-Nível do projeto: **Standard** (`design/accessibility-requirements.md`). A linha de base de todo controle de menu da biblioteca vale aqui sem repetição; abaixo, o que é específico desta tela.
+Nível do projeto: **Basic (decisão de 2026-12-24)** (`design/accessibility-requirements.md`); esta tela supera o Basic em escala de texto e movimento reduzido. A linha de base de todo controle de menu da biblioteca vale aqui sem repetição; abaixo, o que é específico desta tela.
 
 | Requisito | Como esta tela cumpre | Fonte |
 |---|---|---|
@@ -355,17 +355,17 @@ Nível do projeto: **Standard** (`design/accessibility-requirements.md`). A linh
 | Só controle | Toda ação mapeada no controle já no MVP | Motor ("só com controle", meta VS; esta tela cumpre antes) |
 | Texto mínimo | Nomes de item e rótulos ≥ 24 px; origem, descrição e comparação ≥ 20 px em 1080p a 100%; linhas ≤ ~70 caracteres no painel | Visual, "Tamanho mínimo de texto — menus", fase MVP (inventário) |
 | Escala de texto 100–150% | Layout suporta 150% desde o MVP com a regra de colapso e quebra de nomes; nenhum controle focável escondido | Visual, "Escala de texto" (exposta no VS) |
-| Contraste | Texto principal #E6DCC6 e secundário #A89F8C sobre #1C1E22 (art bible 4.6). Fundo dos painéis **opaco**; o texto nunca fica sobre a cena. O par #A89F8C/#1C1E22 precisa de medição (pendência da acessibilidade) | Visual, "Contraste — texto de UI" |
+| Contraste | Texto principal #E6DCC6 e secundário #A89F8C sobre #1C1E22 (art bible 4.6). Fundo dos painéis **opaco**; o texto nunca fica sobre a cena. O par #A89F8C/#1C1E22 dá ≈ 6,4:1 sobre #1C1E22 pelos hex; confirmar nas cores finais | Visual, "Contraste — texto de UI" |
 | Nada só por cor | Novo = selo de ponto + texto "novo"; equipado = ícone de escudo + texto "Equipado" no painel; pendente = ampulheta + texto; aba ativa = sublinhado + placa; comparação = seta + sinal + número; raridade (VS) = moldura + nome do nível | Auditoria de cor (linhas "Marca de item novo", "Item equipado na lista", "Raridade") — esta spec fecha as duas linhas "(a definir)" do MVP |
 | Flashes | Nenhum elemento pisca; selo e ampulheta estáticos | Visual, "Limite de flashes" |
-| Movimento reduzido | Deslizes viram fade ≤ 100 ms ou corte (Transitions) | Visual, "Modo de movimento reduzido" |
+| Movimento reduzido (opcional, Basic; não bloqueante) | Deslizes viram fade ≤ 100 ms ou corte (Transitions) | Visual, "Modo de movimento reduzido" |
 | Alternativa a segurar | A tela é a alternativa: pegar com toque (Loot) + Equipar aqui substitui o "segurar E" | Motor, "Alternativas a segurar" |
 | Tempo de leitura | Nada na tela some sozinho; a tela não tem tempo limite; o mundo está pausado | Cognitivo, "Tempo de leitura" |
 | Remapeamento | Ícones e dicas mostram a tecla **atual** (Input UI Requirements). No MVP as teclas são fixas (Input regra 14); a proteção "o mouse sempre navega e o clique sempre confirma" já vale | Motor, "Remapeamento total" |
-| Leitor de tela | Fora do Standard; nome acessível de cada controle = rótulo visível (Equipar, Desequipar, nome do item, nome da aba) | Known Intentional Limitations |
+| Leitor de tela | Fora do escopo (Basic); nome acessível de cada controle = rótulo visível (Equipar, Desequipar, nome do item, nome da aba) | Known Intentional Limitations |
 | Carga cognitiva | Uma decisão por vez (o item focado), comparação já calculada, sem menus aninhados, sem contexto escondido | Cognitivo |
 
-**Lacuna de nível:** nenhuma. O nível Standard está definido.
+**Lacuna de nível:** nenhuma. O nível Basic está definido.
 
 ---
 
@@ -426,7 +426,7 @@ Verificáveis por um testador sem ler outro documento. Evidência de UI: captura
 - [ ] **[Tela]** Em 1280×720 e em 1920×1080 com escala de texto 150%, nenhum texto corta ou se sobrepõe, nenhum controle focável fica escondido e a janela central colapsa.
 - [ ] **[Manual]** Toda a tela é operável só com teclado e, separadamente, só com controle.
 - [ ] **[Tela]** Em escala de cinza, "novo", "equipado", "pendente", aba ativa e direção da comparação continuam distinguíveis (forma e texto).
-- [ ] **[Manual]** Com movimento reduzido, nenhuma transição desta tela tem deslize; só fade ≤ 100 ms ou corte (revisão em vídeo).
+- [ ] **[Manual]** (opcional, Basic; não bloqueia o gate) Com movimento reduzido, nenhuma transição desta tela tem deslize; só fade ≤ 100 ms ou corte (revisão em vídeo).
 - [ ] **[Manual]** Medição de contraste: texto principal e secundário sobre o fundo do painel ≥ 4,5:1 nas cores finais.
 
 ---
@@ -447,7 +447,7 @@ Verificáveis por um testador sem ler outro documento. Evidência de UI: captura
 | 10 | **Som de equipar com o jogo pausado:** o som por camada de material (36) é evento de jogo; o barramento de jogo está ativo na pausa? Se não, tocar a variante no barramento UI ao equipar pelo menu. | audio-director | Antes da história da tela | Aberta |
 | 11 | **Pilha de menus:** controle desconectado com o inventário aberto (pedido "controle" ativo ao fechar), botão Menu dentro do inventário (hoje sem efeito) e abrir o inventário a partir do menu de pausa dependem da spec do menu de pausa, que ainda não existe. | ux-designer | `/ux-design` do menu de pausa | Aberta |
 | 12 | **Prévia do valor final:** comparar o valor final da ficha "se equipar" (e não só o modificador) pede um cálculo hipotético nos Atributos (58). Fica para a tela completa dos Menus (51)? | systems-designer | VS | Aberta |
-| 13 | **Contraste e fontes:** o par #A89F8C sobre #1C1E22 ainda não foi medido (acessibilidade); as fontes e licenças estão NOT DECIDED (art bible 7.A), o que afeta todas as medições de tamanho e as larguras de Localization. | art-director | Antes do VS (contraste antes da história da tela) | Aberta |
+| 13 | **Contraste e fontes:** o par #A89F8C sobre #1C1E22 dá ≈ 6,4:1 pelos hex; confirmar nas cores finais; as fontes e licenças estão NOT DECIDED (art bible 7.A), o que afeta todas as medições de tamanho e as larguras de Localization. | art-director | Antes do VS (contraste antes da história da tela) | Aberta |
 | 14 | **Idiomas-alvo e folga:** o GDD 35 fixa +30%; o guia de UX sugere +40% para alemão e francês. Definir idiomas e, se preciso, subir a folga. Nome da tecla em teclados não QWERTY. | localization-lead + producer | Antes do VS | Aberta |
 | 15 | **Janela central e câmera:** o personagem só aparece na janela central se a câmera o enquadrar (com trava, pode estar fora do centro). Aceitar "mostra o que estiver" ou pedir à Câmera (2) um enquadramento ao abrir o inventário? | ux-designer + game-designer (2) | Primeiro playtest do Nível 0 | Aberta |
 | 16 | **Formato da origem:** "Origem: [nome]" foi escolhido por neutralidade de gênero e localização. Revisão de tom pelo narrative-director (o GDD usa "tomada do Capitão da Arena" como texto de fantasia). | narrative-director | Antes do conteúdo do Nível 0 | Aberta |

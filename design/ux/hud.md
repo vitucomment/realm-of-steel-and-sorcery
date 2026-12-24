@@ -6,7 +6,7 @@
 > **Platform Targets**: PC (Steam). Teclado e mouse como entrada principal; controle (layout Xbox como referência) com suporte parcial no MVP e completo no gate do VS. Sem toque. Resoluções de 1280×720 a 2560×1440 (art bible 7.B), proporção de referência 16:9.
 > **Template**: HUD Design
 > **Fonte principal**: `design/gdd/hud-de-combate.md` (GDD 50, Approved 2026-12-24). Este documento **não muda nenhuma regra do GDD 50**; ele organiza a informação, fixa a geometria de orçamento, os estados, as filas e os critérios de tela. Onde encontrou conflito com outro documento aprovado, registrou em Open Questions em vez de decidir.
-> **Documentos consultados**: `design/accessibility-requirements.md` (nível Standard), `design/ux/interaction-patterns.md` (padrões citados pelo nome, não redefinidos), `design/art/art-bible.md` (3.4, 4.2, 4.6, 4.7, 7), `design/gdd/camera-e-lock-on.md` (2), `design/gdd/postura.md` (16), `design/gdd/chefes.md` (21), `design/gdd/vfx-e-particulas.md` (10), `design/gdd/atributos-modificadores-e-recursos.md` (58); arquitetura: ADR-001 (canais `HitResolved`, `ActorDied`, `PhaseThresholdReached`), ADR-006 (`IPresentationQueue.RequestSignal`), ADR-008 (canais de passo, subetapa 6b, `ResourceChanged`), ADR-009 (`CombatStateChanged`); ADR-013 (HUD em UI Toolkit) **pendente**.
+> **Documentos consultados**: `design/accessibility-requirements.md` (nível Basic (decisão de 2026-12-24)), `design/ux/interaction-patterns.md` (padrões citados pelo nome, não redefinidos), `design/art/art-bible.md` (3.4, 4.2, 4.6, 4.7, 7), `design/gdd/camera-e-lock-on.md` (2), `design/gdd/postura.md` (16), `design/gdd/chefes.md` (21), `design/gdd/vfx-e-particulas.md` (10), `design/gdd/atributos-modificadores-e-recursos.md` (58); arquitetura: ADR-001 (canais `HitResolved`, `ActorDied`, `PhaseThresholdReached`), ADR-006 (`IPresentationQueue.RequestSignal`), ADR-008 (canais de passo, subetapa 6b, `ResourceChanged`), ADR-009 (`CombatStateChanged`); ADR-013 (HUD em UI Toolkit) **pendente**.
 > **Não consultado por não existir**: `design/player-journey.md` (lacuna registrada em Open Questions).
 
 > **Convenções**
@@ -30,7 +30,7 @@ Na escala de referências do guia, é **"mínimo mas presente" (Dark Souls)** em
 2. **Nada pisca à toa.** O único elemento que pisca é a postura baixa do jogador (≤ 2 Hz); todo o resto anima uma vez ou fica estático.
 3. **Sem números em combate por padrão.** Tamanhos se leem por proporção (barra, barra de perda, preenchimento radial). Números de dano são opção do VS, desligada.
 4. **O HUD não decide e não é clicável** (GDD 50, regra 9). Nenhum elemento tem foco, hover ou clique.
-5. **Exceção de acessibilidade aceita:** o Indicador de sinal fora da tela (VS, padrão ligado) é o único elemento de borda que carrega informação de sinal. Ele não fere a filosofia porque só aparece quando o sinal **não pode** ser visto no mundo (`design/accessibility-requirements.md`, Auditory).
+5. **Exceção de acessibilidade aceita:** o Indicador de sinal fora da tela (VS, padrão ligado; opcional no Basic) é o único elemento de borda que carrega informação de sinal. Ele não fere a filosofia porque só aparece quando o sinal **não pode** ser visto no mundo (`design/accessibility-requirements.md`, Auditory).
 
 **Conflito com a filosofia verificado:** a lista Must Show tem 3 itens (vida, postura e, quando existir, recurso de magia do jogador). Isso cabe no "mínimo". Não há conflito a resolver.
 
@@ -55,6 +55,7 @@ Tudo o que os GDDs pedem para comunicar na tela durante o jogo. Coluna "Fonte" =
 | 9 | Morte do alvo / do chefe | Dano (15) | `ActorDied` (ADR-001) | MVP |
 | 10 | Chefe: nome, vida, marca de fase, postura, combate ativo | Chefes (21), Atributos (58) | "Combate ativo" do 21; `ResourceChanged` do chefe; `PhaseThresholdReached` (ADR-001) | MVP |
 | 11 | Prompt de coleta (item em foco, verbo, tecla) | Loot (37), Input (1) | Evento de foco do Loot | MVP |
+| 11b | Comparação do item em foco com a peça equipada (▲/▼ + valor com sinal do atributo principal; arma e armadura) | Loot (37, UI Requirements), Equipamento (36) | Evento de foco do Loot + peça equipada no slot correspondente | MVP |
 | 12 | Avisos "Pegou: X" e "Equipado: X" | Inventário (35), Equipamento (36) | Eventos de item | MVP |
 | 13 | Chefe derrotado (tela de evento) | Chefes (21) / HUD | `ActorDied` do chefe, depois do golpe final e da lentidão (Impacto 18) | MVP |
 | 14 | Sinal de combate de inimigo engajado fora do quadro | Frame data (5) via apresentação | `IPresentationQueue.RequestSignal(tipo, origem, fim)` (ADR-006), o mesmo evento do VFX e do Áudio | VS |
@@ -180,7 +181,7 @@ Cada elemento cita o padrão da biblioteca (`design/ux/interaction-patterns.md`)
 | Zona | Z1, logo abaixo da vida |
 | Conteúdo | Postura atual / máxima; estado (estável, pressionado, quebrado) como contorno |
 | Forma | Barra 360 × 8 px (**mais fina que a vida**: espessura é o segundo reforço não cromático); ícone de rótulo próprio ≥ 24 px |
-| Cor | Osso #D8CBB0 (art bible 4.6); ≈ 10:1 sobre #1C1E22 (cálculo pelos hex aproximados; medir nas cores finais) |
+| Cor | Osso #D8CBB0 (art bible 4.6) com trilho #1C1E22 (≈ 10:1; cálculo pelos hex aproximados, medir nas cores finais); não usar #A89F8C como trilho (≈ 1,6:1 contra #D8CBB0) |
 | Atualização | Evento + interpolação F1; a recuperação sobe suave |
 | Estados | **Alerta**: postura > 0 e < 25% (`limiar_alerta_postura`) → pisca ≤ 2 Hz **e** contorno de alerta; com `reduzir_flashes`, só o contorno, fixo; com movimento reduzido, idem. **Quebrada**: barra vazia, contorno de alerta fixo (sem piscar); volta cheia ao fim da quebra (Postura 16, regra 7) |
 | Som | Aviso sutil de postura baixa é opcional e do Áudio (52); nunca é o único canal |
@@ -226,7 +227,8 @@ Cada elemento cita o padrão da biblioteca (`design/ux/interaction-patterns.md`)
 | Categoria | Contextual (trava em inimigo **comum**) |
 | Padrão | **Barra de recurso** (variante fina) |
 | Zona | Z5, acima da cabeça do alvo travado (ponto de ancoragem: acima do ponto de trava; deslocamento vertical é dado do inimigo, a confirmar com o 2) |
-| Forma | 96 px de largura; vida 6 px, postura 4 px, 4 px de espaço; contorno escuro de 1 px em volta das duas |
+| Forma | 96 px de largura; vida 6 px, postura 4 px, 4 px de espaço; contorno escuro de 1 px em volta das duas (separa do mundo) |
+| Cor | Vida #8E2A24 com trilho #A89F8C e contorno 1 px #E6DCC6 (por dentro do contorno escuro externo); postura #D8CBB0 com trilho #1C1E22. Fronteira preenchido/vazio ≥ 3:1 (GDD 50, regra 11) |
 | Atualização | Evento (`ResourceChanged` filtrado pelo ator travado) + F1 |
 | Troca de alvo | As barras assumem o valor atual do novo alvo **sem animação de perda** (fotografia instantânea), para não sugerir que o novo alvo levou dano |
 | Postura baixa do alvo | **Não pisca** (só o jogador pisca, GDD 50, regra 3); a quebra do inimigo se lê na pose e no losango (VFX 10) |
@@ -240,6 +242,7 @@ Cada elemento cita o padrão da biblioteca (`design/ux/interaction-patterns.md`)
 | Padrão | **Barra do chefe** |
 | Zona | Z2 |
 | Forma | Placa gravada com o nome (fonte de título, ≥ 32 px, contraste ≥ 3:1 por ser título grande); vida 960 × 16 px com **entalhe** de fase em 50%; postura 960 × 8 px abaixo |
+| Cor | Vida #8E2A24 com trilho #A89F8C e contorno 1 px #E6DCC6; postura #D8CBB0 com trilho #1C1E22. Fronteira preenchido/vazio ≥ 3:1 (GDD 50, regra 11) |
 | Atualização | Evento: combate ativo, `ResourceChanged` do chefe, `PhaseThresholdReached`, `ActorDied` |
 | Fase | Ao chegar o `PhaseThresholdReached`, a barra para no limiar (a trava de fase do Dano 15 zera a perda durante a transição) e o entalhe muda de **vazado para preenchido** (mudança de forma, sem flash). Fase 2 não cura (Chefes 21, tensão 1) |
 | Entrada | Desliza ≤ 150 ms com gongo curto; com movimento reduzido, fade ≤ 100 ms |
@@ -253,7 +256,8 @@ Cada elemento cita o padrão da biblioteca (`design/ux/interaction-patterns.md`)
 | Categoria | Contextual (item em foco, Loot 37) |
 | Padrão | **Prompt de ação contextual** (inclui o estado "Segurando" com anel de progresso em `t_segurar`) |
 | Zona | Z4, linha de base |
-| Conteúdo | Ícone da tecla atual + verbo + nome do item ("[E] Pegar — Couraça"; "Segure [E] Equipar") |
+| Conteúdo | Ícone da tecla atual + verbo + nome do item ("[E] Pegar — Couraça"; "[segurar E] Pegar e equipar") |
+| Comparação | ▲/▼ + valor com sinal do atributo principal contra a peça equipada, no mesmo espaço, ao lado do nome; só arma e armadura (Loot 37, UI Requirements); nunca só cor (inventário 11b) |
 | Regra | Nunca cobre Z1 nem Z3; na escala alta, sobe acima de Z3 (GDD 50, Edge Cases) |
 
 ### E9. Avisos
@@ -287,6 +291,7 @@ Cada elemento cita o padrão da biblioteca (`design/ux/interaction-patterns.md`)
 | Desvio de zonas | Se o ponto cair sobre Z1, Z3 ou Z4, o indicador desliza pela elipse até a borda livre mais próxima da caixa; nunca é escondido por um bloco |
 | Regras | Só inimigos engajados com o jogador e dentro do raio de lock-on (VFX regra 7); máximo 3; prioridade imbloqueável > parry > ponto fraco; some quando o inimigo entra no quadro (o glifo do mundo assume) |
 | MVP | Ausente: no MVP vale o GDD 50, regra 8 (aviso só sonoro, sem seta) |
+| Nível | **Opcional no Basic** (decisão de 2026-12-24). Desligado ou não implementado, vale o GDD 50, regra 8 (só som) |
 
 ### E12. Números de dano (VS, opcional)
 
@@ -350,7 +355,7 @@ Ordem em que o orçamento visual corta elementos (de baixo para cima). "Substitu
 | E2 Postura do jogador | **MUST KEEP** | Custo do bloqueio; prevê a quebra | Pose de guarda pressionada no personagem (Postura 16); som opcional |
 | E3 Recurso de magia (classes com magia) | **MUST KEEP** | Decide se a magia sai | Nenhum |
 | E7 Barra do chefe (vida e nome) | **MUST KEEP** durante o combate ativo | Escala e progresso da luta | Nenhum |
-| E11 Indicador fora da tela (VS, ligado) | **MUST KEEP** quando ligado | Acessibilidade: único canal visual do sinal fora do quadro | Assinatura sonora (Áudio 52) |
+| E11 Indicador fora da tela (VS, ligado) | **MUST KEEP** quando ligado | Acessibilidade (opcional no Basic): único canal visual do sinal fora do quadro; desligado, vale o GDD 50 regra 8 (só som) | Assinatura sonora (Áudio 52) |
 | E4 Slots | **SHOULD KEEP** | Disponibilidade da técnica | Clique metálico de slot pronto |
 | E5 Marcador de trava | **SHOULD KEEP** | Confirma o alvo | Enquadramento da câmera de trava (Câmera 2) |
 | E7 Postura do chefe | **SHOULD KEEP** | "Falta pouco para quebrar?" | Pose do chefe; losango ao quebrar (VFX 10) |
@@ -443,7 +448,7 @@ Safe area: a margem de 5% vale em todas as resoluções suportadas; não há ins
 
 ## Accessibility
 
-Nível do projeto: **Standard** (`design/accessibility-requirements.md`). Este HUD aplica os compromissos de lá; não cria compromissos novos.
+Nível do projeto: **Basic (decisão de 2026-12-24)** (`design/accessibility-requirements.md`). Este HUD aplica os compromissos de lá; não cria compromissos novos.
 
 | Item do checklist | Como este HUD atende | Fonte |
 |---|---|---|
@@ -451,12 +456,12 @@ Nível do projeto: **Standard** (`design/accessibility-requirements.md`). Este H
 | Usável só com teclado / só com controle | Rótulos seguem o esquema ativo; nenhuma informação do HUD depende do dispositivo | Input 1; acessibilidade, Motor |
 | Tamanho de texto | Corpo ≥ 24 px em 1080p, `altura_texto_px = ceil(24 × altura_tela / 1080 × max(1, escala_ui))`; texto nunca abaixo de 100% (`escala_ui` < 1,0 só encolhe ícones e espaços). Nome do chefe ≥ 32 px | GDD 50, F2; acessibilidade, Visual |
 | Contraste de texto | Texto sobre placa de fundo semitransparente, ≥ 4,5:1 (título grande ≥ 3:1); a UI não sofre o grading da região e fica acima do pós-processamento (sem bloom) | GDD 50, regra 11; art bible 4.6 |
-| Contraste de elementos não textuais | **Requisito desta spec:** borda do preenchimento de cada barra ≥ 3:1 contra o trilho vazio (WCAG 1.4.11). **Conflito aberto** com a cor da vida, ver Open Questions | WCAG 2.1 AA (referência da acessibilidade) |
+| Contraste de elementos não textuais | Barras ≥ 3:1 na fronteira preenchido/vazio (GDD 50, regra 11); vida com trilho #A89F8C e contorno #E6DCC6 (resolvido em 2026-12-24); postura com trilho #1C1E22 | GDD 50, regra 11; WCAG 2.1 1.4.11 |
 | Nada só por cor | Vida × postura: posição fixa, espessura (14 × 8 px) e ícone de rótulo. Postura baixa: piscar + contorno. Recarga: preenchimento radial. Fase do chefe: entalhe (forma). Indicador fora da tela: forma do sinal | Acessibilidade, Color-as-Only-Indicator Audit |
 | Flashes | Único elemento que pisca: postura baixa, ≤ 2 Hz (abaixo do limite de 3/s). Nenhum flash de dano. Com `reduzir_flashes` ★: piscar vira contorno fixo; pulso de slot vira borda acesa 0,5 s; Tela de evento sem clarão | Art bible 7.B/7.C; acessibilidade, Visual |
-| Movimento reduzido ★ (VS) | Deslizes (barra do chefe, avisos) viram fade ≤ 100 ms; pulsos e piscar viram estados estáticos; barras continuam interpolando (é leitura de valor, não decoração) | Biblioteca, Motion reduction overrides |
+| Movimento reduzido ★ (VS) (opcional, Basic) | Deslizes (barra do chefe, avisos) viram fade ≤ 100 ms; pulsos e piscar viram estados estáticos; barras continuam interpolando (é leitura de valor, não decoração) | Biblioteca, Motion reduction overrides |
 | Leitor de tela | Fora do escopo (Known Intentional Limitations). Mitigação: todo elemento com texto tem o texto como dado (nome acessível), sem texto embutido em imagem | Acessibilidade, Platform API |
-| Informação só sonora | Sinal fora do quadro → Indicador de sinal fora da tela (VS, ligado por padrão). Gongo do chefe, clique de slot, som de item pego: todos têm par visual | Acessibilidade, Gameplay-Critical SFX Audit |
+| Informação só sonora | Sinal fora do quadro → Indicador de sinal fora da tela (VS, ligado por padrão; opcional no Basic: desligado, vale o GDD 50 regra 8, só som). Gongo do chefe, clique de slot, som de item pego: todos têm par visual | Acessibilidade, Gameplay-Critical SFX Audit |
 | Escala de UI ★ | `escala_ui` 0,8–1,5 (720p: mínimo 1,0); sem sobreposição de blocos | GDD 50, regra 1 |
 | Reposicionamento do HUD | Fora do escopo (Known Intentional Limitations) | Acessibilidade |
 | Tempo de leitura | Avisos 2,5 s são confirmação, não pedem ação; duração ★ 1–5 s | Acessibilidade, Cognitive |
@@ -471,9 +476,9 @@ Nível do projeto: **Standard** (`design/accessibility-requirements.md`). Este H
 |---|---|---|---|---|
 | `escala_ui` ★ | 0,8–1,5, passos de 0,1 (720p: mín. 1,0) | 1,0 | Tamanho de todo o HUD; texto com piso de 100% | GDD 50 |
 | `reduzir_flashes` ★ | sim / não | não | Piscar → contorno fixo; pulso → borda acesa | GDD 50 |
-| Movimento reduzido ★ (global) | sim / não | não | Deslizes → fade ≤ 100 ms; pulsos → estático | Acessibilidade |
+| Movimento reduzido ★ (global) (opcional, Basic) | sim / não | não | Deslizes → fade ≤ 100 ms; pulsos → estático | Acessibilidade |
 | Duração dos avisos ★ | 1–5 s, passos de 0,5 | 2,5 s | Tempo de leitura dos avisos | **Decisão desta versão** (fecha a recomendação da acessibilidade); dentro da faixa do GDD 50 |
-| Indicador de sinal fora da tela ★ | ligado / desligado | ligado | Mostra a forma do sinal na borda | Acessibilidade (VS) |
+| Indicador de sinal fora da tela ★ | ligado / desligado | ligado | Mostra a forma do sinal na borda | Acessibilidade (VS; opcional no Basic) |
 | Números de dano ★ | ligado / desligado | desligado | Números flutuantes complementares | GDD 50, tensão 3 (VS) |
 | Ocultar HUD / opacidade do HUD | — | — | **Não oferecido nesta versão** (ver Open Questions) | — |
 
@@ -524,11 +529,11 @@ Opções que mexem no que o HUD mostra mas são de outros sistemas: escala e con
 - [ ] **[Auto]** (VS) 4 inimigos engajados fora do quadro iniciam sinais no mesmo passo (2 imbloqueáveis, 1 parry, 1 ponto fraco): 3 indicadores aparecem no mesmo passo, e o de ponto fraco é o que fica de fora.
 - [ ] **[Auto]** (VS) Um indicador cuja direção cai sobre o bloco Jogador aparece deslocado ao longo da borda, sem nenhum pixel sobreposto ao bloco.
 
-**Acessibilidade (nível Standard)**
+**Acessibilidade (nível Basic (decisão de 2026-12-24))**
 - [ ] **[Med]** Em capturas sobre a arena clara e a escura: todo texto do HUD ≥ 4,5:1 contra o fundo imediato (nome do chefe ≥ 3:1), e a borda do preenchimento de cada barra ≥ 3:1 contra o trilho vazio.
 - [ ] **[Shot]** Capturas do bloco Jogador em escala de cinza e nas simulações protan, deutan e tritan: um testador que não viu o jogo identifica qual barra é vida e qual é postura sem ajuda (posição, espessura e ícone).
 - [ ] **[Auto]** Com `reduzir_flashes`: nenhum elemento do HUD muda de luminância de forma periódica (postura em alerta só com contorno; slot pronto com borda acesa 0,5 s).
-- [ ] **[Auto]** Com movimento reduzido (VS): a entrada da barra do chefe e dos avisos não tem deslocamento de posição, só opacidade, em ≤ 100 ms.
+- [ ] **[Auto]** (opcional, Basic; não bloqueia o gate) Com movimento reduzido (VS): a entrada da barra do chefe e dos avisos não tem deslocamento de posição, só opacidade, em ≤ 100 ms.
 
 **Desempenho**
 - [ ] **[Auto]** Combate com chefe, alvo travado, prompt e 3 avisos: custo do HUD ≤ 0,5 ms por quadro e zero alocações por quadro no Profiler, durante 60 s (amplia o critério 8 do GDD 50 ao pior caso de notificações).
