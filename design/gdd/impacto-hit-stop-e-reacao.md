@@ -213,7 +213,7 @@ Nenhuma interface. **Debug (56):** no log de acertos, nível efetivo, super armo
 | Super armor base | Atributos (58) | Regra 4 | Designed (2026-12-24) |
 | Empurrão | Locomoção (3) | Regra 13 | Designed (2026-12-24); usado a partir do VS |
 | Efeitos por material | VFX (10) | Regra 12 | Designed (2026-12-24) |
-| Super armor e reações dos inimigos | IA (20), Chefes (21) | Tuning | GDDs não escritos |
+| Super armor e reações dos inimigos | IA (20), Chefes (21) | Tuning | Designed (2026-12-24) |
 
 ## Acceptance Criteria
 

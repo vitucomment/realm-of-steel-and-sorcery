@@ -289,7 +289,7 @@ Categoria Core: seção opcional, preenchida por ter retorno ao jogador. Lente a
 | Morte do ator jogador | Dano e pipeline de acerto (15) | Evento genérico por ator | Designed (2026-12-24): "ator morreu"; morte simultânea com o chefe = Derrota |
 | Pedido de lentidão | Impacto e hit-stop (18) | Hit-stop local; lentidão global só no golpe final de chefe (0,3 por 0,6 s) | Designed (2026-12-24) |
 | Buffer de pedidos | Frame data e arbitragem (5) | Validade em tempo da ação, congela na pausa | Designed (2026-12-24) |
-| Snapshot de pausa | Áudio (52) | Mixagem | GDD não escrito |
+| Snapshot de pausa | Áudio (52) | Mixagem | Designed (2026-12-24): barramentos de jogo pausam, UI segue |
 | Destino após Derrota | Morte e retorno (26, VS) | Santuário | GDD não escrito |
 | Sequência de carga | Carregamento de zonas (7, VS) | Como carregar | GDD não escrito |
 | Ganchos de encerramento e prontidão | Save/load (9, VS) | O que salvar | GDD não escrito |

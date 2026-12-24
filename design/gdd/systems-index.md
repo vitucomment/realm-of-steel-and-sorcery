@@ -307,7 +307,7 @@ Sistemas independentes na mesma camada podem ser desenhados em paralelo. O 42 ex
 ## Next Steps
 
 - [x] Review and approve this systems enumeration (2026-12-24)
-- [ ] Design MVP-tier systems first (use `/design-system [system-name]`)
+- [x] Design MVP-tier systems first (22/22, 2026-12-24)
 - [ ] Run `/design-review` on each completed GDD
 - [ ] Run `/gate-check technical-setup` when MVP systems are designed
 - [ ] Validate the highest-risk systems with `/vertical-slice` before committing to Production

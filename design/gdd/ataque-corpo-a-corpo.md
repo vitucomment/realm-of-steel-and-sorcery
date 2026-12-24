@@ -227,7 +227,7 @@ O HUD (50) mostra o slot da técnica com o tempo de recarga (ícone que preenche
 | Corrida | Locomoção (3) | Regra 5 | Designed (2026-12-24) |
 | Gesto → categoria | Input (1) | Regra 3 | Designed (2026-12-24) |
 | Dono da "skill ativa" | Índice (nota CD-SYSTEMS) | Tensão (1) | Resolvido: técnicas de arma = 12; magias = 22 |
-| Esquiva e janela de contra-golpe | Defesa (13) | Regra 5 | GDD não escrito |
+| Esquiva e janela de contra-golpe | Defesa (13) | Regra 5 | Designed (2026-12-24); cancelamento [19, 31] da esquiva |
 | Pontos fracos por fase | Chefes (21) | Regra 8 | Designed (2026-12-24) |
 
 ## Acceptance Criteria

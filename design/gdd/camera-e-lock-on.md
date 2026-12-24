@@ -312,9 +312,9 @@ A câmera não desenha interface. Ela **alimenta**:
 | Tempo de jogo, tempo real de interface, pausa, Derrota | Bootstrap (59) | Regras 2, 4 e 15 | Designed (2026-12-24) |
 | Altura do ator e marca de alvo grande | Banco de dados (6), tipo `ator` | F3 | Designed; campos definidos pelo 20/21 |
 | Direção relativa à câmera | Input (1) | Giro publicado | Designed (2026-12-24); F2 do Input confere o critério 15 |
-| Giro do golpe para o alvo | Frame data (5) | Alvo publicado | GDD não escrito |
-| "Engajado com o jogador"; candidatos | IA de inimigos (20) | Enquadramentos | GDD não escrito |
-| Pontos de trava do chefe; "não travável" | Chefes (21) | Regras 6 e 9 | GDD não escrito |
+| Giro do golpe para o alvo | Frame data (5) | Alvo publicado | Designed (2026-12-24) |
+| "Engajado com o jogador"; candidatos | IA de inimigos (20) | Enquadramentos | Designed (2026-12-24); "engajado" = estados Guarda, Atacar, Defender, Recuar |
+| Pontos de trava do chefe; "não travável" | Chefes (21) | Regras 6 e 9 | Designed (2026-12-24) |
 | Tremor | Impacto (18) | F6 | Designed (2026-12-24); amplitudes 0,1/0,25/0,45 |
 | Personagem com 1/3 da tela; chefe "enquadrado de baixo" | Art bible 5.4 e Seção 2 (linha Combate de chefe) | F5; enquadramento Travado (chefe) | Aprovada |
 | Câmera segue Transform alvo | Nota TD A4, índice de sistemas | Regra 1 | Aprovada |

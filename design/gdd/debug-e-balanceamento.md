@@ -161,7 +161,7 @@ Console (linha de entrada, histórico, autocompletar por Tab), painéis arrastá
 | Linha do tempo, passo | Frame data (5) | Regras 4, 8 | Designed (2026-12-24) |
 | Validação e recarga | Banco de dados (6) | Regra 7 | Designed (2026-12-24); recarga a quente é nova e deve entrar como requisito do 6 |
 | Fonte "debug", imortalidade, `dar`, teleporte | 58, 15, 35, 3 | Regra 3 | Designed (2026-12-24) |
-| Fábrica de atores, congelar IA | IA (20), Chefes (21) | Regra 3 | GDDs não escritos |
+| Fábrica de atores, congelar IA | IA (20), Chefes (21) | Regra 3 | Designed (2026-12-24) |
 
 ## Acceptance Criteria
 

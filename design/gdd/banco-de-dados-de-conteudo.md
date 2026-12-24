@@ -239,9 +239,9 @@ Nenhuma interface para o jogador. **Ferramenta interna (Editor):** relatório de
 | Este documento cita | Sistema | O quê | Estado |
 |---|---|---|---|
 | Inicialização como primeiro serviço; configuração do 59 fora do catálogo | Bootstrap e estados de jogo (59) | Ordem de serviços, estado Erro | Designed (2026-12-24) |
-| Esquemas de `item` | Inventário (35), Equipamento (36), Loot (37) | Campos do item | 35 Designed (2026-12-24, campos base); 36 e 37 não escritos |
-| Esquema de `acao` | Frame data (5) | Janelas e cancelamentos | GDD não escrito |
-| Esquema de `atributo` e atributos base | Atributos (58) | Campos | GDD não escrito |
+| Esquemas de `item` | Inventário (35), Equipamento (36), Loot (37) | Campos do item | 35, 36 e 37 Designed (2026-12-24) |
+| Esquema de `acao` | Frame data (5) | Janelas e cancelamentos | Designed (2026-12-24) |
+| Esquema de `atributo` e atributos base | Atributos (58) | Campos | Designed (2026-12-24); tipos novos usados pelos GDDs do MVP: `atributo`, `atributos`, `arquetipo`, `chefe`, `golpes`, `locomocao`, `controle`, `som` |
 | Chaves de evento como IDs em dados | Estado do mundo (8); nota TD B1 no índice | Tipo `evento` | GDD não escrito |
 | Migração de save | Save/load (9) | Apelidos e aposentados | GDD não escrito |
 | "Sem loot aleatório nem afixos" | Conceito, Anti-Pillars | Itens feitos à mão | Aprovado |

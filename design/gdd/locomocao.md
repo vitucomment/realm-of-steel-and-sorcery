@@ -267,7 +267,7 @@ Nenhuma interface para o jogador. **Debug (56):** seta de velocidade e de inten�
 | Tempo de jogo | Bootstrap (59) | Regra 15 | Designed (2026-12-24) |
 | Multiplicador de velocidade | Atributos (58) | F1 | Designed (2026-12-24); chave `mult_vel_movimento` |
 | Empurrão | Impacto (18) | Regra 10; F5 | Designed (2026-12-24); empurrão só a partir do VS |
-| Intenção e alvo de guarda dos inimigos | IA (20) | Regras 2 e 6 | GDD não escrito |
+| Intenção e alvo de guarda dos inimigos | IA (20) | Regras 2 e 6 | Designed (2026-12-24) |
 | CharacterController | engine-reference `modules/physics.md` (escrito para 6.3) | Regra 1 | Não reverificado no 6.7 (6.7 traz um Character Controller como pacote core do Entities; este GDD usa o CharacterController clássico de GameObjects) |
 
 ## Acceptance Criteria
