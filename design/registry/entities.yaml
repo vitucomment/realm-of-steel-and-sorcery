@@ -172,6 +172,24 @@ formulas:
 # Required fields: name, status, source, referenced_by, value, unit, added
 
 constants:
+  - name: tamanho_max_id
+    status: active
+    source: design/gdd/banco-de-dados-de-conteudo.md
+    referenced_by:
+      - design/gdd/banco-de-dados-de-conteudo.md
+    value: 64
+    unit: caracteres
+    added: 2026-12-24
+    revised: ""
+  - name: max_cadeia_apelidos
+    status: active
+    source: design/gdd/banco-de-dados-de-conteudo.md
+    referenced_by:
+      - design/gdd/banco-de-dados-de-conteudo.md
+    value: 8
+    unit: saltos
+    added: 2026-12-24
+    revised: ""
   - name: meta_retentativa
     status: active
     source: design/gdd/bootstrap-e-estados-de-jogo.md

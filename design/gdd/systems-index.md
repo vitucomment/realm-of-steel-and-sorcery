@@ -27,7 +27,7 @@ São **58 sistemas**, em seis grupos:
 | # | System Name | Category | Priority | Status | Design Doc | Depends On |
 |---|-------------|----------|----------|--------|------------|------------|
 | 59 | Bootstrap e estados de jogo (inferido) | Core | MVP | Designed | [bootstrap-e-estados-de-jogo.md](bootstrap-e-estados-de-jogo.md) | — (suave: Banco de dados) |
-| 6 | Banco de dados de conteúdo (inferido) | Core | MVP | Not Started | — | — |
+| 6 | Banco de dados de conteúdo (inferido) | Core | MVP | Designed | [banco-de-dados-de-conteudo.md](banco-de-dados-de-conteudo.md) | — (inicializado pelo Bootstrap) |
 | 4 | Controlador de animação e estados de ação | Core | MVP | Not Started | — | — |
 | 2 | Câmera de terceira pessoa e lock-on | Core | MVP | Not Started | — | — |
 | 10 | VFX e partículas (inferido) | Core | MVP | Not Started | — | — |
@@ -296,10 +296,10 @@ Sistemas independentes na mesma camada podem ser desenhados em paralelo. O 42 ex
 | Metric | Count |
 |--------|-------|
 | Total systems identified | 58 |
-| Design docs started | 1 |
+| Design docs started | 2 |
 | Design docs reviewed | 0 |
 | Design docs approved | 0 |
-| MVP systems designed | 1/22 |
+| MVP systems designed | 2/22 |
 | Vertical Slice systems designed | 0/22 |
 
 ---
