@@ -172,6 +172,33 @@ formulas:
 # Required fields: name, status, source, referenced_by, value, unit, added
 
 constants:
+  - name: taxa_referencia
+    status: active
+    source: design/gdd/controlador-de-animacao.md
+    referenced_by:
+      - design/gdd/controlador-de-animacao.md
+    value: 60
+    unit: Hz (quadros de referência do combate)
+    added: 2026-12-24
+    revised: ""
+  - name: vel_max_acao
+    status: active
+    source: design/gdd/controlador-de-animacao.md
+    referenced_by:
+      - design/gdd/controlador-de-animacao.md
+    value: 1.25
+    unit: multiplicador de velocidade de ação
+    added: 2026-12-24
+    revised: ""
+  - name: vel_min_acao
+    status: active
+    source: design/gdd/controlador-de-animacao.md
+    referenced_by:
+      - design/gdd/controlador-de-animacao.md
+    value: 0.8
+    unit: multiplicador de velocidade de ação
+    added: 2026-12-24
+    revised: ""
   - name: tamanho_max_id
     status: active
     source: design/gdd/banco-de-dados-de-conteudo.md
