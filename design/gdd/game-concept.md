@@ -1,9 +1,25 @@
 # Game Concept: Realm of Steel and Sorcery
 
 *Criado: 2026-12-21*
-*Status: Aprovado no /brainstorm (pilares revisados após CD-PILLARS; escopo ajustado após TD-FEASIBILITY e PR-SCOPE)*
+*Status: Aprovado no /brainstorm (pilares revisados após CD-PILLARS; escopo ajustado após TD-FEASIBILITY e PR-SCOPE). Restrição indie acrescentada em 2026-12-24.*
 
 Fontes: `design/brainstorm-sessao.md` (registro completo das decisões deste brainstorm), `design/decisoes-pre-brainstorm.md` (8 frentes decididas antes), `design/pesquisa-aprendizado-skills.md`, `design/pesquisa-criacao-de-magias.md`, `design/pesquisa-animacao-video.md`, `design/analise-skyrim/`.
+
+---
+
+## Restrição indie (Victor, 2026-12-24)
+
+Projeto indie de dois desenvolvedores: Victor e Igris, com os agentes do estúdio. Sem orçamento além das ferramentas de IA. Ferramentas: **Unity, Blender, Meshy** (modelos, texturas, rig, animação) e **Higgsfield** (imagens e música por IA), mais o pipeline de animação local (Kimodo + Blender).
+
+**Critério de corte:** sai só o que depende de recurso que o time não tem (estúdio, atores, orquestra, captura profissional) ou de tecnologia avançada demais para dois desenvolvedores. O que é só mais conteúdo (classes, raças, origens, skills, magias, itens) fica e entra por fase, conforme os Scope Tiers.
+
+Fora do jogo:
+- **Cinemáticas** e cenas roteirizadas elaboradas. A história é contada em **texto** e pelo ambiente (art bible 6.4).
+- **Dublagem** e diálogos com voz.
+- **Música de estúdio:** a trilha é gerada por IA.
+- **Escalada em monstros** e outras mecânicas de física avançada no estilo de grandes produções.
+- **Compra de pacotes de animação:** a animação vem de Kimodo, Blender e da biblioteca do Meshy.
+- **Mundo contínuo com streaming:** o mundo é feito de **zonas conectadas com carregamento** (decisão de 2026-12-24).
 
 ---
 
@@ -161,6 +177,7 @@ As ações do jogador mudam o mapa, as vilas, os NPCs e os inimigos que lembram 
 - **NÃO deixa atacar andando de lado sem animação:** quebra o pilar 2.
 - **NÃO tem crafting em loop de poder:** forja de almas e troféus de caça são receitas fixas, desenhadas à mão, uma por fonte, sem farm de atributos.
 - **NÃO tem companheiros:** invocações temporárias do sistema de magia não são companheiros (sem diálogo, sem vínculo, sem IA persistente).
+- **NÃO tem cinemáticas nem dublagem:** a história é texto e ambiente (restrição indie).
 - **NÃO tem grind:** inimigos comuns em quantidade moderada, sem farm obrigatório; o combate frenético não cansa porque não se repete por horas.
 - **NÃO tem durabilidade nem limite de peso.**
 
@@ -206,10 +223,10 @@ O primeiro jogador é o próprio Victor: o jogo é feito do jeito que ele gosta 
 | Consideração | Avaliação |
 | ---- | ---- |
 | **Engine** | Unity 6 (6000.7.1f1), preferência de Victor; C# é acessível para quem vem do Python. URP (não HDRP). Registrar em ADR |
-| **Desafios técnicos** | Animação de combate (bloqueio principal); streaming de mundo aberto (Unity não tem World Partition: cenas aditivas por célula, Addressables, terrenos em tiles, LOD/HLOD); save com estado do mundo desde o dia 1 (IDs estáveis, estado separado das cenas, versão de formato); ferramenta de frame data (hitbox, cancelamento, invencibilidade, super armor, hit-stop); IA de inimigos/chefes por dados + coordenador de agressão; câmera e lock-on |
-| **Estilo de arte** | 3D realismo estilizado pintado (nada de fotorrealismo) |
-| **Complexidade do pipeline de arte** | Alta (3D próprio), mitigada por Meshy + Blender MCP, kit modular retexturizado, trim sheets e prompt de estilo travado |
-| **Áudio** | Moderado (impacto e telegrafo são parte do combate) |
+| **Desafios técnicos** | Animação de combate (bloqueio principal); mundo em zonas conectadas com carregamento (cenas por zona, Addressables, LOD; sem streaming contínuo, decisão de 2026-12-24); save com estado do mundo desde o dia 1 (IDs estáveis, estado separado das cenas, versão de formato); ferramenta de frame data (hitbox, cancelamento, invencibilidade, super armor, hit-stop); IA de inimigos/chefes por dados + coordenador de agressão; câmera e lock-on |
+| **Estilo de arte** | 3D estilizado pintado à mão, malha média (revisto em 2026-12-24; ver `design/art/art-bible.md`, Seção 6.2). Nada de fotorrealismo |
+| **Complexidade do pipeline de arte** | Alta (3D próprio), mitigada por Meshy + Blender MCP, kit modular retexturizado, trim sheets e prompt de estilo travado. Imagens de conceito e música pelo Higgsfield |
+| **Áudio** | Moderado (impacto e telegrafo são parte do combate). Música gerada por IA; efeitos por IA ou bibliotecas gratuitas |
 | **Rede** | Nenhuma |
 | **Volume de conteúdo** | Nível 1A: 1 vila, 1 masmorra, 3 inimigos comuns + 1 elite, 1+ chefe, 2 classes. Strada completa: a reestimar |
 | **Sistemas procedurais** | Poucos: eventos únicos sorteados de um baralho por região; traços do Nêmesis sorteados de lista curta. Nada de loot procedural |
@@ -230,7 +247,7 @@ O primeiro jogador é o próprio Victor: o jogo é feito do jeito que ele gosta 
 
 **Filosofia de cor:** paleta fechada; cores reservadas ao combate: **vermelho = golpe imbloqueável**, **branco-frio = janela de parry**, **amarelo-quente = ponto fraco**, sempre com ícone, forma e som (daltonismo). Cada elemento mágico tem cor **e** forma de partícula própria. Proposta: fogo em laranja, para não colidir com o vermelho do perigo (fechar no art bible).
 
-**Restrição de produção:** realismo estilizado pintado, trim sheets compartilhados e o mesmo prompt de estilo em todos os assets, para que a arte gerada por IA fique consistente.
+**Restrição de produção:** estilizado pintado à mão, malha média (art bible 6.2), trim sheets compartilhados e o mesmo prompt de estilo em todos os assets, para que a arte gerada por IA fique consistente.
 
 ---
 
@@ -243,9 +260,9 @@ O primeiro jogador é o próprio Victor: o jogo é feito do jeito que ele gosta 
 - Sequências fraco/forte podem ficar confusas no teclado. Mitigação: protótipo e playtest no Nível 0.
 
 ### Technical Risks
-- **Animação (HIGH, diretor técnico):** milhares de clipes de qualidade sem animador. Mitigação: pacotes licenciados + redirecionamento Humanoid; pipeline de vídeo → animação (MoCapAnything/DeepMotion → limpeza no Blender MCP) a testar; agente animador; teste de animação de 1–2 semanas antes do Nível 0. Pesquisa: `design/pesquisa-animacao-video.md`.
+- **Animação (HIGH, diretor técnico):** milhares de clipes de qualidade sem animador. Mitigação (sem compra de pacotes, 2026-12-24): Kimodo + Blender + biblioteca de animação do Meshy, redirecionamento Humanoid; pipeline de vídeo → animação (MoCapAnything/DeepMotion → limpeza no Blender MCP) a testar; agente animador; teste de animação de 1–2 semanas antes do Nível 0. Pesquisa: `design/pesquisa-animacao-video.md`.
 - **Mundo aberto + persistência + Nêmesis (HIGH quando juntos):** Strada com ~2×2 km densos; Nêmesis escrito à mão com variação.
-- Streaming no Unity 6 exige engenharia própria; API do 6000.7 a conferir em `docs/engine-reference/` antes dos ADRs.
+- Carregamento por zona e estado do mundo entre cenas no Unity 6; API do 6000.7 a conferir em `docs/engine-reference/` antes dos ADRs.
 - Consistência dos assets do Meshy (topologia e rig precisam de conferência no Blender).
 - Volume de frame data (hitbox, janelas): ferramenta de edição no editor entre os primeiros sistemas.
 
@@ -262,7 +279,7 @@ O primeiro jogador é o próprio Victor: o jogo é feito do jeito que ele gosta 
 - **O combate fraco/forte + slots + contramágica é divertido e legível?** → Nível 0.
 - **Animancer ou Playables API vs. Mecanim puro?** → ADR antes da arquitetura de combate.
 - **Facções com exclusividade parcial?** Não discutido; segue a proposta da frente 7 até o GDD de narrativa.
-- **Quais pacotes de animação comprar (custo)?** → decisão de Victor com orçamento, depois do teste.
+- ~~Quais pacotes de animação comprar?~~ Resolvido em 2026-12-24: nenhum (restrição indie).
 
 ---
 
