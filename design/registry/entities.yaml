@@ -172,6 +172,42 @@ formulas:
 # Required fields: name, status, source, referenced_by, value, unit, added
 
 constants:
+  - name: vida_max_capitao
+    status: active
+    source: design/gdd/chefes.md
+    referenced_by:
+      - design/gdd/chefes.md
+    value: 800
+    unit: pontos de vida
+    added: 2026-12-24
+    revised: ""
+  - name: postura_max_capitao
+    status: active
+    source: design/gdd/chefes.md
+    referenced_by:
+      - design/gdd/chefes.md
+    value: 400
+    unit: pontos de postura
+    added: 2026-12-24
+    revised: ""
+  - name: t_leitura_min_perigoso
+    status: active
+    source: design/gdd/chefes.md
+    referenced_by:
+      - design/gdd/chefes.md
+    value: 0.3
+    unit: s
+    added: 2026-12-24
+    revised: ""
+  - name: limiar_fase2_capitao
+    status: active
+    source: design/gdd/chefes.md
+    referenced_by:
+      - design/gdd/chefes.md
+    value: 0.5
+    unit: fração da vida
+    added: 2026-12-24
+    revised: ""
   - name: t_reacao_min_ia
     status: active
     source: design/gdd/ia-de-inimigos.md

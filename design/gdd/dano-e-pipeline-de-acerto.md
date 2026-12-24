@@ -227,7 +227,7 @@ Sem interface própria. Fornece ao HUD (50) pelo "acerto resolvido": dano, se fo
 | Efeitos de acerto por material | VFX (10) | Pacote (material_atingido, normal) | Designed (2026-12-24); o 18 faz o pedido |
 | Ordem do pipeline | Índice de sistemas (nota TD A3) | Regra 5 | Aprovado; ADR crítico pendente |
 | Estágios 2, 4, 5, 6 | Defesa (13), Postura (16), Efeitos (17), Impacto (18) | Contrato | 13 e 16 Designed (2026-12-24); 17 (VS) e 18 não escritos |
-| Ponto fraco, fases | Chefes (21) | F1; regra 13 | GDD não escrito |
+| Ponto fraco, fases | Chefes (21) | F1; regra 13 | Designed (2026-12-24) |
 
 ## Acceptance Criteria
 

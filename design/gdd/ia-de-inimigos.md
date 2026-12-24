@@ -235,7 +235,7 @@ Nenhuma. **Debug (56):** estado atual sobre a cabeça, cone de visão, caminho, 
 | Metas de dano e postura | Dano (15), Postura (16) | Regra 12 | Designed (2026-12-24) |
 | Equipamento inicial | Equipamento (36) | Regra 12 | Designed (2026-12-24) |
 | Coordenador de agressão, NavMesh por zona | Índice (notas PR-SCOPE, TD B4) | Tensão (2); regra 13 | Aprovado; coordenador no 1A |
-| Fases e padrões | Chefes (21) | Regra 15 | GDD não escrito |
+| Fases e padrões | Chefes (21) | Regra 15 | Designed (2026-12-24) |
 
 ## Acceptance Criteria
 

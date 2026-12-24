@@ -44,7 +44,7 @@ São **58 sistemas**, em seis grupos:
 | 16 | Postura e quebra de postura | Gameplay | MVP | Designed | [postura.md](postura.md) | Defesa, Dano, Atributos, Frame data |
 | 18 | Impacto: hit-stop e reação ao golpe | Gameplay | MVP | Designed | [impacto-hit-stop-e-reacao.md](impacto-hit-stop-e-reacao.md) | Frame data, Dano, Controlador de animação (suave: Atributos, Câmera, VFX, Áudio) |
 | 20 | IA de inimigos, navegação, percepção e arquétipos reutilizáveis | Gameplay | MVP | Designed | [ia-de-inimigos.md](ia-de-inimigos.md) | Locomoção, Controlador de animação, Frame data, Ataque corpo a corpo, Defesa; Carregamento de zonas a partir do 1A (no MVP, NavMesh da arena) |
-| 21 | Chefes: fases, ponto fraco, golpe perigoso (revanche repetível no Nível 1B) | Gameplay | MVP | Not Started | — | Postura, IA de inimigos |
+| 21 | Chefes: fases, ponto fraco, golpe perigoso (revanche repetível no Nível 1B) | Gameplay | MVP | Designed | [chefes.md](chefes.md) | Postura, IA de inimigos, Dano, Ataque corpo a corpo, Frame data |
 | 37 | Loot desenhado ("o que veste deixa cair") | Economy | MVP | Not Started | — | IA de inimigos, Equipamento modular |
 | 50 | HUD de combate (inferido) | UI | MVP | Not Started | — | Câmera, Dano, Postura, Chefes, Atributos; Efeitos de estado e Magia de combate a partir do 1A |
 | 52 | Áudio | Audio | MVP | Not Started | — | Controlador de animação, Dano |
@@ -296,10 +296,10 @@ Sistemas independentes na mesma camada podem ser desenhados em paralelo. O 42 ex
 | Metric | Count |
 |--------|-------|
 | Total systems identified | 58 |
-| Design docs started | 18 |
+| Design docs started | 19 |
 | Design docs reviewed | 0 |
 | Design docs approved | 0 |
-| MVP systems designed | 18/22 |
+| MVP systems designed | 19/22 |
 | Vertical Slice systems designed | 0/22 |
 
 ---
