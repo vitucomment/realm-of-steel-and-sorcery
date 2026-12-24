@@ -88,7 +88,7 @@ Format: **Don't use X** → **Use Y instead**
 
 | Deprecated | Replacement | Notes |
 |------------|-------------|-------|
-| Legacy Particle System | Visual Effect Graph | GPU-accelerated, more performant |
+| Legacy Particle System (emissores antigos, removidos em 2018.3) | `ParticleSystem` ou Visual Effect Graph | Não confundir com o `ParticleSystem` (Shuriken), que continua suportado. Corrigido em 2026-12-24 |
 
 ---
 

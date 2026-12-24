@@ -58,7 +58,7 @@ state_ownership:
     status: active
     owner_system: controlador-de-animacao (4)
     adr: docs/architecture/ADR-002-execucao-de-acoes-e-animacao.md
-    interface: "IActionClock.ActionTime / ReferenceFrame (somente leitura)"
+    interface: "IActionClock.ActionTime / ReferenceFrame / EffectiveSpeed (somente leitura)"
     write_access: ActionPlayer-only
     referenced_by:
       - docs/architecture/ADR-002-execucao-de-acoes-e-animacao.md
@@ -135,6 +135,18 @@ state_ownership:
 #
 # pattern options: signal | direct_call | event_bus | shared_resource | rpc | none
 
+  - state: camera_state
+    status: active
+    owner_system: camera (2)
+    adr: docs/architecture/ADR-005-camera-propria-e-lock-on.md
+    interface: "ICameraState.Yaw / LockedTarget / LockedDistance; a simulação lê só o instantâneo de entrada do passo"
+    write_access: camera-only
+    referenced_by:
+      - docs/architecture/ADR-005-camera-propria-e-lock-on.md
+      - docs/architecture/ADR-006-apresentacao-vfx-e-audio.md
+    added: 2026-12-24
+    revised: ""
+
 interfaces:
   - contract: play_action
     status: active
@@ -153,8 +165,7 @@ interfaces:
     pattern: event_bus
     producer: controlador-de-animacao (4)
     consumers:
-      - audio (52)
-      - vfx (10)
+      - FrameEventPresenter (ADR-006), que traduz para VFX (10) e Áudio (52)
       - frame-data (5)
     adr: docs/architecture/ADR-002-execucao-de-acoes-e-animacao.md
     signal_signature: "IFrameEventSink.OnFrameEvents(ReadOnlySpan<FrameEvent>) em lote ordenado no fim da etapa 3"
@@ -229,7 +240,55 @@ interfaces:
 # Register a budget when an ADR explicitly claims a frame time allocation.
 # The registry lets /architecture-review verify the total doesn't exceed the target.
 
-performance_budgets: []
+  - contract: presentation_requests
+    status: active
+    pattern: event_bus
+    producer: sistemas de jogo e FrameEventPresenter
+    consumers:
+      - vfx (10)
+      - audio (52)
+    adr: docs/architecture/ADR-006-apresentacao-vfx-e-audio.md
+    signal_signature: "IPresentationQueue.RequestVfx/RequestSignal/RequestSound, entregue no LateUpdate"
+    referenced_by:
+      - docs/architecture/ADR-006-apresentacao-vfx-e-audio.md
+      - docs/architecture/ADR-003-bootstrap-passo-de-simulacao-e-estados.md
+    added: 2026-12-24
+    revised: ""
+
+performance_budgets:
+  - target_fps: 60
+    total_frame_budget_ms: 16.6
+    platform: PC
+    adr: docs/architecture/ADR-003-bootstrap-passo-de-simulacao-e-estados.md
+    added: 2026-12-24
+    revised: ""
+  - system: animacao
+    status: active
+    budget_ms: 2.0
+    adr: docs/architecture/ADR-002-execucao-de-acoes-e-animacao.md
+    notes: "Pose de atores visíveis com IK de pés (GDD 4, F6)"
+    referenced_by:
+      - docs/architecture/ADR-002-execucao-de-acoes-e-animacao.md
+    added: 2026-12-24
+    revised: ""
+  - system: camera
+    status: active
+    budget_ms: 0.2
+    adr: docs/architecture/ADR-005-camera-propria-e-lock-on.md
+    notes: "Casts de colisão e linha de visão com 10 candidatos"
+    referenced_by:
+      - docs/architecture/ADR-005-camera-propria-e-lock-on.md
+    added: 2026-12-24
+    revised: ""
+  - system: audio
+    status: active
+    budget_ms: 0.5
+    adr: docs/architecture/ADR-006-apresentacao-vfx-e-audio.md
+    notes: "CPU do AudioService; GPU de VFX limitada por teto_vfx do GDD 10"
+    referenced_by:
+      - docs/architecture/ADR-006-apresentacao-vfx-e-audio.md
+    added: 2026-12-24
+    revised: ""
 
 # Example:
 #
@@ -336,6 +395,47 @@ api_decisions:
 # Register a pattern when an ADR explicitly bans it AND other ADRs might
 # unknowingly use it (i.e., it's a tempting but wrong approach for this project).
 
+  - purpose: camera
+    status: active
+    api: "CameraRig próprio em C#, chamado pelo orquestrador no LateUpdate"
+    not: "Cinemachine (MVP)"
+    adr: docs/architecture/ADR-005-camera-propria-e-lock-on.md
+    reason: "Dois relógios, lock-on por pontuação e publicação como entrada do passo"
+    referenced_by:
+      - docs/architecture/ADR-005-camera-propria-e-lock-on.md
+    added: 2026-12-24
+    revised: ""
+  - purpose: combat_signal_rendering
+    status: active
+    api: "Renderer Feature URP em AfterRenderingPostProcessing (Render Graph)"
+    not: "Partículas ou fila Overlay antes do pós-processamento"
+    adr: docs/architecture/ADR-006-apresentacao-vfx-e-audio.md
+    reason: "Cores reservadas da art bible chegam à tela sem tonemapping nem bloom"
+    referenced_by:
+      - docs/architecture/ADR-006-apresentacao-vfx-e-audio.md
+    added: 2026-12-24
+    revised: ""
+  - purpose: combat_vfx
+    status: active
+    api: "VFX Graph em pool ativo (Stop/Reinit), orçamento contábil"
+    not: "Instantiate/Destroy na luta, SetActive no pool, leitura de contagem da GPU"
+    adr: docs/architecture/ADR-006-apresentacao-vfx-e-audio.md
+    reason: "Sem alocação na luta e orçamento previsível"
+    referenced_by:
+      - docs/architecture/ADR-006-apresentacao-vfx-e-audio.md
+    added: 2026-12-24
+    revised: ""
+  - purpose: audio
+    status: active
+    api: "AudioSource em pool + AudioMixer (barramentos, snapshots), AudioListener.pause"
+    not: "FMOD/Wwise no MVP, pitch escalado, AudioClip.isReadyToPlay, AudioSettings.SetDSPBufferSize"
+    adr: docs/architecture/ADR-006-apresentacao-vfx-e-audio.md
+    reason: "Cobre o MVP sem licença; APIs removidas no 6.7"
+    referenced_by:
+      - docs/architecture/ADR-006-apresentacao-vfx-e-audio.md
+    added: 2026-12-24
+    revised: ""
+
 forbidden_patterns:
   - pattern: parallel_action_timer
     status: active
@@ -378,6 +478,24 @@ forbidden_patterns:
     description: "Campo do tipo Definition dentro de outra definição."
     why: "Cópias do catálogo no Editor apontariam para o original; usar ID textual."
     adr: docs/architecture/ADR-004-catalogo-de-conteudo.md
+    added: 2026-12-24
+  - pattern: camera_own_update
+    status: active
+    description: "Câmera com Update/LateUpdate próprio ou escrevendo em estado de simulação."
+    why: "A ordem do LateUpdate é do orquestrador (ADR-003); a câmera é entrada do jogador."
+    adr: docs/architecture/ADR-005-camera-propria-e-lock-on.md
+    added: 2026-12-24
+  - pattern: simulation_reads_visual_transform
+    status: active
+    description: "Simulação lendo Transform do filho visual (ponto de trava, ossos renderizados) ou collider no filho visual."
+    why: "O filho visual é interpolado por quadro; quebra o determinismo do passo fixo."
+    adr: docs/architecture/ADR-005-camera-propria-e-lock-on.md
+    added: 2026-12-24
+  - pattern: direct_presentation_play
+    status: active
+    description: "Sistemas de jogo chamando VisualEffect.Play, AudioSource.Play ou instanciando efeitos diretamente."
+    why: "Pedidos passam pela IPresentationQueue com prioridades, orçamento e pool (ADR-006)."
+    adr: docs/architecture/ADR-006-apresentacao-vfx-e-audio.md
     added: 2026-12-24
 
 # Example:

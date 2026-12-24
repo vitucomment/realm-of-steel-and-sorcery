@@ -109,8 +109,9 @@ UGUI still works but UI Toolkit is recommended for new projects.
 ---
 
 ### Legacy Particle System
-**Status:** Deprecated
-**Replacement:** Visual Effect Graph (VFX Graph)
+**Status:** Removed (2018.3). É o sistema antigo de emissores (Ellipsoid Particle Emitter e afins), **não** o `ParticleSystem` (Shuriken), que continua suportado.
+**Replacement:** `ParticleSystem` (CPU) ou Visual Effect Graph (GPU).
+*(Corrigido em 2026-12-24 após revisão do unity-specialist no ADR-006; não reverificado na documentação do 6.7.)*
 
 ---
 

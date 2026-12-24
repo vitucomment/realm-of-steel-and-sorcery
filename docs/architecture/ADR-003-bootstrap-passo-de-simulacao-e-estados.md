@@ -25,7 +25,7 @@ O jogo precisa de um dono único para o estado global, os relógios, a pausa e a
 | **Layer** | Foundation |
 | **Knowledge Risk** | HIGH — 6.6 passou a entrar no Play Mode sem recarregar domínio em projetos novos; 6.7 tornou o Input System pacote do núcleo |
 | **References Consulted** | `docs/engine-reference/unity/VERSION.md` (6.6: sem recarga de domínio; 6.7: Input System core), `breaking-changes.md`, `deprecated-apis.md` (Input legado), `current-best-practices.md`, `modules/input.md`, `modules/physics.md` (não cobre `simulationMode`) |
-| **Post-Cutoff APIs Used** | Nenhuma API nova. Comportamentos pós-corte relevantes: Play Mode sem recarga de domínio (6.6) e Input System como pacote do núcleo (6.7, resumo). `Physics.simulationMode = SimulationMode.Script`, `Physics.Simulate`, `Physics.SyncTransforms`, `RuntimeInitializeLoadType.SubsystemRegistration`, `DefaultExecutionOrder` e atualização manual do Cinemachine 3 existem antes do corte, mas **não estão na referência local**: verificar no 6.7. `ActorId` não usa `GetInstanceID` (substituído por `EntityId` desde 6.4) |
+| **Post-Cutoff APIs Used** | Nenhuma API nova. Comportamentos pós-corte relevantes: Play Mode sem recarga de domínio (6.6) e Input System como pacote do núcleo (6.7, resumo). `Physics.simulationMode = SimulationMode.Script`, `Physics.Simulate`, `Physics.SyncTransforms`, `RuntimeInitializeLoadType.SubsystemRegistration`, `DefaultExecutionOrder` existem antes do corte, mas **não estão na referência local**: verificar no 6.7. `ActorId` não usa `GetInstanceID` (substituído por `EntityId` desde 6.4) |
 | **Verification Required** | (1) `SimulationMode.Script` com `autoSyncTransforms` desligado e `Physics.SyncTransforms()` na etapa 3b deixa `CharacterController.Move` e as consultas de varredura coerentes no 6.7. (2) Entrar no Play Mode duas vezes seguidas sem recarga de domínio não vaza estado (teste do critério de zerar). (3) `SceneManager.LoadSceneAsync(..., LoadSceneMode.Additive)` e descarga mantêm a cena persistente. (4) Troca de mapas de ação do Input System por estado sem perder o atalho de pausa; desativar um mapa dispara `canceled` sem gerar pedido. (5) Callbacks de entrada com `ctx.time` atribuem o aperto ao passo correto a 30, 60 e 144 fps. (6) Active Input Handling = Input System |
 
 ## ADR Dependencies
@@ -98,7 +98,8 @@ Depois do laço, em `LateUpdate`, numa ordem fixa por `DefaultExecutionOrder` no
 1. Interpolação visual: cada ator tem uma **raiz de simulação** (Transform com `CharacterController` e hurtboxes lógicas, movida só dentro do `Tick`) e um **filho visual** (malha, `Animator`, peças). Só o filho visual recebe a posição e o giro interpolados entre o penúltimo e o último passo por `alpha`, como deslocamento local relativo à raiz. A raiz nunca é escrita fora do `Tick`.
 2. Pose dos atores visíveis: `Pose(t_visual)` com `t_visual = t_acao_anterior + alpha × (t_acao_atual − t_acao_anterior)`, calculado aqui e passado ao ADR-002; a pose nunca escreve no núcleo.
 3. Peças de equipamento presas a ossos e efeitos que seguem ossos (leem a pose recém-escrita).
-4. Câmera: `CinemachineBrain` em atualização manual, chamado aqui pelo orquestrador, seguindo o filho visual interpolado.
+4. Câmera própria (ADR-005), chamada aqui pelo orquestrador, seguindo o filho visual interpolado.
+5. Despachante de apresentação (ADR-006): entrega ao VFX e ao Áudio os pedidos feitos nos passos deste quadro.
 
 **Passo manual de debug.** Sob pausa exclusiva de debug, cada F5 aceito executa exatamente um `Tick(1/60)` sem tocar o acumulador e sem ativar o mapa de gameplay; depois dele, `alpha = 1`. O acumulador é `double`.
 
@@ -106,7 +107,7 @@ Depois do laço, em `LateUpdate`, numa ordem fixa por `DefaultExecutionOrder` no
 
 **Tempo na Derrota e em estados sem jogo.** `escala_tempo_jogo` também é zero fora de Jogando, por uma fonte interna do `GameClock` ligada ao estado. Ao entrar em Derrota, essa fonte espera `t_congelar_derrota` (0,5 s de tempo real, a dessaturação da art bible) antes de zerar; nesse intervalo o mundo corre a 1× sem input de gameplay.
 
-**Adaptadores de tempo.** Como `Time.timeScale` fica em 1, o que roda no relógio da engine não para sozinho. Um `GameTimeBridge` aplica `GameScale` a cada quadro em: `ParticleSystem` (`main.simulationSpeed`, `Pause`/`Play` em zero), VFX Graph (`playRate`), `PlayableDirector` de cena, e áudio de mundo (`AudioSource.Pause` na pausa; UI com `ignoreListenerPause`). O VFX (10) e o Áudio (52) se registram nele. Rigidbodies, se houver, usam `RigidbodyInterpolation.None`.
+**Adaptadores de tempo.** Como `Time.timeScale` fica em 1, o que roda no relógio da engine não para sozinho. O `GameTimeBridge` é o **único escritor** de velocidade e pausa nesses componentes, a cada quadro: VFX Graph (`playRate = GameScale × EffectiveSpeed` do ator dono, ou só `GameScale` se solto; instâncias registradas pelo VFX, ADR-006), `ParticleSystem` se houver (`main.simulationSpeed`), `PlayableDirector` de cena, e áudio de mundo por `AudioListener.pause` (fontes de UI com `ignoreListenerPause`; `AudioMixer.updateMode = UnscaledTime`). Rigidbodies, se houver, usam `RigidbodyInterpolation.None`.
 
 ### 5. Input por estado
 O Input System (pacote do núcleo no 6.7) mantém um `InputActionAsset` com mapas `gameplay`, `ui`, `sistema` e `debug`. O `GameStateMachine` ativa os mapas por estado a partir de dados. O Input System roda no modo de atualização padrão (dinâmico, por quadro), porque a interface precisa de entrada na pausa. O Input (1) grava **bordas** (`started`, `performed`, `canceled`) por callback num buffer próprio, com `ctx.time`; a etapa 1 de cada `Tick` consome as bordas com tempo ≤ fim daquele passo (o laço calcula, para cada passo do quadro, o instante real correspondente ao seu fim, interpolando entre o início e o fim do quadro pela fração do acumulador consumida; isso vale também sob lentidão de F1), e cada borda é consumida uma vez só, mesmo com 0 ou vários passos no quadro. Valores contínuos (movimento) são lidos com `ReadValue` no próprio passo. Bordas `canceled` geradas pela desativação de um mapa são descartadas. **Nunca** usar `wasPressedThisFrame` para gameplay. Teclas da pausa vão para o mapa `ui` e nunca chegam ao buffer.
@@ -204,7 +205,7 @@ public interface IInterpolated { void Capture(); void Interpolate(float alpha); 
 ## Risks
 - **Espiral da morte com quadros lentos.** Mitigação: `max_passos_por_quadro` e descarte do excesso, com aviso no log de desenvolvimento.
 - **Latência de entrada percebida.** Mitigação: bordas com `ctx.time` entram no passo correspondente; medir no Nível 0 (Input 1, CA17).
-- **Cinemachine 3 em atualização manual não verificado localmente.** Mitigação: teste no primeiro sprint; alternativa é câmera própria seguindo o filho visual.
+- **Câmera:** resolvida pelo ADR-005 (câmera própria, sem Cinemachine).
 - **Comportamento de `SimulationMode.Script` no 6.7 não verificado localmente.** Mitigação: teste de fumaça no primeiro sprint com `CharacterController` e varreduras.
 - **Plugins ou pacotes que assumem `FixedUpdate`.** Mitigação: não usar física de terceiros no MVP; o Cinemachine, se usado, segue em `LateUpdate`.
 

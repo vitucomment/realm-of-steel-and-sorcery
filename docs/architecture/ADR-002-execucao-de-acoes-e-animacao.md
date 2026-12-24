@@ -112,6 +112,7 @@ public interface IActionClock {
     ActionId CurrentAction { get; }
     double ActionTime { get; }          // t_acao, segundos de ação
     int ReferenceFrame { get; }         // quadro_ref (F2), 60 Hz
+    float EffectiveSpeed { get; }       // vel_local × vel_acao do último passo; lido por VFX e GameTimeBridge (ADR-006)
     bool IsFrozen { get; }              // velocidade efetiva = 0
     event Action<ActorId, ActionId> ActionFinished;   // entregue no lote ordenado do fim da etapa 3, nunca no meio do Tick
 }
