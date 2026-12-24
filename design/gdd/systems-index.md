@@ -1,6 +1,6 @@
 # Systems Index: Realm of Steel and Sorcery
 
-> **Status**: Draft
+> **Status**: Approved (enumeração aprovada por Victor em 2026-12-24; gate Concept → Systems Design: CONCERNS aceitos)
 > **Created**: 2026-12-24
 > **Last Updated**: 2026-12-24
 > **Source Concept**: design/gdd/game-concept.md
@@ -15,7 +15,7 @@ São **58 sistemas**, em seis grupos:
 
 - **Fundação e núcleo técnico (59, 6, 4, 2, 10, 7, 5, 1, 3, 58, 8, 9, 11, 35, 56).** Sustentam tudo. O princípio "a animação manda" (pilar 2: Golpe com peso) vive na separação entre o controlador de animação (4), que só toca animações e root motion, e o frame data com arbitragem (5), que decide se uma ação pode começar ou ser cancelada. Todo pedido de ação, do jogador ou da IA, passa pelo 5. A locomoção (3) consome uma *intenção de movimento*, que vem do controlador do jogador (1) ou da IA (20), e a câmera (2) só segue um alvo: assim o mesmo corpo serve para jogador e inimigo. Atributos e modificadores (58) é o único lugar onde equipamento, classe, conjuntos e efeitos escrevem valores; o dano lê dali. Estado do mundo (8) guarda só fatos do mundo (IDs mortos ou abertos, marcos, eventos) e é por ele que sistemas distantes conversam.
 - **Combate (12, 13, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 57).** É a hipótese central do MVP. O Dano (15) é dono do **pipeline de acerto**, em ordem fixa: invencibilidade (5) → bloqueio, parry ou contramágica (13/23) → dano (15) → postura (16) → efeitos de estado (17) → impacto (18). Quem gera acertos (12, 22, 24, 25, 57) só emite o evento. Os sistemas de combate são genéricos por ator: o inimigo usa o mesmo ataque, defesa e dano do jogador. Não há vigor/stamina (decisão de 2026-12-24): o ritmo vem de postura, esquiva com recuperação e parry.
-- **Progressão (28, 29, 30, 31, 32, 33, 34, 42).** Serve o pilar 1 (O mundo é a fonte do poder): regiões da árvore (29) abrem por feitos registrados no estado do mundo; maestria (30) e observação (31) transformam luta em poder. A criação de magia por gramática (42) é uma das quatro fantasias centrais de Victor e o sistema de maior risco de design: entra no Alpha-2 depois de um protótipo isolado.
+- **Progressão (28, 29, 30, 31, 32, 33, 34, 42).** Serve o pilar 1 (O mundo é a fonte do poder): regiões da árvore (29) abrem por feitos registrados no estado do mundo; maestria (30) e observação (31) transformam luta em poder. A criação de magia por gramática (42) é uma das quatro fantasias centrais de Victor e o sistema de maior risco de design: entra no Nível 2 depois de um protótipo isolado.
 - **Itens (35, 36, 37, 38, 39, 40, 41).** "O que o NPC veste é o que ele deixa cair" depende do equipamento modular visível (36), que expõe um contrato de *equipamento atual* lido pelo combate (12) e pela lâmina arcana (41). O fluxo de produção das peças (Meshy → corte por espaço → pesos) está no art bible, 8.A, e é hipótese a validar com um personagem só.
 - **Mundo e narrativa (43, 44, 45, 46, 47, 48, 49).** Serve o pilar 4 (A Strada lembra). Libertação (43), Nêmesis (45) e missões (46) não se chamam: ouvem e escrevem eventos no estado do mundo (8). História em texto e ambiente, sem cinemáticas nem dublagem (Restrição indie do conceito).
 - **Apresentação e polimento (50, 51, 52, 53, 54, 55).** Leem os sistemas por view models e eventos genéricos (o áudio assina eventos de animação do 4 e o evento de acerto do 15), para não acoplar a interface a cada regra.
@@ -236,22 +236,22 @@ Os números são identificadores estáveis do mapeamento (o 14, vigor, foi remov
 | 31 | Diálogo em texto (47) | Vertical Slice | Feature | narrative-director, writer | M |
 | 32 | Libertação (43) | Vertical Slice | Feature | game-designer, level-designer | L |
 | 33 | Forja de alma (38), mínima | Vertical Slice | Feature | economy-designer | S |
-| 33b | Missões (46) | Vertical Slice | Feature | narrative-director | M |
-| 34 | Efeitos de estado (17) | Vertical Slice | Feature | systems-designer | M |
-| 35 | Árvore por feitos (29) | Vertical Slice | Feature | systems-designer, game-designer | M |
-| 36 | Classes (33) | Vertical Slice | Feature | game-designer | M |
-| 37 | Iluminação por zona (11) | Vertical Slice | Core | technical-artist | S |
-| 38 | Placar de cor da região (44) | Vertical Slice | Presentation | technical-artist, art-director | S |
-| 39 | Menus (51) | Vertical Slice | Presentation | ux-designer, ui-programmer | M |
-| 40 | Prólogo e tutorial (54) | Vertical Slice | Polish | game-designer, writer | M |
-| 41 | Física de reação e morte (19) | Vertical Slice | Presentation | gameplay-programmer | S |
-| 42 | Configurações e acessibilidade (53) | Vertical Slice | Polish | accessibility-specialist, ux-designer | M |
-| 43 | Menu principal (55) | Vertical Slice | Polish | ux-designer | S |
-| 44 | Tags de ambiente e reações (24) | Alpha | Feature | systems-designer | M |
-| 45 | Invocações, runas e armadilhas (25) | Alpha | Feature | game-designer, ai-programmer | L |
-| 46 | Maestria (30) | Alpha | Feature | systems-designer | M |
-| 47 | Observação (31) | Alpha | Feature | game-designer | M |
-| 48 | Grimórios, tomos e mestres (32) | Alpha | Feature | game-designer, writer | M |
+| 34 | Missões (46) | Vertical Slice | Feature | narrative-director | M |
+| 35 | Efeitos de estado (17) | Vertical Slice | Feature | systems-designer | M |
+| 36 | Árvore por feitos (29) | Vertical Slice | Feature | systems-designer, game-designer | M |
+| 37 | Classes (33) | Vertical Slice | Feature | game-designer | M |
+| 38 | Iluminação por zona (11) | Vertical Slice | Core | technical-artist | S |
+| 39 | Placar de cor da região (44) | Vertical Slice | Presentation | technical-artist, art-director | S |
+| 40 | Menus (51) | Vertical Slice | Presentation | ux-designer, ui-programmer | M |
+| 41 | Prólogo e tutorial (54) | Vertical Slice | Polish | game-designer, writer | M |
+| 42 | Física de reação e morte (19) | Vertical Slice | Presentation | gameplay-programmer | S |
+| 43 | Configurações e acessibilidade (53) | Vertical Slice | Polish | accessibility-specialist, ux-designer | M |
+| 44 | Menu principal (55) | Vertical Slice | Polish | ux-designer | S |
+| 45 | Tags de ambiente e reações (24) | Alpha | Feature | systems-designer | M |
+| 46 | Invocações, runas e armadilhas (25) | Alpha | Feature | game-designer, ai-programmer | L |
+| 47 | Maestria (30) | Alpha | Feature | systems-designer | M |
+| 48 | Observação (31) | Alpha | Feature | game-designer | M |
+| 49 | Grimórios, tomos e mestres (32) | Alpha | Feature | game-designer, writer | M |
 | 50 | Conjuntos (39) | Alpha | Feature | economy-designer | S |
 | 51 | Armas com memória (40) | Alpha | Feature | economy-designer, writer | M |
 | 52 | Bestiário (49) | Alpha | Polish | game-designer, writer | S |
@@ -261,6 +261,8 @@ Os números são identificadores estáveis do mapeamento (o 14, vigor, foi remov
 | 56 | Origens e raças (34) | Alpha | Feature | game-designer, world-builder | M |
 | 57 | Criação de magia por gramática (42) | Alpha | Feature | systems-designer, game-designer, creative-director | L |
 | 58 | Agarrões (57) | Full Vision | Feature | game-designer, animation-specialist | L |
+
+> **Ordem de trabalho após o gate Concept → Systems Design (2026-12-24, CONCERNS aceitos):** escrever só os GDDs do MVP (ordens 1–22), com os ADRs críticos (pipeline de acerto do 15; Animancer/Playables/Mecanim para o 4 e o 5) logo depois dos GDDs de Fundação e Núcleo. Números de combate são provisórios até o Nível 0. Depois, `/prototype` do Nível 0 com REPORT.md (incluindo o teste do fluxo Meshy → armadura modular, art bible 8.A). Só com PROCEED vêm os GDDs do Vertical Slice; Alpha e Full Vision ficam para depois. Relatório: `production/gate-checks/2026-12-24-concept-to-systems-design.md`.
 
 Sistemas independentes na mesma camada podem ser desenhados em paralelo. O 42 exige um protótipo isolado (Nível 1B) antes do GDD final. A Forja (38) é desenhada inteira no 1A e implementada em duas etapas (mínima no 1A, completa no Nível 1B).
 
@@ -282,7 +284,7 @@ Sistemas independentes na mesma camada podem ser desenhados em paralelo. O 42 ex
 | Dano e pipeline de acerto (15) | Technical | Contrato mais usado do combate; ordem errada vira bug sistêmico | ADR crítico antes do código; testes unitários da ordem dos estágios |
 | Equipamento modular (36) | Technical / Production | Peças do Meshy precisam encaixar no mesmo esqueleto e entre si | Art bible 8.A: teste com 1 personagem antes de produzir em série; MVP com 1 peça |
 | IA de inimigos (20) | Technical | Telegrafia justa, coordenação de grupo, NavMesh por zona | MVP com máquina de estados simples; coordenador no 1A |
-| Criação de magia (42) | Design | Combinações sem graça ou quebradas; balanceamento difícil | Protótipo isolado antes do Alpha-2; gramática determinística, começando em 2 elementos × 2 formas |
+| Criação de magia (42) | Design | Combinações sem graça ou quebradas; balanceamento difícil | Protótipo isolado (Nível 1B) antes do Nível 2; gramática determinística, começando em 2 elementos × 2 formas |
 | Nêmesis (45) | Design / Scope | Variação e persistência caras; risco HIGH junto com mundo e save | Poucos generais escritos à mão; eventos via Estado do mundo |
 | Iluminação por zona (11) — extensão dinâmica | Technical | Dia/noite dinâmico impede bake; Surface Cache GI no URP 6.7 | 1ª versão com luz fixa; spike de GI na RTX 4050 antes da extensão |
 | Agarrões (57) | Technical / Production | Animação em par é o ponto mais frágil da cadeia Kimodo/Meshy | Full Vision; teste de animação em par antes do GDD |
@@ -304,7 +306,7 @@ Sistemas independentes na mesma camada podem ser desenhados em paralelo. O 42 ex
 
 ## Next Steps
 
-- [ ] Review and approve this systems enumeration
+- [x] Review and approve this systems enumeration (2026-12-24)
 - [ ] Design MVP-tier systems first (use `/design-system [system-name]`)
 - [ ] Run `/design-review` on each completed GDD
 - [ ] Run `/gate-check technical-setup` when MVP systems are designed

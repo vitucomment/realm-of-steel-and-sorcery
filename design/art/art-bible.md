@@ -1,6 +1,6 @@
 # Art Bible: Realm of Steel and Sorcery
 
-> **Status**: Draft
+> **Status**: Approved (AD-ART-BIBLE REVISED; AD-PHASE-GATE READY em 2026-12-24)
 > **Owned By**: art-director
 > **Last Updated**: 2026-12-24 (estilo revisto para "estilizado pintado à mão, malha média": Seções 5.3, 5.4, 6.2 e 8; Seção 9 escrita)
 > **Art Director Sign-Off (AD-ART-BIBLE)**: REVISED 2026-12-24 (CONCERNS resolvidos: prompt de estilo e imagens-alvo, fluxo Meshy → armadura modular, nota de calibração de luz e cor, orçamento de textura)
@@ -63,14 +63,14 @@ Decisão de Victor (2026-12-22): o **brilho** das criaturas nunca usa as três c
 - **Demais referências** (Skyrim, Crimson Desert, spolia, Frazetta): o que tirar e o que evitar de cada uma está na Seção 9; a divisão do trabalho, na 9.7.
 - **Identidade própria:** o que torna a Strada reconhecível é "fonte de poder visível + silhueta de força + cor como placar", não o bestiário.
 
-### 1.5 Tensões em aberto (resolver nas seções indicadas)
+### 1.5 Tensões (estado em 2026-12-24)
 
-1. Sombrio demais vs. cor como placar: diferença medida de saturação e brilho entre ocupada e libertada (seção 4).
-2. Silhueta vs. noite, névoa e covil: piso de contraste de silhueta e luz de recorte (seções 2 e 8, com technical-artist).
-3. Amplitude D&D vs. Nível 1A (3 comuns, 1 elite, 1+ chefe): decidir as famílias cedo, produzir 1–2 primeiro.
-4. Criaturas orgânicas assimétricas fogem mais do prompt de estilo na Meshy (seção 8).
-5. Gigantes vs. RTX 4050 (VRAM ≤ ~4,5 GB, texturas ≤ 2K): LOD e textura agressivos (seção 8).
-6. Risco de IP: lista de "criaturas que não fazemos" no bestiário.
+1. ~~Sombrio demais vs. cor como placar~~ → resolvida na seção 4 (diferença medida entre ocupada e libertada).
+2. ~~Silhueta vs. noite, névoa e covil~~ → resolvida nas seções 2 e 8 (piso de contraste e luz de recorte).
+3. Amplitude D&D vs. Nível 1A (3 comuns, 1 elite, 1+ chefe): **aberta** — decidir as famílias nos GDDs de inimigos, produzir 1–2 primeiro.
+4. ~~Criaturas orgânicas fogem do prompt na Meshy~~ → mitigada pelo prompt de estilo e negativas fixas (6.2) e pelo fluxo da 8.A; confirmar na produção.
+5. ~~Gigantes vs. RTX 4050~~ → resolvida na 8.A (orçamentos de textura e polígono por categoria).
+6. Risco de IP: **aberta** — lista de "criaturas que não fazemos" no GDD do bestiário (49).
 
 ## 2. Mood & Atmosphere
 

@@ -1,7 +1,7 @@
 # Game Concept: Realm of Steel and Sorcery
 
 *Criado: 2026-12-21*
-*Status: Aprovado no /brainstorm (pilares revisados após CD-PILLARS; escopo ajustado após TD-FEASIBILITY e PR-SCOPE). Restrição indie acrescentada em 2026-12-24.*
+*Status: Aprovado no /brainstorm (pilares revisados após CD-PILLARS; escopo ajustado após TD-FEASIBILITY e PR-SCOPE). Restrição indie acrescentada em 2026-12-24; gate Concept → Systems Design: CONCERNS aceitos em 2026-12-24.*
 
 Fontes: `design/brainstorm-sessao.md` (registro completo das decisões deste brainstorm), `design/decisoes-pre-brainstorm.md` (8 frentes decididas antes), `design/pesquisa-aprendizado-skills.md`, `design/pesquisa-criacao-de-magias.md`, `design/pesquisa-animacao-video.md`, `design/analise-skyrim/`.
 
@@ -41,7 +41,7 @@ Fora do jogo:
 | **Jogadores** | Single player |
 | **Duração da sessão** | 30–120 minutos |
 | **Monetização** | Nenhuma por ora (projeto pessoal, `project.goal: hobby`) |
-| **Escopo estimado** | Grande (vários anos, Victor + Igris e agentes de IA; Nível 0 em 1–3 semanas, reestimativa após medir o ritmo real) |
+| **Escopo estimado** | Grande (vários anos, Victor + Igris e agentes de IA; sem prazo: as fases são ordem de construção, não datas (Victor, 2026-12-24)) |
 | **Títulos comparáveis** | Crimson Desert, Black Desert Online (combate), Sekiro, Elden Ring, Skyrim, Dragon's Dogma 2. Vendas: não pesquisado |
 
 ---
@@ -198,7 +198,7 @@ As ações do jogador mudam o mapa, as vilas, os NPCs e os inimigos que lembram 
 | Divinity: Original Sin 2 / Zelda BotW | Magia que reage ao ambiente | Sistema de tags com tabela de regras | Magia sistêmica |
 | Dragon Age: Inquisition | Combos de cajado | Sequências fraco/forte gerando skills | O mago também combate |
 
-**Inspirações fora dos jogos:** a definir no art bible (tom sombrio com esperança).
+**Inspirações fora dos jogos:** spolia (fortificação sobre ruína) e Frank Frazetta, fechadas no art bible (Seções 9.5 e 9.6).
 
 ---
 
@@ -245,7 +245,7 @@ O primeiro jogador é o próprio Victor: o jogo é feito do jeito que ele gosta 
 2. **A silhueta conta a força (personagens e combate).** Escala de equipamento pano → couro → cota → placa → lendário (mais volume, altura e contraste de material; o lendário tem uma forma impossível). Raridade pelo acabamento: fosco → polido → gravado → emissivo. Elites e generais angulares e mais altos. *Teste:* um soldado a 50 m tem que ser classificável só pela sombra.
 3. **A cor é o placar da Strada (pilar 4).** Região ocupada dessaturada (cinza-ferro com vermelho-ferrugem); região libertada em cor plena e quente; o Nêmesis carrega visualmente cada derrota. *Teste:* o jogador vê no horizonte quanto da Strada já devolveu.
 
-**Filosofia de cor:** paleta fechada; cores reservadas ao combate: **vermelho = golpe imbloqueável**, **branco-frio = janela de parry**, **amarelo-quente = ponto fraco**, sempre com ícone, forma e som (daltonismo). Cada elemento mágico tem cor **e** forma de partícula própria. Proposta: fogo em laranja, para não colidir com o vermelho do perigo (fechar no art bible).
+**Filosofia de cor:** paleta fechada; cores reservadas ao combate: **vermelho = golpe imbloqueável**, **branco-frio = janela de parry**, **amarelo-quente = ponto fraco**, sempre com ícone, forma e som (daltonismo). Cada elemento mágico tem cor **e** forma de partícula própria. Fogo em laranja, para não colidir com o vermelho do perigo (fechado no art bible, Seção 4.2).
 
 **Restrição de produção:** estilizado pintado à mão, malha média (art bible 6.2), trim sheets compartilhados e o mesmo prompt de estilo em todos os assets, para que a arte gerada por IA fique consistente.
 
@@ -260,7 +260,7 @@ O primeiro jogador é o próprio Victor: o jogo é feito do jeito que ele gosta 
 - Sequências fraco/forte podem ficar confusas no teclado. Mitigação: protótipo e playtest no Nível 0.
 
 ### Technical Risks
-- **Animação (HIGH, diretor técnico):** milhares de clipes de qualidade sem animador. Mitigação (sem compra de pacotes, 2026-12-24): Kimodo + Blender + biblioteca de animação do Meshy, redirecionamento Humanoid; pipeline de vídeo → animação (MoCapAnything/DeepMotion → limpeza no Blender MCP) a testar; agente animador; teste de animação de 1–2 semanas antes do Nível 0. Pesquisa: `design/pesquisa-animacao-video.md`.
+- **Animação (HIGH, diretor técnico):** milhares de clipes de qualidade sem animador. Mitigação (sem compra de pacotes, 2026-12-24): Kimodo + Blender + biblioteca de animação do Meshy, redirecionamento Humanoid; pipeline de vídeo → animação (MoCapAnything/DeepMotion → limpeza no Blender MCP) a testar; agente animador; pipeline validado (testes STEP e KIMODO PASS); o peso do golpe em jogo se prova no Nível 0. Pesquisa: `design/pesquisa-animacao-video.md`.
 - **Mundo aberto + persistência + Nêmesis (HIGH quando juntos):** Strada com ~2×2 km densos; Nêmesis escrito à mão com variação.
 - Carregamento por zona e estado do mundo entre cenas no Unity 6; API do 6000.7 a conferir em `docs/engine-reference/` antes dos ADRs.
 - Consistência dos assets do Meshy (topologia e rig precisam de conferência no Blender).
@@ -275,7 +275,7 @@ O primeiro jogador é o próprio Victor: o jogo é feito do jeito que ele gosta 
 - Ritmo depende do tempo de Victor nas sessões (playtest de sensação e revisão de conteúdo).
 
 ### Open Questions
-- **A animação disponível (comprada, capturada por vídeo ou gerada) dá peso real ao golpe?** → teste de animação de 1–2 semanas.
+- **A animação disponível (gerada ou capturada por vídeo) dá peso real ao golpe?** → pipeline validado (STEP/KIMODO PASS); o peso em jogo se prova no protótipo do Nível 0.
 - **O combate fraco/forte + slots + contramágica é divertido e legível?** → Nível 0.
 - **Animancer ou Playables API vs. Mecanim puro?** → ADR antes da arquitetura de combate.
 - **Facções com exclusividade parcial?** Não discutido; segue a proposta da frente 7 até o GDD de narrativa.
@@ -300,18 +300,18 @@ O primeiro jogador é o próprio Victor: o jogo é feito do jeito que ele gosta 
 
 ### Scope Tiers
 
-| Nível | Conteúdo | Features | Prazo |
+| Nível | Conteúdo | Features | Estado |
 | ---- | ---- | ---- | ---- |
-| **Teste de animação** | Um combo fraco/forte | Pipeline de animação validado na Unity | 1–2 semanas |
-| **MVP (Nível 0)** | Arena | Combate núcleo, 1 classe, 1 inimigo, 1 chefe | 1–3 semanas |
-| **Vertical Slice (Nível 1A)** | 1 vila libertada, 1 masmorra com chefe, 3 inimigos comuns + 1 elite | Guerreiro e mago de cajado, árvore pequena com 1 região por feito, forja básica, save com estado do mundo, missão principal curta, magias prontas | Alguns meses (conforme o tempo de Victor) |
-| **Nível 1B** | Posto com chefe humano, chefe errante | Arqueiro, Nêmesis escrito à mão, criação de magia (2 elementos × 2 formas), missões secundárias | A reestimar após o Nível 0 |
-| **Alpha (Nível 2, Strada completa)** | Cidade-hub, várias masmorras, chefes e postos | 5 classes, gramática de magia completa, 3 origens, raças (mecânica), eventos, totens, bestiário, mestres | A reestimar com o ritmo medido |
-| **Visão completa (Nível 3)** | Novas regiões | Os 9 estilos, modelos de raça, tudo polido | Sem fim definido (projeto vivo) |
+| **Teste de animação** | Um combo fraco/forte | Pipeline de animação validado na Unity | Feito (STEP/KIMODO PASS) |
+| **MVP (Nível 0)** | Arena | Combate núcleo, 1 classe, 1 inimigo, 1 chefe | Próximo, depois dos GDDs do MVP |
+| **Vertical Slice (Nível 1A)** | 1 vila libertada, 1 masmorra com chefe, 3 inimigos comuns + 1 elite | Guerreiro e mago de cajado, árvore pequena com 1 região por feito, forja básica, save com estado do mundo, missão principal curta, magias prontas | Depois do PROCEED do Nível 0 |
+| **Nível 1B** | Posto com chefe humano, chefe errante | Arqueiro, Nêmesis escrito à mão, criação de magia (2 elementos × 2 formas), missões secundárias | Depois do 1A |
+| **Alpha (Nível 2, Strada completa)** | Cidade-hub, várias masmorras, chefes e postos | 5 classes, gramática de magia completa, 3 origens, raças (mecânica), eventos, totens, bestiário, mestres | Depois do 1B |
+| **Visão completa (Nível 3)** | Novas regiões | Os 9 estilos, modelos de raça, tudo polido | Projeto vivo |
 
 Se o projeto parar, cada nível a partir do 1A é jogável do começo ao fim.
 
-**Pareceres dos diretores:** CD-PILLARS: CONCERNS → resolvido (ajustes 1–4 aplicados). AD-CONCEPT-VISUAL: CONCEPTS → híbrido escolhido. TD-FEASIBILITY: HIGH RISK → escopo revisto (2 classes no 1A, pipeline de animação, Strada contida, Nêmesis roteirizado, ADRs iniciais). PR-SCOPE: OPTIMISTIC → Nível 1 dividido em 1A/1B, prazos revistos com Victor e reestimativa após o Nível 0.
+**Pareceres dos diretores:** CD-PILLARS: CONCERNS → resolvido (ajustes 1–4 aplicados). AD-CONCEPT-VISUAL: CONCEPTS → híbrido escolhido. TD-FEASIBILITY: HIGH RISK → escopo revisto (2 classes no 1A, pipeline de animação, Strada contida, Nêmesis roteirizado, ADRs iniciais). PR-SCOPE: OPTIMISTIC → Nível 1 dividido em 1A/1B. Em 2026-12-24 Victor tirou os prazos: as fases são ordem, não datas.
 
 ---
 
@@ -320,9 +320,11 @@ Se o projeto parar, cada nível a partir do 1A é jogável do começo ao fim.
 Caminho **protótipo primeiro** (a mecânica central ainda não foi provada), com engine definida (Unity):
 
 - [ ] **Agente animador** (sessão separada, pedido de Victor): criar `.claude/agents/` com o pipeline de `design/pesquisa-animacao-video.md`; instalar MoCapAnything só com confirmação.
-- [ ] `/setup-engine unity`: fixar a versão (6000.7.1f1) e gerar a referência da engine; projeto Unity na raiz (código em `Assets/`), Git LFS e `.gitignore`/`.gitattributes` de Unity.
-- [ ] Teste de animação (1–2 semanas).
-- [ ] `/prototype` do combate núcleo (Nível 0), na Unity.
-- [ ] PROCEED → `/art-bible` → `/map-systems` → `/design-system` por sistema → `/create-architecture` → `/architecture-decision` (streaming, save, frame data, URP/orçamentos, animação) → `/architecture-review` → `/gate-check`.
+- [x] `/setup-engine unity`: versão fixada (6000.7.1f1) e referência gerada; projeto Unity em `realm-of-steel-and-sorcery/` (código em `Assets/`), Git LFS e `.gitignore`/`.gitattributes` de Unity.
+- [x] Teste de animação: pipeline validado (STEP/KIMODO PASS).
+- [x] `/art-bible` (2026-12-24) e `/map-systems` (58 sistemas, 2026-12-24); gate Concept → Systems Design: CONCERNS aceitos.
+- [ ] GDDs do MVP (`/design-system`, ordem do índice) com os ADRs críticos de acerto e animação.
+- [ ] `/prototype` do combate núcleo (Nível 0), na Unity, com REPORT.md e o teste do fluxo Meshy → armadura modular.
+- [ ] PROCEED → `/design-system` dos sistemas do Vertical Slice → `/create-architecture` → `/architecture-decision` (streaming, save, frame data, URP/orçamentos, animação) → `/architecture-review` → `/gate-check`.
 - [ ] PIVOT → `/brainstorm` de novo com o que o protótipo ensinou.
 - [ ] Depois do design e da arquitetura: `/vertical-slice` (Nível 1A) antes das sprints.
