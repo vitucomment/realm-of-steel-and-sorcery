@@ -47,7 +47,7 @@ São **58 sistemas**, em seis grupos:
 | 21 | Chefes: fases, ponto fraco, golpe perigoso (revanche repetível no Nível 1B) | Gameplay | MVP | Designed | [chefes.md](chefes.md) | Postura, IA de inimigos, Dano, Ataque corpo a corpo, Frame data |
 | 37 | Loot desenhado ("o que veste deixa cair") | Economy | MVP | Designed | [loot-desenhado.md](loot-desenhado.md) | IA de inimigos, Equipamento modular, Inventário, Dano (suave: Chefes, Input) |
 | 50 | HUD de combate (inferido) | UI | MVP | Designed | [hud-de-combate.md](hud-de-combate.md) | Câmera, Dano, Postura, Chefes, Atributos (suave: Ataque, Input, Loot); Efeitos de estado e Magia de combate a partir do 1A |
-| 52 | Áudio | Audio | MVP | Not Started | — | Controlador de animação, Dano |
+| 52 | Áudio | Audio | MVP | Designed | [audio.md](audio.md) | Controlador de animação, Dano, Banco de dados, Bootstrap (suave: Impacto, VFX, Frame data) |
 | 7 | Carregamento de zonas | Core | Vertical Slice | Not Started | — | — |
 | 8 | Estado do mundo | Persistence | Vertical Slice | Not Started | — | Banco de dados |
 | 9 | Save/load com versão de formato | Persistence | Vertical Slice | Not Started | — | Estado do mundo |
@@ -296,10 +296,10 @@ Sistemas independentes na mesma camada podem ser desenhados em paralelo. O 42 ex
 | Metric | Count |
 |--------|-------|
 | Total systems identified | 58 |
-| Design docs started | 21 |
+| Design docs started | 22 |
 | Design docs reviewed | 0 |
 | Design docs approved | 0 |
-| MVP systems designed | 21/22 |
+| MVP systems designed | 22/22 |
 | Vertical Slice systems designed | 0/22 |
 
 ---

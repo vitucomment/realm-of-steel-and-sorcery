@@ -113,7 +113,7 @@ The legibilidade_hud formula is defined as:
 
 `altura_texto_px = 24 × (altura_tela / 1080) × escala_ui ≥ 24 × 0,8 × (altura_tela / 1080)`; `contraste(texto, placa) ≥ 4,5`
 
-**Example:** 1080p com escala 1,0 → 24 px; 1440p → 32 px; 720p com escala 0,8 → 12,8 px … abaixo do confortável: em 720p a escala mínima é travada em 1,0 (16 px), registrada como limite.
+**Example:** 1080p com escala 1,0 → 24 px; 1440p → 32 px; 720p com escala 0,8 daria 12,8 px, abaixo do confortável; por isso, em 720p a escala mínima fica travada em 1,0 (16 px).
 
 ### F3. Custo do HUD
 
