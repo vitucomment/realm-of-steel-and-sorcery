@@ -10,6 +10,10 @@ jobs:
   test:
     name: Run Unity Tests
     runs-on: ubuntu-latest
+    # O unity-test-runner publica um check run com os resultados.
+    permissions:
+      contents: read
+      checks: write
 
     steps:
       - name: Checkout
