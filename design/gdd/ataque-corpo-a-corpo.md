@@ -96,7 +96,7 @@ Por ator, o Ataque guarda o **nó atual** da sequência (raiz ou um nó) e a rec
 | Input (1), IA (20) | Categorias `fraco`, `forte`, `slot_n` | — | 1 (gesto → categoria) |
 | Frame data (5) | Aceite de ação; janela `golpe`; fase do ator | Pedido com ação concreta | 5 (buffer e juiz) |
 | Equipamento (36) | Arma equipada → conjunto de golpes | — | 36 avisa; 12 troca o conjunto |
-| Controlador de animação (4) | Poses dos ossos (para as hitboxes) | — | 4 |
+| Controlador de animação (4) | Posição lógica dos ossos de combate, pela trilha pré-assada da ação (`ICombatSkeleton`, ADR-002), para hitboxes e hurtboxes | — | 4 |
 | Locomoção (3) | Regime e velocidade (golpe em corrida) | — | 3 |
 | Dano (15) | — | Pacotes de acerto | 15 (formato) |
 | Defesa (13) | Fim da invencibilidade da esquiva (contra-golpe) | — | 13 |

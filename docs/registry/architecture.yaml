@@ -40,7 +40,7 @@
 #   unsupported layout, with its number.
 
 version: 1
-last_updated: ""
+last_updated: "2026-12-24"
 
 # ─── STATE OWNERSHIP ─────────────────────────────────────────────────────────
 # Who is the authoritative owner of each piece of shared game state.
@@ -53,7 +53,61 @@ last_updated: ""
 # interface: how other systems access this state (read-only property, method call,
 #   signal, shared resource, etc.) — this is the contract other ADRs depend on.
 
-state_ownership: []
+state_ownership:
+  - state: action_time
+    status: active
+    owner_system: controlador-de-animacao (4)
+    adr: docs/architecture/ADR-002-execucao-de-acoes-e-animacao.md
+    interface: "IActionClock.ActionTime / ReferenceFrame (somente leitura)"
+    write_access: ActionPlayer-only
+    referenced_by:
+      - docs/architecture/ADR-002-execucao-de-acoes-e-animacao.md
+      - docs/architecture/ADR-003-bootstrap-passo-de-simulacao-e-estados.md
+    added: 2026-12-24
+    revised: ""
+  - state: game_state
+    status: active
+    owner_system: bootstrap (59)
+    adr: docs/architecture/ADR-003-bootstrap-passo-de-simulacao-e-estados.md
+    interface: "IGameState.Current + StateChanged; mudança só por RequestTransition"
+    write_access: bootstrap-only
+    referenced_by:
+      - docs/architecture/ADR-003-bootstrap-passo-de-simulacao-e-estados.md
+    added: 2026-12-24
+    revised: ""
+  - state: game_clock
+    status: active
+    owner_system: bootstrap (59)
+    adr: docs/architecture/ADR-003-bootstrap-passo-de-simulacao-e-estados.md
+    interface: "IGameClock.GameTime / UiTime / GameScale; pausa e lentidão por pedidos descartáveis"
+    write_access: bootstrap-only
+    referenced_by:
+      - docs/architecture/ADR-003-bootstrap-passo-de-simulacao-e-estados.md
+      - docs/architecture/ADR-002-execucao-de-acoes-e-animacao.md
+    added: 2026-12-24
+    revised: ""
+  - state: content_definitions
+    status: active
+    owner_system: banco-de-dados (6)
+    adr: docs/architecture/ADR-004-catalogo-de-conteudo.md
+    interface: "IContentCatalog.Resolve/Get por DefHandle (somente leitura)"
+    write_access: none-at-runtime
+    referenced_by:
+      - docs/architecture/ADR-004-catalogo-de-conteudo.md
+      - docs/architecture/ADR-002-execucao-de-acoes-e-animacao.md
+    added: 2026-12-24
+    revised: ""
+  - state: combat_bone_poses
+    status: active
+    owner_system: controlador-de-animacao (4)
+    adr: docs/architecture/ADR-002-execucao-de-acoes-e-animacao.md
+    interface: "ICombatSkeleton.GetBone/GetBonePrevious (trilha de combate pré-assada)"
+    write_access: ActionPlayer-only
+    referenced_by:
+      - docs/architecture/ADR-002-execucao-de-acoes-e-animacao.md
+      - docs/architecture/ADR-003-bootstrap-passo-de-simulacao-e-estados.md
+    added: 2026-12-24
+    revised: ""
 
 # Example:
 #
@@ -81,7 +135,72 @@ state_ownership: []
 #
 # pattern options: signal | direct_call | event_bus | shared_resource | rpc | none
 
-interfaces: []
+interfaces:
+  - contract: play_action
+    status: active
+    pattern: direct_call
+    producer: frame-data (5)
+    consumers:
+      - controlador-de-animacao (4)
+    adr: docs/architecture/ADR-002-execucao-de-acoes-e-animacao.md
+    signal_signature: "PlayResult PlayAction(ActionId, bool isCancel)"
+    referenced_by:
+      - docs/architecture/ADR-002-execucao-de-acoes-e-animacao.md
+    added: 2026-12-24
+    revised: ""
+  - contract: frame_events
+    status: active
+    pattern: event_bus
+    producer: controlador-de-animacao (4)
+    consumers:
+      - audio (52)
+      - vfx (10)
+      - frame-data (5)
+    adr: docs/architecture/ADR-002-execucao-de-acoes-e-animacao.md
+    signal_signature: "IFrameEventSink.OnFrameEvents(ReadOnlySpan<FrameEvent>) em lote ordenado no fim da etapa 3"
+    referenced_by:
+      - docs/architecture/ADR-002-execucao-de-acoes-e-animacao.md
+    added: 2026-12-24
+    revised: ""
+  - contract: root_motion_delta
+    status: active
+    pattern: direct_call
+    producer: controlador-de-animacao (4)
+    consumers:
+      - locomocao (3)
+    adr: docs/architecture/ADR-002-execucao-de-acoes-e-animacao.md
+    signal_signature: "ActionPlayer.Tick(double, out RootMotionDelta)"
+    referenced_by:
+      - docs/architecture/ADR-002-execucao-de-acoes-e-animacao.md
+      - docs/architecture/ADR-003-bootstrap-passo-de-simulacao-e-estados.md
+    added: 2026-12-24
+    revised: ""
+  - contract: simulation_step
+    status: active
+    pattern: direct_call
+    producer: bootstrap (59)
+    consumers:
+      - todos os sistemas com tempo de jogo
+    adr: docs/architecture/ADR-003-bootstrap-passo-de-simulacao-e-estados.md
+    signal_signature: "ISimulationStep.Step(in SimTick), etapas 1-6 + 3b do GDD 5 regra 15"
+    referenced_by:
+      - docs/architecture/ADR-003-bootstrap-passo-de-simulacao-e-estados.md
+      - docs/architecture/ADR-002-execucao-de-acoes-e-animacao.md
+      - docs/architecture/ADR-001-resolucao-de-acertos.md
+    added: 2026-12-24
+    revised: ""
+  - contract: local_speed
+    status: active
+    pattern: direct_call
+    producer: impacto (18)
+    consumers:
+      - controlador-de-animacao (4)
+    adr: docs/architecture/ADR-002-execucao-de-acoes-e-animacao.md
+    signal_signature: "RequestLocalSpeed(SpeedSourceId, float, float); durante o Tick vale no próximo passo"
+    referenced_by:
+      - docs/architecture/ADR-002-execucao-de-acoes-e-animacao.md
+    added: 2026-12-24
+    revised: ""
 
 # Example:
 #
@@ -141,7 +260,57 @@ performance_budgets: []
 # Register an API decision when the choice is non-obvious and other ADRs might
 # make a different choice for the same purpose without knowing this was decided.
 
-api_decisions: []
+api_decisions:
+  - purpose: character_animation_playback
+    status: active
+    api: "PlayableGraph (DirectorUpdateMode.Manual) + AnimationClipPlayable/Mixer"
+    not: "Animator Controller, Animator.Play/CrossFade, AnimationEvent"
+    adr: docs/architecture/ADR-002-execucao-de-acoes-e-animacao.md
+    reason: "Relógio de ação único, determinístico e independente de visibilidade"
+    referenced_by:
+      - docs/architecture/ADR-002-execucao-de-acoes-e-animacao.md
+    added: 2026-12-24
+    revised: ""
+  - purpose: simulation_tick
+    status: active
+    api: "Laço próprio de passo fixo 1/60 no GameRoot.Update"
+    not: "FixedUpdate, Time.timeScale, Time.deltaTime em lógica"
+    adr: docs/architecture/ADR-003-bootstrap-passo-de-simulacao-e-estados.md
+    reason: "Ordem fixa do passo e mesmo resultado em qualquer taxa de quadros"
+    referenced_by:
+      - docs/architecture/ADR-003-bootstrap-passo-de-simulacao-e-estados.md
+    added: 2026-12-24
+    revised: ""
+  - purpose: physics_sync
+    status: active
+    api: "Physics.simulationMode = Script + Physics.SyncTransforms na etapa 3b"
+    not: "autoSyncTransforms, simulação automática"
+    adr: docs/architecture/ADR-003-bootstrap-passo-de-simulacao-e-estados.md
+    reason: "Consultas coerentes dentro do passo; sem corpos dinâmicos no MVP"
+    referenced_by:
+      - docs/architecture/ADR-003-bootstrap-passo-de-simulacao-e-estados.md
+    added: 2026-12-24
+    revised: ""
+  - purpose: gameplay_input_read
+    status: active
+    api: "Callbacks do Input System gravando bordas num buffer consumido no Tick"
+    not: "wasPressedThisFrame/WasPressedThisFrame"
+    adr: docs/architecture/ADR-003-bootstrap-passo-de-simulacao-e-estados.md
+    reason: "Não perder nem duplicar apertos com 0 ou vários passos por quadro"
+    referenced_by:
+      - docs/architecture/ADR-003-bootstrap-passo-de-simulacao-e-estados.md
+    added: 2026-12-24
+    revised: ""
+  - purpose: content_data
+    status: active
+    api: "ScriptableObject por definição (Force Text) + manifesto + AssetReferenceT para assets pesados"
+    not: "Resources.Load, referência direta a asset pesado ou a outra definição"
+    adr: docs/architecture/ADR-004-catalogo-de-conteudo.md
+    reason: "Diffs legíveis, consulta O(1) e carregamento sob demanda"
+    referenced_by:
+      - docs/architecture/ADR-004-catalogo-de-conteudo.md
+    added: 2026-12-24
+    revised: ""
 
 # Example:
 #
@@ -167,7 +336,49 @@ api_decisions: []
 # Register a pattern when an ADR explicitly bans it AND other ADRs might
 # unknowingly use it (i.e., it's a tempting but wrong approach for this project).
 
-forbidden_patterns: []
+forbidden_patterns:
+  - pattern: parallel_action_timer
+    status: active
+    description: "Contar timer próprio para uma ação ou ler Playable.GetTime como verdade."
+    why: "IActionClock é a fonte única; timers paralelos divergem no hit-stop."
+    adr: docs/architecture/ADR-002-execucao-de-acoes-e-animacao.md
+    added: 2026-12-24
+  - pattern: animation_event_gameplay
+    status: active
+    description: "AnimationEvent, StateMachineBehaviour ou Timeline para lógica de jogo."
+    why: "Eventos de clipe se perdem ou duplicam; eventos moram nos dados da ação."
+    adr: docs/architecture/ADR-002-execucao-de-acoes-e-animacao.md
+    added: 2026-12-24
+  - pattern: logic_reads_rendered_bones
+    status: active
+    description: "Ler Transform de ossos renderizados para hitbox, hurtbox ou ponto de emissão."
+    why: "A pose visual só existe para atores visíveis; usar ICombatSkeleton."
+    adr: docs/architecture/ADR-002-execucao-de-acoes-e-animacao.md
+    added: 2026-12-24
+  - pattern: engine_timescale_write
+    status: active
+    description: "Alterar Time.timeScale ou Time.fixedDeltaTime."
+    why: "A escala de tempo é do GameClock (GDD 59, regra 10)."
+    adr: docs/architecture/ADR-003-bootstrap-passo-de-simulacao-e-estados.md
+    added: 2026-12-24
+  - pattern: write_simulation_root_outside_tick
+    status: active
+    description: "Escrever no Transform raiz de simulação fora do Tick (ex.: interpolação)."
+    why: "Quebra o determinismo; interpolar só o filho visual."
+    adr: docs/architecture/ADR-003-bootstrap-passo-de-simulacao-e-estados.md
+    added: 2026-12-24
+  - pattern: static_game_state
+    status: active
+    description: "Guardar estado de jogo em campo static."
+    why: "Play Mode sem recarga de domínio (6.6+) preserva estáticos entre execuções."
+    adr: docs/architecture/ADR-003-bootstrap-passo-de-simulacao-e-estados.md
+    added: 2026-12-24
+  - pattern: direct_definition_reference
+    status: active
+    description: "Campo do tipo Definition dentro de outra definição."
+    why: "Cópias do catálogo no Editor apontariam para o original; usar ID textual."
+    adr: docs/architecture/ADR-004-catalogo-de-conteudo.md
+    added: 2026-12-24
 
 # Example:
 #
