@@ -172,6 +172,24 @@ formulas:
 # Required fields: name, status, source, referenced_by, value, unit, added
 
 constants:
+  - name: vel_corrida
+    status: active
+    source: design/gdd/locomocao.md
+    referenced_by:
+      - design/gdd/locomocao.md
+    value: 5.8
+    unit: m/s
+    added: 2026-12-24
+    revised: ""
+  - name: vel_guarda
+    status: active
+    source: design/gdd/locomocao.md
+    referenced_by:
+      - design/gdd/locomocao.md
+    value: 2.2
+    unit: m/s
+    added: 2026-12-24
+    revised: ""
   - name: t_segurar
     status: active
     source: design/gdd/input-e-controlador-do-jogador.md

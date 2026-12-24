@@ -313,7 +313,7 @@ Nenhuma interface para o jogador. **Ferramenta de debug (56, build de desenvolvi
 | Tempo de jogo, pausa, escala global | Bootstrap (59) | F1 do 59; regra 9 | Designed (2026-12-24) |
 | Definições `acao`, consulta segura, validação | Banco de dados (6) | Regras 1, 7, 10 | Designed (2026-12-24); precisa listar o 4 como dono dos campos de reprodução |
 | Janelas, arbitragem, cancelamento | Frame data (5) | Ordens e campos de janela | GDD não escrito |
-| Intenção de movimento e colisão | Locomoção (3) | Root motion | GDD não escrito |
+| Intenção de movimento e colisão | Locomoção (3) | Root motion | Designed (2026-12-24); taxa anti-deslize (F6 do 3) e guarda em 4 direções no MVP |
 | Hit-stop local e reação aditiva | Impacto (18) | Velocidade local | GDD não escrito |
 | Esqueleto compartilhado, cortes fixos | Equipamento modular (36); art bible 8.A e 8.C-4 | Padrão de esqueleto | Art bible aprovada; 36 não escrito |
 | Resultados do pipeline (STEP, TwoHand) | `design/animation/pipeline.md` | Root motion XZ pelo centro de massa, 30 fps, IK assado | Validado em 2026-12-22 |
