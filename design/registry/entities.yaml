@@ -172,6 +172,33 @@ formulas:
 # Required fields: name, status, source, referenced_by, value, unit, added
 
 constants:
+  - name: teto_resist_jogador
+    status: active
+    source: design/gdd/atributos-modificadores-e-recursos.md
+    referenced_by:
+      - design/gdd/atributos-modificadores-e-recursos.md
+    value: 0.75
+    unit: fração
+    added: 2026-12-24
+    revised: ""
+  - name: vida_max_guerreiro_mvp
+    status: active
+    source: design/gdd/atributos-modificadores-e-recursos.md
+    referenced_by:
+      - design/gdd/atributos-modificadores-e-recursos.md
+    value: 200
+    unit: pontos de vida
+    added: 2026-12-24
+    revised: ""
+  - name: postura_max_guerreiro_mvp
+    status: active
+    source: design/gdd/atributos-modificadores-e-recursos.md
+    referenced_by:
+      - design/gdd/atributos-modificadores-e-recursos.md
+    value: 124
+    unit: pontos de postura
+    added: 2026-12-24
+    revised: ""
   - name: vel_corrida
     status: active
     source: design/gdd/locomocao.md
