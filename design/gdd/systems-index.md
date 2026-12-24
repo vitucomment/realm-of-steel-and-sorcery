@@ -46,7 +46,7 @@ São **58 sistemas**, em seis grupos:
 | 20 | IA de inimigos, navegação, percepção e arquétipos reutilizáveis | Gameplay | MVP | Designed | [ia-de-inimigos.md](ia-de-inimigos.md) | Locomoção, Controlador de animação, Frame data, Ataque corpo a corpo, Defesa; Carregamento de zonas a partir do 1A (no MVP, NavMesh da arena) |
 | 21 | Chefes: fases, ponto fraco, golpe perigoso (revanche repetível no Nível 1B) | Gameplay | MVP | Designed | [chefes.md](chefes.md) | Postura, IA de inimigos, Dano, Ataque corpo a corpo, Frame data |
 | 37 | Loot desenhado ("o que veste deixa cair") | Economy | MVP | Designed | [loot-desenhado.md](loot-desenhado.md) | IA de inimigos, Equipamento modular, Inventário, Dano (suave: Chefes, Input) |
-| 50 | HUD de combate (inferido) | UI | MVP | Not Started | — | Câmera, Dano, Postura, Chefes, Atributos; Efeitos de estado e Magia de combate a partir do 1A |
+| 50 | HUD de combate (inferido) | UI | MVP | Designed | [hud-de-combate.md](hud-de-combate.md) | Câmera, Dano, Postura, Chefes, Atributos (suave: Ataque, Input, Loot); Efeitos de estado e Magia de combate a partir do 1A |
 | 52 | Áudio | Audio | MVP | Not Started | — | Controlador de animação, Dano |
 | 7 | Carregamento de zonas | Core | Vertical Slice | Not Started | — | — |
 | 8 | Estado do mundo | Persistence | Vertical Slice | Not Started | — | Banco de dados |
@@ -296,10 +296,10 @@ Sistemas independentes na mesma camada podem ser desenhados em paralelo. O 42 ex
 | Metric | Count |
 |--------|-------|
 | Total systems identified | 58 |
-| Design docs started | 20 |
+| Design docs started | 21 |
 | Design docs reviewed | 0 |
 | Design docs approved | 0 |
-| MVP systems designed | 20/22 |
+| MVP systems designed | 21/22 |
 | Vertical Slice systems designed | 0/22 |
 
 ---
