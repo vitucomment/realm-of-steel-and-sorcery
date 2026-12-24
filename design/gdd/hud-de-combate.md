@@ -62,7 +62,7 @@ Serve o **Pilar 2 (Golpe com peso)** pela regra da art bible: "sinal no inimigo,
 8. **Visibilidade por estado.** Jogando sem pausa: blocos conforme gatilhos. Ameaça fora da tela mantém aviso sonoro (52), sem seta no MVP. Avaliar legenda direcional no VS. Pausa e menus: HUD oculto (o menu cobre). Carregando, Derrota, Menu principal: HUD oculto. Fora de combate (VS): só contexto e jogador esmaecido.
 9. **Sem decisão.** O HUD nunca altera estado de jogo; não há botões clicáveis no HUD.
 10. **Desempenho.** ≤ `teto_hud` ms por quadro; zero alocação por quadro.
-11. **Acessibilidade.** Contraste ≥ 4,5:1 contra o fundo (placa de fundo semitransparente); texto ≥ 24 px de corpo a 1080p; nada só por cor (a postura baixa pisca **e** muda o contorno); escala de UI; opção de reduzir flashes (o piscar vira contorno fixo).
+11. **Acessibilidade.** Contraste ≥ 4,5:1 do texto contra o fundo (placa de fundo semitransparente); barras ≥ 3:1 na fronteira entre preenchido e trilho vazio (WCAG 1.4.11; a vida usa trilho #A89F8C e contorno claro, art bible 4.6); texto ≥ 24 px de corpo a 1080p; nada só por cor (a postura baixa pisca **e** muda o contorno); escala de UI; opção de reduzir flashes (o piscar vira contorno fixo).
 12. **Sem estado estático.**
 
 ### States and Transitions
@@ -210,7 +210,7 @@ Este GDD é o próprio requisito de UI. Layout de referência (1080p, escala 1,0
 8. **[Auto]** (F3) **GIVEN** chefe e alvo travado, **THEN** custo ≤ 0,5 ms e zero alocações por quadro.
 9. **[Auto]** (Edge Cases) **GIVEN** troca do esquema com um prompt aberto, **THEN** o ícone troca no mesmo quadro.
 10. **[Shot]** Capturas do HUD em 720p, 1080p e 1440p, com o chefe e um alvo travado: nas escalas mínima e máxima, texto com pelo menos 16, 24 e 32 px respectivamente e nenhuma sobreposição de blocos.
-11. **[Shot]** Contraste medido ≥ 4,5:1 nas barras e textos sobre a arena clara e escura.
+11. **[Shot]** Contraste medido ≥ 4,5:1 nos textos e ≥ 3:1 na fronteira preenchido/vazio das barras, sobre a arena clara e escura.
 12. **[Play]** Nível 0: depois da luta com o chefe, Victor diz o quanto de postura tinha "quase quebrando" pelo menos uma vez e não reclama de o HUD cobrir o inimigo.
 
 ## Open Questions

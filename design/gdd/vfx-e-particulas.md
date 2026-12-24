@@ -249,7 +249,7 @@ Globais no asset de configuração do VFX; por efeito na definição `vfx` do Ba
 | escala_acess ★ | global | 1 | 1–2 | — | — | F4 |
 | contorno_glifo ★ | global | desligado | ligado/desligado | — | — | Regra 12 |
 | predefinicao_cor ★ | global | nenhuma | nenhuma / protan / deutan / tritan | — | — | Regra 12; faixas das famílias |
-| periodo_pulso_fraco | global | 0.25 s | 0.15–0.5 | Pulso lento confundível com âmbar (≥ 2 s) | Pisca demais, cansa | Regra 5; âmbar ≥ 2 s |
+| periodo_pulso_fraco | global | 0.35 s | 0.34–0.6 | Pulso lento confundível com âmbar (≥ 2 s) | Abaixo de 0.34 s passa de 3 flashes/s (art bible 7.B) | Regra 5; âmbar ≥ 2 s; limite de flashes (ajustado em 2026-12-24, antes 0.25 s / 0.15–0.5) |
 | min_quadros_sinal | global | 2 | 2–4 | — | Sinal invisível em janela curta | Edge Cases |
 | raio_atenuacao / fator_atenuacao | global | 3 m / 0.6 | 1–6 / 0.3–1 | Impactos apagados demais | Faísca compete com o sinal | F5 |
 | deslocamento_glifo | global | 0.25 m | 0.1–0.5 | — | Glifos sobrepostos | Edge Cases |
@@ -266,7 +266,7 @@ Categoria Core, sistema visual por definição. Lente art-director aplicada a pa
 |---|---|---|---|---|---|
 | Imbloqueável | Vermelho-perigo, H 350–10°, S ≥ 75%, V ≥ 85%, emissivo | Triângulo / estrela | Flash único com bloom no início do telégrafo, depois contorno discreto | Acima do inimigo (`sinal_topo`) | Assinatura própria |
 | Parry | Branco-frio, S ≤ 15%, V ≥ 92%, tinta H 195–220° | Anel fino com 4 pontas | Brilho instantâneo, mantido durante a janela | Arma do inimigo | Assinatura própria |
-| Ponto fraco | Amarelo-quente, H 47–58°, S ≥ 70%, V ≥ 92% | Losango / mira | Pulso rápido (0.25 s) | Osso do ponto fraco | Assinatura própria |
+| Ponto fraco | Amarelo-quente, H 47–58°, S ≥ 70%, V ≥ 92% | Losango / mira | Pulso rápido (0.35 s, ≤ 3 por segundo) | Osso do ponto fraco | Assinatura própria |
 
 **Efeitos de combate do MVP:**
 - **Impacto por material:** metal (faíscas curtas, sem vermelho), carne (sangue escuro **sem emissão**, V 25–55%, art bible 4.3), madeira e pedra (lascas e poeira).

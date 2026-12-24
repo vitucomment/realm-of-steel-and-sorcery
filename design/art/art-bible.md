@@ -324,11 +324,11 @@ Separações a vigiar:
 | Texto secundário | Osso apagado | #A89F8C |
 | Foco / seleção | Pergaminho brilhante com borda mais grossa | #F2EAD6 (nunca branco-frio) |
 | Poder / magia / pontos de árvore | Âmbar | #E3A23B |
-| Vida | Vermelho-escuro sem brilho, estático | #8E2A24 (V ≤ 55%) |
+| Vida | Vermelho-escuro sem brilho, estático | #8E2A24 (V ≤ 55%). Na barra: trilho vazio em osso apagado #A89F8C (fronteira preenchido/vazio ≈ 3,2:1) e contorno de 1 px em pergaminho #E6DCC6 (≈ 12:1 contra o painel) |
 | Postura | Osso → ao quebrar, o losango amarelo do ponto fraco aparece no inimigo | #D8CBB0 |
 
 Onde diverge do mundo:
-1. A UI tem contraste de texto alto (≥ 4,5:1), enquanto o mundo comprime os valores.
+1. A UI tem contraste de texto alto (≥ 4,5:1), enquanto o mundo comprime os valores. Barras e outros elementos gráficos seguem ≥ 3:1 (WCAG 1.4.11), medido na fronteira entre preenchido e vazio; é isso que permite manter a vida escura sem perder a leitura (decisão de 2026-12-24).
 2. A UI não sofre o grading da região: na região ocupada, a interface continua legível.
 3. A vida usa o vermelho "de sangue" e não o de perigo: escuro, sem flash e na periferia da tela. O perigo vive no mundo, sobre o inimigo. Exceção: um pulso de vida crítica é permitido, mas na borda da tela e com forma própria.
 4. No mapa, a hachura cinza e a cor plena reproduzem o placar ocupada/libertada.
@@ -533,7 +533,7 @@ Redigida em duas visões separadas: arte (lente de direção de arte) e UX (lent
 - **Menus sob pressão.** Trocar magia ou item durante o combate não pode depender de menu ornamentado. Requisito: troca rápida (slots nas teclas numéricas, roda de atalho no gamepad) sem pausar e sem animação de painel acima de 150 ms.
 - **Leitura longa.** Grimórios, tomos e bestiário pedem leitura longa. Requisito: corpo de texto sem serifa, ≥ 4,5:1 de contraste (4.6), linhas de no máximo ~70 caracteres; a fonte decorativa nunca vai para texto corrido.
 - **Piso de acessibilidade.**
-  - Tamanho mínimo de texto: ≥ 24 px de altura de corpo em 1080p para HUD e ≥ 20 px para texto corrido, com escala de texto de 80% a 150%.
+  - Tamanho mínimo de texto: ≥ 24 px de altura de corpo em 1080p para HUD e ≥ 20 px para texto corrido, com escala de texto de 100% a 150%. O texto nunca fica abaixo de 100%; a escala de UI abaixo de 1,0 encolhe só ícones e espaçamentos (GDD 50, F2; corrigido em 2026-12-24).
   - Nada depende só de cor: já resolvido nos sinais de combate (forma, movimento e som, Seção 4.7); vale também para raridade (o acabamento fosco → emissivo também ganha moldura de ícone diferente) e para o mapa (hachura, não só cor).
   - **Flashes:** os sinais de combate são flashes por definição. Requisito: nenhum flash acima de 3 por segundo; opção de reduzir bloom e intensidade de flash, mantendo forma e som.
   - Escala de UI em todas as resoluções suportadas (no mínimo 1280×720 a 2560×1440; âncoras relativas).
