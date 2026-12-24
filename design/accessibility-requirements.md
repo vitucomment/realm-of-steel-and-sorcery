@@ -5,7 +5,7 @@
 > **Status**: Draft (autoria autônoma por delegação, aguardando validação do dono)
 > **Author**: Victor + ux-designer (autoria delegada; nível decidido pela sessão orquestradora de `/ux-design`)
 > **Last Updated**: 2026-12-24
-> **Accessibility Tier Target**: Standard
+> **Accessibility Tier Target**: Basic (decidido por Victor em 2026-12-24; a versão anterior propunha Standard)
 > **Platform(s)**: PC (Steam). Teclado e mouse como entrada principal; controle (layout Xbox como referência) com suporte parcial no MVP. Sem toque.
 > **External Standards Targeted**:
 > - WCAG 2.1 nível AA como referência para contraste e tamanho de texto (aplicado ao que faz sentido num jogo; não é certificação)
@@ -43,13 +43,18 @@
 
 ### This Project's Commitment
 
-**Target Tier**: **Standard**
+**Target Tier**: **Basic**
 
-**Rationale**: este é um RPG de ação em terceira pessoa com combate de compromisso estilo soulslike (parry com janela de 167 ms, esquiva com invencibilidade, postura), para jogadores de 18 a 40 anos, hardcore e mid-core, só em PC. O gênero concentra as barreiras em dois lugares: **leitura de sinais visuais rápidos** (telégrafos com cor, flash e bloom, que tocam daltonismo e fotossensibilidade) e **execução com tempo** (parry, esquiva, segurar para bloquear, que tocam limitações motoras). A art bible e os GDDs já resolveram boa parte do primeiro grupo por design (forma + movimento + som em todo sinal, limite de 3 flashes por segundo, contraste ≥ 4,5:1 no HUD), então o Standard custa pouco além do que já está decidido e é o nível que torna esse trabalho verificável. O Comprehensive foi descartado porque exige leitor de tela, reposicionamento de HUD e modos de dificuldade, o que pede uma arquitetura de UI e decisões de design de desafio (estética 1, Challenge) que um projeto indie de uma pessoa não sustenta antes do Vertical Slice. Cair para o Basic tiraria remapeamento, escala de texto, modo para daltonismo e a extensão de janelas de tempo: num jogo em que a mão e o olho são o desafio, isso exclui de saída cerca de 8% dos homens (daltonismo, art bible 4.7) e qualquer jogador com limitação motora leve, por um ganho de custo pequeno.
+**Decisão do dono (2026-12-24)**: Victor escolheu o Basic. O jogo é feito por ele e para ele, então a meta formal fica no mínimo: texto crítico legível, nada que dependa só de cor, volumes independentes, nenhum risco de fotossensibilidade e pausa em qualquer lugar.
 
-*Alternativas consideradas*: (a) **Basic agora, Standard depois** — rejeitada porque remapeamento, escala de texto e paleta segura são baratos se planejados cedo e caros depois (lição da análise do Skyrim, `design/analise-skyrim/08-interface-controles.md`); (b) **Comprehensive parcial** — rejeitada como meta formal, mas três itens dele entram como "acima do baseline" porque o custo é baixo e o ganho é direto neste gênero (lista abaixo).
+**Como ler as tabelas deste documento depois da decisão**:
+- Linhas marcadas **Basic** continuam obrigatórias e entram nos gates.
+- Linhas marcadas **Standard**, **Comprehensive** ou "acima do baseline" deixam de ser compromisso de acessibilidade. Elas viram **opcionais**: ficam registradas como ideias com critério pronto, mas nenhum gate cobra.
+- **Exceção:** quando um GDD aprovado já exige o recurso por conta própria, ele continua valendo, porque a exigência vem do GDD e não deste documento. É o caso do remapeamento (Input, regra 14), da `escala_ui` do HUD (HUD, regra 1), das predefinições de cor e da escala dos glifos (VFX, regra 12), da opção de tremor da câmera (Câmera, F6) e do contraste ≥ 4,5:1 do HUD (GDD 50). Para tirar qualquer um deles, é preciso mudar o GDD.
 
-**Features explicitly in scope (beyond tier baseline)**:
+*Proposta anterior (Standard), registrada para histórico*: a versão de autoria delegada propunha Standard, argumentando que remapeamento, escala de texto, modo para daltonismo e extensão de janelas de tempo são baratos se planejados cedo. O dono preferiu não assumir esse compromisso formal. Os itens seguem descritos abaixo para o caso de ele mudar de ideia.
+
+**Itens opcionais (antes "in scope beyond tier baseline"; não são mais compromisso)**:
 - **Indicador visual de sinal fora da tela** (do Comprehensive): os sinais de combate têm som de assinatura que se ouve mesmo com o inimigo fora do quadro (Áudio 52), e o glifo só aparece no quadro (VFX 10, Edge Cases). Isso é informação crítica só por áudio, a falha que o guia chama de "falha de design antes mesmo de acessibilidade". Entra no VS, resolvendo a avaliação já prevista no HUD (regra 8) e no Áudio (Open Questions).
 - **Modo de movimento reduzido** (do Comprehensive): o tremor de tela já vai a zero (Câmera 2, F6) e o campo de visão é configurável; o modo reduzido junta isso a transições de UI por fade e pulsos estáticos. Custo baixo, ajuda enjoo e sensibilidade vestibular.
 - **Redução de flashes** (opção do Exemplary/alto contraste, mas exigida pela art bible 7.C): reduz intensidade de flash e bloom dos sinais mantendo forma e som.
