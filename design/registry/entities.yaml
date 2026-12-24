@@ -172,6 +172,24 @@ formulas:
 # Required fields: name, status, source, referenced_by, value, unit, added
 
 constants:
+  - name: raio_lockon
+    status: active
+    source: design/gdd/camera-e-lock-on.md
+    referenced_by:
+      - design/gdd/camera-e-lock-on.md
+    value: 20
+    unit: m
+    added: 2026-12-24
+    revised: ""
+  - name: amp_max_tremor
+    status: active
+    source: design/gdd/camera-e-lock-on.md
+    referenced_by:
+      - design/gdd/camera-e-lock-on.md
+    value: 0.6
+    unit: amplitude normalizada de tremor de câmera
+    added: 2026-12-24
+    revised: ""
   - name: taxa_referencia
     status: active
     source: design/gdd/controlador-de-animacao.md
