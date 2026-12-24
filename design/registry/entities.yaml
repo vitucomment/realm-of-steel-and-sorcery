@@ -172,6 +172,16 @@ formulas:
 # Required fields: name, status, source, referenced_by, value, unit, added
 
 constants:
+  - name: janela_buffer
+    status: active
+    source: design/gdd/frame-data-e-arbitragem.md
+    referenced_by:
+      - design/gdd/frame-data-e-arbitragem.md
+      - design/gdd/bootstrap-e-estados-de-jogo.md
+    value: 10
+    unit: quadros de referência (60 Hz, tempo da ação)
+    added: 2026-12-24
+    revised: ""
   - name: teto_vfx
     status: active
     source: design/gdd/vfx-e-particulas.md

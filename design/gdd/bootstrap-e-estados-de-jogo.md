@@ -39,7 +39,7 @@ O que essa fantasia exige do resto do design: uma meta de tempo de retentativa m
 
 **Visão das lentes (aplicadas por Igris, sem agentes):**
 - *systems-designer:* a pausa não pode ser um estado da máquina principal. Se fosse, "pausado durante Derrota" e "menu aberto durante pausa" virariam combinações de estados. Pausa é um **modificador** com contagem de pedidos, por cima de Jogando. Toda transição precisa de prioridade definida quando duas chegam no mesmo quadro.
-- *gameplay-programmer:* o buffer de input do combate (sistema 1) não pode disparar uma ação guardada de antes da pausa ao despausar, nem receber teclas apertadas durante a pausa. Timers de hit-stop e de efeitos precisam de um relógio que pare na pausa e não acelere depois dela.
+- *gameplay-programmer:* o buffer de pedidos do combate (Frame data, sistema 5; corrigido em 2026-12-24, antes dizia sistema 1) não pode disparar uma ação guardada de antes da pausa ao despausar, nem receber teclas apertadas durante a pausa. Timers de hit-stop e de efeitos precisam de um relógio que pare na pausa e não acelere depois dela.
 - *engine-programmer:* no Unity 6.6+ projetos novos entram no Play Mode sem recarregar o domínio, então nenhum estado estático pode guardar o estado de jogo entre execuções no Editor. A cena persistente nunca descarrega, e as cenas de conteúdo entram e saem de forma aditiva. → ADR.
 - *Tensão decidida (delegada a Igris):* menus de jogo (inventário, equipamento, árvore, grimório) **pausam** o jogo. Num jogo single player sem pressão de multiplayer, pausar é mais acessível e não tira nada da maestria. A pausa não vira vantagem tática degenerada, porque o jogador não age enquanto está pausado (ver Edge Cases).
 
@@ -55,7 +55,7 @@ O que essa fantasia exige do resto do design: uma meta de tempo de retentativa m
 8. **Pausa por pedidos.** Pausar não é uma troca de estado: é um pedido com um **motivo** (menu de pausa, menu de jogo, perda de foco da janela, debug). O jogo fica pausado enquanto houver pelo menos um pedido ativo. Cada pedido é retirado pelo mesmo dono que o fez. A pausa só é aceita no estado Jogando.
 9. **Relógio de jogo.** O Bootstrap publica dois relógios. O **tempo de jogo** para na pausa e obedece à escala de tempo (F1). O **tempo real de interface** nunca para. Combate, IA, animação de personagens, física, efeitos de estado e timers de hit-stop usam o tempo de jogo. Menus, fades e telas de transição usam o tempo real de interface.
 10. **Dono único da escala de tempo.** Nenhum sistema altera a escala de tempo global da engine diretamente. Quem precisa de câmera lenta global (impacto 18, debug 56) faz um **pedido de lentidão** com valor e duração. O Bootstrap combina os pedidos pela fórmula F1. A duração de um pedido de lentidão conta em tempo de jogo, então não corre durante a pausa.
-11. **Input por estado.** Cada estado ativa um conjunto de mapas de ação do Input System, definido em dados. Em Jogando sem pausa: mapa de gameplay e o atalho de pausa. Com pausa ativa: mapa de interface. Em Carregando: nenhum mapa, exceto o atalho do sistema para fechar a janela. Ao entrar em pausa, o buffer de input do combate é **congelado**. Teclas apertadas durante a pausa nunca entram nele. Ao despausar, o buffer retoma com o que já tinha antes da pausa.
+11. **Input por estado.** Cada estado ativa um conjunto de mapas de ação do Input System, definido em dados. Em Jogando sem pausa: mapa de gameplay e o atalho de pausa. Com pausa ativa: mapa de interface. Em Carregando: nenhum mapa, exceto o atalho do sistema para fechar a janela. Ao entrar em pausa, o buffer de pedidos do combate (Frame data, 5) fica **congelado** automaticamente, porque a validade dos pedidos conta em tempo da ação, que para com o tempo de jogo. Teclas apertadas durante a pausa vão para o mapa de interface e nunca viram pedidos. Ao despausar, o buffer retoma com o que já tinha antes da pausa.
 12. **Transição de cena.** Todo carregamento segue a mesma sequência: fade de saída → descarregar a cena anterior → carregar a nova → esperar os **participantes de prontidão** → fade de entrada → Jogando (ou Menu principal). Se a carga passa do limiar F2, aparece a tela de carregamento, que fica no mínimo `t_min_tela`.
 13. **Prontidão.** Um sistema da cena nova que precisa terminar algo antes do jogador ter controle (gerar inimigos, posicionar o jogador, restaurar estado salvo) se registra como participante de prontidão e avisa quando está pronto. O Bootstrap só sai de Carregando quando todos avisaram ou quando estoura `timeout_carregamento` (vai para Erro e registra quem não respondeu).
 14. **Derrota.** Quando o jogador morre (evento de morte do ator jogador, publicado pelo Dano 15), o Bootstrap entra em Derrota. A tela de derrota aparece e o input de gameplay é desligado. A partir de `t_derrota_min` o jogador pode apertar para continuar, e em `t_derrota_auto` o jogo continua sozinho. **MVP:** continuar recarrega a arena do zero. **A partir do Vertical Slice:** continuar entrega o controle ao Morte e retorno (26), que pede a carga do santuário.
@@ -90,7 +90,7 @@ Transições inválidas (pedido descartado com registro no log): pausa fora de J
 | Sistema | O que entra no Bootstrap | O que sai do Bootstrap | Dono da interface |
 |---|---|---|---|
 | Banco de dados (6) | Dados de configuração do Bootstrap (ordem de serviços, cena inicial, mapas de input por estado, tempos) | Inicialização do serviço em primeiro lugar | Bootstrap (contrato de serviço); 6 (formato dos dados) |
-| Input (1) | — | Mapa de ação ativo por estado; congelar e retomar o buffer | Bootstrap |
+| Input (1) | — | Mapa de ação ativo por estado (o buffer de pedidos é do Frame data, 5, e congela pelo tempo de jogo) | Bootstrap |
 | Áudio (52) | — | Evento de mudança de estado e de pausa (o áudio aplica o snapshot de pausa e abafa a mixagem) | Bootstrap emite; 52 decide o som |
 | Debug (56) | Pedido de cena inicial, de recarga e de lentidão (multiplicador) | Tempo de jogo, estado atual | Bootstrap |
 | Dano (15) | Evento de morte do ator jogador | — | 15 publica o evento genérico por ator; Bootstrap filtra o jogador |
@@ -217,7 +217,8 @@ The t_retentativa formula is defined as:
 | Sistema | Tipo | Interface |
 |---|---|---|
 | Banco de dados (6) | Obrigatória | Inicializado como primeiro serviço |
-| Input (1) | Obrigatória | Recebe o mapa ativo por estado e o congelamento do buffer |
+| Input (1) | Obrigatória | Recebe o mapa ativo por estado |
+| Frame data (5) | Obrigatória | O buffer de pedidos congela pelo tempo de jogo |
 | Câmera (2), Locomoção (3), Animação (4), Frame data (5), IA (20) | Obrigatória | Usam o tempo de jogo |
 | Dano (15) | Obrigatória | Publica a morte do ator jogador, que dispara Derrota |
 | Impacto (18) | Suave | Pedido de lentidão global, se o hit-stop for global |
@@ -287,7 +288,7 @@ Categoria Core: seção opcional, preenchida por ter retorno ao jogador. Lente a
 |---|---|---|---|
 | Morte do ator jogador | Dano e pipeline de acerto (15) | Evento genérico por ator | GDD não escrito, contrato provisório |
 | Pedido de lentidão | Impacto e hit-stop (18) | Hit-stop global ou local | GDD não escrito, ver Open Questions |
-| Buffer de input | Input (1) | Congelar e retomar | GDD não escrito, contrato provisório |
+| Buffer de pedidos | Frame data e arbitragem (5) | Validade em tempo da ação, congela na pausa | Designed (2026-12-24) |
 | Snapshot de pausa | Áudio (52) | Mixagem | GDD não escrito |
 | Destino após Derrota | Morte e retorno (26, VS) | Santuário | GDD não escrito |
 | Sequência de carga | Carregamento de zonas (7, VS) | Como carregar | GDD não escrito |
