@@ -148,7 +148,7 @@ Duas restrições dos ADRs anteriores mudam a resposta habitual:
 - **O limite de subpassos limita o risco, não o elimina.** Com `n_sub_max` existe espaço vazio entre subamostras. A validação de dados (ADR-004) exige, para todo golpe do catálogo, `max_d por passo ≤ n_sub_max × raio_hitbox × fator_sub`, medido na trilha pré-assada a 1,25×, e recusa no build o golpe que violar. Em desenvolvimento, o `IDiagnosticSink` registra quando o limite corta `n_sub`.
 - **Filtro e ordem.** Facção e "um acerto por alvo por `golpe_id`" são regras do Ataque. A ordem de geração dos pacotes (atacante por slot, janela pela ordem na ficha, alvo por slot) é a do ADR-001, e não depende de nenhuma estrutura da engine.
 - **Custo.** 10 hitboxes × 20 alvos × cerca de 6 hurtboxes × até 8 subpassos dá menos de 10.000 testes de segmento, com descarte prévio por esfera envolvente do alvo. A meta é ≤ 0,5 ms **por passo** (GDD 12, AC de desempenho).
-- **Consequência.** O Ataque (12) pode ser um módulo sem engine se receber poses como tipos de `Realm.Shared`. Isso fica para o épico do Ataque decidir. A reprodutibilidade da física, que o ADR-001 deixou fora da garantia, deixa de afetar o combate.
+- **Consequência.** O Ataque (12) pode ser um módulo sem engine se receber poses como tipos de `Realm.Shared`. Isso fica para o épico do Ataque decidir. A **ordem** dos contatos deixa de depender do PhysX. As posições das raízes continuam vindo do `CharacterController` (etapa 3), então a reprodutibilidade entre máquinas segue fora da garantia (ADR-001).
 - **Golpe contra o cenário** (arma batendo na parede) não existe no MVP. Se entrar, será uma consulta NonAlloc à camada `Environment` com máscara explícita, decidida no épico.
 
 ### 6. Etapas onde cada coisa acontece
@@ -316,7 +316,7 @@ Não há código. No primeiro sprint, junto com o esqueleto do ADR-007: configur
 - O validador de Editor recusa um collider de cena na camada `Default`, um trigger na camada 9 e um par ligado fora de 6↔8 e 7↔8.
 
 ## Related
-- ADR-001 (ordem dos pacotes; a física deixa de afetar o combate)
+- ADR-001 (ordem dos pacotes; a ordem dos contatos deixa de depender do PhysX)
 - ADR-002 (`ICombatSkeleton`)
 - ADR-003 (`SimulationMode.Script`, 3b, raiz de simulação × filho visual)
 - ADR-005 (oclusores estáticos, casts NonAlloc)

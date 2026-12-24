@@ -120,7 +120,7 @@ As setas são referências de código ("depende de"). Nenhuma aponta para camada
 
 | Fluxo que sobe | Interface (dona) | Quem implementa | ADR que fixa |
 |---|---|---|---|
-| 15 consulta defesa, postura, impacto e fase | `IDefenseStage`, `IPostureStage`, `IImpactStage`, `IPhaseThresholdProvider` (15) | 13, 16, 18, 21 | Retrofit do ADR-001 |
+| 15 consulta defesa, postura, efeitos (VS) e impacto | `IDefenseStage`, `IPostureStage`, `IStatusEffectStage`, `IImpactStage` (15), com `in soFar`/`out` e tabela de pulos do 15 | 13, 16, 17, 18 | Retrofit do ADR-001 |
 | 15 sinaliza Vitória/Derrota | `IGameOutcomeSink` (59) | 59 implementa; 15 chama para baixo | Retrofit do ADR-001 + ADR-003 |
 | 59 roda as etapas do passo | `ISimulationStep` (59) | Todos os sistemas com etapa | ADR-003 |
 | Observadores recebem mudanças do domínio | `IStepEventSink<T>` (Abstractions) | 50, 37, 21, DevTools assinam canais dos donos | ADR-008 |
@@ -249,7 +249,7 @@ public interface IStepEventSource<T> where T : unmanaged { SubscriptionToken Sub
 
 | ADR | Engine Compat | Version | GDD Linkage | Conflicts | Valid |
 |---|---|---|---|---|---|
-| ADR-001: Resolução de acertos | ❌ (formato curto, sem seção) | ❌ | ⚠️ cita GDD 15 e 5 no texto, sem tabela | Nenhum com esta arquitetura | ⚠️ precisa ser retroajustado ao modelo |
+| ADR-001: Resolução de acertos | ✅ (retrofit) | ✅ | ✅ (retrofit) | Emenda GDD 15 e 59 (Derrota por `IGameOutcomeSink`), tabela de inversões (fase vira seta para baixo), ADR-010 (texto da física) | ✅ (retrofit revisado, Proposed) |
 | ADR-002: Execução de ações e animação | ✅ | ✅ | ✅ | Nenhum | ✅ |
 | ADR-003: Bootstrap, passo fixo e estados | ✅ | ✅ | ✅ | Nenhum | ✅ |
 | ADR-004: Catálogo de conteúdo | ✅ | ✅ | ✅ | Nenhum | ✅ |
@@ -289,7 +289,7 @@ Alvo: 60 fps em PC, 16,6 ms. Valores de CPU na thread principal; GPU segue a bí
 
 | Fatia | Orçamento | Fonte | Estado |
 |---|---|---|---|
-| Simulação (até 2 passos no quadro típico: input, arbitragem, ação, física manual, golpes, dano) | 2,0 ms. Por passo: locomoção 0,5, varredura 0,5, arbitragem 0,15, atributos 0,2 (ADR-008/009/010). Com 2 passos no quadro, locomoção e varredura sozinhas ocupam os 2,0 ms: aceito, porque o pior caso já é um quadro atrasado e o ADR-003 limita os passos por quadro | Esta arquitetura e ADRs 008–010 | Medir no spike |
+| Simulação (até 2 passos no quadro típico: input, arbitragem, ação, física manual, golpes, dano) | 2,0 ms. Por passo: locomoção 0,5, varredura 0,5, dano 0,3, atributos 0,2, arbitragem 0,15 = 1,65 ms (ADRs 001, 008–010). Com 1 passo por quadro (caso comum a 60 Hz), cabe. Com 2 passos, chega a 3,3 ms: os 1,3 ms excedentes saem da reserva, aceito porque o pior caso já é um quadro atrasado e o ADR-003 limita os passos por quadro. O spike mede os dois casos | Esta arquitetura e ADRs 001, 008–010 | Medir no spike |
 | Pose dos atores visíveis com IK | 2,0 ms (≈0,15 ms por ator, ~0,9 ms com 6) | ADR-002, GDD 4 F6 | Medir no spike |
 | Câmera | 0,2 ms | ADR-005 | Medir no sprint 1 |
 | Apresentação: despachante, VFX (CPU), áudio | 1,0 ms (áudio 0,5) | ADR-006 | Medir no sprint 1 |
@@ -313,7 +313,7 @@ Alvo: 60 fps em PC, 16,6 ms. Valores de CPU na thread principal; GPU segue a bí
 
 **Plano B registrado:** se o spike mostrar custo ou instabilidade do grafo manual, usar o grafo manual só no jogador e no chefe e Mecanim com amostragem pelo relógio nos soldados. Só vale com revisão do ADR-002.
 
-**Entradas pendentes do registro** (entram com o ADR que as fixa): Vivo/Morto (15) e interfaces de estágio com o retrofit do ADR-001. `combat_state`, `actor_identity` (ADR-009), recursos (ADR-008) e as entradas de física (ADR-010) já estão no registro. O contrato de lote de resolução de acertos do ADR-001 já está no registro (`hit_resolution_batch`).
+**Registro de arquitetura:** 95 entradas, cobrindo os ADRs 001–010 (o retrofit do ADR-001 trouxe `life_state`, `phase_guard`, estágios, canais do 15 e `game_outcome`). Nenhuma entrada pendente.
 
 ## Architecture Principles
 

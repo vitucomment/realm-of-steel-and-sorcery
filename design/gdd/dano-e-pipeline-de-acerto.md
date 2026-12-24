@@ -59,9 +59,9 @@ Serve o **Pilar 2 (Golpe com peso)**: "Cada ataque e cada feitiço tem animaçã
    6. **Impacto (18):** hit-stop, pedido de reação ao Frame data (5), empurrão à Locomoção (3), pedidos de VFX (10) e Áudio (52).
 6. **Contrato dos estágios.** Cada estágio recebe o pacote e o resultado acumulado e devolve "seguir" (podendo anotar no resultado) ou "encerrar". Um estágio não altera o que um estágio anterior anotou. Os estágios rodam no mesmo passo, sem espera.
 7. **Morte.** Depois do estágio 6, se o alvo publicou "vida zerou" (Atributos 58) neste acerto, o 15 marca o alvo como **morto**, envia ao Frame data (5) o pedido forçado **Morte** (prioridade máxima; substitui a reação pedida no estágio 6) e publica "ator morreu (alvo, atacante, origem)". Um ator morto não recebe mais acertos nem dano.
-8. **Acerto resolvido.** Ao fim, publica "acerto resolvido" com: pacote, resultado de cada estágio, dano final, se matou. É a única fonte para HUD, VFX, Áudio, IA e (futuro) bestiário e Nêmesis.
+8. **Acerto resolvido.** Ao fim, publica "acerto resolvido" com: pacote, resultado de cada estágio, dano final, se matou. É a única fonte para HUD, VFX, Áudio, IA e (futuro) bestiário e Nêmesis. (ADR-001, 2026-12-24: o VFX e o som **do impacto** saem do Impacto 18 no estágio 6; quem assina "acerto resolvido" não pede efeito de impacto, para não duplicá-lo.)
 9. **Ordem entre acertos no mesmo passo.** Acertos do mesmo passo são resolvidos em ordem determinística: por `quadro`, depois por ID do atacante, depois por ID do alvo e por `golpe_id`. Usar IDs estáveis de simulação, reservar 0 para o ambiente e atribuir `golpe_id` em ordem de ativação das janelas, antes das consultas físicas. Ver [ADR 001](../../docs/architecture/ADR-001-resolucao-de-acertos.md). Um alvo que morre num acerto descarta os acertos seguintes contra ele naquele passo. O atacante que morre no mesmo passo ainda tem os seus acertos já emitidos resolvidos (troca).
-10. **Morte do jogador.** "Ator morreu" com o jogador como alvo é o gatilho da Derrota (Bootstrap 59, regra 14). Se o jogador e o chefe morrem no mesmo passo, vale a Derrota (tensão 2).
+10. **Morte do jogador.** "Ator morreu" com o jogador como alvo é o gatilho da Derrota (Bootstrap 59, regra 14), entregue ao 59 por `IGameOutcomeSink.ReportDefeat` ao fechar o lote (ADR-001). Se o jogador e o chefe morrem no mesmo passo, vale a Derrota (tensão 2).
 11. **Dano sem atacante.** Pacotes de ambiente ou de efeito contínuo têm `atacante = nenhum` e `sem_defesa`: usam F1 sem os multiplicadores do atacante, com a resistência do alvo.
 12. **Leitura no instante.** Todos os atributos (atacante e alvo) são lidos dos Atributos (58) no momento da resolução, nunca de cópias.
 13. **Modo deus e imortalidade.** Debug (56) pode manter vida mínima 1. Em chefes, o 21 mantém a fase ativa e fornece o próximo limiar L enquanto houver transição obrigatória. Se vida − dano ≤ L, limitar a perda a max(0, vida − (L + 1)), inclusive para dano letal. Descartar excesso, ativar `imortal_ate_fase` e publicar "limiar de fase" uma vez. Durante a trava, perda de vida zero, sem morte prevista nem efeitos finais. O 21 avança a fase ao terminar a transição, libera a trava e fornece o próximo limiar, se houver.
@@ -83,7 +83,7 @@ O pipeline não tem estado entre acertos. Cada ator tem dois estados que o 15 co
 | Postura (16) | — (estágio 4) | Pacote + resultado da defesa | 15 (contrato); 16 (decisão) |
 | Efeitos de estado (17, VS) | Pacotes de efeito contínuo | Pacote (estágio 5) | 15 (contrato) |
 | Impacto (18) | — (estágio 6) | Pacote + resultado | 15 (contrato); 18 (decisão) |
-| Bootstrap (59) | — | "Ator morreu" (jogador → Derrota) | 15 publica; 59 filtra |
+| Bootstrap (59) | — | "Ator morreu" (jogador → Derrota) | 15 chama `IGameOutcomeSink.ReportDefeat` ao fechar o lote (ADR-001, 2026-12-24; o 59 não pode ler tipos do 15) |
 | Câmera (2) | — | "Ator morreu" (sai da trava) | 15 |
 | HUD (50), VFX (10), Áudio (52), IA (20) | — | "Acerto resolvido" | 15 |
 | Chefes (21) | Próximo limiar e trava da fase ativa | "Limiar de fase" | 21 |

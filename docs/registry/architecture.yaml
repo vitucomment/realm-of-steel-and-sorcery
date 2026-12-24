@@ -159,6 +159,7 @@ state_ownership:
     write_access: "só o 5, na etapa 2 (forçado aplicado depois de PlayAction)"
     referenced_by:
       - docs/architecture/ADR-009-arbitragem-e-registro-de-atores.md
+      - docs/architecture/ADR-001-resolucao-de-acertos.md
     added: 2026-12-24
     revised: ""
   - state: actor_identity
@@ -179,6 +180,27 @@ state_ownership:
     write_access: "só CharacterController.Move na etapa 3 ou ILocomotionTeleport"
     referenced_by:
       - docs/architecture/ADR-010-fisica-camadas-capsulas-e-empurroes.md
+    added: 2026-12-24
+    revised: ""
+  - state: life_state
+    status: active
+    owner_system: dano-e-pipeline-de-acerto (15)
+    adr: docs/architecture/ADR-001-resolucao-de-acertos.md
+    interface: "IDamageQuery.IsDead(ActorId); canal ActorDied na 6b. Gravado na hora, no lote da etapa 5"
+    write_access: "só o 15, dentro do lote (decide por ResourceChange.Zeroed)"
+    notes: "Diferente de CombatState.Morto (5, passo seguinte) e de IActorRegistry.IsAlive (slot ocupado)"
+    referenced_by:
+      - docs/architecture/ADR-001-resolucao-de-acertos.md
+    added: 2026-12-24
+    revised: ""
+  - state: phase_guard
+    status: active
+    owner_system: dano-e-pipeline-de-acerto (15)
+    adr: docs/architecture/ADR-001-resolucao-de-acertos.md
+    interface: "IPhaseGuard.Arm(ActorId, int)/Disarm(ActorId); canal PhaseThresholdReached"
+    write_access: "21 por IPhaseGuard, fora de OnEvents, vale a partir do próximo estágio 5; trava aplicada só pelo 15"
+    referenced_by:
+      - docs/architecture/ADR-001-resolucao-de-acertos.md
     added: 2026-12-24
     revised: ""
 
@@ -294,7 +316,7 @@ interfaces:
     consumers:
       - dano-e-pipeline-de-acerto (15)
     adr: docs/architecture/ADR-001-resolucao-de-acertos.md
-    signal_signature: "Pacotes de acerto coletados na etapa 4; o 15 ordena pela chave da regra 9 e resolve um lote síncrono na etapa 5; nenhum assinante insere dano no lote corrente"
+    signal_signature: "IHitPacketSink.Submit(in HitPacket) na etapa 4 (HitPacket readonly unmanaged em Realm.Core.Damage); o 15 ordena pela chave da regra 9 e resolve um lote síncrono na etapa 5; nenhum assinante insere dano no lote corrente"
     referenced_by:
       - docs/architecture/ADR-001-resolucao-de-acertos.md
       - docs/architecture/ADR-003-bootstrap-passo-de-simulacao-e-estados.md
@@ -312,6 +334,7 @@ interfaces:
     signal_signature: "ResourceChange Alter(ActorId, ResourceKey, float, SourceId, ResourceWriteReason); síncrono; referência restrita"
     referenced_by:
       - docs/architecture/ADR-008-atributos-recursos-e-eventos-de-passo.md
+      - docs/architecture/ADR-001-resolucao-de-acertos.md
     added: 2026-12-24
     revised: ""
   - contract: modifier_write
@@ -339,6 +362,7 @@ interfaces:
     signal_signature: "IStepEventSink<T>.OnEvents(ReadOnlySpan<T>) na subetapa 6b ou no LateUpdate sem passo; buffer duplo; fusão por chave nos canais do 58"
     referenced_by:
       - docs/architecture/ADR-008-atributos-recursos-e-eventos-de-passo.md
+      - docs/architecture/ADR-001-resolucao-de-acertos.md
     added: 2026-12-24
     revised: ""
   - contract: action_arbiter_query
@@ -355,6 +379,7 @@ interfaces:
     signal_signature: "IActionArbiter (leitura em Realm.Foundation.Abstractions)"
     referenced_by:
       - docs/architecture/ADR-009-arbitragem-e-registro-de-atores.md
+      - docs/architecture/ADR-001-resolucao-de-acertos.md
     added: 2026-12-24
     revised: ""
   - contract: action_request
@@ -372,13 +397,14 @@ interfaces:
   - contract: forced_request
     status: active
     pattern: queue
-    producer: impacto (18), dano (15)
+    producer: dano (15), postura (16), impacto (18)
     consumers:
       - frame-data (5)
     adr: docs/architecture/ADR-009-arbitragem-e-registro-de-atores.md
-    signal_signature: "IForcedRequestSink.Force(ActorId, in ForcedRequest): melhor forçado do passo vale no passo seguinte"
+    signal_signature: "IForcedRequestSink.RequestForced(ActorId, in ForcedRequest): melhor forçado do passo vale no passo seguinte"
     referenced_by:
       - docs/architecture/ADR-009-arbitragem-e-registro-de-atores.md
+      - docs/architecture/ADR-001-resolucao-de-acertos.md
     added: 2026-12-24
     revised: ""
   - contract: combat_state_changed
@@ -437,6 +463,87 @@ interfaces:
     signal_signature: "ILocomotionReader; ILocomotionTeleport para registro e retorno fora da área"
     referenced_by:
       - docs/architecture/ADR-010-fisica-camadas-capsulas-e-empurroes.md
+    added: 2026-12-24
+    revised: ""
+  - contract: damage_stages
+    status: active
+    pattern: direct_call
+    producer: dano-e-pipeline-de-acerto (15) (dono do contrato; inversão declarada)
+    consumers:
+      - defesa (13)
+      - postura (16)
+      - efeitos-de-estado (17, VS, opcional)
+      - impacto (18)
+    adr: docs/architecture/ADR-001-resolucao-de-acertos.md
+    signal_signature: "I<Estágio>Stage.Resolve(in HitPacket, in HitResult soFar, out <Estágio>Outcome) -> StageVerdict; tabela de pulos do 15; um implementador por estágio; registros congelados após a composição"
+    referenced_by:
+      - docs/architecture/ADR-001-resolucao-de-acertos.md
+    added: 2026-12-24
+    revised: ""
+  - contract: hit_resolved
+    status: active
+    pattern: event_bus
+    producer: dano-e-pipeline-de-acerto (15)
+    consumers:
+      - hud-de-combate (50)
+      - ia (20)
+      - debug-e-balanceamento (56)
+    adr: docs/architecture/ADR-001-resolucao-de-acertos.md
+    signal_signature: "IStepEventSink<HitResolved> na 6b; unmanaged, sem fusão, Sequence, capacidade = lote; não dispara VFX/som de impacto (vêm do 18)"
+    referenced_by:
+      - docs/architecture/ADR-001-resolucao-de-acertos.md
+    added: 2026-12-24
+    revised: ""
+  - contract: actor_died
+    status: active
+    pattern: event_bus
+    producer: dano-e-pipeline-de-acerto (15)
+    consumers:
+      - camera (2)
+      - loot (37)
+      - chefes (21)
+      - hud-de-combate (50)
+    adr: docs/architecture/ADR-001-resolucao-de-acertos.md
+    signal_signature: "IStepEventSink<ActorDied>(alvo, atacante, origem) na 6b"
+    referenced_by:
+      - docs/architecture/ADR-001-resolucao-de-acertos.md
+    added: 2026-12-24
+    revised: ""
+  - contract: phase_threshold
+    status: active
+    pattern: event_bus
+    producer: dano-e-pipeline-de-acerto (15)
+    consumers:
+      - chefes (21)
+      - hud-de-combate (50)
+    adr: docs/architecture/ADR-001-resolucao-de-acertos.md
+    signal_signature: "IStepEventSink<PhaseThresholdReached>(chefe, limiar) na 6b, uma vez por limiar"
+    referenced_by:
+      - docs/architecture/ADR-001-resolucao-de-acertos.md
+    added: 2026-12-24
+    revised: ""
+  - contract: phase_guard_write
+    status: active
+    pattern: direct_call
+    producer: chefes (21)
+    consumers:
+      - dano-e-pipeline-de-acerto (15)
+    adr: docs/architecture/ADR-001-resolucao-de-acertos.md
+    signal_signature: "IPhaseGuard.Arm(ActorId, int lifeThreshold) / Disarm(ActorId)"
+    referenced_by:
+      - docs/architecture/ADR-001-resolucao-de-acertos.md
+    added: 2026-12-24
+    revised: ""
+  - contract: game_outcome
+    status: active
+    pattern: direct_call
+    producer: dano-e-pipeline-de-acerto (15) chama; bootstrap (59) implementa
+    consumers:
+      - bootstrap (59)
+    adr: docs/architecture/ADR-001-resolucao-de-acertos.md
+    signal_signature: "IGameOutcomeSink.ReportDefeat() em Abstractions; ao fechar o lote, no máximo uma vez por passo, só enfileira, idempotente; Derrota prevalece"
+    referenced_by:
+      - docs/architecture/ADR-001-resolucao-de-acertos.md
     added: 2026-12-24
     revised: ""
 
@@ -550,6 +657,15 @@ performance_budgets:
     notes: "Por passo: 10 hitboxes x 20 alvos, F2 do GDD 12 (AC 13). Com 2 passos/quadro, locomoção+varredura ocupam os 2,0 ms de Simulação"
     referenced_by:
       - docs/architecture/ADR-010-fisica-camadas-capsulas-e-empurroes.md
+    added: 2026-12-24
+    revised: ""
+  - system: dano
+    status: active
+    budget_ms: 0.3
+    adr: docs/architecture/ADR-001-resolucao-de-acertos.md
+    notes: "Por passo, 20 acertos, zero alocação (GDD 15 F4, AC 15)"
+    referenced_by:
+      - docs/architecture/ADR-001-resolucao-de-acertos.md
     added: 2026-12-24
     revised: ""
 
@@ -722,6 +838,16 @@ api_decisions:
     reason: "Matriz mínima e verificável"
     referenced_by:
       - docs/architecture/ADR-010-fisica-camadas-capsulas-e-empurroes.md
+    added: 2026-12-24
+    revised: ""
+  - purpose: hit_resolution
+    status: active
+    api: "Lote síncrono ordenado (quadro, atacante, alvo, golpe_id) na etapa 5; estágios fixos com saídas separadas (in soFar / out)"
+    not: "Dano em callback de física, eventos C# por acerto, estágios como assinantes"
+    adr: docs/architecture/ADR-001-resolucao-de-acertos.md
+    reason: "Determinismo do Pilar 2 e regra 6 do GDD 15"
+    referenced_by:
+      - docs/architecture/ADR-001-resolucao-de-acertos.md
     added: 2026-12-24
     revised: ""
 
@@ -946,6 +1072,24 @@ forbidden_patterns:
     description: "CharacterController.Move fora da etapa 3, ou escrita direta de transform.position da raiz."
     why: "Raiz fora do passo; Move desfaz teleporte sem sincronização."
     adr: docs/architecture/ADR-010-fisica-camadas-capsulas-e-empurroes.md
+    added: 2026-12-24
+  - pattern: damage_outside_pipeline
+    status: active
+    description: "Escrever vida por fora do lote do 15 (exceto DevTools por SourceId.Debug)."
+    why: "GDD 15 regra 2; ordem e morte deixam de ser determinísticas."
+    adr: docs/architecture/ADR-001-resolucao-de-acertos.md
+    added: 2026-12-24
+  - pattern: stage_overwrites_prior_outcome
+    status: active
+    description: "Um estágio do pipeline alterar a saída de outro estágio."
+    why: "GDD 15 regra 6."
+    adr: docs/architecture/ADR-001-resolucao-de-acertos.md
+    added: 2026-12-24
+  - pattern: hit_packet_carried_to_next_step
+    status: active
+    description: "Adiar pacote de acerto para o passo seguinte (por transbordo ou atraso)."
+    why: "Dano tardio; quebra a regra 9 e o caso esquiva sem dano tardio."
+    adr: docs/architecture/ADR-001-resolucao-de-acertos.md
     added: 2026-12-24
 
 # Example:
