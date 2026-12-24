@@ -196,7 +196,7 @@ Na tela do Inventário (35): espaços com a peça atual, ação equipar/desequip
 | Modificadores por fonte | Atributos (58) | Regra 3 | Designed (2026-12-24) |
 | Estado Livre | Frame data (5) | Regra 3 | Designed (2026-12-24) |
 | Dano para F3 | Dano (15) | F3 | Designed (2026-12-24) |
-| Conjunto de golpes, desarmado | Ataque (12) | Regras 2, 4 | GDD não escrito |
+| Conjunto de golpes, desarmado | Ataque (12) | Regras 2, 4 | Designed (2026-12-24) |
 | Drop do que veste | Loot (37) | Regras 6, 11 | GDD não escrito |
 | Contrato de equipamento (nota TD B3) | Índice de sistemas | Regra 11 | Aprovado |
 

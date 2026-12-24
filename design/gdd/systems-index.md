@@ -39,7 +39,7 @@ São **58 sistemas**, em seis grupos:
 | 56 | Debug e balanceamento (inferido) | Meta | MVP | Designed | [debug-e-balanceamento.md](debug-e-balanceamento.md) | Frame data, Banco de dados, Bootstrap, Input |
 | 15 | Dano e pipeline de acerto | Gameplay | MVP | Designed | [dano-e-pipeline-de-acerto.md](dano-e-pipeline-de-acerto.md) | Frame data, Atributos (contratos de estágio: Defesa, Postura, Impacto) |
 | 36 | Equipamento modular visível | Economy | MVP | Designed | [equipamento-modular-visivel.md](equipamento-modular-visivel.md) | Controlador de animação, Banco de dados, Inventário, Atributos, Frame data |
-| 12 | Ataque corpo a corpo | Gameplay | MVP | Not Started | — | Locomoção, Controlador de animação, Frame data, Banco de dados, Dano, Equipamento modular |
+| 12 | Ataque corpo a corpo | Gameplay | MVP | Designed | [ataque-corpo-a-corpo.md](ataque-corpo-a-corpo.md) | Locomoção, Controlador de animação, Frame data, Banco de dados, Dano, Equipamento modular |
 | 13 | Defesa: esquiva, parry e bloqueio | Gameplay | MVP | Not Started | — | Frame data, Ataque corpo a corpo |
 | 16 | Postura e quebra de postura | Gameplay | MVP | Not Started | — | Defesa, Dano |
 | 18 | Impacto: hit-stop e reação ao golpe | Gameplay | MVP | Not Started | — | Frame data, Dano |
@@ -116,7 +116,7 @@ Os números são identificadores estáveis do mapeamento (o 14, vigor, foi remov
 
 > **Producer Note — PR-SCOPE: OPTIMISTIC (2026-12-24), ajustes aplicados.** Sem prazo (Victor): as estimativas de calendário do producer (Nível 0 em 5–8 semanas, 1A em 3–5 meses, Alpha em 6–12 meses, confiança baixa) ficam só como referência. Aplicado: **MVP em versão mínima** — 5 editado no Inspector (ferramenta própria no 1A, se preciso); 36 com troca de arma e 1 peça de armadura visível (5 espaços no 1A); 20 com máquina de estados e NavMesh simples, sem coordenador de agressão (entra no 1A); 18 só hit-stop e reação (empurrão no 1A); 37 drop fixo do chefe; 52 efeitos provisórios, sem música; 56 console com spawn e modo deus; 35 lista simples. **1A com ordem interna:** primeiro 7, 8, 9, 26, 27, 22, 28, 47, 43, 46; por último, e cortáveis se preciso, 19, 53, 55. 44 mínimo (troca entre 2 perfis de Volume ao libertar); 51 ganha uma aba por sistema. 38 Forja voltou ao 1A em versão mínima por apontamento do CD-SYSTEMS; 57 Agarrões e as extensões de 41 e 34 foram para o Full Vision (adiados, não cortados). **Divergências de Igris (decisão delegada por Victor):** 23 Contramágica fica no 1A, porque é o parry do mago, que está no 1A; 42 Criação de magia fica no Nível 2, com protótipo isolado em paralelo no Nível 1B, por ser uma das quatro fantasias centrais.
 
-> **Creative Director Note — CD-SYSTEMS: CONCERNS (2026-12-24), todos aplicados (decisão delegada por Victor a Igris).** (1) **Vertical Slice:** 38 Forja volta ao 1A em versão mínima (1 receita de alma + 1 troféu), logo depois do 43, porque é a fantasia "a alma do monstro vira arma" e a mudança sistêmica da vila exigida pela Unidade mínima do pilar 4. (2) **Alpha:** 45 Nêmesis roteirizado (1 general) no Nível 1B, fechando o laço do Unique Hook; 42 com protótipo em paralelo no Nível 1B; nomes dos tiers alinhados ao conceito (Nível 1B / Nível 2). (3) **Alpha — válvulas do pilar 3:** revanche dos chefes no 21 (Nível 1B); arquétipos reutilizáveis (resistências, contramágica inimiga, super armor) no 20 + 58, com super armor no 5/18; masmorras de desafio como módulo do 48 (Nível 2). (4) **MVP:** os GDDs de 37 e 36 definem coleta e equipamento mínimos (prompt "pegar e equipar", aviso no 50), porque pegar e vestir o drop é metade da hipótese central. (5) **MVP = guerreiro;** 50 → 17/22 e 20 → 7 valem a partir do 1A. **Notas para os GDDs:** o estado dos componentes de magia (Desconhecido → Entrevisto → Compreendido → Dominado) pertence ao 32; a "skill ativa" (combo fraco/forte que solta skill + slots) precisa de dono único, a definir entre 12 e 22 no GDD do 12; o retorno decrescente de inimigos repetidos (anti-pilar "sem grind") vai no GDD do 28.
+> **Creative Director Note — CD-SYSTEMS: CONCERNS (2026-12-24), todos aplicados (decisão delegada por Victor a Igris).** (1) **Vertical Slice:** 38 Forja volta ao 1A em versão mínima (1 receita de alma + 1 troféu), logo depois do 43, porque é a fantasia "a alma do monstro vira arma" e a mudança sistêmica da vila exigida pela Unidade mínima do pilar 4. (2) **Alpha:** 45 Nêmesis roteirizado (1 general) no Nível 1B, fechando o laço do Unique Hook; 42 com protótipo em paralelo no Nível 1B; nomes dos tiers alinhados ao conceito (Nível 1B / Nível 2). (3) **Alpha — válvulas do pilar 3:** revanche dos chefes no 21 (Nível 1B); arquétipos reutilizáveis (resistências, contramágica inimiga, super armor) no 20 + 58, com super armor no 5/18; masmorras de desafio como módulo do 48 (Nível 2). (4) **MVP:** os GDDs de 37 e 36 definem coleta e equipamento mínimos (prompt "pegar e equipar", aviso no 50), porque pegar e vestir o drop é metade da hipótese central. (5) **MVP = guerreiro;** 50 → 17/22 e 20 → 7 valem a partir do 1A. **Notas para os GDDs:** o estado dos componentes de magia (Desconhecido → Entrevisto → Compreendido → Dominado) pertence ao 32; a "skill ativa" (combo fraco/forte que solta skill + slots) precisa de dono único, a definir entre 12 e 22 no GDD do 12 (**resolvido em 2026-12-24: técnicas de arma = 12; magias = 22; ambos usam os slots**); o retorno decrescente de inimigos repetidos (anti-pilar "sem grind") vai no GDD do 28.
 
 ---
 
@@ -296,10 +296,10 @@ Sistemas independentes na mesma camada podem ser desenhados em paralelo. O 42 ex
 | Metric | Count |
 |--------|-------|
 | Total systems identified | 58 |
-| Design docs started | 13 |
+| Design docs started | 14 |
 | Design docs reviewed | 0 |
 | Design docs approved | 0 |
-| MVP systems designed | 13/22 |
+| MVP systems designed | 14/22 |
 | Vertical Slice systems designed | 0/22 |
 
 ---
