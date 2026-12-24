@@ -201,7 +201,7 @@ O HUD (50) mostra a barra do chefe (nome, vida com a marca de 50%, postura) no t
 | Janelas de sinal, super armor; janela `ponto_fraco` nova | Frame data (5) | Regras 5–7 | Designed (2026-12-24); janela `ponto_fraco` é tipo novo de janela |
 | Lentidão no golpe final | Impacto (18) | Regra 10 | Designed (2026-12-24) |
 | Sinais e cores reservadas | VFX (10), art bible 4.2 | Visual | Designed / Aprovado |
-| Drop fixo | Loot (37) | Regra 10 | GDD não escrito |
+| Drop fixo | Loot (37) | Regra 10 | Designed (2026-12-24) |
 
 ## Acceptance Criteria
 
