@@ -35,7 +35,7 @@ São **58 sistemas**, em seis grupos:
 | 1 | Input e controlador do jogador (inferido) | Core | MVP | Designed | [input-e-controlador-do-jogador.md](input-e-controlador-do-jogador.md) | Câmera, Bootstrap, Frame data (suave: Banco de dados) |
 | 3 | Locomoção com root motion (inferido) | Core | MVP | Designed | [locomocao.md](locomocao.md) | Controlador de animação, Frame data, Input/IA (intenção), Bootstrap (suave: Câmera, Atributos, Impacto) |
 | 58 | Atributos, modificadores e recursos (inferido) | Core | MVP | Designed | [atributos-modificadores-e-recursos.md](atributos-modificadores-e-recursos.md) | Banco de dados |
-| 35 | Inventário (inferido) | Economy | MVP | Not Started | — | Banco de dados |
+| 35 | Inventário (inferido) | Economy | MVP | Designed | [inventario.md](inventario.md) | Banco de dados (suave: Bootstrap, Input, Atributos) |
 | 56 | Debug e balanceamento (inferido) | Meta | MVP | Not Started | — | Frame data, Banco de dados |
 | 15 | Dano e pipeline de acerto | Gameplay | MVP | Not Started | — | Frame data, Atributos |
 | 36 | Equipamento modular visível | Economy | MVP | Not Started | — | Controlador de animação, Banco de dados, Inventário |
@@ -296,10 +296,10 @@ Sistemas independentes na mesma camada podem ser desenhados em paralelo. O 42 ex
 | Metric | Count |
 |--------|-------|
 | Total systems identified | 58 |
-| Design docs started | 9 |
+| Design docs started | 10 |
 | Design docs reviewed | 0 |
 | Design docs approved | 0 |
-| MVP systems designed | 9/22 |
+| MVP systems designed | 10/22 |
 | Vertical Slice systems designed | 0/22 |
 
 ---

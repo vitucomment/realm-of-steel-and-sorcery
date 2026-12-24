@@ -239,7 +239,7 @@ Nenhuma interface para o jogador. **Ferramenta interna (Editor):** relatório de
 | Este documento cita | Sistema | O quê | Estado |
 |---|---|---|---|
 | Inicialização como primeiro serviço; configuração do 59 fora do catálogo | Bootstrap e estados de jogo (59) | Ordem de serviços, estado Erro | Designed (2026-12-24) |
-| Esquemas de `item` | Inventário (35), Equipamento (36), Loot (37) | Campos do item | GDDs não escritos |
+| Esquemas de `item` | Inventário (35), Equipamento (36), Loot (37) | Campos do item | 35 Designed (2026-12-24, campos base); 36 e 37 não escritos |
 | Esquema de `acao` | Frame data (5) | Janelas e cancelamentos | GDD não escrito |
 | Esquema de `atributo` e atributos base | Atributos (58) | Campos | GDD não escrito |
 | Chaves de evento como IDs em dados | Estado do mundo (8); nota TD B1 no índice | Tipo `evento` | GDD não escrito |
