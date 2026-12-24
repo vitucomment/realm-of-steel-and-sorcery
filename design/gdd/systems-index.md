@@ -30,7 +30,7 @@ São **58 sistemas**, em seis grupos:
 | 6 | Banco de dados de conteúdo (inferido) | Core | MVP | Designed | [banco-de-dados-de-conteudo.md](banco-de-dados-de-conteudo.md) | — (inicializado pelo Bootstrap) |
 | 4 | Controlador de animação e estados de ação | Core | MVP | Designed | [controlador-de-animacao.md](controlador-de-animacao.md) | Bootstrap, Banco de dados |
 | 2 | Câmera de terceira pessoa e lock-on | Core | MVP | Designed | [camera-e-lock-on.md](camera-e-lock-on.md) | Bootstrap (suave: Banco de dados) |
-| 10 | VFX e partículas (inferido) | Core | MVP | Not Started | — | — |
+| 10 | VFX e partículas (inferido) | Core | MVP | Designed | [vfx-e-particulas.md](vfx-e-particulas.md) | Bootstrap, Banco de dados, Controlador de animação (suave: Câmera) |
 | 5 | Frame data e arbitragem de ações | Core | MVP | Not Started | — | Controlador de animação |
 | 1 | Input e controlador do jogador (inferido) | Core | MVP | Not Started | — | Câmera |
 | 3 | Locomoção com root motion (inferido) | Core | MVP | Not Started | — | Controlador de animação |
@@ -296,10 +296,10 @@ Sistemas independentes na mesma camada podem ser desenhados em paralelo. O 42 ex
 | Metric | Count |
 |--------|-------|
 | Total systems identified | 58 |
-| Design docs started | 4 |
+| Design docs started | 5 |
 | Design docs reviewed | 0 |
 | Design docs approved | 0 |
-| MVP systems designed | 4/22 |
+| MVP systems designed | 5/22 |
 | Vertical Slice systems designed | 0/22 |
 
 ---

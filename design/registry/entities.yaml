@@ -172,6 +172,24 @@ formulas:
 # Required fields: name, status, source, referenced_by, value, unit, added
 
 constants:
+  - name: teto_vfx
+    status: active
+    source: design/gdd/vfx-e-particulas.md
+    referenced_by:
+      - design/gdd/vfx-e-particulas.md
+    value: 1.5
+    unit: ms por quadro
+    added: 2026-12-24
+    revised: ""
+  - name: frac_min_tela_glifo
+    status: active
+    source: design/gdd/vfx-e-particulas.md
+    referenced_by:
+      - design/gdd/vfx-e-particulas.md
+    value: 0.035
+    unit: fração da altura da tela
+    added: 2026-12-24
+    revised: ""
   - name: raio_lockon
     status: active
     source: design/gdd/camera-e-lock-on.md
