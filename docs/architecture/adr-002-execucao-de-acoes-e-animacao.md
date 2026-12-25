@@ -79,6 +79,8 @@ Cada ator tem um **ActionPlayer**, dividido em duas partes:
 - (c) a Locomoção rotaciona o delta XZ pela frente **nova**;
 - (d) a Locomoção chama `Move` com o deslocamento total (ADR-010 §2 e §6).
 
+*(Emenda de 2026-12-25, revisão independente C10.)* A fórmula de (b) é a do regime **Em ação** (GDD 3, regra 9; GDD 5, F3). Nos regimes Livre e Guarda o giro é o da F3 do GDD 3 (`vel_giro_livre` para a intenção, `vel_giro_guarda` para o alvo), aplicado pela Locomoção no mesmo ponto (b) da ordem; ali o root motion do clipe de locomoção não move o ator, porque a velocidade é por código (GDD 3, regra 5). A escrita do yaw é a do ADR-010 §2 ("Yaw da raiz por passo"): rotação da raiz pela Locomoção na etapa 3, sem `Teleport`.
+
 Os eventos de quadro do passo saem no lote do fim da etapa 3 (abaixo). A varredura da etapa 4 vê as posições finais do passo.
 
 **Sem reentrada.** Durante o `Tick`, assinantes de eventos de quadro e de `ActionFinished` não chamam `PlayAction` nem `RequestLocalSpeed` com efeito imediato. Esses pedidos entram numa fila e valem a partir do próximo passo, como os forçados do ADR-001. Os eventos de um passo são entregues em **lote ordenado** por (`ActorId`, quadro, índice na lista), ao fim da etapa 3, independente da ordem de atualização.

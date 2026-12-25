@@ -1,14 +1,14 @@
 # Architecture Traceability Index
-Last Updated: 2026-12-24
+Last Updated: 2026-12-25
 Engine: Unity 6000.7.1f1 (6.7 LTS), URP 17.7.0
 
-> Gerado por `/architecture-review full` (revisor independente, modo autônomo). IDs permanentes registrados em `tr-registry.yaml` (v2). Os 89 IDs provisórios da linha de base foram mantidos sem renumeração; 4 requisitos novos foram acrescentados. Relatório: [architecture-review-2026-12-24.md](architecture-review-2026-12-24.md).
+> Gerado por `/architecture-review full` (revisor independente, modo autônomo). IDs permanentes registrados em `tr-registry.yaml` (v2). Os 89 IDs provisórios da linha de base foram mantidos sem renumeração; 4 requisitos novos foram acrescentados. Relatório: [architecture-review-2026-12-25.md](architecture-review-2026-12-25.md) (anterior: [architecture-review-2026-12-24.md](architecture-review-2026-12-24.md)). Revisão de 2026-12-25: C1–C5 resolvidos; TR-animacao-003 e TR-ataque-001 voltam a 🟡.
 
 ## Coverage Summary
 - Total requirements: 93
 - Covered (Accepted): 0 (0%) — nenhum ADR está Accepted
-- Covered (Proposed): 68 (73%)
-- Partial: 8
+- Covered (Proposed): 70 (75%)
+- Partial: 6
 - Gaps: 17
 
 ## Full Matrix
@@ -25,10 +25,10 @@ Engine: Unity 6000.7.1f1 (6.7 LTS), URP 17.7.0
 | TR-catalogo-004 | banco-de-dados-de-conteudo.md | Recarga validada do catálogo entre passos e tabela de apelidos/aposentados para migrar saves | Save | ADR-004 | 🟡 Coberto (Proposed) |
 | TR-animacao-001 | controlador-de-animacao.md | Relógio de ação por ator em tempo de jogo, com velocidade local por pedidos (menor vence), única fonte de tempo do combate | Animation | ADR-002 | 🟡 Coberto (Proposed) |
 | TR-animacao-002 | controlador-de-animacao.md | Eventos de quadro nunca pulados (intervalo absoluto, inclusive em loop e com queda de quadros) | Animation | ADR-002 | 🟡 Coberto (Proposed) |
-| TR-animacao-003 | controlador-de-animacao.md | Root motion XZ e giro Y extraído por passo e entregue como delta à Locomoção | Animation | ADR-002 — dono do giro Y ambíguo entre ADR-002 e ADR-009/010 (conflito C5) | ⚠️ Parcial |
+| TR-animacao-003 | controlador-de-animacao.md | Root motion XZ e giro Y extraído por passo e entregue como delta à Locomoção | Animation | ADR-002 (emenda C5: Locomoção dona do yaw; delta local à raiz), ADR-009, ADR-010 (emenda C10) | 🟡 Coberto (Proposed) |
 | TR-animacao-004 | controlador-de-animacao.md | Tempo, eventos e root motion continuam fora da tela; só a pose é pulada; orçamento de 2,0 ms | Animation | ADR-002 | 🟡 Coberto (Proposed) |
 | TR-animacao-005 | controlador-de-animacao.md | Esqueleto Humanoid compartilhado e Generic próprio, camada aditiva de reação e IK de pés desligável | Animation | ADR-002 | 🟡 Coberto (Proposed) |
-| TR-camera-001 | camera-e-lock-on.md | Câmera própria com órbita em tempo real e seguimento em tempo de jogo, rodando após a interpolação visual | Core | ADR-005, ADR-003 (ver conflito C3) | 🟡 Coberto (Proposed) |
+| TR-camera-001 | camera-e-lock-on.md | Câmera própria com órbita em tempo real e seguimento em tempo de jogo, rodando após a interpolação visual | Core | ADR-005, ADR-003 (C3 resolvido: `ICameraInputSource`/`ICameraState` em Abstractions) | 🟡 Coberto (Proposed) |
 | TR-camera-002 | camera-e-lock-on.md | Registro de candidatos de lock-on com pontuação, troca, transferência e quebra por linha de visão | Core | ADR-005 | 🟡 Coberto (Proposed) |
 | TR-camera-003 | camera-e-lock-on.md | Colisão por varredura em esfera sem alocação, com retorno lento, e yaw publicado ao Input | Physics | ADR-005 | 🟡 Coberto (Proposed) |
 | TR-camera-004 | camera-e-lock-on.md | Serviço de tremor com teto e escala, e publicação do alvo travado a HUD, Frame data e Locomoção | Core | ADR-005 | 🟡 Coberto (Proposed) |
@@ -39,9 +39,9 @@ Engine: Unity 6000.7.1f1 (6.7 LTS), URP 17.7.0
 | TR-framedata-001 | frame-data-e-arbitragem.md | Janelas avaliadas pelo quadro de referência do relógio de ação, em tempo de ação do ator | Core | ADR-002 | 🟡 Coberto (Proposed) |
 | TR-framedata-002 | frame-data-e-arbitragem.md | Ordem fixa do passo de combate (pedidos, animação, locomoção, varredura, pipeline) por orquestrador | Core | ADR-003 | 🟡 Coberto (Proposed) |
 | TR-framedata-003 | frame-data-e-arbitragem.md | Validação das fichas de quadros (janelas, fases, ligações) no build | Core | ADR-004 | 🟡 Coberto (Proposed) |
-| TR-framedata-004 | frame-data-e-arbitragem.md | Runtime de arbitragem por ator: buffer único, aceitação, prioridade no mesmo passo, pedidos forçados e API de consulta (estado, janelas, quadros restantes) | Core | ADR-009 (ver conflito C2) | 🟡 Coberto (Proposed) |
+| TR-framedata-004 | frame-data-e-arbitragem.md | Runtime de arbitragem por ator: buffer único, aceitação, prioridade no mesmo passo, pedidos forçados e API de consulta (estado, janelas, quadros restantes) | Core | ADR-009, ADR-002 (C2 resolvido: `IActionCommandSink`) | 🟡 Coberto (Proposed) |
 | TR-input-001 | input-e-controlador-do-jogador.md | Leitura exclusiva pelo Input System, com mapas gameplay/interface/debug e troca automática de esquema | Input | ADR-003 | 🟡 Coberto (Proposed) |
-| TR-input-002 | input-e-controlador-do-jogador.md | Reconhecedor de gestos em tempo real de UI, entregando pedidos por carimbo de tempo no mesmo passo | Input | ADR-003 (ver conflito C3) | 🟡 Coberto (Proposed) |
+| TR-input-002 | input-e-controlador-do-jogador.md | Reconhecedor de gestos em tempo real de UI, entregando pedidos por carimbo de tempo no mesmo passo | Input | ADR-003, ADR-005 (C3 resolvido) | 🟡 Coberto (Proposed) |
 | TR-input-003 | input-e-controlador-do-jogador.md | Serviço de vibração do controle com escala configurável e pedidos de outros sistemas | Input | GAP | ❌ GAP |
 | TR-input-004 | input-e-controlador-do-jogador.md | Remapeamento por rebinding com sobrescritas persistidas, tratamento de controle desconectado | Input | GAP | ❌ GAP |
 | TR-locomocao-001 | locomocao.md | Cápsula cinemática (CharacterController) movida só dentro do passo fixo de 60 Hz, estável a 30/60 Hz de render | Physics | ADR-003, ADR-010 | 🟡 Coberto (Proposed) |
@@ -68,7 +68,7 @@ Engine: Unity 6000.7.1f1 (6.7 LTS), URP 17.7.0
 | TR-equipamento-003 | equipamento-modular-visivel.md | Validação no import de malhas (ossos, linhas de corte, triângulos) por ferramenta de Editor | Rendering | GAP | ❌ GAP |
 | TR-equipamento-004 | equipamento-modular-visivel.md | Pré-carga Addressables das malhas da cena antes de Jogando, via prontidão | Core | ADR-003, ADR-004 | 🟡 Coberto (Proposed) |
 | TR-equipamento-005 | equipamento-modular-visivel.md | Arma presa por ponto de fixação com ossos de hitbox acessíveis ao esqueleto de combate | Animation | GAP | ❌ GAP |
-| TR-ataque-001 | ataque-corpo-a-corpo.md | Varredura de hitboxes da pose anterior à atual com subpassos, após a locomoção e antes do pipeline | Physics | ADR-001, ADR-002, ADR-003, ADR-010 — espaço da pose do ICombatSkeleton ambíguo (conflito C4) | ⚠️ Parcial |
+| TR-ataque-001 | ataque-corpo-a-corpo.md | Varredura de hitboxes da pose anterior à atual com subpassos, após a locomoção e antes do pipeline | Physics | ADR-001, ADR-002 (emenda C4: pose local à raiz), ADR-003, ADR-010 | 🟡 Coberto (Proposed) |
 | TR-ataque-002 | ataque-corpo-a-corpo.md | Hurtboxes e hitboxes como volumes presos a ossos, com hurtbox de ponto fraco ligável por janela | Physics | ADR-010, ADR-002, ADR-001 | 🟡 Coberto (Proposed) |
 | TR-ataque-003 | ataque-corpo-a-corpo.md | Conjuntos de golpes (grafo de combo, técnicas) como definições validadas no build | Core | ADR-004 | 🟡 Coberto (Proposed) |
 | TR-defesa-001 | defesa-esquiva-parry-e-bloqueio.md | Avaliador do estágio 2 (parry/bloqueio) por janela e arco, pulado por golpes imbloqueáveis | Core | ADR-001 | 🟡 Coberto (Proposed) |
@@ -121,7 +121,7 @@ Engine: Unity 6000.7.1f1 (6.7 LTS), URP 17.7.0
 | TR-hud-001, -004 | HUD em UI Toolkit; acessibilidade e localização | ADR-013 HUD (incluir telas de sistema e inventário) | Antes do épico 50 |
 | TR-inventario-004 | Tela de inventário | ADR-013 (ampliado) | Antes do épico 35 (UI) |
 
-Parciais (⚠️): TR-ataque-001 e TR-animacao-003 dependem da resolução dos conflitos C4 e C5 do relatório; TR-loot-004, TR-ia-004, TR-hud-003, TR-camera-005, TR-bootstrap-006 e TR-catalogo-005 têm parte do requisito sem ADR.
+Parciais (⚠️): TR-loot-004, TR-ia-004, TR-hud-003, TR-camera-005, TR-bootstrap-006 e TR-catalogo-005 têm parte do requisito sem ADR.
 
 ## Superseded Requirements
 Nenhum. (Os GDDs 3, 5, 15, 58 e 59 foram emendados pelos ADRs depois da linha de base; as emendas mudaram o texto, não a intenção dos requisitos registrados.)

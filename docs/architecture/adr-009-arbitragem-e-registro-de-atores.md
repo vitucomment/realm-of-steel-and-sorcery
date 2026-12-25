@@ -224,6 +224,11 @@ public interface IActionArbiter {
     bool WouldAccept(ActorId actor, in ActionRequest request);
     int FramesUntilWindowAccepting(ActorId actor, in ActionRequest request);   // -1 se nunca
 }
+// Emenda de 2026-12-25, revisão independente C13: os tipos que a assinatura acima usa moram em
+// Realm.Foundation.Abstractions, junto do IActionArbiter: CombatState, WindowKind, ActionRequest,
+// ActionCategory e RequestSource. Abstractions não pode referenciar Realm.Core.FrameData (o 5 referencia
+// Abstractions, e a volta seria referência circular, que a Unity recusa). As declarações de ActionRequest
+// abaixo valem com essa colocação; o 5 só as usa. ForcedRequest, ForcedKind e CombatStateChanged ficam no 5.
 
 // Realm.Core.FrameData (sem engine)
 public interface IActionRequestSink {                    // Input (1), IA (20)

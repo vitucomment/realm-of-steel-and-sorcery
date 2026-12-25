@@ -56,7 +56,7 @@ Os pedidos nascem dentro do passo de simulação (eventos de quadro na etapa 3, 
 ### 1. Despachante de apresentação
 Um adaptador `FrameEventPresenter` (deste ADR) é o consumidor de `IFrameEventSink` (ADR-002): traduz cada evento de quadro cujo ID seja `som.*` ou `vfx.*` em `RequestSound`/`RequestVfx`, com âncora no osso lógico do evento. VFX e Áudio não assinam eventos de quadro diretamente.
 
-Pedidos de VFX e áudio feitos no passo entram numa fila de apresentação com o índice do passo e a âncora resolvida (osso lógico pelo `ICombatSkeleton`, posição ou superfície com normal). No `LateUpdate`, depois da pose e da câmera (ADR-003/005), o despachante entrega a fila ao VFX e ao Áudio na ordem do passo. O áudio de um sinal e o glifo do mesmo sinal saem no mesmo quadro (GDD 52, F3: `passo_envio = passo_evento_visual`). Efeitos presos a ossos passam a seguir o **osso visual** correspondente do filho visual a partir do primeiro quadro.
+Pedidos de VFX e áudio feitos no passo entram numa fila de apresentação com o índice do passo e a âncora resolvida (osso lógico pelo `ICombatSkeleton`, posição ou superfície com normal). No `LateUpdate`, depois da pose e da câmera (ADR-003/005), o despachante entrega a fila ao VFX e ao Áudio na ordem do passo. *(Emenda de 2026-12-25, revisão independente C11: desde a emenda C4 do ADR-002, o `ICombatSkeleton` devolve pose **local à raiz**. A âncora `Bone` é resolvida em mundo compondo essa pose com a raiz de simulação do ator naquele passo, como faz o Ataque (12) no ADR-010 §5; nunca se usa a pose local como se fosse de mundo.)* O áudio de um sinal e o glifo do mesmo sinal saem no mesmo quadro (GDD 52, F3: `passo_envio = passo_evento_visual`). Efeitos presos a ossos passam a seguir o **osso visual** correspondente do filho visual a partir do primeiro quadro.
 
 ### 2. VFX comum: VFX Graph com pool e reservas
 - Cada definição `vfx` (não sinal) aponta, por `AssetReference`, para um asset de VFX Graph. No carregamento da cena, o pool pré-aquece `n_pool` instâncias de `VisualEffect` por definição usada na arena.
@@ -100,7 +100,10 @@ public interface IPresentationQueue {
     void RequestSignal(SignalType type, ActorId source, int endReferenceFrame);
     void RequestSound(DefHandle som, in Anchor anchor);
 }
-public readonly struct Anchor { /* Bone(ActorId, CombatBoneId) | World(Vector3) | Surface(Vector3 point, Vector3 normal) | Ui */ }
+public readonly struct Anchor { /* Bone(ActorId, CombatBoneId) | World(Float3) | Surface(Float3 point, Float3 normal) | Ui */ }
+// Emenda de 2026-12-25, revisão independente C11: Anchor mora com IPresentationQueue em Abstractions
+// (noEngineReferences: true, ADR-007), então usa Float3 de Realm.Shared, e não Vector3. A conversão
+// para Vector3 é do despachante, com engine, no LateUpdate. SignalType e ContinuousId também ficam em Abstractions.
 ```
 
 ### Implementation Guidelines

@@ -43,6 +43,7 @@ A Locomoção (3), a Câmera (2), o Ataque (12) e a interação precisam de uma 
 | **Enables** | Épico de Ataque (varredura matemática), ADR-011 (navegação e evitação da IA usam as mesmas cápsulas lógicas), ADR-014 (camada de interação) |
 | **Blocks** | Épicos de Locomoção (3), Ataque (12), Câmera (2, colisão) e Impacto (18, empurrões) |
 | **Ordering Note** | A matriz de camadas é configurada no `TagManager`/`DynamicsManager` do projeto no primeiro sprint, junto com o esqueleto do ADR-007. |
+| **Amended By** | *(Emenda de 2026-12-25, revisão independente C10)* Acompanha a emenda C5 do ADR-002 (Locomoção dona do yaw da raiz): §2 ganha o caminho de escrita do yaw por passo, sem `Teleport`; §6 (etapa 3) ganha a ordem giro → rotação do delta → `Move`; `ILocomotionReader` ganha `GetSimulationYaw`, para o Ataque (12) compor a pose atual com a raiz atual (§5). Nenhuma decisão muda. |
 
 ## Context
 
@@ -114,6 +115,7 @@ Duas restrições dos ADRs anteriores mudam a resposta habitual:
   - grava a raiz "anterior" igual à nova, para que a varredura de golpes não trace uma cápsula ao longo do teletransporte (item 5).
 
   Escrever `transform.position` da raiz por outro caminho é proibido.
+- **Yaw da raiz por passo** *(Emenda de 2026-12-25, revisão independente C10)*. A Locomoção é a dona do yaw da raiz (ADR-002, emenda C5). Ela o escreve na etapa 3, por ator, **antes** do `Move`: `transform.rotation = Quaternion.Euler(0, yaw_novo, 0)` na raiz de simulação. Só o eixo Y muda, e a cápsula vertical do `CharacterController` não muda de forma, então não há contato a recalcular. Essa escrita **não** é um `Teleport`: não zera empurrão nem velocidade vertical, não pula a separação e não iguala a raiz anterior à nova. A raiz anterior (posição e yaw) é guardada antes do giro (§6). Fora da etapa 3, o yaw só muda por `Teleport`.
 - **Fora da área jogável** (GDD 3, regra 13). A arena declara um polígono jogável nos dados. Se a raiz sai dele ou cai abaixo de `y_min`, a Locomoção devolve o ator ao último ponto com chão por `Teleport`, e o `IDiagnosticSink` registra o erro.
 - **Não usar `CharacterController.velocity` nem `OnControllerColliderHit`.** A propriedade é calculada com o tempo da engine, não com o passo próprio, e o callback dispara dentro do `Move` com um objeto por contato. A velocidade vem do estado da Locomoção.
 - **Por que não o Character Controller do Entities** (pacote do núcleo no 6.7): o projeto não usa ECS. O pacote traria Entities, Burst e o modelo de mundo de entidades para resolver um problema que o componente clássico resolve. Também quebraria o padrão de raiz de simulação com GameObject dos ADRs 002 a 005. Isso fecha a pergunta em aberto do GDD 3.
@@ -154,7 +156,7 @@ Duas restrições dos ADRs anteriores mudam a resposta habitual:
 ### 6. Etapas onde cada coisa acontece
 | Etapa (ADR-003) | O que roda |
 |---|---|
-| 3 | Para cada slot: guardar raiz anterior → deslocamento = root motion + mobilidade + empurrão + gravidade → recorte contra atores (posições do início do passo, divisão do vão) → `CharacterController.Move` (grava chão). Depois de todos: separação suave → `Move` curto. `Teleport` de retorno, se houver. |
+| 3 | Para cada slot: guardar raiz anterior (posição e yaw) → giro e rotação do delta de root motion pela frente nova (ADR-002, emenda C5; emenda de 2026-12-25, revisão independente C10) → deslocamento = root motion + mobilidade + empurrão + gravidade → recorte contra atores (posições do início do passo, divisão do vão) → `CharacterController.Move` (grava chão). Depois de todos: separação suave → `Move` curto. `Teleport` de retorno, se houver. |
 | 3b | `Physics.SyncTransforms()`: consultas de interação e de IA veem as raízes do passo. |
 | 4 | Hurtboxes e hitboxes matemáticas a partir de `ICombatSkeleton` (pose atual ∘ raiz atual; pose anterior ∘ raiz anterior); varredura pela F2; pacotes ao 15. |
 | LateUpdate | A câmera faz casts NonAlloc só contra `Environment` (ADR-005). |
@@ -198,6 +200,7 @@ public interface IPushSink { void ApplyPush(ActorId actor, Vector3 initialVeloci
 /// Leitura da Locomoção para Animação (mistura), IA e Debug.
 public interface ILocomotionReader {
     Vector3 GetSimulationPosition(ActorId actor);    // raiz de simulação, pós-etapa 3
+    float GetSimulationYaw(ActorId actor);           // yaw da raiz, graus, pós-etapa 3 (emenda de 2026-12-25, revisão independente C10)
     void GetPreviousSimulationPose(ActorId actor, out Vector3 position, out float yaw); // raiz pós-Move do passo anterior
     Vector3 GetLocalVelocity(ActorId actor);         // do estado da Locomoção, nunca de CharacterController.velocity
     bool IsGrounded(ActorId actor);                  // flags do Move principal

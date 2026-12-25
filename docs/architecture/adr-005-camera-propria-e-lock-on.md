@@ -75,8 +75,10 @@ CameraRig
  ├ Orbit (uiΔ, input do mapa gameplay)        ├ LockOn (LockOnRegistry, F1/F2, regras 9–10)
  ├ Framing (enquadramentos, mistura, F3)      ├ Collision (SphereCast, retorno lento)
  ├ Follow (F4, gameΔ, alvo no filho visual)   └ Shake (pedidos, F6)
- publica ─► ICameraState { Yaw, LockedTarget, LockedDistance } ─► Input 1, Frame data 5, Locomoção 3, HUD 50, VFX 10
+ publica ─► ICameraState { Yaw, LockedTarget, LockedDistance } ─► Input 1 (copia para o instantâneo do passo), HUD 50, VFX 10
+            Frame data 5, Locomoção 3 e IA 20 leem só o instantâneo de entrada, nunca o ICameraState (item 8)
 ```
+*(Emenda de 2026-12-25, revisão independente C12: o diagrama listava o Frame data 5 e a Locomoção 3 como leitores diretos do `ICameraState`, contra o item 8. Vale o item 8: na simulação, só o Input lê o `ICameraState`, e o faz na etapa 1, ao montar o instantâneo.)*
 
 ### Key Interfaces
 
@@ -117,7 +119,7 @@ public interface ICameraShake { void RequestShake(float intensity, float gameSec
 - Linha de visão e colisão **must** usar só a máscara `CameraOccluder`; atores não ocluem a câmera.
 - Tremor **must** respeitar `amp_max` e `config_tremor`; **must never** mover o ponto de seguimento.
 - **Must never** usar Cinemachine no MVP (reavaliar para cinemáticas no VS).
-- Leitores da simulação **must** usar o instantâneo de entrada do passo e a raiz de simulação/`ICombatSkeleton` do alvo; **must never** ler o Transform do ponto de trava.
+- Leitores da simulação **must** usar o instantâneo de entrada do passo e a raiz de simulação/`ICombatSkeleton` do alvo; **must never** ler o Transform do ponto de trava. *(Emenda de 2026-12-25, revisão independente C12: o `ICombatSkeleton` devolve pose local à raiz (ADR-002, emenda C4); quem precisa de um osso do alvo em mundo o compõe com a raiz de simulação do alvo, lida em `ILocomotionReader` (ADR-010).)*
 - A máscara `CameraOccluder` **must** conter só geometria estática; oclusores móveis ficam fora no MVP.
 - Colliders **must** ficar só na raiz de simulação (ADR-003), nunca no filho visual.
 - Casts de câmera **must** usar `QueryTriggerInteraction.Ignore`, variantes NonAlloc e começar num pivô recuado do ponto de seguimento, com `Physics.CheckSphere` antes para detectar sobreposição inicial.
