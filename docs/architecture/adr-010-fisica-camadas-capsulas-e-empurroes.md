@@ -7,7 +7,7 @@ Accepted
 2026-12-24
 
 ## Last Verified
-2026-12-24
+2026-12-25 (lote pós-stories). Verificação anterior: 2026-12-24
 
 ## Decision Makers
 Igris (Claude Code), por delegação de Victor (modo autônomo, 2026-12-24). Revisão: unity-specialist e technical-director (TD-ADR).
@@ -152,6 +152,8 @@ Duas restrições dos ADRs anteriores mudam a resposta habitual:
 - **Custo.** 10 hitboxes × 20 alvos × cerca de 6 hurtboxes × até 8 subpassos dá menos de 10.000 testes de segmento, com descarte prévio por esfera envolvente do alvo. A meta é ≤ 0,5 ms **por passo** (GDD 12, AC de desempenho).
 - **Consequência.** O Ataque (12) pode ser um módulo sem engine se receber poses como tipos de `Realm.Shared`. Isso fica para o épico do Ataque decidir. A **ordem** dos contatos deixa de depender do PhysX. As posições das raízes continuam vindo do `CharacterController` (etapa 3), então a reprodutibilidade entre máquinas segue fora da garantia (ADR-001).
 - **Golpe contra o cenário** (arma batendo na parede) não existe no MVP. Se entrar, será uma consulta NonAlloc à camada `Environment` com máscara explícita, decidida no épico.
+
+**Emenda 2026-12-25 (lote pós-stories)** — decisões em `docs/architecture/td-decisoes-2026-12-25-pos-stories.md`. (22) A facção vem de `IFactionQuery` (Abstractions, implementado pelo registro de atores, ADR-009). O filtro principal é do Ataque (12), que não gera o pacote; o Dano (15) mantém o descarte da regra 4 do GDD 15 como defesa em profundidade, com diagnóstico.
 
 ### 6. Etapas onde cada coisa acontece
 | Etapa (ADR-003) | O que roda |

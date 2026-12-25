@@ -7,7 +7,7 @@ Accepted
 2026-12-25
 
 ## Last Verified
-2026-12-25 — contra Unity 6000.7.1f1 (referência local, documentação XML da instalação do editor e pacotes do núcleo do 6.7), os GDDs 50, 35, 59 e 6 aprovados em 71a91c6 com as emendas de 2026-12-24, e as specs de UX `design/ux/hud.md`, `design/ux/inventario.md` e `design/ux/interaction-patterns.md` (Draft de 2026-12-24).
+2026-12-25 (lote pós-stories). Verificação anterior: 2026-12-25 — contra Unity 6000.7.1f1 (referência local, documentação XML da instalação do editor e pacotes do núcleo do 6.7), os GDDs 50, 35, 59 e 6 aprovados em 71a91c6 com as emendas de 2026-12-24, e as specs de UX `design/ux/hud.md`, `design/ux/inventario.md` e `design/ux/interaction-patterns.md` (Draft de 2026-12-24).
 
 ## Decision Makers
 Igris (Claude Code), por delegação de Victor em 2026-12-25 (modo autônomo autorizado, sem perguntas; escolhas recomendadas registradas em "Decisões autônomas" no fim). Revisão: unity-specialist e technical-director (gate TD-ADR) feitas pelo próprio autor nos dois papéis: **revisão interna, não independente**. Vereditos: unity-specialist CONCERNS (itens U1–U8, incorporados); TD-ADR CONCERNS (itens T1–T6, incorporados). A revisão independente fica para o `/architecture-review` numa sessão nova.
@@ -294,6 +294,8 @@ public static class BarMath {
     public static float Step(float shown, float target, float dtReal, float tau);   // shown + (target−shown)(1−e^(−dt/τ))
 }
 ```
+
+**Emenda 2026-12-25 (lote pós-stories)** — decisões em `docs/architecture/td-decisoes-2026-12-25-pos-stories.md`. (18) `IUiFrameDriver` estende `ILateFrameParticipant` (Abstractions, `Stage = LateStage.Ui`), porque o orquestrador do Bootstrap não pode referenciar `Realm.Presentation.Ui`. O épico de base de UI (`Realm.Presentation.Ui`) deve ser criado (`/create-epics layer: presentation`) antes das stories que dependem dele.
 
 ### Implementation Guidelines
 1. Toda UI de jogo **must** usar UI Toolkit de runtime em painéis `ScreenSpaceOverlay` da tabela do §1; **must never** usar `Canvas`/UGUI, IMGUI ou painel `WorldSpace` no MVP.

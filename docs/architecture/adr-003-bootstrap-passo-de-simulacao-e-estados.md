@@ -7,7 +7,7 @@ Accepted
 2026-12-24
 
 ## Last Verified
-2026-12-24 — contra Unity 6000.7.1f1 (referência local) e o GDD 59 aprovado em 71a91c6.
+2026-12-25 (lote pós-stories). Verificação anterior: 2026-12-24 — contra Unity 6000.7.1f1 (referência local) e o GDD 59 aprovado em 71a91c6.
 
 ## Decision Makers
 Igris (Claude Code), por delegação de Victor em 2026-12-24. Revisão: unity-specialist e technical-director (gate TD-ADR).
@@ -114,10 +114,19 @@ Depois do laço, em `LateUpdate`, numa ordem fixa por `DefaultExecutionOrder` no
 
 **Adaptadores de tempo.** Como `Time.timeScale` fica em 1, o que roda no relógio da engine não para sozinho. O `GameTimeBridge` é o **único escritor** de velocidade e pausa nesses componentes, a cada quadro: VFX Graph (`playRate = GameScale × EffectiveSpeed` do ator dono, ou só `GameScale` se solto; instâncias registradas pelo VFX, ADR-006), `ParticleSystem` se houver (`main.simulationSpeed`), `PlayableDirector` de cena, e áudio de mundo por `AudioListener.pause` (fontes de UI com `ignoreListenerPause`; `AudioMixer.updateMode = UnscaledTime`). Rigidbodies, se houver, usam `RigidbodyInterpolation.None`.
 
+**Emenda 2026-12-25 (lote pós-stories)** — decisões em `docs/architecture/td-decisoes-2026-12-25-pos-stories.md`.
+- (12) Passo manual e `mult_debug`: `ISimulationDebugControl { bool RequestSingleStep(); float DebugTimeScale { get; } void SetDebugTimeScale(float multiplier); int StepsClippedLastFrame { get; } }` em `Realm.Foundation.Bootstrap`. `RequestSingleStep` só é aceito sob pausa exclusiva de debug (único pedido de pausa ativo com `PauseReason.Debug`); roda um `Tick(1/60)` no próximo `Update`, depois da fila de transições, fora do acumulador, com `alpha = 1`. `SetDebugTimeScale` limita a 0,1–4 e entra como fator da F1. Só `*.DevTools` o resolvem.
+- (17) `Time.fixedDeltaTime` não é reservado a ninguém: nenhum código escreve nele, nem o Bootstrap (com `SimulationMode.Script` não tem efeito).
+- (18) O orquestrador do `LateUpdate` chama participantes por `ILateFrameParticipant { LateStage Stage { get; } void LateTick(); }` e `LateStage`, em Abstractions; a lista congela na composição. `IUiFrameDriver` (ADR-013) estende esse contrato, porque o Bootstrap não pode referenciar `Realm.Presentation.Ui`.
+
 ### 5. Input por estado
 O Input System (pacote do núcleo no 6.7) mantém um `InputActionAsset` com mapas `gameplay`, `ui`, `sistema` e `debug`. O `GameStateMachine` ativa os mapas por estado a partir de dados. O Input System roda no modo de atualização padrão (dinâmico, por quadro), porque a interface precisa de entrada na pausa. O Input (1) grava **bordas** (`started`, `performed`, `canceled`) por callback num buffer próprio, com `ctx.time`; a etapa 1 de cada `Tick` consome as bordas com tempo ≤ fim daquele passo (o laço calcula, para cada passo do quadro, o instante real correspondente ao seu fim, interpolando entre o início e o fim do quadro pela fração do acumulador consumida; isso vale também sob lentidão de F1), e cada borda é consumida uma vez só, mesmo com 0 ou vários passos no quadro. Valores contínuos (movimento) são lidos com `ReadValue` no próprio passo. Bordas `canceled` geradas pela desativação de um mapa são descartadas. **Nunca** usar `wasPressedThisFrame` para gameplay. ~~Teclas da pausa vão para o mapa `ui` e nunca chegam ao buffer.~~ *(Emenda de 2026-12-25, aceite do ADR-013)* Os gestos que abrem telas a partir do jogo (menu de pausa e abrir o inventário) vão para o mapa `sistema`, que fica ligado em Jogando e nunca é lido pelo UI Toolkit; continuam fora do buffer de gameplay. O mapa `ui` é o mapa que a navegação nativa do UI Toolkit lê (ações de projeto, `InputSystem.actions`, com os nomes Navigate, Submit, Cancel, Point, Click, ScrollWheel), e por isso fica ligado **só quando há tela no topo da pilha**; com o mapa `ui` ligado em Jogando, WASD e setas navegariam a UI no meio da luta. O `InputActionAsset` deste ADR é atribuído como ações de projeto no Editor (só aceita atribuição em Edit Mode) e, como no player todos os mapas vêm habilitados, o `GameStateMachine` aplica a ativação por estado já no Bootstrap. Os gestos de dentro das telas (abas, ação secundária, fechar) vêm do mapa `ui`; o Input (1) junta as bordas dos dois mapas no `IUiCommandSource` (ADR-007, Abstractions), com consumo único no `LateTick` da UI.
 
 **Soltura de guarda na pausa (GDD 5, regra 15.6).** Ao entrar em pausa, o Input (1) guarda se Defesa estava segurada. Ao sair, se não estiver mais, emite uma borda de soltura com o tempo da retomada, consumida **na etapa 6 do primeiro `Tick`, fora do buffer da arbitragem** (GDD 5, regra 15.6). O relógio não avança na pausa.
+
+**Emenda 2026-12-25 (lote pós-stories)** — decisões em `docs/architecture/td-decisoes-2026-12-25-pos-stories.md`.
+- (19 + 29) O instantâneo de entrada do passo e a intenção de movimento moram em Abstractions: `InputStepSnapshot { long StepIndex; float CameraYawDeg; ActorId LockTarget; MoveIntent PlayerIntent; }` com `IInputSnapshotReader { ref readonly InputStepSnapshot Current { get; } }` (implementado pelo Input, montado na etapa 1); `MoveIntent { Float2 DirectionWorldXZ; float Intensity; bool Running; ActorId FacingTarget; }` com `IMoveIntentSink { void SetIntent(ActorId actor, in MoveIntent intent); }` (implementado pela Locomoção; Input e IA chamam na etapa 1). A intenção vale só no passo em que foi dada (sem chamada, zero). Não existe referência `Realm.Core.Input` → `Realm.Core.Locomotion`.
+- Soltura de guarda na pausa: vale o texto acima (borda na retomada, consumida na etapa 6); o critério 8 do GDD 1 está desatualizado.
 
 ### Architecture Diagram
 

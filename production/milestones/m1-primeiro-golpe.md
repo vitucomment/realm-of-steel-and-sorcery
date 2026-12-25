@@ -70,7 +70,7 @@ O guerreiro anda pela arena, dá um golpe da espada e um boneco recebe dano, com
 | Risk | Probability | Impact | Mitigation | Owner | Status |
 |------|------------|--------|-----------|-------|--------|
 | Camada aditiva Humanoid (ADR-002) falha | Média | Alto | Fora do M1: o primeiro golpe não usa reação aditiva | animation-specialist | Aberto |
-| Divisão de Abstractions no meio do Core | Média | Médio | Decidir antes de abrir `frame-data` | technical-director | Aberto |
+| Divisão de Abstractions no meio do Core | Média | Médio | Decidido (TD nº 1, 2026-12-25): não dividir agora; pastas por domínio; gatilho de divisão = recompilação +15 s ou > 100 tipos | technical-director | Fechado |
 | Addressables no 6.7 | Baixa | Médio | Referência direta em assets do MVP como débito (ADR-004) | engine-programmer | Aberto |
 
 ## Dependencies

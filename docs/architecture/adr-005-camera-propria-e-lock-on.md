@@ -7,7 +7,7 @@ Accepted
 2026-12-24
 
 ## Last Verified
-2026-12-24 — contra Unity 6000.7.1f1 (referência local) e o GDD 2 aprovado em 71a91c6.
+2026-12-25 (lote pós-stories). Verificação anterior: 2026-12-24 — contra Unity 6000.7.1f1 (referência local) e o GDD 2 aprovado em 71a91c6.
 
 ## Decision Makers
 Igris (Claude Code), por delegação de Victor em 2026-12-24. Revisão: unity-specialist e technical-director (gate TD-ADR).
@@ -110,6 +110,12 @@ public interface ILockOnCandidate {
 }
 public interface ICameraShake { void RequestShake(float intensity, float gameSeconds, ShakeSourceId source); }
 ```
+
+**Emenda 2026-12-25 (lote pós-stories)** — decisões em `docs/architecture/td-decisoes-2026-12-25-pos-stories.md`.
+- (25) `ILockOnCandidate.IsLockable` vira `LockAvailability Availability { get; }`, `LockAvailability { Lockable, PhaseTransition, Unlockable }` (no módulo da câmera). `PhaseTransition`: solta sem transferir e sem voltar sozinha. `Unlockable` (inclusive morte): transfere pela regra 9.
+- (26) `IEngagementSource { int EngagedWithPlayerCount { get; } }` em Abstractions, implementado pela IA (20), lido pelo rig no `LateUpdate`. `ICameraFadeTarget { void SetCameraFade(float alpha01); }` no módulo da câmera, implementado por um componente de apresentação do jogador ligado no bind do nascimento, seguindo o ADR-016 (sem `MaterialPropertyBlock` em material de mundo).
+- (27) `ICameraInputSource` passa a: `CameraOrbitInput ConsumeOrbit()` (`Float2 PointerDelta` acumulado no quadro; `Float2 StickValue` atual, integrado pelo rig com `uiDelta`), `bool ConsumeLockPressed()`, `bool ConsumeLockReleased()`, `bool IsLockHeld { get; }`. `ConsumeOrbitDelta` e `ConsumeSwitchGesture` saem: o gesto F2 é detectado pelo rig, com os limiares da câmera, sobre o `CameraOrbitInput`. `CameraOrbitInput` mora em Abstractions.
+- (28) `ICameraShake.RequestShake(in ShakeRequest request)`, `ShakeRequest { float Intensity; float GameSeconds; ShakeSourceId Source; Float3 WorldDirection }` (zero = sem direção).
 
 ### Implementation Guidelines
 - A câmera **must** ser atualizada só pelo orquestrador do ADR-003, depois da pose; **must never** ter `Update`/`LateUpdate` próprio.

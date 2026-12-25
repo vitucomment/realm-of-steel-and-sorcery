@@ -1,8 +1,8 @@
 # Control Manifest
 
 > **Engine**: Unity 6.7 LTS (6000.7.1f1), URP 17.7, PhysX, C#
-> **Last Updated**: 2026-12-25
-> **Manifest Version**: 2026-12-25
+> **Last Updated**: 2026-12-26
+> **Manifest Version**: 2026-12-26
 > **ADRs Covered**: ADR-001, ADR-002, ADR-003, ADR-004, ADR-005, ADR-006, ADR-007, ADR-008, ADR-009, ADR-010, ADR-013, ADR-015, ADR-016
 > **Status**: Active — regenerate with `/create-control-manifest update` when ADRs change
 
@@ -72,6 +72,12 @@ Camadas conforme o mapa da `architecture.md` v1.6: Foundation (59 Bootstrap, 6 C
 - **`ICombatSkeleton` devolve pose local à raiz em `PoseF`; a composição com a raiz atual e a anterior é do Ataque (12)** — source: ADR-002 (emenda C4)
 - **O `Tick` entrega o `RootMotionDelta` em espaço local à raiz; giro e rotação do delta são da Locomoção (3)** — source: ADR-002 (emenda C5)
 - **A pose visual lê o tempo interpolado fornecido pelo ADR-003** — source: ADR-002, ADR-003
+- **Relógio de outro ator só por `IActionClockProvider.Get(ActorId)` (Abstractions); a referência devolvida não é guardada além da iteração** — source: lote pós-stories, `td-decisoes-2026-12-25-pos-stories.md` item 5 (ADR-002)
+- **Fim de ação entregue por `IActionFinishedSink.OnActionsFinished` no fim da etapa 3, logo depois do lote de `IFrameEventSink` (os dois em Abstractions), ordenado por `ActorId`** — source: lote pós-stories, `td-decisoes-2026-12-25-pos-stories.md` item 6, 7 (ADR-002)
+- **`RootMotionDelta.PlanarXZ` é `Float2`; a Locomoção alimenta o animador por `IActionPlayer.SetLocomotionState(in LocomotionAnimState)` na etapa 3, depois do `Move`** — source: lote pós-stories, `td-decisoes-2026-12-25-pos-stories.md` item 11, 21 (ADR-002)
+- **A definição `acao` (`ActionDefinition`) mora em `Realm.Core.FrameData.Authoring` e compõe `ActionAnimationData` (4) e `ActionFrameData` (5); a definição `arena` mora em `Realm.Foundation.Bootstrap.Authoring`, com limites lidos por `IArenaLimits`** — source: lote pós-stories, `td-decisoes-2026-12-25-pos-stories.md` item 4, 15 (ADR-002, ADR-007, ADR-009)
+- **Passo manual e `mult_debug` só por `ISimulationDebugControl` (Bootstrap): passo aceito só sob pausa exclusiva de debug, multiplicador limitado a 0,1–4; o orquestrador do `LateUpdate` chama participantes por `ILateFrameParticipant`/`LateStage` (Abstractions)** — source: lote pós-stories, `td-decisoes-2026-12-25-pos-stories.md` item 12, 18 (ADR-003)
+- **DevTools: `IDevInstaller.Install(IDevScope)`; o núcleo publica `IDevRegistry` no escopo de dev e escuta diagnósticos por `IDiagnosticTap.Attach`; sobreposições por `Graphics.RenderMesh` com malha de linhas e material unlit próprio** — source: lote pós-stories, `td-decisoes-2026-12-25-pos-stories.md` item 13, 14 (ADR-007)
 
 ### Forbidden Approaches
 
@@ -98,6 +104,10 @@ Camadas conforme o mapa da `architecture.md` v1.6: Foundation (59 Bootstrap, 6 C
 - **Nunca deixar a pose visual escrever no núcleo** — source: ADR-002, ADR-003
 - **Nunca deixar `ICombatSkeleton` compor com o Transform do ator** — a raiz entraria duas vezes ou nenhuma [combat_skeleton_world_pose] — source: ADR-002 (emenda C4)
 - **Nunca deixar `ActionPlayer.Tick` escrever rotação ou posição da raiz** [action_tick_writes_root] — source: ADR-002 (emenda C5)
+- **Nunca declarar `event` no `IActionClock` (o fim de ação vai por `IActionFinishedSink`)** — source: lote pós-stories, `td-decisoes-2026-12-25-pos-stories.md` item 7 (ADR-002)
+- **Nunca deixar `Realm.Foundation.Animation` ler `ILocomotionReader` ou qualquer tipo da Locomoção** — seta Foundation → Core — source: lote pós-stories, `td-decisoes-2026-12-25-pos-stories.md` item 21 (ADR-002)
+- **Nunca usar `GL.*` em `RenderPipelineManager.endCameraRendering` nem referenciar URP em `Realm.Foundation.DevTools`** — com Render Graph o alvo não é garantido; a matriz proíbe URP fora de Presentation — source: lote pós-stories, `td-decisoes-2026-12-25-pos-stories.md` item 14 (ADR-007)
+- **Nunca escrever `Time.fixedDeltaTime`, nem no Bootstrap** — com `SimulationMode.Script` não tem efeito; a regra de `engine_timescale_write` vale para todos — source: lote pós-stories, `td-decisoes-2026-12-25-pos-stories.md` item 17 (ADR-003)
 
 ### Performance Guardrails
 
@@ -137,9 +147,14 @@ Camadas conforme o mapa da `architecture.md` v1.6: Foundation (59 Bootstrap, 6 C
 - **A idade do buffer é inteira, em quadros de ação, e envelhece depois do `Tick`** — source: ADR-009
 - **Forçados valem só no passo seguinte ao pedido (buffer duplo `forcedNext`/`forcedNow`), com prioridade Morte > Reação** — source: ADR-009, ADR-001
 - **O 5 chama `PlayAction` da ação forçada antes de gravar Morto ou PosturaQuebrada** — source: ADR-009, ADR-002
-- **Defesa e invencibilidade são avaliadas pelo intervalo `(prevFrame, curFrame]`** — source: ADR-009
+- **Janelas de estado (defesa, invencibilidade, super armor) usam `(prevFrame, curFrame]`, ou o ponto `[curFrame, curFrame]` quando `prevFrame == curFrame` (relógio congelado); janelas de início (sinal) usam só `(prevFrame, curFrame]`** — source: lote pós-stories, `td-decisoes-2026-12-25-pos-stories.md` item 8 (ADR-009 §5)
 - **Zero alocação: estado em arrays por slot, fichas imutáveis pré-montadas** — source: ADR-009
 - **O Frame data (5) ordena ações só por `IActionCommandSink` (Abstractions)** — source: ADR-002 (emenda C2), ADR-007
+- **`CombatStateChanged` é publicado também em troca de ação sem mudança de enum (`From == To`, `ActionId` novo) e ao ir para Livre com `ActionId.None`** — source: lote pós-stories, `td-decisoes-2026-12-25-pos-stories.md` item 9 (ADR-009 §8)
+- **Sinal tem uma rota só: `IPresentationQueue.RequestSignal`; o despachante entrega ao `SignalRenderer` e ao Áudio no mesmo quadro** — source: lote pós-stories, `td-decisoes-2026-12-25-pos-stories.md` item 10 (ADR-006, ADR-009)
+- **Fase da ação por `IActionArbiter.GetPhase`; velocidade da mobilidade por `GetMobilitySpeed`, aplicada em tempo de ação (`gameDelta × EffectiveSpeed`)** — source: lote pós-stories, `td-decisoes-2026-12-25-pos-stories.md` item 20, 23 (ADR-009)
+- **Intenção de movimento por `IMoveIntentSink.SetIntent(ActorId, in MoveIntent)` e instantâneo por `IInputSnapshotReader`, ambos em Abstractions; a intenção vale só no passo em que foi dada** — source: lote pós-stories, `td-decisoes-2026-12-25-pos-stories.md` item 19, 29 (ADR-003 §5)
+- **Facção só por `IFactionQuery` (registro de atores); filtro principal no Ataque (12), descarte com diagnóstico no Dano (15); memória de (`golpe_id`, alvo) do 15 em anel de `capacidade_do_lote × duracao_max_janela_golpe_em_passos`** — source: lote pós-stories, `td-decisoes-2026-12-25-pos-stories.md` item 22, 24 (ADR-001, ADR-010)
 
 **Atributos, recursos e eventos de passo (ADR-008)**
 - **Ler um atributo é O(1) numa chave limpa e não aloca** — source: ADR-008
@@ -173,6 +188,7 @@ Camadas conforme o mapa da `architecture.md` v1.6: Foundation (59 Bootstrap, 6 C
 - **Leitores da simulação usam o instantâneo de entrada do passo e a raiz de simulação/`ICombatSkeleton` do alvo, composta com a raiz lida em `ILocomotionReader`** — source: ADR-005 (emenda C12)
 - **Linha de visão e colisão da câmera usam só a máscara `CameraOccluder` (só geometria estática); casts com `QueryTriggerInteraction.Ignore`, NonAlloc, pivô recuado e `Physics.CheckSphere` antes** — source: ADR-005
 - **Tremor respeita `amp_max` e `config_tremor`** — source: ADR-005
+- **Candidato de trava expõe `LockAvailability` (`Lockable`, `PhaseTransition`, `Unlockable`); a entrada da câmera vem de `ICameraInputSource.ConsumeOrbit`/`ConsumeLockPressed`/`ConsumeLockReleased`/`IsLockHeld`, e o gesto F2 é detectado pelo rig; tremor por `RequestShake(in ShakeRequest)` com direção; engajamento por `IEngagementSource` (Abstractions); fade do jogador por `ICameraFadeTarget`** — source: lote pós-stories, `td-decisoes-2026-12-25-pos-stories.md` item 25–28 (ADR-005)
 
 **Input (ADR-003 §5, ADR-015)**
 - **Gameplay consome entrada pelo buffer de bordas do Input (1)** — source: ADR-003
@@ -221,6 +237,8 @@ Camadas conforme o mapa da `architecture.md` v1.6: Foundation (59 Bootstrap, 6 C
 - **Nunca usar Cinemachine no MVP** — reavaliar para cinemáticas no VS — source: ADR-005 (Alternative 1)
 - **Nunca deixar atores ou oclusores móveis na máscara `CameraOccluder`; nunca mover o ponto de seguimento pelo tremor** — source: ADR-005
 - **Nunca fazer `Realm.Core.Input` e `Realm.Core.Camera` se referenciarem** — a Unity recusa referência circular [input_camera_cross_reference] — source: ADR-007 §7, ADR-005 (emenda C3)
+- **Nunca criar referência entre `Realm.Core.Input` e `Realm.Core.Locomotion`** — intenção e instantâneo passam por Abstractions — source: lote pós-stories, `td-decisoes-2026-12-25-pos-stories.md` item 19, 29 (ADR-007)
+- **Nunca deixar o Dano (15) ler a ficha do Frame data** — a fase vem de `IActionArbiter.GetPhase` — source: lote pós-stories, `td-decisoes-2026-12-25-pos-stories.md` item 23 (ADR-009)
 - **Nunca usar `wasPressedThisFrame`/`WasPressedThisFrame` no gameplay** — source: ADR-003
 - **Nunca parar um controle só com `Gamepad.ResetHaptics()`, nem usar `PauseHaptics`/`ResumeHaptics`** [rumble_resumed_after_pause] — source: ADR-015
 - **Nunca chamar API de háptica fora do `RumbleService`** [haptics_outside_rumble_service] — source: ADR-015
@@ -463,6 +481,10 @@ These APIs are deprecated, removed or forbidden for Unity 6.7 in this project:
 - APIs pós-corte entram marcadas e com verificação no primeiro sprint; consultar `docs/engine-reference/unity/` antes de usar qualquer API — source: architecture.md (princípio 5)
 
 ---
+
+## Emenda 2026-12-26 (lote pós-stories)
+
+Regras acima marcadas "lote pós-stories" vêm de `docs/architecture/td-decisoes-2026-12-25-pos-stories.md` e das emendas de 2026-12-25 nos ADRs 001, 002, 003, 005, 006, 007, 008, 009, 010 e 013. Também valem, sem regra própria: `Realm.Foundation.Abstractions` não é dividido (pastas por domínio, namespace único; ADR-007 §2); `ElementKey`, `PrimaryStats`, `FactionId`, `ActionFinished` e `ActionId.None` moram em `Realm.Shared`; `IModifierWriter.Add` que substitui tupla existente devolve `true` com a lista cheia (ADR-008). Stories escritas com `Manifest Version` 2026-12-25 que citam esses contratos precisam de ajuste de texto (lista no documento de decisões).
 
 ## Notas da geração (2026-12-25)
 

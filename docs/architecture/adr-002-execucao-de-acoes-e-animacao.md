@@ -7,7 +7,7 @@ Accepted
 2026-12-24
 
 ## Last Verified
-2026-12-24 — contra Unity 6000.7.1f1 (referência local) e os GDDs 4 e 5 aprovados em 71a91c6.
+2026-12-25 (lote pós-stories). Verificação anterior: 2026-12-24 — contra Unity 6000.7.1f1 (referência local) e os GDDs 4 e 5 aprovados em 71a91c6.
 
 ## Decision Makers
 Igris (Claude Code), por delegação de Victor em 2026-12-24. Revisão: unity-specialist e technical-director (gate TD-ADR).
@@ -181,6 +181,14 @@ public interface IFrameEventSink { void OnFrameEvents(ReadOnlySpan<FrameEvent> o
 ```
 
 O núcleo expõe `Tick(double gameDelta, out RootMotionDelta delta)` para o orquestrador do passo; nenhum outro sistema chama `Tick`. *(Emenda C5: o `delta` sai em espaço local à raiz; o `Tick` não escreve yaw nem posição.)*
+
+**Emenda 2026-12-25 (lote pós-stories)** — decisões em `docs/architecture/td-decisoes-2026-12-25-pos-stories.md`.
+- (4) A classe `ActionDefinition` (prefixo `acao`) mora em `Realm.Core.FrameData.Authoring` e compõe `ActionAnimationData` (declarado aqui, em `Realm.Foundation.Animation`) e `ActionFrameData` (do 5). O 4 lê `IDataCatalog<ActionAnimationData>`. A ferramenta de pré-assar é função pura clipe → trilhas em `Realm.Foundation.Animation.Editor`; quem grava no asset é `Realm.Core.FrameData.Editor`.
+- (5) `IActionClockProvider { IActionClock Get(ActorId actor); }` em Abstractions, implementado pelo serviço de ActionPlayers: relógio pré-criado por slot, sem alocação; ator não vivo → relógio nulo (congelado, quadro 0) e diagnóstico; nunca guardar a referência além da iteração.
+- (6) `IFrameEventSink` mora em Abstractions (`FrameEvent`, `EventId` em Shared). O 4 entrega o lote aos sinks na ordem dos dados da composição: Frame data (5) primeiro, `FrameEventPresenter` depois.
+- (7) `event ActionFinished` **sai** do `IActionClock`. Novo `IActionFinishedSink { void OnActionsFinished(ReadOnlySpan<ActionFinished> orderedBatch); }` (Abstractions; `ActionFinished { ActorId, ActionId }` em Shared), chamado no fim da etapa 3 logo depois do lote de `IFrameEventSink`, ordenado por `ActorId`. Semântica igual (só fim natural).
+- (11) `RootMotionDelta.PlanarXZ` é `Float2` (Realm.Shared), não `Vector2`.
+- (21) `SetLocomotionIntent(Float2)` é substituído por `SetLocomotionState(in LocomotionAnimState state)`, `LocomotionAnimState { Float2 LocalVelocity; LocomotionRegime Regime; bool Grounded; float PlaybackRate }`, `LocomotionRegime { Livre, Guarda, EmAcao }`, ambos aqui. Chamado pela Locomoção na etapa 3, depois do `Move`. O 4 **nunca** lê `ILocomotionReader` (seta Foundation → Core).
 
 ### Implementation Guidelines
 - O tempo de combate **must** vir só de `IActionClock`. Nenhum sistema **must ever** contar timer próprio para a mesma ação nem ler `Playable.GetTime()` como verdade.

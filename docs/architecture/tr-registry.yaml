@@ -444,9 +444,9 @@ requirements:
 - id: TR-dano-004
   system: dano
   gdd: design/gdd/dano-e-pipeline-de-acerto.md
-  requirement: "Evento acerto resolvido entregue uma vez a HUD, VFX, Áudio e IA, sem alocação e com diagnóstico de lote cheio"
+  requirement: "Evento acerto resolvido entregue uma vez a HUD, IA e Debug (VFX e Áudio do impacto saem do 18 pela IPresentationQueue, ADR-001), sem alocação e com diagnóstico de lote cheio"
   created: 2026-12-24
-  revised: ""
+  revised: "2026-12-25"
   status: active
 
 - id: TR-equipamento-001

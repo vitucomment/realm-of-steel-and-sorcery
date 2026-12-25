@@ -7,7 +7,7 @@ Accepted
 2026-12-24
 
 ## Last Verified
-2026-12-24 — contra Unity 6000.7.1f1 (referência local) e os GDDs 10 e 52 aprovados em 71a91c6.
+2026-12-25 (lote pós-stories). Verificação anterior: 2026-12-24 — contra Unity 6000.7.1f1 (referência local) e os GDDs 10 e 52 aprovados em 71a91c6.
 
 ## Decision Makers
 Igris (Claude Code), por delegação de Victor em 2026-12-24. Revisão: unity-specialist e technical-director (gate TD-ADR).
@@ -15,6 +15,8 @@ Vereditos: unity-specialist BLOQUEADO (glifos antes do pós-processamento) → c
 
 ## Summary
 VFX (10) e Áudio (52) recebem pedidos por ID vindos dos eventos de quadro (ADR-002), dos acertos (ADR-001) e dos sinais do Frame data, com prioridades, orçamentos, sinais que nunca são cortados e tempo ligado ao ator. Decidimos efeitos comuns em VFX Graph com pool pré-aquecido e reservas de orçamento, sinais de combate num renderizador dedicado (glifos em quads com shader sem oclusão, fora do sistema de partículas), e áudio com o sistema nativo da Unity (pool de `AudioSource` e `AudioMixer` com barramentos), ambos alimentados por um despachante que entrega os pedidos do passo no quadro de renderização.
+
+*(Emenda 2026-12-25 (lote pós-stories): "dos acertos (ADR-001)" acima quer dizer os pedidos que o Impacto (18) faz no estágio 6; quem assina `HitResolved` (HUD, IA, Debug) não pede efeito de impacto.)*
 
 ## Engine Compatibility
 
@@ -60,6 +62,8 @@ Um adaptador `FrameEventPresenter` (deste ADR) é o consumidor de `IFrameEventSi
 Pedidos de VFX e áudio feitos no passo entram numa fila de apresentação com o índice do passo e a âncora resolvida (osso lógico pelo `ICombatSkeleton`, posição ou superfície com normal). No `LateUpdate`, depois da pose e da câmera (ADR-003/005), o despachante entrega a fila ao VFX e ao Áudio na ordem do passo. *(Emenda de 2026-12-25, revisão independente C11: desde a emenda C4 do ADR-002, o `ICombatSkeleton` devolve pose **local à raiz**. A âncora `Bone` é resolvida em mundo compondo essa pose com a raiz de simulação do ator naquele passo, como faz o Ataque (12) no ADR-010 §5; nunca se usa a pose local como se fosse de mundo.)* O áudio de um sinal e o glifo do mesmo sinal saem no mesmo quadro (GDD 52, F3: `passo_envio = passo_evento_visual`). Efeitos presos a ossos passam a seguir o **osso visual** correspondente do filho visual a partir do primeiro quadro.
 
 *(Emenda de 2026-12-25, aceite do ADR-015)* **Vibração.** Pedidos `RequestRumble` entram na mesma fila, com o índice do passo, e não são entregues antes do `LateUpdate`. No `LateUpdate`, **depois** de entregar VFX e áudio, o despachante passa os pedidos de vibração do quadro ao `RumbleEnvelope` (C# puro, neste módulo, até 8 entradas num array fixo): primeiro lê `IGameClock.IsPaused`/`GameScale` (pausa ou `GameScale` 0 esvazia as entradas e descarta os pedidos do quadro); senão, aceita os pedidos (duração limitada a `duracao_max_vibracao` do Input), envelhece cada entrada por `ΔGameTime × EffectiveSpeed` do `ClockOwner` (checando `IActorRegistry.IsAlive` a cada quadro e caindo para `ActorId.None` se o dono morreu) e combina as entradas vivas por **máximo**, nunca por soma. Por fim chama `IRumbleOutput.SetFrameIntensity(bruta)` uma vez por quadro, mesmo com 0. O `IRumbleOutput` é implementado pelo Input (1), único escritor dos motores. Detalhes e regras no ADR-015 §§ 1, 2 e 4.
+
+**Emenda 2026-12-25 (lote pós-stories)** — decisões em `docs/architecture/td-decisoes-2026-12-25-pos-stories.md`. (10) O sinal tem uma rota só: `RequestSignal`. O despachante entrega o mesmo pedido ao `SignalRenderer` e ao Áudio no mesmo quadro; o Áudio escolhe o som pelo `SignalType` numa tabela de dados própria. Não há `RequestSound` separado para sinal.
 
 ### 2. VFX comum: VFX Graph com pool e reservas
 - Cada definição `vfx` (não sinal) aponta, por `AssetReference`, para um asset de VFX Graph. No carregamento da cena, o pool pré-aquece `n_pool` instâncias de `VisualEffect` por definição usada na arena.

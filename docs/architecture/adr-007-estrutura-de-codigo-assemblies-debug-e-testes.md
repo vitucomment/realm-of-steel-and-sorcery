@@ -7,7 +7,7 @@ Accepted
 2026-12-24
 
 ## Last Verified
-2026-12-24
+2026-12-25 (lote pós-stories). Verificação anterior: 2026-12-24
 
 ## Decision Makers
 Igris (Claude Code), por delegação de Victor (modo autônomo, 2026-12-24). Revisão: unity-specialist e technical-director (TD-ADR).
@@ -94,6 +94,13 @@ O custo são cerca de 40 asmdefs, contando Authoring, Editor e DevTools. Cada um
 | `Realm.<Camada>.<Módulo>.Authoring` | Mesma do módulo | ScriptableObjects das definições do módulo (ADR-004). Cada um embrulha um tipo de dados simples, `[Serializable]`, declarado no módulo. Também guarda o adaptador que registra esses dados no catálogo para `IDataCatalog<T>`. | Com engine. Referencia o módulo e o Catálogo. O módulo nunca referencia o próprio Authoring. |
 | `Realm.<Camada>.<Módulo>.Editor` | Editor | Validadores, inspetores, a ferramenta de pré-assar trilhas, `IPreprocessBuildWithReport` | `includePlatforms: ["Editor"]`. Nunca é referenciado por runtime. |
 
+**Emenda 2026-12-25 (lote pós-stories)** — decisões em `docs/architecture/td-decisoes-2026-12-25-pos-stories.md`.
+- (1) **Abstractions não é dividido agora.** Fica um assembly, com pastas por domínio (`Composition/`, `Simulation/`, `Actors/`, `Combat/`, `Locomotion/`, `Camera/`, `Presentation/`, `Ui/`, `Diagnostics/`, `DevTools/`) e namespace único `Realm.Foundation.Abstractions`. Gatilho novo da divisão (substitui "~30 tipos" da Alternative 4): recompilação incremental depois de mudar Abstractions > 15 s acima da linha de base, ou mais de 100 tipos. Dividir = mover pastas para asmdefs de domínio, sem mudar namespace.
+- Entram em **Realm.Shared**: `ElementKey` (2), `PrimaryStats` (3), `ActionId.None` (9), `ActionFinished` (7), `EventId`, `FactionId` (22).
+- Entram em **Abstractions**: `IActionClockProvider` (5), `IFrameEventSink` (6), `IActionFinishedSink` (7), `IDiagnosticTap`, `IDevScope` (13), `IArenaLimits` (15), `ILateFrameParticipant`/`LateStage` (18), `MoveIntent`/`IMoveIntentSink`, `InputStepSnapshot`/`IInputSnapshotReader` (19 + 29), `IFactionQuery` (22), `ActionPhase` (23), `IEngagementSource`, `CameraOrbitInput` (26, 27).
+- (4) `ActionDefinition` (`acao`) mora em `Realm.Core.FrameData.Authoring`, compondo DTOs do 4 e do 5; `Realm.Core.FrameData.Editor` referencia `Realm.Foundation.Animation.Editor`.
+- (15) `ArenaDefinition` (`arena`) em `Realm.Foundation.Bootstrap.Authoring`; DTO `ArenaData` em `Realm.Foundation.Bootstrap`.
+
 **Padrão Authoring.** Um módulo sem engine nunca vê um `ScriptableObject`. Ele lê os próprios dados por `IDataCatalog<T>.TryGet(DefHandle, out T)`, em que `T` é o tipo simples que ele mesmo declara. O catálogo (ADR-004) continua sendo um ScriptableObject por definição, com o mesmo manifesto, validação e IDs textuais. Só muda o lugar onde a classe ScriptableObject é declarada.
 
 ### 3. Módulos de lógica pura sem engine
@@ -144,6 +151,11 @@ Se um desses módulos precisar de algo que hoje está num assembly com engine, a
   2. Um uso de tipo de um `*.DevTools` em código de runtime não compila no build do Player, porque o assembly não existe ali.
 
   Uma referência declarada e não usada é descartada em silêncio, e o erro nunca aparece no Editor, onde `UNITY_EDITOR` está definido. Por isso, a barreira 2 sozinha não basta.
+
+**Emenda 2026-12-25 (lote pós-stories)** — decisões em `docs/architecture/td-decisoes-2026-12-25-pos-stories.md`.
+- (13) **Diagnósticos.** O `IDiagnosticSink` do Bootstrap é um distribuidor com anel dos últimos 64 e expõe `IDiagnosticTap { void Attach(IDiagnosticSink listener); void Detach(IDiagnosticSink listener); }`. O núcleo DevTools se anexa no próprio `Install`; o anel é reenviado no `Attach`.
+- (13) **Escopo de dev.** `IDevInstaller.Install(IServiceResolver)` passa a `Install(IDevScope scope)`, com `IDevScope : IServiceResolver { void Publish<T>(T instance) where T : class; }`. O `GameRoot` cria o escopo sobre o resolvedor selado (`Resolve` procura primeiro o publicado, depois o runtime). O núcleo (Order 0) publica `IDevRegistry`; as extensões o resolvem. Publicar um tipo já registrado no runtime é erro; o escopo fecha depois do último instalador.
+- (14) **Sobreposições.** O núcleo desenha com `Graphics.RenderMesh` (malha dinâmica `MeshTopology.Lines`, material unlit próprio com `ZTest Always`) submetido no `LateUpdate`. Proibido `GL.*` em `RenderPipelineManager.endCameraRendering` e qualquer referência a URP em `Realm.Foundation.DevTools`. Verificar: visível no Game view e no player de desenvolvimento; sem modo de compatibilidade do Render Graph; legível sob o grading, fora das cores protegidas do ADR-016; ausente do build final; custo zero desligado.
 
 ### 6. Testes
 | Assembly | Pasta (asmdef na raiz) | Referências | Configuração |

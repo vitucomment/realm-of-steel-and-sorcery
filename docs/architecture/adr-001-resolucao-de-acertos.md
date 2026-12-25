@@ -40,6 +40,15 @@ Accepted
 ## Date
 2026-12-24 (data do retrofit; a decisão é do mesmo dia, linha 3)
 
+## Last Verified
+2026-12-25 (lote pós-stories)
+
+## Decision Makers
+Igris (Claude Code), por delegação de Victor. Retrofit revisado por unity-specialist e technical-director (2026-12-24); campos de cabeçalho completados pelo technical-director em 2026-12-25.
+
+## Summary
+O Dano (15) resolve todos os acertos de um passo num lote síncrono ordenado, na etapa 5, com estágios fixos chamados por interface, morte decidida dentro do lote pelo retorno de `IResourceWriter.Alter` e Derrota por `IGameOutcomeSink`. Assim o resultado não depende da ordem da física, e trocas letais simultâneas têm resultado determinístico.
+
 ## Engine Compatibility
 
 | Field | Value |
@@ -158,6 +167,12 @@ VFX (10) e Áudio (52) do impacto saem do 18 pela `IPresentationQueue`, no está
 - A capacidade é calculada na composição: janelas `golpe` ativas máximas × alvos máximos, ambos dos dados da arena. O validador de dados (ADR-004) prova o limite.
 - Transbordo é defeito de dados: assert em desenvolvimento e diagnóstico pelo `IDiagnosticSink` com `DiagnosticCode.HitBatchFull`.
 - O pacote excedente **nunca** passa ao passo seguinte. "Preservar os contatos" (linha 21) quer dizer que nenhum pacote dentro da capacidade é descartado.
+
+**Emenda 2026-12-25 (lote pós-stories)** — decisões em `docs/architecture/td-decisoes-2026-12-25-pos-stories.md`.
+- (22) Facção: lida de `IFactionQuery` (Abstractions, registro de atores). O filtro principal é do Ataque (12, ADR-010 §5); o 15 mantém o descarte da regra 4 do GDD 15 como defesa em profundidade, com diagnóstico.
+- (24) Memória de (`golpe_id`, alvo) no 15: anel de capacidade `capacidade_do_lote × duracao_max_janela_golpe_em_passos` (duração máxima do validador, a 1,25×), calculada na composição; ao encher, sai o mais antigo, com diagnóstico em desenvolvimento.
+- Arredondamento da F1: `MidpointRounding.AwayFromZero`, igual ao ADR-008 (decisão do Igris).
+- Consumidores do `HitResolved`: os da tabela acima (HUD, IA, Debug). O TR-dano-004 foi corrigido.
 
 ## Alternatives Considered
 

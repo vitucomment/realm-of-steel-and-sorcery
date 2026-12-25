@@ -7,7 +7,7 @@ Accepted
 2026-12-24
 
 ## Last Verified
-2026-12-24
+2026-12-25 (lote pós-stories). Verificação anterior: 2026-12-24
 
 ## Decision Makers
 Igris (Claude Code), por delegação de Victor (modo autônomo, 2026-12-24). Revisão: unity-specialist e technical-director (TD-ADR).
@@ -94,6 +94,8 @@ O GDD 5 tinha um conflito de texto: a regra 8 dizia que os forçados interrompem
 - **Escopo e gerações.** O registro é serviço do `SceneContext` da arena, mas o **contador de geração por slot é monotônico no processo**: ele vive no contexto persistente e não recomeça na recarga. Um `ActorId` velho guardado fora da arena (Loot, Debug, evento em trânsito) nunca coincide com um ator novo. Mesmo assim, nada fora da arena deve guardar `ActorId` além da duração de um lote, e um `IsAlive` falso dispara assert em desenvolvimento.
 - **Ordem no `LateUpdate` sem passo** (e o mesmo código no caminho com passo): flush 6b → liberações → nascimentos. Assim nenhum lote pendente cita um slot liberado, e os eventos gerados em `OnSpawned` saem no flush seguinte.
 
+**Emenda 2026-12-25 (lote pós-stories)** — decisões em `docs/architecture/td-decisoes-2026-12-25-pos-stories.md`. (15) `max_atores` e a lista de nascimento vêm de `ArenaDefinition` (`arena`, dono Bootstrap 59, ADR-007 §2); módulos sem engine leem limites por `IArenaLimits { int MaxActors; int MaxActiveHitWindows; int MaxTargets; }` (Abstractions). (22) O `SpawnRequest` leva `FactionId`; o registro a guarda por slot e implementa `IFactionQuery { FactionId GetFaction(ActorId actor); }`; slot 0 é `Neutral`.
+
 ### 2. Estado da arbitragem (`Realm.Core.FrameData`, sem engine)
 Tudo fica em arrays por slot, alocados com `max_atores`:
 
@@ -149,12 +151,18 @@ Os pedidos voluntários chegam na etapa 1, de Input (1) e IA (20), por `IActionA
 - **Super armor.** É decidida **na hora do pedido de reação**, pelo Impacto (18). Antes de pedir, ele consulta `GetSuperArmorLevel(actor)` e, se o golpe é absorvido, pede só o tranco aditivo ao 4 e nenhuma reação chega ao 5. A quebra ignora a super armor (regra 10). Assim o 5 não reimplementa a tabela de níveis do 18.
 - **Fim de ação → Livre.** `IActionClock.ActionFinished(ActorId, ActionId)` (ADR-002) chega no lote do fim da etapa 3. O 4 emite esse evento só no fim natural da ação corrente, nunca para uma ação cancelada, de modo que uma reação repetida ("Reagindo (nova)") não recebe o fim da anterior. Por segurança, o 5 ignora um `ActionFinished` cujo `ActionId` difere de `currentAction`. Ao recebê-lo, passa o ator para Livre (exceto Morto, que é terminal), e o pedido pendente é aceito na etapa 2 do passo seguinte. Uma janela de cancelamento que cobre o último quadro aceita o pedido na própria etapa 2, antes do fim, sem quadro neutro (Edge Case).
 
+**Emenda 2026-12-25 (lote pós-stories)** — decisões em `docs/architecture/td-decisoes-2026-12-25-pos-stories.md`. (7) "`IActionClock.ActionFinished`" acima passa a ser a entrega por `IActionFinishedSink.OnActionsFinished` no fim da etapa 3 (ADR-002, emenda do lote); a regra do item não muda.
+
 ### 5. Janelas e intervalos
 - `IsWindowActive(actor, tipo)` aplica a F1 a `curFrame`.
 - **Defesa, invencibilidade, super armor e sinal** usam o intervalo `(prevFrame, curFrame]`. Uma janela que caiu inteira entre dois quadros conta como ativa naquele passo, então uma esquiva não perde a invencibilidade quando um quadro é pulado. **Base na troca de ação:** depois de um `PlayAction` na etapa 2, `prevFrame = −1` para os intervalos, para que uma janela que começa no quadro 0 (parry com `inicio_janela_defensiva` 0, sinal no quadro 0) seja detectada.
 - **Janela `golpe`** é avaliada por `curFrame`. Para não perder uma janela de um quadro a 1,25×, a validação de dados (ADR-004) exige que toda janela `golpe` dure pelo menos 2 quadros de referência. A varredura do ADR-010 também usa as poses do quadro anterior e do atual.
 - A consulta de invencibilidade (estágio 1 do pipeline do 15) e a de super armor (18) leem o estado após o `Tick` da etapa 3 do mesmo passo, que é o estado em que os golpes da etapa 4 foram detectados.
 - **Giro e mobilidade** (regras 11 e 12) são consultados pela Locomoção (3) na etapa 3, depois do `Tick`: `GetTurnLimit(actor)` em graus por segundo de ação (0 fora da janela) e `HasMobility(actor)`. O alvo do giro vem do instantâneo de entrada (alvo travado da câmera, ADR-005) ou da IA.
+
+**Emenda 2026-12-25 (lote pós-stories)** — decisões em `docs/architecture/td-decisoes-2026-12-25-pos-stories.md`.
+- (8) Janelas de **estado** (defesa, invencibilidade, super armor) usam `(prevFrame, curFrame]` quando `curFrame > prevFrame` e o ponto `[curFrame, curFrame]` quando `prevFrame == curFrame` (relógio congelado). Janelas de **início** (sinal) usam só `(prevFrame, curFrame]` e não disparam com intervalo vazio.
+- (20) `IActionArbiter` ganha `float GetMobilitySpeed(ActorId actor)` (m/s, 0 fora da janela); `HasMobility` = `GetMobilitySpeed > 0`. O deslocamento da mobilidade usa tempo de ação: `intenção × vel_mobilidade × gameDelta × EffectiveSpeed`.
 
 ### 6. Sinais
 Ao processar o lote de eventos de quadro da etapa 3, o 5 percorre, para cada ator, as janelas `sinal` com início em `(prevFrame, curFrame]` e publica um pedido na `IPresentationQueue` (contrato movido para Abstractions). O pedido leva o tipo (imbloqueável, parry ou ponto fraco), o ator e o fim da janela em quadros de ação, e o VFX lê o fim pelo `IActionClock` (ADR-006). O evento de sinal para o Áudio (52) segue pela mesma fila.
@@ -168,8 +176,12 @@ Ao processar o lote de eventos de quadro da etapa 3, o 5 percorre, para cada ato
 
 Escrever passa por `Request` (voluntário) e `RequestForced` (forçado), que ficam em interfaces separadas (`IActionRequestSink`, `IForcedRequestSink`). A matriz restringe `IForcedRequestSink` a 15, 16, 18 e DevTools.
 
+**Emenda 2026-12-25 (lote pós-stories)** — decisões em `docs/architecture/td-decisoes-2026-12-25-pos-stories.md`. (23) `IActionArbiter` ganha `ActionPhase GetPhase(ActorId actor)`, `ActionPhase { None, Preparacao, Ativa, Recuperacao }` em Abstractions, calculada pelo 5 pela ficha e `curFrame`. O 15 não lê a ficha.
+
 ### 8. Eventos
 O 5 publica `CombatStateChanged { ActorId, From, To, ActionId }` por um canal `IStepEventSource` (ADR-008), entregue na 6b. O HUD, o Debug e os Chefes assinam esse canal.
+
+**Emenda 2026-12-25 (lote pós-stories)** — decisões em `docs/architecture/td-decisoes-2026-12-25-pos-stories.md`. (9) `CombatStateChanged` também é publicado quando a ação corrente muda sem mudar o enum (`From == To`, `ActionId` novo), e ao ir para Livre com `ActionId.None`.
 
 ### Architecture Diagram
 

@@ -7,7 +7,7 @@ Accepted
 2026-12-24
 
 ## Last Verified
-2026-12-24
+2026-12-25 (lote pós-stories). Verificação anterior: 2026-12-24
 
 ## Decision Makers
 Igris (Claude Code), por delegação de Victor (modo autônomo, 2026-12-24). Revisão: unity-specialist e technical-director (TD-ADR).
@@ -123,6 +123,11 @@ Dano, Postura e HUD precisam dessas interfaces antes de qualquer código.
 - **Restrição por recurso.** Que o 16 escreva só a postura e o 15 só a vida não cabe no compilador. `ResourceWriteReason` é obrigatório, e `Alter` registra cada escrita num buffer circular interno, que `Realm.Core.Attributes.DevTools` lê pela `IAttributesDevView` (ADR-007). A revisão de código e os testes garantem o resto.
 - **Inversão removida.** Equipamento, efeitos e conjuntos empurram modificadores para a ficha (seta para baixo). A interface `IModifierSource` da arquitetura v1.1 deixa de existir.
 - **Diagnóstico sem debug no runtime.** Capacidade estourada, `ActorId` velho e inscrição fora da composição vão para um `IDiagnosticSink`, contrato em `Realm.Foundation.Abstractions`, injetado. Em desenvolvimento, quem mostra os diagnósticos é o `Realm.Foundation.DevTools`; no build final, eles vão para o log.
+
+**Emenda 2026-12-25 (lote pós-stories)** — decisões em `docs/architecture/td-decisoes-2026-12-25-pos-stories.md`.
+- (2) `ElementKey` mora em `Realm.Shared`, ao lado de `AttributeKey` e `ResourceKey`.
+- (3) `PrimaryStats` mora em `Realm.Shared` (não em `Writing`, que fica só com escrita); a F2 continua em `Realm.Core.Attributes`.
+- (16) `IModifierWriter.Add` que substitui uma tupla (key, source, op) existente devolve `true` mesmo com a lista cheia; `AddRange` conta contra a capacidade só as tuplas novas (tudo ou nada).
 
 ### 4. Resultado síncrono para quem escreve
 `IResourceWriter.Alter` devolve `ResourceChange { IsValid, Before, After, Max, Zeroed, LeftZero }`.
