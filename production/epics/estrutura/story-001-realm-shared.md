@@ -1,0 +1,99 @@
+# Story 001: Assembly Realm.Shared com os tipos de valor comuns
+
+> **Epic**: Estrutura de código, contratos e testes
+> **Status**: Ready
+> **Layer**: Foundation
+> **Type**: Logic
+> **Estimate**: M
+> **Manifest Version**: 2026-12-25
+> **Last Updated**: —
+
+## Context
+
+**GDD**: — (épico sem GDD; fonte: ADR-007 §2)
+**Requirement**: N/A — sem TR registrado; base dos contratos que os TRs dos outros épicos usam (ADR-007 §2)
+*(Requirement text lives in `docs/architecture/tr-registry.yaml` — read fresh at review time)*
+
+**ADR Governing Implementation**: ADR-007: Estrutura de código: assemblies por módulo, debug condicional e testes
+**ADR Decision Summary**: Um assembly por módulo com referências explícitas conferidas por script. `Realm.Shared` guarda os tipos de valor e IDs usados por todos, sem engine.
+**ADR Version**: 2026-12-24
+
+**Engine**: Unity 6000.7.1f1 | **Risk**: MEDIUM
+**Engine Notes**: asmdef e Test Framework existem desde antes do corte, mas o comportamento no 6.7 não foi reverificado (Test Framework 1.9.0, pacotes de teste `builtin`). API Compatibility .NET Standard 2.1: `Span<T>`, `MathF` e `MidpointRounding` disponíveis; APIs só do .NET 5+ não existem.
+
+**Control Manifest Rules (this layer)**:
+- Required: `Realm.Shared`, `Realm.Foundation.Abstractions`, `Realm.Foundation.Events` e `Realm.Foundation.Actors` têm `noEngineReferences: true`
+- Required: todo asmdef de runtime tem `autoReferenced: false` e referências por nome
+- Forbidden: `Mathf`, `Vector3` ou qualquer tipo da engine em módulo sem engine
+
+---
+
+## Acceptance Criteria
+
+*Do ADR-007 §2, escopo desta story:*
+
+- [ ] `Realm.Shared.asmdef` em `Assets/Game/Shared/` com `noEngineReferences: true`, `autoReferenced: false` e sem referências, contendo só structs, enums e classes `static` de matemática própria, com os tipos `ActorId(Slot, Generation)`, `DefHandle`, `ActionId`, `FrameEvent`, `SpeedSourceId`, `SourceId`, `AttributeKey`, `ResourceKey`, `Float2`, `Float3`, `QuatF`, `PoseF`, `CapsuleShape`, `PhysicsLayers` e `PlayResult`; `ActorId` com igualdade e hash por (Slot, Generation)
+
+---
+
+## Implementation Notes
+
+*Do ADR-007 §1–§2 e Implementation Guidelines:*
+
+- Pasta `Assets/Game/Shared/`, asmdef e namespace `Realm.Shared`. É o primeiro assembly do projeto (Ordering Note do ADR-007).
+- Só structs, enums e funções matemáticas próprias: os módulos puros não têm `Mathf` nem `Vector3`. `PoseF` = `Float3 Position` + `QuatF Rotation`; `QuatF` é quaternion como 4 floats.
+- `ActorId` é `readonly struct` com `IEquatable<ActorId>`, `==`/`!=` e `GetHashCode` sem alocar; `default(ActorId)` nunca é um ator válido (o registro de atores do ADR-009 atribui IDs; slot 0 é o ambiente, slot 1 o jogador).
+- `SourceId` inclui o valor `Debug` (ADR-008 §8 usa `SourceId.Debug`).
+- Os campos exatos de `FrameEvent`, `PlayResult`, `CapsuleShape` e `PhysicsLayers` vêm dos ADRs que os introduzem (002, 010). Onde o ADR não fixa um campo, crie o mínimo e deixe a story do módulo dono acrescentar.
+- `[assembly: InternalsVisibleTo("Realm.Tests.EditMode.Foundation")]` só se o teste precisar de algo `internal`.
+
+---
+
+## Out of Scope
+
+- Story 002: os contratos de `Realm.Foundation.Abstractions`
+- Story 007: a linha de `Realm.Shared` na matriz e o script que a confere
+
+---
+
+## Files
+
+- `realm-of-steel-and-sorcery/Assets/Game/Shared/Realm.Shared.asmdef`
+- `realm-of-steel-and-sorcery/Assets/Game/Shared/*.cs` (um arquivo por tipo)
+- `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Shared/SharedAssemblyTests.cs`
+
+---
+
+## QA Test Cases
+
+*Do qa-lead (QL-STORY-READY ADEQUATE, 2026-12-25):*
+
+- **AC-1**: asmdef e conteúdo do `Realm.Shared`
+  - Given: o `Realm.Shared.asmdef`
+  - When: o JSON é lido
+  - Then: `noEngineReferences == true`, `autoReferenced == false`, `references` vazio
+  - Given: o assembly carregado
+  - When: os tipos públicos são listados
+  - Then: os 15 tipos nomeados existem; cada tipo é struct, enum ou classe `static`; nenhuma classe instanciável
+  - When: `GetReferencedAssemblies()` é chamado
+  - Then: nenhum nome começa com `UnityEngine` ou `UnityEditor`
+  - Given: `ActorId(3,1)` e `ActorId(3,1)`
+  - Then: `Equals`, `==` e `GetHashCode` coincidem
+  - Edge cases: `(3,1)` ≠ `(3,2)` (geração velha); `(3,1)` ≠ `(4,1)`; `default(ActorId)` ≠ qualquer ator válido; comparar não aloca
+
+---
+
+## Test Evidence
+
+**Story Type**: Logic
+**Required evidence**:
+- Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Shared/SharedAssemblyTests.cs`: must exist and pass
+
+**Status**: [ ] Not yet created
+
+---
+
+## Dependencies
+
+- Depends on: None
+- Unlocks: `production/epics/estrutura/story-002-realm-foundation-abstractions.md`

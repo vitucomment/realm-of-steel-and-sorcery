@@ -5,7 +5,7 @@ Engine: Unity 6000.7.1f1
 
 | Epic | Layer | System | GDD | Stories | Status |
 |------|-------|--------|-----|---------|--------|
-| Estrutura de código, contratos e testes | Foundation | Esqueleto do ADR-007 | — | Not yet created | Ready |
+| Estrutura de código, contratos e testes | Foundation | Esqueleto do ADR-007 | — | 9 stories | Ready |
 | Bootstrap e estados de jogo | Foundation | 59 Bootstrap | bootstrap-e-estados-de-jogo.md | Not yet created | Ready |
 | Banco de dados de conteúdo (catálogo) | Foundation | 6 Catálogo | banco-de-dados-de-conteudo.md | Not yet created | Ready |
 | Registro de atores e spawner da arena | Foundation | Registro de atores | — | Not yet created | Ready |

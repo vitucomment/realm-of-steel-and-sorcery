@@ -4,7 +4,7 @@
 > **GDD**: — (sem GDD; fonte: `docs/architecture/architecture.md` e ADR-007 §3)
 > **Architecture Module**: `Realm.Shared`, `Realm.Foundation.Abstractions`, `Realm.Foundation.Events`, matriz de asmdefs e pastas de teste
 > **Status**: Ready
-> **Stories**: Not yet created — run `/create-stories estrutura`
+> **Stories**: 9 stories (ver tabela abaixo)
 > **Manifest Version**: 2026-12-25
 
 ## Overview
@@ -38,3 +38,17 @@
   (a lead sign-off too for Visual/Feel)
 - Regras do `docs/architecture/control-manifest.md` (versão 2026-12-25) respeitadas
 - Nenhum outro épico precisa criar tipo em Shared ou Abstractions fora do contrato que o ADR dele já nomeia
+
+## Stories
+
+| # | Story | Type | Status | ADR |
+|---|-------|------|--------|-----|
+| 001 | Assembly Realm.Shared com os tipos de valor comuns | Logic | Ready | ADR-007 |
+| 002 | Assembly Realm.Foundation.Abstractions com os contratos comuns | Logic | Ready | ADR-007 |
+| 003 | StepEventChannel com buffer duplo e flush sem alocação | Logic | Ready | ADR-008 |
+| 004 | Canal de eventos fundido por chave | Logic | Ready | ADR-008 |
+| 005 | Canal sem fusão com Sequence, capacidade e política de transbordo | Logic | Ready | ADR-008 |
+| 006 | Inscrição em canais só na composição, com token descartável | Logic | Ready | ADR-008 |
+| 007 | Matriz de assemblies e Check-Assemblies.ps1 | Logic | Ready | ADR-007 |
+| 008 | Asmdefs de teste conformes e execução por linha de comando | Integration | Ready | ADR-007 |
+| 009 | Nível de API .NET Standard 2.1 e template de módulo | Logic | Ready | ADR-007 |
