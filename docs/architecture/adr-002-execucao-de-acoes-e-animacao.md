@@ -128,8 +128,10 @@ public interface IActionClock {
     int ReferenceFrame { get; }         // quadro_ref (F2), 60 Hz
     float EffectiveSpeed { get; }       // vel_local × vel_acao do último passo; lido por VFX e GameTimeBridge (ADR-006)
     bool IsFrozen { get; }              // velocidade efetiva = 0
-    event Action<ActorId, ActionId> ActionFinished;   // entregue no lote ordenado do fim da etapa 3, nunca no meio do Tick
+    // Emenda 2026-12-25 (lote do TD, decisão 7): o evento ActionFinished saiu daqui; o fim natural é
+    // entregue por IActionFinishedSink.OnActionsFinished(ReadOnlySpan<ActionFinished>) no fim da etapa 3.
 }
+public interface IActionFinishedSink { void OnActionsFinished(ReadOnlySpan<ActionFinished> orderedBatch); }
 
 // Realm.Foundation.Abstractions (sem engine) — emenda de 2026-12-24, revisão independente C2.
 /// Ordens do Frame data (5) ao ActionPlayer, por ator. Implementado pelo serviço de ActionPlayers

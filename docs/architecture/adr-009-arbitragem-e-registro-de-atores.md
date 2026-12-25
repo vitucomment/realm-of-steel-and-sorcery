@@ -233,6 +233,8 @@ public interface IActionArbiter {
     int GetSuperArmorLevel(ActorId actor);              // intervalo (prev, cur]; 0 se nenhuma
     float GetTurnLimit(ActorId actor);                  // °/s de ação; 0 fora da janela giro
     bool HasMobility(ActorId actor);
+    float GetMobilitySpeed(ActorId actor);              // emenda 2026-12-25, decisão 20
+    ActionPhase GetPhase(ActorId actor);                // emenda 2026-12-25, decisão 23
     bool WouldAccept(ActorId actor, in ActionRequest request);
     int FramesUntilWindowAccepting(ActorId actor, in ActionRequest request);   // -1 se nunca
 }

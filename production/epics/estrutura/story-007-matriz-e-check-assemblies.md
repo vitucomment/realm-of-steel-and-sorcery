@@ -1,12 +1,12 @@
 # Story 007: Matriz de assemblies e Check-Assemblies.ps1
 
 > **Epic**: Estrutura de código, contratos e testes
-> **Status**: Ready
+> **Status**: In Progress
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: L
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: —
+> **Last Updated**: 2026-12-25
 
 ## Context
 

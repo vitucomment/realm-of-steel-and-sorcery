@@ -48,7 +48,7 @@ stories:
     name: "StepEventChannel com buffer duplo e flush sem alocação"
     file: "production/epics/estrutura/story-003-step-event-channel-buffer-duplo.md"
     priority: must-have
-    status: ready-for-dev
+    status: in-progress
     owner: ""
     estimate_days: 1
     blocker: ""
@@ -84,7 +84,7 @@ stories:
     name: "Matriz de assemblies e Check-Assemblies.ps1"
     file: "production/epics/estrutura/story-007-matriz-e-check-assemblies.md"
     priority: should-have
-    status: backlog
+    status: in-progress
     owner: ""
     estimate_days: 2.5
     blocker: ""

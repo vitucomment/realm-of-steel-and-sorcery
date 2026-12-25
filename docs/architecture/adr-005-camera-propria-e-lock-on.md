@@ -96,9 +96,12 @@ public readonly struct LockTarget { public readonly ActorId Actor; public readon
 /// consumida só pelo CameraRig (2) no LateUpdate. Bordas gravadas por callback e consumidas uma vez;
 /// o delta da órbita é acumulado desde a última leitura. Sem tipos da engine.
 public interface ICameraInputSource {
-    Float2 ConsumeOrbitDelta();                          // delta de órbita do quadro (X = yaw, Y = pitch), unidades do mapa; zera ao ler
-    bool ConsumeLockPressed();                           // borda da tecla de trava (travar/destravar)
-    bool ConsumeSwitchGesture(out Float2 direction);     // gesto de troca de alvo neste quadro e sua direção na tela
+    // Emenda 2026-12-25 (lote do TD, decisão 27): ConsumeOrbitDelta e ConsumeSwitchGesture saíram;
+    // o gesto de troca é detectado pelo rig sobre o CameraOrbitInput.
+    CameraOrbitInput ConsumeOrbit();                     // PointerDelta acumulado no quadro (zera ao ler) + StickValue atual
+    bool ConsumeLockPressed();                           // borda de pressionar a tecla de trava
+    bool ConsumeLockReleased();                          // borda de soltar a tecla de trava
+    bool IsLockHeld { get; }                             // tecla de trava segurada agora
 }
 
 // Realm.Core.Camera (com engine): fica no módulo da câmera, porque tem Transform.

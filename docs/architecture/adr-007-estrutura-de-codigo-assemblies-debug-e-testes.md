@@ -254,7 +254,12 @@ public interface ICameraState { /* Yaw, LockedTarget (ActorId), LockedDistance, 
 /// Instalador de desenvolvimento; só existe em assemblies *.DevTools.
 public interface IDevInstaller {
     /// Chamado depois da composição, na ordem (Order, nome do assembly).
-    void Install(IServiceResolver resolver);
+    /// Emenda 2026-12-25 (lote do TD, decisão 13b): recebe IDevScope em vez de IServiceResolver.
+    void Install(IDevScope scope);
+}
+/// Escopo de dev (decisão 13b): resolve primeiro o publicado, depois o runtime selado.
+public interface IDevScope : IServiceResolver {
+    void Publish<T>(T instance) where T : class;
 }
 [AttributeUsage(AttributeTargets.Assembly, AllowMultiple = true)]
 public sealed class DevInstallerAttribute : Attribute {
