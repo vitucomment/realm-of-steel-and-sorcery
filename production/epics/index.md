@@ -22,7 +22,7 @@ Engine: Unity 6000.7.1f1
 
 Segue as setas da `architecture.md`. Foundation: `estrutura` → `catalogo` → `bootstrap` → `atores` → `animacao`; o núcleo do `debug` corre em paralelo depois do `catalogo`. Core: `atributos` e `frame-data` (sem engine) podem começar logo depois de `estrutura` e `catalogo`, sobrepostos à Foundation; depois `locomocao`, `input`, `dano` e, por último, `camera`.
 
-**Marco recomendado "primeiro golpe"** (sugestão do produtor, a decidir com Victor antes do `/sprint-plan`): o guerreiro anda, ataca e um boneco recebe dano. Exige puxar o épico do Ataque (12, Feature) assim que `frame-data` e `locomocao` fecharem, sem esperar o Core inteiro.
+**Marco M1 "primeiro golpe"** (aceito por Victor em 2026-12-25; `production/milestones/m1-primeiro-golpe.md`): o guerreiro anda, ataca e um boneco recebe dano. Exige puxar o épico do Ataque (12, Feature) assim que `frame-data` e `locomocao` fecharem, sem esperar o Core inteiro.
 
 **Fora destes épicos:** TR-camera-005 (fade do jogador por dither) vai para a Presentation, com decisão de shader no ADR-016; TR-input-004 e TR-atributos-004 ficam para o Vertical Slice.
 
