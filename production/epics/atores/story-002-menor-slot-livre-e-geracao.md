@@ -1,12 +1,12 @@
 # Story 002: Um nascimento recebe o menor slot livre e incrementa a geração desse slot
 
 > **Epic**: Registro de atores e spawner da arena
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: S
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: —
+> **Last Updated**: 2026-12-25
 
 ## Context
 
@@ -31,7 +31,7 @@
 
 *Do ADR-009 §1, escopo desta story:*
 
-- [ ] Quando a fila é aplicada, cada nascimento de inimigo ou chefe recebe o menor slot livre a partir do 2, e a geração desse slot passa a ser a anterior + 1; um slot liberado e reocupado devolve um `ActorId` com o mesmo `Slot` e `Generation` maior
+- [x] Quando a fila é aplicada, cada nascimento de inimigo ou chefe recebe o menor slot livre a partir do 2, e a geração desse slot passa a ser a anterior + 1; um slot liberado e reocupado devolve um `ActorId` com o mesmo `Slot` e `Generation` maior
 
 ---
 
@@ -79,7 +79,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Actors/ActorRegistrySlotTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 191/191 — production/qa/evidence/sprint-001-editmode.xml
 
 ---
 
@@ -87,3 +87,14 @@
 
 - Depends on: `production/epics/atores/story-001-slots-reservados-ambiente-e-jogador.md`
 - Unlocks: `production/epics/atores/story-003-active-slots-em-ordem-crescente.md`, `production/epics/atores/story-008-is-alive-com-id-velho.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-25
+**Criteria**: 1/1 passing
+**Test Evidence**: `production/qa/evidence/sprint-001-editmode.xml`
+**Reviewed by**: lead-programmer APPROVE, qa-lead ADEQUATE, unity-specialist aprovado.
+
+## Calls beyond the design
+
+- Armazenamento de gerações injetável interno com array local até a 009. Arquétipo por slot. O menor livre é escolhido por varredura.

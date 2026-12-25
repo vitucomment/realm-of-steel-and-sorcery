@@ -1,12 +1,12 @@
 # Story 003: ActiveSlots devolve os slots vivos em ordem crescente e só muda quando a fila é aplicada
 
 > **Epic**: Registro de atores e spawner da arena
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: S
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: 2026-12-25 (QL-STORY-READY sprint 1)
+> **Last Updated**: 2026-12-25
 
 ## Context
 
@@ -32,7 +32,7 @@
 
 *Do ADR-009 §1 e Implementation Guidelines 1 e 13, escopo desta story:*
 
-- [ ] `ActiveSlots` lista os slots vivos (o 0 incluído) em ordem estritamente crescente, qualquer que seja a ordem dos nascimentos e liberações; entre duas aplicações da fila, pedidos novos não mudam o conteúdo nem o tamanho do span
+- [x] `ActiveSlots` lista os slots vivos (o 0 incluído) em ordem estritamente crescente, qualquer que seja a ordem dos nascimentos e liberações; entre duas aplicações da fila, pedidos novos não mudam o conteúdo nem o tamanho do span
 
 ---
 
@@ -82,7 +82,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Actors/ActorRegistryActiveSlotsTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 191/191 — production/qa/evidence/sprint-001-editmode.xml
 
 ---
 
@@ -90,3 +90,14 @@
 
 - Depends on: `production/epics/atores/story-002-menor-slot-livre-e-geracao.md`
 - Unlocks: `production/epics/atores/story-004-fila-liberacoes-antes-de-nascimentos.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-25
+**Criteria**: 1/1 passing
+**Test Evidence**: `production/qa/evidence/sprint-001-editmode.xml`
+**Reviewed by**: lead-programmer APPROVE, qa-lead ADEQUATE, unity-specialist aprovado.
+
+## Calls beyond the design
+
+- ActiveSlots é reconstruído após liberações e antes de cada notificação de nascimento. Sem trabalho em lote vazio. Medir custo com lote cheio na 011.

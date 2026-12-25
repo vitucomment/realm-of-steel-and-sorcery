@@ -166,11 +166,11 @@ namespace Realm.Foundation.Events
         /// continua valendo depois do selo.
         /// </summary>
         /// <example><code>foreach (var channel in arenaChannels) channel.Seal();</code></example>
-        /// <exception cref="InvalidOperationException">Falta o destino de diagn?stico da composi??o.</exception>
+        /// <exception cref="InvalidOperationException">Falta o destino de diagnóstico da composição.</exception>
         public void Seal()
         {
             if (_diagnostics == null)
-                throw new InvalidOperationException("Seal exige um IDiagnosticSink na constru??o do canal.");
+                throw new InvalidOperationException("Seal exige um IDiagnosticSink na construção do canal.");
             _sealed = true;
         }
 

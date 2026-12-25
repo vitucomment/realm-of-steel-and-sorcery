@@ -10,7 +10,7 @@ namespace Realm.Foundation.Abstractions
     /// </example>
     public interface ISpawnResultSink
     {
-        /// <summary>Chamado quando a fila é aplicada. <c>ActorId.None</c> se recusado (max_atores).</summary>
+        /// <summary>Recebe <c>ActorId.None</c> na recusa. Ver <see cref="IActorRegistry.RequestSpawn"/> para o prazo.</summary>
         /// <param name="ticket">Ticket do pedido.</param>
         /// <param name="actor">Ator criado, ou <c>ActorId.None</c>.</param>
         void OnSpawnResolved(SpawnTicket ticket, ActorId actor);

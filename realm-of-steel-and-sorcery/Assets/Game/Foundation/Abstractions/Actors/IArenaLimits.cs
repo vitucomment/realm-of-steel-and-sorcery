@@ -4,7 +4,7 @@ namespace Realm.Foundation.Abstractions
     /// Limites da arena para módulos sem engine; serviço do SceneContext da arena (lote do TD, decisão 15).
     /// </summary>
     /// <example>
-    /// <code>var registry = new ActorRegistry(limits.MaxActors);</code>
+    /// <code>var registry = new ActorRegistry(limits.MaxActors, diagnostics);</code>
     /// </example>
     public interface IArenaLimits
     {

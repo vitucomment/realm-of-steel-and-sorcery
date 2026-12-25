@@ -33,5 +33,27 @@ namespace Realm.Foundation.Abstractions
         /// <c>detail</c> = assinantes inscritos no momento da recusa.
         /// </summary>
         SubscribeAfterSeal = 4,
+
+        /// <summary>Registro de atores: SpawnQueueFull.</summary>
+        SpawnQueueFull = 5,
+
+        /// <summary>Registro de atores: ReleaseInvalid.</summary>
+        ReleaseInvalid = 6,
+
+        /// <summary>Registro de atores: ReleaseEnvironment.</summary>
+        ReleaseEnvironment = 7,
+
+        /// <summary>Registro de atores: SpawnMissingSink.</summary>
+        SpawnMissingSink = 8,
+
+        /// <summary>Registro de atores: SpawnInvalidKind.</summary>
+        SpawnInvalidKind = 9,
+
+        /// <summary>Registro de atores: SpawnRefusedPlayerSlotTaken.</summary>
+        SpawnRefusedPlayerSlotTaken = 10,
+
+        /// <summary>Registro de atores: SpawnRefusedMaxActors.</summary>
+        SpawnRefusedMaxActors = 11,
+
     }
 }

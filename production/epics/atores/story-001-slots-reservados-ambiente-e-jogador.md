@@ -85,7 +85,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Actors/ActorRegistrySlotTests.cs`: must exist and pass
 
-**Status**: [x] EditMode 167/167 ? production/qa/evidence/estrutura-006-atores-001-editmode.xml
+**Status**: [x] EditMode 167/167 — production/qa/evidence/estrutura-006-atores-001-editmode.xml
 
 ---
 
@@ -103,5 +103,5 @@
 
 ## Calls beyond the design
 
-- SpawnRequest e SpawnTicket ganharam os campos necess?rios. ApplyPending permanece na classe at? a integra??o do pr?-passo (004/012).
-- Reconstru??o a cada aplica??o at? 003. Recusas silenciosas at? 005/006.
+- SpawnRequest e SpawnTicket ganharam os campos necessários. ApplyPending permanece na classe até a integração do pré-passo (004/012).
+- Reconstrução a cada aplicação até 003. Recusas silenciosas até 005/006.

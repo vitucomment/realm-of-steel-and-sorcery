@@ -1,12 +1,12 @@
 # Story 004: Pedidos de nascimento e liberação só têm efeito na aplicação da fila, com liberações antes de nascimentos e cada grupo na ordem dos pedidos
 
 > **Epic**: Registro de atores e spawner da arena
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: M
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: 2026-12-25 (QL-STORY-READY sprint 1)
+> **Last Updated**: 2026-12-25
 
 ## Context
 
@@ -31,7 +31,7 @@
 
 *Do ADR-009 §1 e Implementation Guideline 2, escopo desta story:*
 
-- [ ] `RequestSpawn` e `RequestRelease` não mudam `IsAlive`, `ActiveSlots` nem gerações até `ApplyPending()`; `ApplyPending()` aplica todas as liberações antes dos nascimentos (um slot liberado na mesma aplicação já pode ser ocupado por um nascimento dela), os nascimentos na ordem dos pedidos (tickets em ordem recebem os slots livres em ordem crescente) e esvazia a fila; a ordem entre liberações é verificada na story 007
+- [x] `RequestSpawn` e `RequestRelease` não mudam `IsAlive`, `ActiveSlots` nem gerações até `ApplyPending()`; `ApplyPending()` aplica todas as liberações antes dos nascimentos (um slot liberado na mesma aplicação já pode ser ocupado por um nascimento dela), os nascimentos na ordem dos pedidos (tickets em ordem recebem os slots livres em ordem crescente) e esvazia a fila; a ordem entre liberações é verificada na story 007
 
 ---
 
@@ -84,7 +84,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Actors/ActorRegistryQueueTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 191/191 — production/qa/evidence/sprint-001-editmode.xml
 
 ---
 
@@ -92,3 +92,14 @@
 
 - Depends on: `production/epics/atores/story-003-active-slots-em-ordem-crescente.md`
 - Unlocks: `production/epics/atores/story-005-resultado-do-nascimento-por-sink.md`, `production/epics/atores/story-007-ordem-dos-participantes-de-ciclo-de-vida.md`, `production/epics/atores/story-010-nascimento-e-liberacao-no-meio-do-passo.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-25
+**Criteria**: 1/1 passing
+**Test Evidence**: `production/qa/evidence/sprint-001-editmode.xml`
+**Reviewed by**: lead-programmer CONCERNS (tratado e testado), qa-lead ADEQUATE, unity-specialist aprovado.
+
+## Calls beyond the design
+
+- Dois lotes pré-alocados separam os pedidos feitos durante callbacks. Até max_atores nascimentos e mais max_atores recusas diferidas. Acima de 2 × max_atores a recusa é síncrona com diagnóstico e ticket, para manter o uso de memória limitado. Não repetir o pedido no callback de recusa. Fronteira coberta. ApplyPending continua na classe até a 012.

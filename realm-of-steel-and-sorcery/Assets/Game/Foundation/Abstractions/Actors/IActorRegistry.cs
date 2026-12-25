@@ -30,6 +30,8 @@ namespace Realm.Foundation.Abstractions
         ActorId FromSlot(int slot);
 
         /// <summary>Enfileira um nascimento; o <c>ActorId</c> chega pelo <see cref="ISpawnResultSink"/>.</summary>
+        /// <remarks>Se a fila e a reserva de recusas estiverem esgotadas, a recusa chega
+        /// antes do retorno. Não repetir o pedido dentro do callback de recusa.</remarks>
         /// <param name="request">Pedido, que inclui o sink.</param>
         /// <returns>Ticket do pedido.</returns>
         SpawnTicket RequestSpawn(in SpawnRequest request);

@@ -30,7 +30,7 @@ namespace Realm.Foundation.Abstractions
         /// <param name="kind">Tipo do ator.</param>
         /// <param name="archetype">Arquétipo do ator.</param>
         /// <param name="faction">Facção do ator.</param>
-        /// <param name="sink">Destino do resultado; <c>null</c> se ninguém espera o resultado.</param>
+        /// <param name="sink">Destino obrigatório. Sem ele, o registro recusa o pedido com diagnóstico.</param>
         public SpawnRequest(ActorKind kind, DefHandle archetype, FactionId faction, ISpawnResultSink sink)
         {
             Kind = kind;

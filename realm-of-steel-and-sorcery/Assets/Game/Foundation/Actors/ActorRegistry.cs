@@ -11,15 +11,11 @@ namespace Realm.Foundation.Actors
     /// </summary>
     /// <remarks>
     /// <para>Só para uma thread: a simulação chama tudo da thread principal, sem trava.</para>
-    /// <para>Estado da story atores/001: <see cref="RequestSpawn"/> e <see cref="ApplyPending"/> são o mínimo
-    /// para pôr Player, Enemy e Boss nos slots. Menor slot livre e geração (002), ordem e reconstrução de
-    /// <see cref="ActiveSlots"/> (003), fila com liberações antes de nascimentos (004), sink (005), recusa com
-    /// diagnóstico (006) e liberação ficam para as stories seguintes. <see cref="RequestRelease"/> ainda lança
-    /// <see cref="NotImplementedException"/>.</para>
+    /// <para>Pedidos feitos por um sink ficam para a aplicação seguinte. Sinks não devem lançar.</para>
     /// </remarks>
     /// <example>
     /// <code>
-    /// var registry = new ActorRegistry(limits.MaxActors);       // slot 0 = ambiente, já vivo
+    /// var registry = new ActorRegistry(limits.MaxActors, diagnostics);       // slot 0 = ambiente, já vivo
     /// registry.RequestSpawn(new SpawnRequest(ActorKind.Player, archetype, FactionId.Player, sink));
     /// registry.ApplyPending();                                  // início do passo ou LateUpdate
     /// foreach (int slot in registry.ActiveSlots) { ActorId id = registry.FromSlot(slot); }
@@ -38,23 +34,61 @@ namespace Realm.Foundation.Actors
 
         private readonly int _maxActors;
         private readonly bool[] _occupied;
-        private readonly int[] _generations;
+        private readonly IGenerations _generations;
+        private readonly DefHandle[] _archetypes;
+        private readonly IDiagnosticSink _diagnostics;
         private readonly ActorKind[] _kinds;
         private readonly int[] _activeSlots;
         private int _activeCount;
 
-        private readonly SpawnRequest[] _pendingSpawns;
-        private int _pendingSpawnCount;
+        private sealed class Batch
+        {
+            internal readonly ActorId[] Releases;
+            internal readonly bool[] Marked;
+            internal readonly (SpawnTicket Ticket, SpawnRequest Request)[] Spawns;
+            internal int ReleaseCount;
+            internal int SpawnCount;
+
+            internal Batch(int capacity)
+            {
+                Releases = new ActorId[capacity];
+                Marked = new bool[capacity];
+                // A segunda metade guarda apenas os resultados das recusas por fila cheia.
+                Spawns = new (SpawnTicket, SpawnRequest)[checked(capacity * 2)];
+            }
+        }
+
+        private Batch _pending;
+        private Batch _spare;
+        private bool _applying;
         private int _lastTicket;
+
+        internal interface IGenerations
+        {
+            int this[int slot] { get; }
+            int Advance(int slot);
+        }
+
+        private sealed class Generations : IGenerations
+        {
+            private readonly int[] _values;
+            internal Generations(int capacity) => _values = new int[capacity];
+            public int this[int slot] => _values[slot];
+            public int Advance(int slot) => checked(++_values[slot]);
+        }
 
         /// <summary>Cria o registro com o ambiente já vivo no slot 0, com geração 1, fora da fila.</summary>
         /// <param name="maxActors">
         /// <c>max_atores</c> da arena (<see cref="IArenaLimits.MaxActors"/>), incluindo o slot 0; mínimo 2
         /// (ambiente e jogador).
         /// </param>
+        /// <param name="diagnostics">Destino obrigatório de recusas e liberações inválidas.</param>
         /// <exception cref="ArgumentOutOfRangeException">Se <paramref name="maxActors"/> for menor que 2.</exception>
-        /// <example><code>var registry = new ActorRegistry(maxActors: 32);</code></example>
-        public ActorRegistry(int maxActors)
+        /// <example><code>var registry = new ActorRegistry(limits.MaxActors, diagnostics);</code></example>
+        public ActorRegistry(int maxActors, IDiagnosticSink diagnostics)
+            : this(maxActors, diagnostics, null) { }
+
+        internal ActorRegistry(int maxActors, IDiagnosticSink diagnostics, IGenerations generations)
         {
             if (maxActors < FirstNonPlayerSlot)
                 throw new ArgumentOutOfRangeException(nameof(maxActors), maxActors,
@@ -62,14 +96,17 @@ namespace Realm.Foundation.Actors
 
             _maxActors = maxActors;
             _occupied = new bool[maxActors];
-            _generations = new int[maxActors];
+            _generations = generations ?? new Generations(maxActors);
+            _diagnostics = diagnostics ?? throw new ArgumentNullException(nameof(diagnostics));
+            _archetypes = new DefHandle[maxActors];
             _kinds = new ActorKind[maxActors];
             _activeSlots = new int[maxActors];
-            _pendingSpawns = new SpawnRequest[maxActors];
+            _pending = new Batch(maxActors);
+            _spare = new Batch(maxActors);
 
             // Geração ≥ 1: default(ActorId) = (0, 0) nunca é o ambiente (estrutura/001).
             _occupied[EnvironmentSlot] = true;
-            _generations[EnvironmentSlot] = 1;
+            _generations.Advance(EnvironmentSlot);
             _kinds[EnvironmentSlot] = ActorKind.Environment;
             RebuildActiveSlots();
         }
@@ -103,45 +140,115 @@ namespace Realm.Foundation.Actors
         }
 
         /// <inheritdoc/>
-        /// <remarks>
-        /// Story 001: o pedido só entra na fila; o slot é decidido em <see cref="ApplyPending"/>. Fila cheia
-        /// lança <see cref="InvalidOperationException"/> até a story 004 trocar por recusa com diagnóstico.
-        /// </remarks>
+        /// <remarks>Fila cheia gera diagnóstico imediato. Há espaço para mais max_atores
+        /// recusas diferidas por lote. Esgotada essa reserva, o sink recebe a recusa
+        /// imediatamente, antes do retorno, sem alocar ou perder o ticket.</remarks>
         public SpawnTicket RequestSpawn(in SpawnRequest request)
         {
-            if (_pendingSpawnCount == _pendingSpawns.Length)
-                throw new InvalidOperationException("Fila de nascimentos cheia (recusa com diagnóstico: story 004).");
-            _pendingSpawns[_pendingSpawnCount++] = request;
-            return new SpawnTicket(++_lastTicket);
+            var ticket = new SpawnTicket(checked(++_lastTicket));
+            if (_pending.SpawnCount == _pending.Spawns.Length)
+            {
+                _diagnostics.Report(ActorDiagnostics.SpawnQueueFull, ActorId.None, ticket.Value);
+                request.Sink?.OnSpawnResolved(ticket, ActorId.None);
+                return ticket;
+            }
+
+            int index = _pending.SpawnCount++;
+            _pending.Spawns[index] = (ticket, request);
+            if (index >= _maxActors)
+                _diagnostics.Report(ActorDiagnostics.SpawnQueueFull, ActorId.None, ticket.Value);
+            return ticket;
         }
 
         /// <inheritdoc/>
-        /// <exception cref="NotImplementedException">Sempre, até a story atores/004.</exception>
-        public void RequestRelease(ActorId actor) =>
-            throw new NotImplementedException("RequestRelease: story atores/004.");
+        public void RequestRelease(ActorId actor)
+        {
+            if (!IsAlive(actor) || _pending.Marked[actor.Slot])
+                _diagnostics.Report(ActorDiagnostics.ReleaseInvalid, actor, actor.Slot);
+            else if (actor.Slot == EnvironmentSlot)
+                _diagnostics.Report(ActorDiagnostics.ReleaseEnvironment, actor, actor.Slot);
+            else
+            {
+                _pending.Marked[actor.Slot] = true;
+                _pending.Releases[_pending.ReleaseCount++] = actor;
+            }
+        }
 
-        /// <summary>
-        /// Aplica os nascimentos pendentes, na ordem dos pedidos: <c>Player</c> vai para o slot 1 e
-        /// <c>Enemy</c>/<c>Boss</c> para o primeiro slot livre a partir do 2. Um <c>Player</c> com o slot 1
-        /// ocupado, um pedido de <c>Environment</c> ou um pedido sem slot livre não ocupam slot.
-        /// </summary>
-        /// <remarks>Chamado pelo dono do passo: no início do passo ou no <c>LateUpdate</c> sem passo (ADR-009 §1).</remarks>
-        /// <example><code>registry.ApplyPending(); // antes da etapa 1</code></example>
+        /// <summary>Libera antes de nascer. Cada grupo segue a ordem de solicitação.</summary>
+        /// <example><code>registry.ApplyPending(); // início do passo ou LateUpdate sem passo</code></example>
         public void ApplyPending()
         {
-            for (int i = 0; i < _pendingSpawnCount; i++)
+            if (_applying) throw new InvalidOperationException("Aplicação recursiva da fila.");
+            if (_pending.ReleaseCount == 0 && _pending.SpawnCount == 0) return;
+
+            Batch batch = _pending;
+            _pending = _spare;
+            _applying = true;
+            try
             {
-                int slot = FindSlotFor(_pendingSpawns[i].Kind);
+                for (int i = 0; i < batch.ReleaseCount; i++)
+                {
+                    int slot = batch.Releases[i].Slot;
+                    batch.Marked[slot] = false;
+                    _occupied[slot] = false;
+                    _archetypes[slot] = default;
+                }
+                if (batch.ReleaseCount != 0) RebuildActiveSlots();
+
+                System.Runtime.ExceptionServices.ExceptionDispatchInfo firstFailure = null;
+                for (int i = 0; i < batch.SpawnCount; i++)
+                {
+                    var (ticket, request) = batch.Spawns[i];
+                    ActorId result = i >= _maxActors ? ActorId.None : Spawn(request, ticket);
+                    try
+                    {
+                        request.Sink?.OnSpawnResolved(ticket, result);
+                    }
+                    catch (Exception error)
+                    {
+                        // O erro do consumidor não cancela os tickets seguintes.
+                        firstFailure ??= System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(error);
+                    }
+                }
+                firstFailure?.Throw();
+            }
+            finally
+            {
+                Array.Clear(batch.Spawns, 0, batch.SpawnCount);
+                batch.SpawnCount = batch.ReleaseCount = 0;
+                _spare = batch;
+                _applying = false;
+            }
+        }
+
+        private ActorId Spawn(in SpawnRequest request, SpawnTicket ticket)
+        {
+            DiagnosticCode refusal;
+            if (request.Sink == null)
+                refusal = ActorDiagnostics.SpawnMissingSink;
+            else
+            {
+                int slot = FindSlotFor(request.Kind);
                 if (slot >= 0)
                 {
+                    int generation = _generations.Advance(slot);
+                    _kinds[slot] = request.Kind;
+                    _archetypes[slot] = request.Archetype;
                     _occupied[slot] = true;
-                    _generations[slot]++;
-                    _kinds[slot] = _pendingSpawns[i].Kind;
+                    RebuildActiveSlots();
+                    return new ActorId(slot, generation);
                 }
-                _pendingSpawns[i] = default; // solta a referência ao sink
+
+                switch (request.Kind)
+                {
+                    case ActorKind.Player: refusal = ActorDiagnostics.SpawnRefusedPlayerSlotTaken; break;
+                    case ActorKind.Enemy:
+                    case ActorKind.Boss: refusal = ActorDiagnostics.SpawnRefusedMaxActors; break;
+                    default: refusal = ActorDiagnostics.SpawnInvalidKind; break;
+                }
             }
-            _pendingSpawnCount = 0;
-            RebuildActiveSlots();
+            _diagnostics.Report(refusal, ActorId.None, ticket.Value);
+            return ActorId.None;
         }
 
         private int FindSlotFor(ActorKind kind)

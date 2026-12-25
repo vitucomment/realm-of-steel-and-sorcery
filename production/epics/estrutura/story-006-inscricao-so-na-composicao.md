@@ -81,7 +81,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Events/StepEventSubscriptionTests.cs`: must exist and pass
 
-**Status**: [x] EditMode 167/167 ? production/qa/evidence/estrutura-006-atores-001-editmode.xml
+**Status**: [x] EditMode 167/167 — production/qa/evidence/estrutura-006-atores-001-editmode.xml
 
 ---
 
@@ -104,7 +104,7 @@
 - **Abstractions (mínimo):** `SubscriptionToken` ganhou campos (dono, índice, geração), `IsValid` e `IDisposable`; novo contrato `ISubscriptionOwner` (`Composition/ISubscriptionOwner.cs`, `Release(in SubscriptionToken)`) para o token alcançar o canal sem o Abstractions conhecer o Events. Não está na lista de Key Interfaces do ADR-008 — registrado no ADR/manifest.
 - **`DiagnosticCode.SubscribeAfterSeal = 4`** (novo valor).
 - **`MergingStepEventChannel<T>`** passa o `diagnostics` à base por um novo construtor `protected` (transbordo continua silencioso; só a recusa de inscrição usa o sink). Sem isso a fusão recusaria em silêncio.
-- Construtor sem diagn?stico obsoleto. Migrar para (capacity, overflow, diagnostics). Seal falha na composi??o se faltar o destino. Teste de regress?o em StepEventChannelTests falhou antes da corre??o e passou depois.
+- Construtor sem diagnóstico obsoleto. Migrar para (capacity, overflow, diagnostics). Seal falha na composição se faltar o destino. Teste de regressão em StepEventChannelTests falhou antes da correção e passou depois.
 - `Subscribe(null)` depois do selo continua lançando `ArgumentNullException` (erro de programação, não inscrição fora da composição).
 - Antes do selo, `Subscribe` durante o flush e tabela cheia continuam lançando (comportamento da 003); depois do selo vira recusa com diagnóstico.
 - Índice livre é reaproveitado, mas o assinante novo entra no fim da ordem de entrega.

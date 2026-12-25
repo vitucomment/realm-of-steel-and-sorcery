@@ -1,12 +1,12 @@
 # Story 006: Um nascimento sem slot livre dentro de max_atores chega ao sink como ActorId.None, com diagnóstico, sem ocupar slot nem chamar participantes
 
 > **Epic**: Registro de atores e spawner da arena
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: S
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: 2026-12-25 (QL-STORY-READY sprint 1)
+> **Last Updated**: 2026-12-25
 
 ## Context
 
@@ -31,7 +31,7 @@
 
 *Do ADR-009 §1, escopo desta story:*
 
-- [ ] Com todos os slots de 2 a `max_atores − 1` ocupados, um nascimento de inimigo aplicado chama `OnSpawnResolved(ticket, ActorId.None)` e um diagnóstico, com o código `ActorDiagnostics.SpawnRefusedMaxActors`, e não muda `ActiveSlots`, gerações nem chama participantes (participantes verificados na story 007); os nascimentos seguintes da mesma aplicação continuam sendo resolvidos
+- [x] Com todos os slots de 2 a `max_atores − 1` ocupados, um nascimento de inimigo aplicado chama `OnSpawnResolved(ticket, ActorId.None)` e um diagnóstico, com o código `ActorDiagnostics.SpawnRefusedMaxActors`, e não muda `ActiveSlots`, gerações nem chama participantes (participantes verificados na story 007); os nascimentos seguintes da mesma aplicação continuam sendo resolvidos
 
 ---
 
@@ -84,7 +84,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Actors/ActorRegistrySpawnResultTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 191/191 — production/qa/evidence/sprint-001-editmode.xml
 
 ---
 
@@ -92,3 +92,14 @@
 
 - Depends on: `production/epics/atores/story-005-resultado-do-nascimento-por-sink.md`
 - Unlocks: `production/epics/atores/story-016-liberacao-devolve-ao-pool.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-25
+**Criteria**: 1/1 passing
+**Test Evidence**: `production/qa/evidence/sprint-001-editmode.xml`
+**Reviewed by**: lead-programmer APPROVE, qa-lead ADEQUATE, unity-specialist aprovado.
+
+## Calls beyond the design
+
+- ActorDiagnostics fornece constantes de DiagnosticCode. IDiagnosticSink dispõe de um único inteiro de detalhe, usado para o ticket. A capacidade vem dos limites da arena. Participantes serão testados na 007.

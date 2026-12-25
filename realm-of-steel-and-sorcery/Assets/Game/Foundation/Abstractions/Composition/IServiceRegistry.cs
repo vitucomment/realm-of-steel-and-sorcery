@@ -6,7 +6,7 @@ namespace Realm.Foundation.Abstractions
     /// Registro de fábricas de serviço de um contexto (ADR-007, Key Interfaces).
     /// </summary>
     /// <example>
-    /// <code>registry.Register&lt;IActorRegistry&gt;(r =&gt; new ActorRegistry(r.Resolve&lt;IArenaLimits&gt;().MaxActors));</code>
+    /// <code>registry.Register&lt;IActorRegistry&gt;(r =&gt; new ActorRegistry(r.Resolve&lt;IArenaLimits&gt;().MaxActors, r.Resolve&lt;IDiagnosticSink&gt;()));</code>
     /// </example>
     public interface IServiceRegistry
     {

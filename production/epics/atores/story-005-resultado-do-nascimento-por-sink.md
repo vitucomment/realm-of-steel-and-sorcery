@@ -1,12 +1,12 @@
 # Story 005: Na aplicação da fila, cada nascimento chama OnSpawnResolved do sink indicado no pedido, com o ticket e o ActorId atribuído
 
 > **Epic**: Registro de atores e spawner da arena
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: S
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: 2026-12-25 (QL-STORY-READY sprint 1)
+> **Last Updated**: 2026-12-25
 
 ## Context
 
@@ -31,7 +31,7 @@
 
 *Do ADR-009 §1, escopo desta story:*
 
-- [ ] Durante `ApplyPending()`, cada nascimento aceito chama `OnSpawnResolved(ticket, actorId)` uma única vez, no sink do seu `SpawnRequest`, na ordem dos pedidos, com o ticket devolvido por `RequestSpawn` e um `actorId` para o qual `IsAlive` já é verdadeiro
+- [x] Durante `ApplyPending()`, cada nascimento aceito chama `OnSpawnResolved(ticket, actorId)` uma única vez, no sink do seu `SpawnRequest`, na ordem dos pedidos, com o ticket devolvido por `RequestSpawn` e um `actorId` para o qual `IsAlive` já é verdadeiro
 
 ---
 
@@ -79,7 +79,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Actors/ActorRegistrySpawnResultTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 191/191 — production/qa/evidence/sprint-001-editmode.xml
 
 ---
 
@@ -87,3 +87,14 @@
 
 - Depends on: `production/epics/atores/story-004-fila-liberacoes-antes-de-nascimentos.md`
 - Unlocks: `production/epics/atores/story-006-recusa-por-max-atores.md`, `production/epics/atores/story-013-populacao-inicial-na-ordem-da-lista.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-25
+**Criteria**: 1/1 passing
+**Test Evidence**: `production/qa/evidence/sprint-001-editmode.xml`
+**Reviewed by**: lead-programmer CONCERNS (tratado e testado), qa-lead ADEQUATE, unity-specialist aprovado.
+
+## Calls beyond the design
+
+- Sink obrigatório. Se um consumidor lançar, a primeira exceção volta ao fim do lote, depois de processar os demais tickets. Regressão observada antes da correção. Ordem com participantes reservada à 007.
