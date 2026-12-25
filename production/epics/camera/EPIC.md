@@ -4,7 +4,7 @@
 > **GDD**: design/gdd/camera-e-lock-on.md
 > **Architecture Module**: 2 Câmera (`Realm.Core.Camera`)
 > **Status**: Ready
-> **Stories**: Not yet created — run `/create-stories camera`
+> **Stories**: 26 stories (ver tabela)
 > **Manifest Version**: 2026-12-25
 
 ## Overview
@@ -42,3 +42,34 @@ A câmera é o olho do jogador. Ela segue o filho visual interpolado do jogador,
   (a lead sign-off too for Visual/Feel)
 - Regras do `docs/architecture/control-manifest.md` (versão 2026-12-25) respeitadas
 - Extensão `*.DevTools` do módulo (painel ou sobreposição do GDD 56) entregue como última story deste épico, sobre o núcleo do épico `debug`
+
+## Stories
+
+| # | Story | Type | Status | ADR |
+|---|-------|------|--------|-----|
+| 001 | Órbita proporcional à sensibilidade, com inversão | Logic | Ready | ADR-005 |
+| 002 | Pitch limitado a 60° / −35° | Logic | Ready | ADR-005 |
+| 003 | Seguimento F4 independente da taxa de quadros | Logic | Ready | ADR-005 |
+| 004 | Pausa congela seguimento e mistura | Logic | Ready | ADR-005, ADR-003 |
+| 005 | Órbita em tempo real sob hit-stop | Logic | Ready | ADR-005, ADR-003 |
+| 006 | Rig na etapa 4 do orquestrador, seguindo o filho visual | Integration | Ready | ADR-005, ADR-003 |
+| 007 | Enquadramentos Exploração e Combate livre com mistura | Logic | Ready | ADR-005 |
+| 008 | Corte ao entrar em Jogando | Integration | Ready | ADR-005, ADR-003 |
+| 009 | Colisão sem atravessar parede e pedido de fade | Integration | Ready | ADR-005 |
+| 010 | Registro de candidatos de lock-on | Logic | Ready | ADR-005 |
+| 011 | Travar pela pontuação F1 | Logic | Ready | ADR-005 |
+| 012 | Sem candidato, a trava recentraliza | Logic | Ready | ADR-005 |
+| 013 | Troca de alvo por gesto (F2) | Logic | Ready | ADR-005 |
+| 014 | Transferência quando o alvo morre | Logic | Ready | ADR-005 |
+| 015 | Quebra por perda de visão | Logic | Ready | ADR-005 |
+| 016 | Quebra por distância | Logic | Ready | ADR-005 |
+| 017 | Distância travada (F3) e travado de chefe | Logic | Ready | ADR-005 |
+| 018 | Chefe não travável solta sem transferir nem voltar | Logic | Ready | ADR-005 |
+| 019 | Colisão com trava libera a visão em até 0,3 s | Integration | Ready | ADR-005 |
+| 020 | Yaw publicado vira direção no Input | Integration | Ready | ADR-005 |
+| 021 | Alvo publicado igual para HUD e instantâneo | Integration | Ready | ADR-005 |
+| 022 | Tremor F6 com teto e escala | Logic | Ready | ADR-005 |
+| 023 | Orçamento da câmera ≤ 0,2 ms sem alocação | Integration | Ready | ADR-005 |
+| 024 | Capturas de enquadramento (F5) | Visual/Feel | Ready | ADR-005 |
+| 025 | Playtest da trava (9 de 10) | Visual/Feel | Ready | ADR-005 |
+| 026 | Extensão DevTools da câmera | UI | Ready | ADR-007, ADR-005 |
