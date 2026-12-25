@@ -21,7 +21,7 @@ stories:
     name: "Assembly Realm.Shared com os tipos de valor comuns"
     file: "production/epics/estrutura/story-001-realm-shared.md"
     priority: must-have
-    status: ready-for-dev
+    status: in-progress
     owner: ""
     estimate_days: 1
     blocker: ""

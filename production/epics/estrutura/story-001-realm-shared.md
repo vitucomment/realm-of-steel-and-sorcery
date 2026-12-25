@@ -1,12 +1,12 @@
 # Story 001: Assembly Realm.Shared com os tipos de valor comuns
 
 > **Epic**: Estrutura de código, contratos e testes
-> **Status**: Ready
+> **Status**: In Progress
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: M
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: 2026-12-25 (QL-STORY-READY sprint 1)
+> **Last Updated**: 2026-12-25
 
 ## Context
 
@@ -62,10 +62,29 @@
 ## Files
 
 - `realm-of-steel-and-sorcery/Assets/Game/Shared/Realm.Shared.asmdef`
-- `realm-of-steel-and-sorcery/Assets/Game/Shared/*.cs` (um arquivo por tipo)
-- `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Shared/SharedAssemblyTests.cs`
-
----
+- `realm-of-steel-and-sorcery/Assets/Game/Shared/ActionFinished.cs`
+- `realm-of-steel-and-sorcery/Assets/Game/Shared/ActionId.cs`
+- `realm-of-steel-and-sorcery/Assets/Game/Shared/ActorId.cs`
+- `realm-of-steel-and-sorcery/Assets/Game/Shared/AttributeKey.cs`
+- `realm-of-steel-and-sorcery/Assets/Game/Shared/CapsuleShape.cs`
+- `realm-of-steel-and-sorcery/Assets/Game/Shared/DefHandle.cs`
+- `realm-of-steel-and-sorcery/Assets/Game/Shared/ElementKey.cs`
+- `realm-of-steel-and-sorcery/Assets/Game/Shared/EventId.cs`
+- `realm-of-steel-and-sorcery/Assets/Game/Shared/FactionId.cs`
+- `realm-of-steel-and-sorcery/Assets/Game/Shared/Float2.cs`
+- `realm-of-steel-and-sorcery/Assets/Game/Shared/Float3.cs`
+- `realm-of-steel-and-sorcery/Assets/Game/Shared/FrameEvent.cs`
+- `realm-of-steel-and-sorcery/Assets/Game/Shared/PhysicsLayers.cs`
+- `realm-of-steel-and-sorcery/Assets/Game/Shared/PlayResult.cs`
+- `realm-of-steel-and-sorcery/Assets/Game/Shared/PoseF.cs`
+- `realm-of-steel-and-sorcery/Assets/Game/Shared/PrimaryStats.cs`
+- `realm-of-steel-and-sorcery/Assets/Game/Shared/QuatF.cs`
+- `realm-of-steel-and-sorcery/Assets/Game/Shared/ResourceKey.cs`
+- `realm-of-steel-and-sorcery/Assets/Game/Shared/SourceId.cs`
+- `realm-of-steel-and-sorcery/Assets/Game/Shared/SourceKind.cs`
+- `realm-of-steel-and-sorcery/Assets/Game/Shared/SpeedSourceId.cs`
+- `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Shared/SharedAssemblyTests.cs` (13 testes)
+- `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Realm.Tests.EditMode.Foundation.asmdef` (referência a Realm.Shared)
 
 ## QA Test Cases
 
