@@ -7,9 +7,10 @@ Engine: Unity 6000.7.1f1 (6.7 LTS), URP 17.7.0
 ## Coverage Summary
 - Total requirements: 93
 - Covered (Accepted): 0 (0%) — nenhum ADR está Accepted
-- Covered (Proposed): 70 (75%)
+- Covered (Proposed): 71 (76%) — 2026-12-25, depois da revisão: TR-input-003 passou a ADR-015 (Proposed)
 - Partial: 6
-- Gaps: 17
+- Gaps: 16
+- Nota: os ADRs 001–010 foram aceitos depois desta matriz (commit eda29a3); as contagens de Accepted só são refeitas pela próxima `/architecture-review`.
 
 ## Full Matrix
 | Requirement ID | GDD | Requisito | Domínio | ADR Coverage | Status |
@@ -42,7 +43,7 @@ Engine: Unity 6000.7.1f1 (6.7 LTS), URP 17.7.0
 | TR-framedata-004 | frame-data-e-arbitragem.md | Runtime de arbitragem por ator: buffer único, aceitação, prioridade no mesmo passo, pedidos forçados e API de consulta (estado, janelas, quadros restantes) | Core | ADR-009, ADR-002 (C2 resolvido: `IActionCommandSink`) | 🟡 Coberto (Proposed) |
 | TR-input-001 | input-e-controlador-do-jogador.md | Leitura exclusiva pelo Input System, com mapas gameplay/interface/debug e troca automática de esquema | Input | ADR-003 | 🟡 Coberto (Proposed) |
 | TR-input-002 | input-e-controlador-do-jogador.md | Reconhecedor de gestos em tempo real de UI, entregando pedidos por carimbo de tempo no mesmo passo | Input | ADR-003, ADR-005 (C3 resolvido) | 🟡 Coberto (Proposed) |
-| TR-input-003 | input-e-controlador-do-jogador.md | Serviço de vibração do controle com escala configurável e pedidos de outros sistemas | Input | GAP | ❌ GAP |
+| TR-input-003 | input-e-controlador-do-jogador.md | Serviço de vibração do controle com escala configurável e pedidos de outros sistemas | Input | ADR-015 (2026-12-25; emenda o ADR-006 na aceitação) | 🟡 Coberto (Proposed) |
 | TR-input-004 | input-e-controlador-do-jogador.md | Remapeamento por rebinding com sobrescritas persistidas, tratamento de controle desconectado | Input | GAP | ❌ GAP |
 | TR-locomocao-001 | locomocao.md | Cápsula cinemática (CharacterController) movida só dentro do passo fixo de 60 Hz, estável a 30/60 Hz de render | Physics | ADR-003, ADR-010 | 🟡 Coberto (Proposed) |
 | TR-locomocao-002 | locomocao.md | Aplicação do delta de root motion com colisão e publicação de velocidade/regime ao animador | Physics | ADR-002 | 🟡 Coberto (Proposed) |
@@ -111,8 +112,8 @@ Engine: Unity 6000.7.1f1 (6.7 LTS), URP 17.7.0
 ## Known Gaps
 | TR-ID | Requisito (resumo) | ADR sugerido | Prazo |
 |---|---|---|---|
-| TR-input-003 | Serviço de vibração (MVP, Core) | ADR-015 Input: remapeamento e vibração | Antes do épico de Input/Impacto |
-| TR-input-004 | Remapeamento persistido (VS) | ADR-015 + ADR de save | VS |
+| ~~TR-input-003~~ | Serviço de vibração (MVP, Core) | **Escrito em 2026-12-25:** ADR-015 Vibração do controle (Proposed; só vibração) | Aceitar antes do épico de Input/Impacto |
+| TR-input-004 | Remapeamento persistido (VS) | ADR próprio de remapeamento (o ADR-015 ficou só com a vibração) + ADR de save | VS |
 | TR-atributos-004 | Persistência de primários (VS) | ADR de Save/load | VS |
 | TR-inventario-002 | Seção de save do inventário (VS) | ADR de Save/load | VS |
 | TR-equipamento-001, -002, -003, -005 | Religação de malhas, máscara/draw calls, validação de import, ponto de fixação da arma | ADR-012 Equipamento modular | Antes do épico 36 |
