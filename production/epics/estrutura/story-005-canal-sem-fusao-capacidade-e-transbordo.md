@@ -1,12 +1,12 @@
 # Story 005: Canal sem fusão com Sequence, capacidade e política de transbordo
 
 > **Epic**: Estrutura de código, contratos e testes
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: S
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: —
+> **Last Updated**: 2026-12-25
 
 ## Context
 
@@ -32,7 +32,7 @@
 
 *Do ADR-008 §5, escopo desta story (revisado no QL-STORY-READY):*
 
-- [ ] O canal sem fusão recebe no construtor a capacidade por lote e a política de transbordo (`OverflowPolicy.Throw`, que lança `InvalidOperationException`, ou `OverflowPolicy.DropNewest`, que descarta o evento novo e reporta um diagnóstico); entrega na ordem de inserção com `Sequence` monotônico por canal, que começa em 0 na criação, não reinicia por lote e não é consumido por evento descartado ou recusado
+- [x] O canal sem fusão recebe no construtor a capacidade por lote e a política de transbordo (`OverflowPolicy.Throw`, que lança `InvalidOperationException`, ou `OverflowPolicy.DropNewest`, que descarta o evento novo e reporta um diagnóstico); entrega na ordem de inserção com `Sequence` monotônico por canal, que começa em 0 na criação, não reinicia por lote e não é consumido por evento descartado ou recusado
 
 ---
 
@@ -58,6 +58,8 @@
 
 - `realm-of-steel-and-sorcery/Assets/Game/Foundation/Events/StepEventChannel.cs` (alteração)
 - `realm-of-steel-and-sorcery/Assets/Game/Foundation/Events/OverflowPolicy.cs`
+- `realm-of-steel-and-sorcery/Assets/Game/Foundation/Events/SequencedStepEventChannel.cs` (acrescentado na implementação: o `Sequence` não cabe na base genérica)
+- `realm-of-steel-and-sorcery/Assets/Game/Foundation/Abstractions/Diagnostics/DiagnosticCode.cs` (alteração: `EventChannelOverflow = 3`)
 - `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Events/StepEventChannelOverflowTests.cs`
 
 ---
@@ -85,7 +87,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Events/StepEventChannelOverflowTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] Exists — `StepEventChannelOverflowTests.cs` 12/12 Passed (EditMode batchmode 2026-12-25; 125/125 no total, incluindo os testes de alocação) — `production/qa/evidence/estrutura-005-009-editmode-results.xml`
 
 ---
 
@@ -93,3 +95,19 @@
 
 - Depends on: `production/epics/estrutura/story-003-step-event-channel-buffer-duplo.md`
 - Unlocks: None
+
+## Completion Notes
+**Completed**: 2026-12-25
+**Criteria**: 1/1 passing (todos os QA Test Cases com teste; EditMode 125/125)
+**Deviations**: ADVISORY — `SequencedStepEventChannel.cs` e `DiagnosticCode.cs` acrescentados ao Files (o `Sequence` não cabe na base genérica). ADVISORY — o construtor público antigo da base (`capacity, maxSubscribers`) é um canal de transbordo silencioso, sem diagnóstico; serve à fusão e aos testes da 003, mas um canal de produção montado com ele perde eventos calado: reavaliar torná-lo `protected` quando a bootstrap montar os canais. ADVISORY — a volta do `Sequence` em `int.MaxValue` não tem teste (exigiria semear o contador); comportamento documentado, consumidor compara por diferença com sinal. ADVISORY — alocação medida só no Mono do Editor (IL2CPP no perf do M1).
+**Test Evidence**: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Events/StepEventChannelOverflowTests.cs`
+**Reviewed by**: lead-programmer (LP-CODE-REVIEW APPROVE; itens 2, 3 e 5 aplicados: writer não chamado com lote cheio, doc da volta, Files); QL-TEST-COVERAGE ADEQUATE; revisão de engine (unity-specialist) sem bloqueios. Junto: pendências da 004 aplicadas (xmldoc do `StepEventChannel` sem "story 004" no futuro; `Debug.Assert` no `OnBeforeDeliver`).
+
+## Calls beyond the design
+Mantidas pelo Igris por delegação de Victor (modo automático, 2026-12-25); Victor pode mudar qualquer uma:
+- `Sequence` numa subclasse `SequencedStepEventChannel<T>` com delegate `SequenceWriter<T>(ref T, int)`, sem interface nova em Abstractions · kept 2026-12-25
+- `OverflowPolicy` (`Throw = 0`, `DropNewest = 1`) em `Realm.Foundation.Events`, não em Abstractions · kept 2026-12-25
+- Política na base por construtor novo; o antigo vira transbordo silencioso · kept 2026-12-25
+- `IDiagnosticSink` obrigatório também com `Throw` · kept 2026-12-25
+- Diagnóstico `EventChannelOverflow = 3`, ator `ActorId.None`, detail = capacidade do lote · kept 2026-12-25
+- `Sequence` dá a volta em `int.MaxValue` com `unchecked`, sem checagem · kept 2026-12-25

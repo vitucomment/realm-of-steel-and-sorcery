@@ -1,5 +1,6 @@
 using System;
 using Realm.Foundation.Abstractions;
+using Realm.Shared;
 
 namespace Realm.Foundation.Events
 {
@@ -16,15 +17,19 @@ namespace Realm.Foundation.Events
     /// <para>Os dois buffers e a tabela de assinantes são alocados no construtor e nunca crescem.
     /// <see cref="Publish"/> e <see cref="Flush"/> não alocam.</para>
     /// <para>Thread-safety: não é thread-safe. Use só na thread principal (passo de simulação e LateUpdate).</para>
-    /// <para>Pontos de extensão: a fusão por chave (story 004) sobrescreve <see cref="Append"/> e
+    /// <para>Pontos de extensão: a fusão por chave (<see cref="MergingStepEventChannel{T}"/>) sobrescreve <see cref="Append"/> e
     /// <see cref="OnBeforeDeliver"/>;
-    /// o transbordo com diagnóstico e o <c>Sequence</c> (story 005) sobrescrevem <see cref="Append"/>
-    /// e/ou <see cref="OnOverflow"/>.</para>
+    /// o <c>Sequence</c> (story 005, <see cref="SequencedStepEventChannel{T}"/>) sobrescreve <see cref="Append"/>.</para>
+    /// <para>Transbordo (story 005): com o construtor que recebe <see cref="OverflowPolicy"/>, o lote cheio lança
+    /// (<see cref="OverflowPolicy.Throw"/>) ou descarta o evento novo com diagnóstico
+    /// (<see cref="OverflowPolicy.DropNewest"/>). O construtor só com a capacidade descarta o mais novo sem
+    /// diagnóstico: serve às subclasses que diagnosticam sozinhas (a fusão nunca transborda e relata a chave
+    /// fora da faixa) e aos testes da story 003.</para>
     /// </remarks>
     /// <typeparam name="T">Evento não gerenciado, definido no assembly do dono do domínio.</typeparam>
     /// <example>
     /// <code>
-    /// var channel = new StepEventChannel&lt;ItemChanged&gt;(capacity: 32);
+    /// var channel = new StepEventChannel&lt;ItemChanged&gt;(capacity: 32, OverflowPolicy.DropNewest, diagnosticSink);
     /// SubscriptionToken token = channel.Subscribe(inventoryHud);   // só na composição
     /// channel.Publish(new ItemChanged(...));                       // durante o passo
     /// channel.Flush();                                             // subetapa 6b
@@ -38,18 +43,46 @@ namespace Realm.Foundation.Events
         private readonly T[] _bufferA;
         private readonly T[] _bufferB;
         private readonly IStepEventSink<T>[] _subscribers;
+        private readonly OverflowPolicy _overflow;
+        private readonly IDiagnosticSink _diagnostics;
         private T[] _write;
         private int _writeCount;
         private int _subscriberCount;
         private bool _flushing;
 
-        /// <summary>Cria o canal com os buffers pré-alocados.</summary>
+        /// <summary>
+        /// Cria o canal com os buffers pré-alocados e transbordo silencioso: lote cheio descarta o evento novo
+        /// sem diagnóstico (<see cref="Publish"/> devolve <c>false</c>). Para canais de produção use o construtor
+        /// com <see cref="OverflowPolicy"/>.
+        /// </summary>
         /// <param name="capacity">Eventos que cabem num lote (capacidade declarada pelo dono). Maior que zero.</param>
         /// <param name="maxSubscribers">Assinantes que cabem na tabela. Maior que zero.</param>
         /// <exception cref="ArgumentOutOfRangeException">Se algum valor for menor ou igual a zero.</exception>
         /// <example><code>var channel = new StepEventChannel&lt;BossPhaseChanged&gt;(capacity: 8, maxSubscribers: 4);</code></example>
         public StepEventChannel(int capacity, int maxSubscribers = DefaultMaxSubscribers)
+            : this(capacity, maxSubscribers, OverflowPolicy.DropNewest, null)
         {
+        }
+
+        /// <summary>Cria o canal com os buffers pré-alocados e a política de transbordo (ADR-008 §5).</summary>
+        /// <param name="capacity">Eventos que cabem num lote (pior caso provado em teste). Maior que zero.</param>
+        /// <param name="overflow">Política de transbordo.</param>
+        /// <param name="diagnostics">Destino do diagnóstico de transbordo (<see cref="OverflowPolicy.DropNewest"/>).</param>
+        /// <param name="maxSubscribers">Assinantes que cabem na tabela. Maior que zero.</param>
+        /// <exception cref="ArgumentOutOfRangeException">Se <paramref name="capacity"/> ou
+        /// <paramref name="maxSubscribers"/> for menor ou igual a zero, ou se <paramref name="overflow"/> não for um
+        /// valor definido.</exception>
+        /// <exception cref="ArgumentNullException">Se <paramref name="diagnostics"/> for nulo.</exception>
+        /// <example><code>var channel = new StepEventChannel&lt;CameraShake&gt;(4, OverflowPolicy.Throw, sink);</code></example>
+        public StepEventChannel(int capacity, OverflowPolicy overflow, IDiagnosticSink diagnostics, int maxSubscribers = DefaultMaxSubscribers)
+            : this(capacity, maxSubscribers, overflow, diagnostics ?? throw new ArgumentNullException(nameof(diagnostics)))
+        {
+        }
+
+        private StepEventChannel(int capacity, int maxSubscribers, OverflowPolicy overflow, IDiagnosticSink diagnostics)
+        {
+            if (overflow != OverflowPolicy.Throw && overflow != OverflowPolicy.DropNewest)
+                throw new ArgumentOutOfRangeException(nameof(overflow), overflow, "Política de transbordo desconhecida.");
             if (capacity <= 0) throw new ArgumentOutOfRangeException(nameof(capacity), capacity, "A capacidade deve ser maior que zero.");
             if (maxSubscribers <= 0) throw new ArgumentOutOfRangeException(nameof(maxSubscribers), maxSubscribers, "O máximo de assinantes deve ser maior que zero.");
 
@@ -57,7 +90,13 @@ namespace Realm.Foundation.Events
             _bufferB = new T[capacity];
             _subscribers = new IStepEventSink<T>[maxSubscribers];
             _write = _bufferA;
+            _overflow = overflow;
+            _diagnostics = diagnostics;
         }
+
+        /// <summary>Política aplicada quando o lote está cheio.</summary>
+        /// <example><code>bool strict = channel.Overflow == OverflowPolicy.Throw;</code></example>
+        public OverflowPolicy Overflow => _overflow;
 
         /// <summary>Eventos que cabem num lote.</summary>
         /// <example><code>int room = channel.Capacity - channel.PendingCount;</code></example>
@@ -76,7 +115,7 @@ namespace Realm.Foundation.Events
         public int MaxSubscribers => _subscribers.Length;
 
         /// <summary>
-        /// Lote em construção, só para as subclasses (por exemplo, para fundir por chave na story 004).
+        /// Lote em construção, só para as subclasses (por exemplo, <see cref="MergingStepEventChannel{T}"/> funde por chave).
         /// </summary>
         protected Span<T> PendingEvents => new Span<T>(_write, 0, _writeCount);
 
@@ -104,7 +143,10 @@ namespace Realm.Foundation.Events
         /// assinante dentro de <see cref="IStepEventSink{T}.OnEvents"/> (sai no lote seguinte). Não aloca.
         /// </summary>
         /// <param name="evt">Evento.</param>
-        /// <returns><c>true</c> se o evento entrou no lote; <c>false</c> se o lote estava cheio e o evento foi descartado.</returns>
+        /// <returns><c>true</c> se o evento entrou no lote; <c>false</c> se o evento foi descartado
+        /// (<see cref="OverflowPolicy.DropNewest"/> ou recusa da subclasse).</returns>
+        /// <exception cref="InvalidOperationException">Lote cheio com <see cref="OverflowPolicy.Throw"/>; o lote
+        /// já gravado fica intacto.</exception>
         /// <example><code>channel.Publish(new ItemChanged(slot, item));</code></example>
         public bool Publish(in T evt)
         {
@@ -153,7 +195,7 @@ namespace Realm.Foundation.Events
 
         /// <summary>
         /// Grava o evento no lote em construção. Padrão: acrescenta ao fim se houver espaço.
-        /// A story 004 sobrescreve para fundir por chave. Não pode alocar.
+        /// <see cref="MergingStepEventChannel{T}"/> sobrescreve para fundir por chave. Não pode alocar.
         /// </summary>
         /// <param name="evt">Evento.</param>
         /// <returns><c>true</c> se o evento foi gravado.</returns>
@@ -166,7 +208,7 @@ namespace Realm.Foundation.Events
 
         /// <summary>
         /// Chamado por <see cref="Flush"/> com lote não vazio, antes da troca de buffer e da entrega, mesmo sem
-        /// assinantes. A subclasse pode reescrever ou reordenar <see cref="PendingEvents"/> no lugar (a story 004
+        /// assinantes. A subclasse pode reescrever ou reordenar <see cref="PendingEvents"/> no lugar (<see cref="MergingStepEventChannel{T}"/>
         /// ordena por chave aqui). Padrão: nada. Não pode alocar nem publicar neste canal.
         /// </summary>
         protected virtual void OnBeforeDeliver()
@@ -174,12 +216,20 @@ namespace Realm.Foundation.Events
         }
 
         /// <summary>
-        /// Chamado quando <see cref="Append"/> recusa o evento (lote cheio). Padrão: descarta o evento mais novo
-        /// sem diagnóstico. A story 005 sobrescreve para o assert em desenvolvimento e o diagnóstico. Não pode alocar.
+        /// Chamado quando <see cref="Append"/> recusa o evento (lote cheio). Padrão: aplica <see cref="Overflow"/>:
+        /// <see cref="OverflowPolicy.Throw"/> lança; <see cref="OverflowPolicy.DropNewest"/> relata
+        /// <see cref="DiagnosticCode.EventChannelOverflow"/> (<c>detail</c> = capacidade) se houver sink. Só o
+        /// caminho de <see cref="OverflowPolicy.Throw"/> aloca (a exceção).
         /// </summary>
-        /// <param name="evt">Evento descartado.</param>
+        /// <param name="evt">Evento recusado.</param>
+        /// <exception cref="InvalidOperationException">Com <see cref="OverflowPolicy.Throw"/>.</exception>
         protected virtual void OnOverflow(in T evt)
         {
+            if (_overflow == OverflowPolicy.Throw)
+                throw new InvalidOperationException(
+                    "Lote cheio (capacidade " + Capacity + ") em StepEventChannel<" + typeof(T).Name + ">: aumente a capacidade declarada.");
+
+            _diagnostics?.Report(DiagnosticCode.EventChannelOverflow, ActorId.None, Capacity);
         }
     }
 }

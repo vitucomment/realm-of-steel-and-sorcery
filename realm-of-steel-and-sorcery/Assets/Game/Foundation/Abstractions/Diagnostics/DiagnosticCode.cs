@@ -19,5 +19,12 @@ namespace Realm.Foundation.Abstractions
         /// ≥ chaves por ator do canal; o evento foi descartado. <c>detail</c> = índice recebido.
         /// </summary>
         EventKeyIndexOutOfRange = 2,
+
+        /// <summary>
+        /// Canal de eventos de passo com <c>OverflowPolicy.DropNewest</c> (estrutura-005): o lote estava cheio e o
+        /// evento novo foi descartado. Defeito de capacidade a corrigir nos dados (ADR-008 §5).
+        /// <c>detail</c> = capacidade do lote.
+        /// </summary>
+        EventChannelOverflow = 3,
     }
 }

@@ -197,6 +197,8 @@ namespace Realm.Foundation.Events
                     position++;
                 }
             }
+
+            System.Diagnostics.Debug.Assert(written == pending.Length, "Lote fundido com tamanho diferente do número de chaves ocupadas.");
         }
 
         private static int CheckedCapacity(int actors, int keysPerActor)

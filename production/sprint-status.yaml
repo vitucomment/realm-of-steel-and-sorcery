@@ -66,11 +66,11 @@ stories:
     name: "Canal sem fusão com Sequence, capacidade e política de transbordo"
     file: "production/epics/estrutura/story-005-canal-sem-fusao-capacidade-e-transbordo.md"
     priority: must-have
-    status: in-progress
+    status: done
     owner: ""
     estimate_days: 0.5
     blocker: ""
-    completed: ""
+    completed: "2026-12-25"
   - id: "estrutura-006"
     name: "Inscrição em canais só na composição, com token descartável"
     file: "production/epics/estrutura/story-006-inscricao-so-na-composicao.md"
@@ -93,7 +93,7 @@ stories:
     name: "Nível de API .NET Standard 2.1 e template de módulo"
     file: "production/epics/estrutura/story-009-nivel-de-api-e-template-de-asmdef.md"
     priority: nice-to-have
-    status: backlog
+    status: in-progress
     owner: ""
     estimate_days: 0.5
     blocker: ""
