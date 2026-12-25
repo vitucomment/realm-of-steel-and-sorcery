@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="26" result="Failed(Child)" total="26" passed="25" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-25 03:38:18Z" end-time="2026-12-25 03:38:18Z" duration="0,7065757">
+  <test-suite type="TestSuite" id="1000" name="spike-adrs" fullname="spike-adrs" runstate="Runnable" testcasecount="26" result="Failed" site="Child" start-time="2026-12-25 03:38:18Z" end-time="2026-12-25 03:38:18Z" duration="0.706576" total="26" passed="25" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1033" name="Spike.Tests.EditMode.dll" fullname="C:/Igris/projetos/rpg-3d/prototypes/spike-adrs/Library/ScriptAssemblies/Spike.Tests.EditMode.dll" runstate="Runnable" testcasecount="25" result="Failed" site="Child" start-time="2026-12-25 03:38:18Z" end-time="2026-12-25 03:38:18Z" duration="0.699519" total="25" passed="24" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="61872" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestFixture" id="1001" name="AnimationSpikeTests" fullname="AnimationSpikeTests" classname="AnimationSpikeTests" runstate="Runnable" testcasecount="5" result="Failed" site="Child" start-time="2026-12-25 03:38:18Z" end-time="2026-12-25 03:38:18Z" duration="0.220078" total="5" passed="4" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-case id="1002" name="ADR002_1_ManualGraphPosesHumanoidWithTwoInputMixAndAdditive" fullname="AnimationSpikeTests.ADR002_1_ManualGraphPosesHumanoidWithTwoInputMixAndAdditive" methodname="ADR002_1_ManualGraphPosesHumanoidWithTwoInputMixAndAdditive" classname="AnimationSpikeTests" runstate="Runnable" seed="1921272627" result="Failed" start-time="2026-12-25 03:38:18Z" end-time="2026-12-25 03:38:18Z" duration="0.054887" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[  Expected: 6
+  But was:  5
+]]></message>
+            <stack-trace><![CDATA[at AnimationSpikeTests.ADR002_1_ManualGraphPosesHumanoidWithTwoInputMixAndAdditive () [0x0043b] in C:\Igris\projetos\rpg-3d\prototypes\spike-adrs\Assets\Tests\EditMode\AnimationSpikeTests.cs:78
+]]></stack-trace>
+          </failure>
+          <output><![CDATA[ADR002_1 SetTime+Evaluate(0) x Evaluate(dt): desvioMax=0,0000 mm em 121 quadros; afastamento da pose de bind=77,1 cm; mistura 50%: 5/6 ossos entre A e B; aditiva no quadro de referência: 0,0000 graus
+]]></output>
+        </test-case>
+        <test-case id="1003" name="ADR002_2_WeightSwapSameFrameHasNoPop" fullname="AnimationSpikeTests.ADR002_2_WeightSwapSameFrameHasNoPop" methodname="ADR002_2_WeightSwapSameFrameHasNoPop" classname="AnimationSpikeTests" runstate="Runnable" seed="958362388" result="Passed" start-time="2026-12-25 03:38:18Z" end-time="2026-12-25 03:38:18Z" duration="0.023608" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[ADR002_2 salto máx de posição de osso entre quadros a 60 Hz (mm): natural (clipes inteiros)=390,10; natural na janela=358,93; mistura 3 slots com ordem no meio da mistura=209,03 (t=0,833); controle troca seca=498,48 (t=0,800)
+]]></output>
+        </test-case>
+        <test-case id="1004" name="ADR002_4_SkippingPoseOffscreenResumesAtCurrentTime" fullname="AnimationSpikeTests.ADR002_4_SkippingPoseOffscreenResumesAtCurrentTime" methodname="ADR002_4_SkippingPoseOffscreenResumesAtCurrentTime" classname="AnimationSpikeTests" runstate="Runnable" seed="910257251" result="Passed" start-time="2026-12-25 03:38:18Z" end-time="2026-12-25 03:38:18Z" duration="0.012119" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[ADR002_4 pulando Pose() de 0,50 a 1,17 s (atravessa as ordens B e C): diferença máx contra o ator sempre posado=0,00000 (graus ou mm) em 140 quadros
+]]></output>
+        </test-case>
+        <test-case id="1005" name="ADR002_5_AdditiveOnGuardHasNoDrift" fullname="AnimationSpikeTests.ADR002_5_AdditiveOnGuardHasNoDrift" methodname="ADR002_5_AdditiveOnGuardHasNoDrift" classname="AnimationSpikeTests" runstate="Runnable" seed="1895090765" result="Passed" start-time="2026-12-25 03:38:18Z" end-time="2026-12-25 03:38:18Z" duration="0.097023" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[ADR002_5 aditiva Humanoid (SetLayerAdditive, referência = quadro 1 da guarda): pico do tranco=180,00 graus; no quadro de referência=0,0000; no fim do clipe=0,00; deriva após 20 trancos e peso 0=0,00000 graus / 0,00000 mm; sobre o passo no quadro de referência=0,0000
+]]></output>
+        </test-case>
+        <test-case id="1006" name="ADR002_Diag_PerBoneFrameJump" fullname="AnimationSpikeTests.ADR002_Diag_PerBoneFrameJump" methodname="ADR002_Diag_PerBoneFrameJump" classname="AnimationSpikeTests" runstate="Runnable" seed="1683079076" result="Passed" start-time="2026-12-25 03:38:18Z" end-time="2026-12-25 03:38:18Z" duration="0.019291" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <reason>
+            <message><![CDATA[TwoHand: RightLowerArm=179,7@1,717 LeftLowerArm=175,7@1,567 RightHand=170,1@1,033 LeftUpperArm=130,5@1,500; Step: RightLowerArm=179,9@2,267 RightUpperArm=179,9@2,250 RightHand=23,6@0,367 LeftLowerArm=9,3@1,650; Combo: RightLowerArm=179,9@2,267 RightUpperArm=179,9@2,250 RightHand=23,6@0,367 LeftLowerArm=8,1@1,650; grafo simples TwoHand RightLowerArm: giro total máx/quadro=0,0 graus, só direção do osso (swing)=0,0 graus]]></message>
+          </reason>
+          <output><![CDATA[ADR002_Diag TwoHand: RightLowerArm=179,7@1,717 LeftLowerArm=175,7@1,567 RightHand=170,1@1,033 LeftUpperArm=130,5@1,500; Step: RightLowerArm=179,9@2,267 RightUpperArm=179,9@2,250 RightHand=23,6@0,367 LeftLowerArm=9,3@1,650; Combo: RightLowerArm=179,9@2,267 RightUpperArm=179,9@2,250 RightHand=23,6@0,367 LeftLowerArm=8,1@1,650; grafo simples TwoHand RightLowerArm: giro total máx/quadro=0,0 graus, só direção do osso (swing)=0,0 graus
+]]></output>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1007" name="AssemblyAndTestSpikeTests" fullname="AssemblyAndTestSpikeTests" classname="AssemblyAndTestSpikeTests" runstate="Runnable" testcasecount="15" result="Passed" start-time="2026-12-25 03:38:18Z" end-time="2026-12-25 03:38:18Z" duration="0.161652" total="15" passed="15" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1022" name="ADR003_6_ActiveInputHandlingIsInputSystem" fullname="AssemblyAndTestSpikeTests.ADR003_6_ActiveInputHandlingIsInputSystem" methodname="ADR003_6_ActiveInputHandlingIsInputSystem" classname="AssemblyAndTestSpikeTests" runstate="Runnable" seed="757199864" result="Passed" start-time="2026-12-25 03:38:18Z" end-time="2026-12-25 03:38:18Z" duration="0.002405" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[ADR003_6 activeInputHandler=1
+]]></output>
+        </test-case>
+        <test-case id="1008" name="ADR007_1_DevToolsAssemblyPresentInEditor" fullname="AssemblyAndTestSpikeTests.ADR007_1_DevToolsAssemblyPresentInEditor" methodname="ADR007_1_DevToolsAssemblyPresentInEditor" classname="AssemblyAndTestSpikeTests" runstate="Runnable" seed="764902587" result="Passed" start-time="2026-12-25 03:38:18Z" end-time="2026-12-25 03:38:18Z" duration="0.001513" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-suite type="ParameterizedMethod" id="1012" name="ADR007_2_NoEngineModuleCompilesWithoutEngineReferences" fullname="AssemblyAndTestSpikeTests.ADR007_2_NoEngineModuleCompilesWithoutEngineReferences" classname="AssemblyAndTestSpikeTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-25 03:38:18Z" end-time="2026-12-25 03:38:18Z" duration="0.003633" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-case id="1009" name="ADR007_2_NoEngineModuleCompilesWithoutEngineReferences(&quot;Realm.Shared&quot;)" fullname="AssemblyAndTestSpikeTests.ADR007_2_NoEngineModuleCompilesWithoutEngineReferences(&quot;Realm.Shared&quot;)" methodname="ADR007_2_NoEngineModuleCompilesWithoutEngineReferences" classname="AssemblyAndTestSpikeTests" runstate="Runnable" seed="125833095" result="Passed" start-time="2026-12-25 03:38:18Z" end-time="2026-12-25 03:38:18Z" duration="0.001538" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+            <output><![CDATA[ADR007_2 Realm.Shared refs: netstandard
+]]></output>
+          </test-case>
+          <test-case id="1010" name="ADR007_2_NoEngineModuleCompilesWithoutEngineReferences(&quot;Realm.Foundation.Abstractions&quot;)" fullname="AssemblyAndTestSpikeTests.ADR007_2_NoEngineModuleCompilesWithoutEngineReferences(&quot;Realm.Foundation.Abstractions&quot;)" methodname="ADR007_2_NoEngineModuleCompilesWithoutEngineReferences" classname="AssemblyAndTestSpikeTests" runstate="Runnable" seed="1396108124" result="Passed" start-time="2026-12-25 03:38:18Z" end-time="2026-12-25 03:38:18Z" duration="0.000762" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+            <output><![CDATA[ADR007_2 Realm.Foundation.Abstractions refs: netstandard
+]]></output>
+          </test-case>
+          <test-case id="1011" name="ADR007_2_NoEngineModuleCompilesWithoutEngineReferences(&quot;Realm.Core.Attributes&quot;)" fullname="AssemblyAndTestSpikeTests.ADR007_2_NoEngineModuleCompilesWithoutEngineReferences(&quot;Realm.Core.Attributes&quot;)" methodname="ADR007_2_NoEngineModuleCompilesWithoutEngineReferences" classname="AssemblyAndTestSpikeTests" runstate="Runnable" seed="827931347" result="Passed" start-time="2026-12-25 03:38:18Z" end-time="2026-12-25 03:38:18Z" duration="0.000749" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+            <output><![CDATA[ADR007_2 Realm.Core.Attributes refs: netstandard,Realm.Foundation.Abstractions
+]]></output>
+          </test-case>
+        </test-suite>
+        <test-case id="1013" name="ADR007_3_EditModeRunnerFindsThisTest" fullname="AssemblyAndTestSpikeTests.ADR007_3_EditModeRunnerFindsThisTest" methodname="ADR007_3_EditModeRunnerFindsThisTest" classname="AssemblyAndTestSpikeTests" runstate="Runnable" seed="1782795623" result="Passed" start-time="2026-12-25 03:38:18Z" end-time="2026-12-25 03:38:18Z" duration="0.000174" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <reason>
+            <message><![CDATA[presença deste caso no XML com testcasecount > 0 é a evidência]]></message>
+          </reason>
+        </test-case>
+        <test-suite type="ParameterizedMethod" id="1017" name="ADR007_5_PinnedPackagesResolveAsBuiltin" fullname="AssemblyAndTestSpikeTests.ADR007_5_PinnedPackagesResolveAsBuiltin" classname="AssemblyAndTestSpikeTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-25 03:38:18Z" end-time="2026-12-25 03:38:18Z" duration="0.002661" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-case id="1014" name="ADR007_5_PinnedPackagesResolveAsBuiltin(&quot;com.unity.test-framework&quot;,&quot;1.9.0&quot;)" fullname="AssemblyAndTestSpikeTests.ADR007_5_PinnedPackagesResolveAsBuiltin(&quot;com.unity.test-framework&quot;,&quot;1.9.0&quot;)" methodname="ADR007_5_PinnedPackagesResolveAsBuiltin" classname="AssemblyAndTestSpikeTests" runstate="Runnable" seed="447298632" result="Passed" start-time="2026-12-25 03:38:18Z" end-time="2026-12-25 03:38:18Z" duration="0.001392" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+            <output><![CDATA[ADR007_5 com.unity.test-framework 1.9.0 source=BuiltIn
+]]></output>
+          </test-case>
+          <test-case id="1015" name="ADR007_5_PinnedPackagesResolveAsBuiltin(&quot;com.unity.test-framework.performance&quot;,&quot;6.7.0&quot;)" fullname="AssemblyAndTestSpikeTests.ADR007_5_PinnedPackagesResolveAsBuiltin(&quot;com.unity.test-framework.performance&quot;,&quot;6.7.0&quot;)" methodname="ADR007_5_PinnedPackagesResolveAsBuiltin" classname="AssemblyAndTestSpikeTests" runstate="Runnable" seed="1968928899" result="Passed" start-time="2026-12-25 03:38:18Z" end-time="2026-12-25 03:38:18Z" duration="0.000411" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+            <output><![CDATA[ADR007_5 com.unity.test-framework.performance 6.7.0 source=BuiltIn
+]]></output>
+          </test-case>
+          <test-case id="1016" name="ADR007_5_PinnedPackagesResolveAsBuiltin(&quot;com.unity.inputsystem&quot;,&quot;6.7.0&quot;)" fullname="AssemblyAndTestSpikeTests.ADR007_5_PinnedPackagesResolveAsBuiltin(&quot;com.unity.inputsystem&quot;,&quot;6.7.0&quot;)" methodname="ADR007_5_PinnedPackagesResolveAsBuiltin" classname="AssemblyAndTestSpikeTests" runstate="Runnable" seed="330938019" result="Passed" start-time="2026-12-25 03:38:18Z" end-time="2026-12-25 03:38:18Z" duration="0.000388" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+            <output><![CDATA[ADR007_5 com.unity.inputsystem 6.7.0 source=BuiltIn
+]]></output>
+          </test-case>
+        </test-suite>
+        <test-case id="1018" name="ADR007_6_InputSystemAssemblyName" fullname="AssemblyAndTestSpikeTests.ADR007_6_InputSystemAssemblyName" methodname="ADR007_6_InputSystemAssemblyName" classname="AssemblyAndTestSpikeTests" runstate="Runnable" seed="1492017015" result="Passed" start-time="2026-12-25 03:38:18Z" end-time="2026-12-25 03:38:18Z" duration="0.001324" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[ADR007_6 assembly do Input System: Unity.InputSystem; relacionados: Unity.InputSystem,Unity.InputSystem.ForUI,Unity.InputSystem.ForUI.Editor,Unity.InputSystem.TestFramework,UnityEngine.InputForUIModule
+]]></output>
+        </test-case>
+        <test-case id="1020" name="ADR008_1_Control_AllocationIsDetected" fullname="AssemblyAndTestSpikeTests.ADR008_1_Control_AllocationIsDetected" methodname="ADR008_1_Control_AllocationIsDetected" classname="AssemblyAndTestSpikeTests" runstate="Runnable" seed="1694896672" result="Passed" start-time="2026-12-25 03:38:18Z" end-time="2026-12-25 03:38:18Z" duration="0.001495" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1019" name="ADR008_1_IsNotAllocatingGCMemoryMeasuresZero" fullname="AssemblyAndTestSpikeTests.ADR008_1_IsNotAllocatingGCMemoryMeasuresZero" methodname="ADR008_1_IsNotAllocatingGCMemoryMeasuresZero" classname="AssemblyAndTestSpikeTests" runstate="Runnable" seed="2105864719" result="Passed" start-time="2026-12-25 03:38:18Z" end-time="2026-12-25 03:38:18Z" duration="0.001331" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[ADR008_1 sink=161250
+]]></output>
+        </test-case>
+        <test-case id="1021" name="ADR008_1_PlanB_MeasureMethodGC" fullname="AssemblyAndTestSpikeTests.ADR008_1_PlanB_MeasureMethodGC" methodname="ADR008_1_PlanB_MeasureMethodGC" classname="AssemblyAndTestSpikeTests" runstate="Runnable" seed="321469379" result="Passed" start-time="2026-12-25 03:38:18Z" end-time="2026-12-25 03:38:18Z" duration="0.130179" asserts="0">
+          <properties>
+            <property name="Category" value="Performance" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Time.GC() in Undefineds
+Min:		0,00 
+Median:		0,00 
+Max:		0,00 
+Avg:		0,00 
+StdDev:		0,00 
+SampleCount:	5
+Sum:		0,00 
+First samples:	▁▁▁▁▁
+(not enough samples for histogram)
+
+Time in Milliseconds
+Min:		0,06 ms
+Median:		0,06 ms
+Max:		0,07 ms
+Avg:		0,06 ms
+StdDev:		0,00 ms
+SampleCount:	5
+Sum:		0,31 ms
+First samples:	▃▃█▁▄
+(not enough samples for histogram)
+
+
+##performancetestresult2:{"Name":"AssemblyAndTestSpikeTests.ADR008_1_PlanB_MeasureMethodGC","ClassName":"AssemblyAndTestSpikeTests","MethodName":"ADR008_1_PlanB_MeasureMethodGC","Version":"1","Categories":["Performance"],"SampleGroups":[{"Name":"Time.GC()","Unit":8,"IncreaseIsBetter":false,"Samples":[0.0,0.0,0.0,0.0,0.0],"Min":0.0,"Max":0.0,"Median":0.0,"Average":0.0,"StandardDeviation":0.0,"Sum":0.0},{"Name":"Time","Unit":2,"IncreaseIsBetter":false,"Samples":[0.06059999999999732,0.05939999999999657,0.06820000000000448,0.05679999999999552,0.06210000000000093],"Min":0.05679999999999552,"Max":0.06820000000000448,"Median":0.06059999999999732,"Average":0.06141999999999896,"StandardDeviation":0.0038086217979768394,"Sum":0.3070999999999948}]}
+##performancetestruninfo2:{"TestSuite":"Editmode","Date":1798169898168,"Player":{"Development":true,"ScreenWidth":1920,"ScreenHeight":1080,"ScreenRefreshRate":165,"Fullscreen":false,"Vsync":1,"AntiAliasing":2,"Batchmode":true,"RenderThreadingMode":"SingleThreaded","MtRendering":false,"GraphicsJobs":false,"UnityGraphicsKernel":false,"GpuSkinning":false,"Platform":"WindowsEditor","ColorSpace":"Gamma","AnisotropicFiltering":"ForceEnable","BlendWeights":"Unlimited","GraphicsApi":"Direct3D12","ScriptingBackend":"Mono2x","AndroidTargetSdkVersion":"AndroidApiLevelAuto","AndroidBuildSystem":"Gradle","BuildTarget":"StandaloneWindows64","StereoRenderingPath":"MultiPass"},"Hardware":{"OperatingSystem":"Windows 11  (10.0.26300)","DeviceModel":"Nitro ANV15-52 (Acer)","DeviceName":"DESKTOP-TFH0FFF","ProcessorType":"13th Gen Intel(R) Core(TM) i7-13620H","ProcessorCount":16,"GraphicsDeviceName":"NVIDIA GeForce RTX 4050 Laptop GPU","SystemMemorySizeMB":32471},"Editor":{"Version":"6000.7.1f1","Branch":"6000.7/respin/6000.7.1f1-618ebe43abe6","Changeset":"d6f3d73be958","Date":1796823378},"Dependencies":["com.unity.addressables@2.10.4","com.unity.burst@2.0.0","com.unity.collections@6.7.0","com.unity.ext.nunit@2.1.1","com.unity.graph-authoring@1.0.0","com.unity.ide.rider@3.1.2","com.unity.ide.visualstudio@2.0.29","com.unity.inputsystem@6.7.0","com.unity.modules.accessibility@1.0.0","com.unity.modules.adaptiveperformance@1.0.0","com.unity.modules.ai@1.0.0","com.unity.modules.androidjni@1.0.0","com.unity.modules.animation@1.0.0","com.unity.modules.assetbundle@1.0.0","com.unity.modules.audio@1.0.0","com.unity.modules.cloth@1.0.0","com.unity.modules.director@1.0.0","com.unity.modules.hierarchycore@1.0.0","com.unity.modules.imageconversion@1.0.0","com.unity.modules.imgui@1.0.0","com.unity.modules.jsonserialize@1.0.0","com.unity.modules.localizationruntime@1.0.0","com.unity.modules.particlesystem@1.0.0","com.unity.modules.physics@1.0.0","com.unity.modules.physics2d@1.0.0","com.unity.modules.physicscore2d@1.0.0","com.unity.modules.screencapture@1.0.0","com.unity.modules.smartstrings@1.0.0","com.unity.modules.spritemask@1.0.0","com.unity.modules.subsystems@1.0.0","com.unity.modules.terrain@1.0.0","com.unity.modules.terrainphysics@1.0.0","com.unity.modules.tetgen@1.0.0","com.unity.modules.tilemap@1.0.0","com.unity.modules.timelinefoundation@1.0.0","com.unity.modules.ui@1.0.0","com.unity.modules.uielements@1.0.0","com.unity.modules.umbra@1.0.0","com.unity.modules.unityanalytics@1.0.0","com.unity.modules.unitywebrequest@1.0.0","com.unity.modules.unitywebrequestassetbundle@1.0.0","com.unity.modules.unitywebrequestaudio@1.0.0","com.unity.modules.unitywebrequesttexture@1.0.0","com.unity.modules.unitywebrequestwww@1.0.0","com.unity.modules.vectorgraphics@1.0.0","com.unity.modules.vehicles@1.0.0","com.unity.modules.video@1.0.0","com.unity.modules.wind@1.0.0","com.unity.modules.xr@1.0.0","com.unity.nuget.mono-cecil@1.11.6","com.unity.profiling.core@1.0.3","com.unity.render-pipelines.core@17.7.0","com.unity.scriptablebuildpipeline@4.0.3","com.unity.searcher@4.9.5","com.unity.shadergraph@17.7.0","com.unity.test-framework.performance@6.7.0","com.unity.test-framework@1.9.0","com.unity.visualeffectgraph@17.7.0"],"Results":[]}
+]]></output>
+        </test-case>
+        <test-case id="1024" name="ADR010_1_SettingsAndMatrixPersistedInDynamicsManager" fullname="AssemblyAndTestSpikeTests.ADR010_1_SettingsAndMatrixPersistedInDynamicsManager" methodname="ADR010_1_SettingsAndMatrixPersistedInDynamicsManager" classname="AssemblyAndTestSpikeTests" runstate="Runnable" seed="423659015" result="Passed" start-time="2026-12-25 03:38:18Z" end-time="2026-12-25 03:38:18Z" duration="0.005997" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[ADR010_1 DynamicsManager em disco: m_SimulationMode=2 m_AutoSyncTransforms=0 m_QueriesHitTriggers=0 m_QueriesHitBackfaces=0 matriz=000000000000000000000000...
+]]></output>
+        </test-case>
+        <test-case id="1023" name="ADR010_6_PhysicsBackendIsPhysX" fullname="AssemblyAndTestSpikeTests.ADR010_6_PhysicsBackendIsPhysX" methodname="ADR010_6_PhysicsBackendIsPhysX" classname="AssemblyAndTestSpikeTests" runstate="Runnable" seed="1322110409" result="Passed" start-time="2026-12-25 03:38:18Z" end-time="2026-12-25 03:38:18Z" duration="0.003735" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[ADR010_6 sobrecargas: Void(IntPtr&) / IntegrationInfo()
+ADR010_6 atual: UnityEngine.IntegrationInfo id=4072204805; name=PhysX; description=An integration of NVIDIA's PhysX SDK, allowing scenes authored for classic Unity to be simulated using the PhysX physics engine.; isFallback=False; disponíveis: n/a; m_CurrentBackendId=4072204805
+]]></output>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1027" name="InputSpikeTests" fullname="InputSpikeTests" classname="InputSpikeTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-25 03:38:18Z" end-time="2026-12-25 03:38:18Z" duration="0.098544" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1028" name="ADR003_4_MapSwitchKeepsPauseAndDisableCancelsWithoutRequest" fullname="InputSpikeTests.ADR003_4_MapSwitchKeepsPauseAndDisableCancelsWithoutRequest" methodname="ADR003_4_MapSwitchKeepsPauseAndDisableCancelsWithoutRequest" classname="InputSpikeTests" runstate="Runnable" seed="1836462016" result="Passed" start-time="2026-12-25 03:38:18Z" end-time="2026-12-25 03:38:18Z" duration="0.084099" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[ADR003_4 apos Disable com J segurado: canceled=1 requests=1 phase=Disabled
+ADR003_4 final: requests=2 pauses=2 canceled=2
+]]></output>
+        </test-case>
+        <test-suite type="ParameterizedMethod" id="1032" name="ADR003_5_CtxTimeAssignsPressToCorrectStep" fullname="InputSpikeTests.ADR003_5_CtxTimeAssignsPressToCorrectStep" classname="InputSpikeTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-25 03:38:18Z" end-time="2026-12-25 03:38:18Z" duration="0.013576" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-case id="1029" name="ADR003_5_CtxTimeAssignsPressToCorrectStep(30)" fullname="InputSpikeTests.ADR003_5_CtxTimeAssignsPressToCorrectStep(30)" methodname="ADR003_5_CtxTimeAssignsPressToCorrectStep" classname="InputSpikeTests" runstate="Runnable" seed="58417108" result="Passed" start-time="2026-12-25 03:38:18Z" end-time="2026-12-25 03:38:18Z" duration="0.007288" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+            <output><![CDATA[ADR003_5 fps=30 bordas=24 erroMax(ctx.time-evento)=0,00E+000s passosErrados=0
+]]></output>
+          </test-case>
+          <test-case id="1030" name="ADR003_5_CtxTimeAssignsPressToCorrectStep(60)" fullname="InputSpikeTests.ADR003_5_CtxTimeAssignsPressToCorrectStep(60)" methodname="ADR003_5_CtxTimeAssignsPressToCorrectStep" classname="InputSpikeTests" runstate="Runnable" seed="1988470434" result="Passed" start-time="2026-12-25 03:38:18Z" end-time="2026-12-25 03:38:18Z" duration="0.002939" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+            <output><![CDATA[ADR003_5 fps=60 bordas=24 erroMax(ctx.time-evento)=0,00E+000s passosErrados=0
+]]></output>
+          </test-case>
+          <test-case id="1031" name="ADR003_5_CtxTimeAssignsPressToCorrectStep(144)" fullname="InputSpikeTests.ADR003_5_CtxTimeAssignsPressToCorrectStep(144)" methodname="ADR003_5_CtxTimeAssignsPressToCorrectStep" classname="InputSpikeTests" runstate="Runnable" seed="34796913" result="Passed" start-time="2026-12-25 03:38:18Z" end-time="2026-12-25 03:38:18Z" duration="0.002688" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+            <output><![CDATA[ADR003_5 fps=144 bordas=24 erroMax(ctx.time-evento)=0,00E+000s passosErrados=0
+]]></output>
+          </test-case>
+        </test-suite>
+      </test-suite>
+      <test-suite type="TestFixture" id="1025" name="PlayModeReentrySpikeTests" fullname="PlayModeReentrySpikeTests" classname="PlayModeReentrySpikeTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-25 03:38:18Z" end-time="2026-12-25 03:38:18Z" duration="0.217982" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1026" name="ADR003_2_TwoPlayModeEntriesWithoutDomainReloadDoNotLeak" fullname="PlayModeReentrySpikeTests.ADR003_2_TwoPlayModeEntriesWithoutDomainReloadDoNotLeak" methodname="ADR003_2_TwoPlayModeEntriesWithoutDomainReloadDoNotLeak" classname="PlayModeReentrySpikeTests" runstate="Runnable" seed="1149318282" result="Passed" start-time="2026-12-25 03:38:18Z" end-time="2026-12-25 03:38:18Z" duration="0.217308" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[ADR003_2 EnterPlayModeOptionsEnabled=True options=DisableDomainReload
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+    <test-suite type="Assembly" id="1036" name="Unity.Addressables.DocExampleCode.Editor.Tests.dll" fullname="C:/Igris/projetos/rpg-3d/prototypes/spike-adrs/Library/ScriptAssemblies/Unity.Addressables.DocExampleCode.Editor.Tests.dll" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-25 03:38:18Z" end-time="2026-12-25 03:38:18Z" duration="0.000963" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="61872" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1037" name="AddressableAssets" fullname="AddressableAssets" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-25 03:38:18Z" end-time="2026-12-25 03:38:18Z" duration="0.000823" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1038" name="DocExampleCode" fullname="AddressableAssets.DocExampleCode" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-25 03:38:18Z" end-time="2026-12-25 03:38:18Z" duration="0.000710" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1034" name="TestStub" fullname="AddressableAssets.DocExampleCode.TestStub" classname="AddressableAssets.DocExampleCode.TestStub" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-25 03:38:18Z" end-time="2026-12-25 03:38:18Z" duration="0.000596" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1035" name="RequiredTest" fullname="AddressableAssets.DocExampleCode.TestStub.RequiredTest" methodname="RequiredTest" classname="AddressableAssets.DocExampleCode.TestStub" runstate="Runnable" seed="2087179617" result="Passed" start-time="2026-12-25 03:38:18Z" end-time="2026-12-25 03:38:18Z" duration="0.000134" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/victo/AppData/LocalLow/DefaultCompany/spike-adrs\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

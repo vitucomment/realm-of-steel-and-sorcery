@@ -1,0 +1,10 @@
+platform=WindowsPlayer dev=True backend=IL2CPP unity=6000.7.1f1
+realmAssemblies=Realm.Core.Attributes,Realm.Foundation.Abstractions,Realm.Foundation.DevTools
+ServiceInstallerOK Realm.Core.Attributes.AttributesInstaller
+DevInstallerOK Realm.Foundation.DevTools.CoreDevInstaller order=0
+bench actors=20 steps=600 meanMs=0,1609 p50Ms=0,1596 p95Ms=0,2049 maxMs=0,2497
+anim actors=6 frames=600 perActorMeanMs=0,0426 p50=0,0419 p95=0,0509 max=0,0596
+anim actors=20 frames=600 perActorMeanMs=0,0499 p50=0,0494 p95=0,0563 max=0,0686
+attributes sheets=20 swaps=10 reads=800 gc0Collections=0 monoUsedDeltaBytes=4096 sink=7687996 meanMs=0,0151 p50=0,0150 p95=0,0153 max=0,0328
+camera candidates=10 lastLocked=3 meanMs=0,0030 p50=0,0029 p95=0,0036 max=0,0097
+audio default buffer=1024x4 sampleRate=48000 dspLatencyMs=85,33; bestLatency(256) reset=True buffer=256x4 sampleRate=48000 dspLatencyMs=21,33 outputSampleRate=48000

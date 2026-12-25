@@ -1,0 +1,6 @@
+unity=6000.7.1f1 dev=True gfx=Direct3D12 NVIDIA GeForce RTX 4050 Laptop GPU screen=1280x720 pipeline=UniversalRenderPipelineAsset
+hudPanel=False hudBound=(x:0.00, y:0.00, width:NaN, height:NaN) docPanelSettings=False
+glyph capture=1280x720 hudOverGlyph=RGBA(0.427, 0.078, 0.082, 1.000) glyphOnly=RGBA(0.427, 0.078, 0.082, 1.000) geometryPost=RGBA(0.380, 0.380, 0.380, 1.000) hudOnly=RGBA(0.380, 0.380, 0.380, 1.000) => HUDacima=False glifoSemPos=True posNaGeometria=True
+vfxFreeze asset=Loop vivasAntes=63 congelado+Stop(1,8s)=63 retomado(+0,2s)=58 retomado(+3,2s)=0 | controle Stop sem congelar: antes=66 apos1,8s=0
+vfxPool recorderValid=True gcAllocQuadroBase=0 gcAllocQuadroCom100ReinitPlay=0 quadroSeguinte=0
+addressables manifest=True clipCarregadoAntes=False aposManifesto=False aposLoadDaReferencia=True clip=Combo len=2,400

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="5" result="Failed(Child)" total="5" passed="4" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-25 03:37:26Z" end-time="2026-12-25 03:37:26Z" duration="0,2635133">
+  <test-suite type="TestSuite" id="1000" name="spike-adrs" fullname="spike-adrs" runstate="Runnable" testcasecount="26" result="Failed" site="Child" start-time="2026-12-25 03:37:26Z" end-time="2026-12-25 03:37:26Z" duration="0.263513" total="5" passed="4" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1033" name="Spike.Tests.EditMode.dll" fullname="C:/Igris/projetos/rpg-3d/prototypes/spike-adrs/Library/ScriptAssemblies/Spike.Tests.EditMode.dll" runstate="Runnable" testcasecount="25" result="Failed" site="Child" start-time="2026-12-25 03:37:26Z" end-time="2026-12-25 03:37:26Z" duration="0.253364" total="5" passed="4" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="105676" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestFixture" id="1001" name="AnimationSpikeTests" fullname="AnimationSpikeTests" classname="AnimationSpikeTests" runstate="Runnable" testcasecount="5" result="Failed" site="Child" start-time="2026-12-25 03:37:26Z" end-time="2026-12-25 03:37:26Z" duration="0.250967" total="5" passed="4" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-case id="1002" name="ADR002_1_ManualGraphPosesHumanoidWithTwoInputMixAndAdditive" fullname="AnimationSpikeTests.ADR002_1_ManualGraphPosesHumanoidWithTwoInputMixAndAdditive" methodname="ADR002_1_ManualGraphPosesHumanoidWithTwoInputMixAndAdditive" classname="AnimationSpikeTests" runstate="Runnable" seed="967542561" result="Failed" start-time="2026-12-25 03:37:26Z" end-time="2026-12-25 03:37:26Z" duration="0.056282" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[  Expected: 9
+  But was:  5
+]]></message>
+            <stack-trace><![CDATA[at AnimationSpikeTests.ADR002_1_ManualGraphPosesHumanoidWithTwoInputMixAndAdditive () [0x00420] in C:\Igris\projetos\rpg-3d\prototypes\spike-adrs\Assets\Tests\EditMode\AnimationSpikeTests.cs:77
+]]></stack-trace>
+          </failure>
+          <output><![CDATA[ADR002_1 SetTime+Evaluate(0) x Evaluate(dt): desvioMax=0,0000 mm em 121 quadros; afastamento da pose de bind=77,1 cm; mistura 50%: 5/9 ossos entre A e B; aditiva no quadro de referência: 0,0000 graus
+]]></output>
+        </test-case>
+        <test-case id="1003" name="ADR002_2_WeightSwapSameFrameHasNoPop" fullname="AnimationSpikeTests.ADR002_2_WeightSwapSameFrameHasNoPop" methodname="ADR002_2_WeightSwapSameFrameHasNoPop" classname="AnimationSpikeTests" runstate="Runnable" seed="1026307223" result="Passed" start-time="2026-12-25 03:37:26Z" end-time="2026-12-25 03:37:26Z" duration="0.031745" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[ADR002_2 salto máx de posição de osso entre quadros a 60 Hz (mm): natural (clipes inteiros)=390,10; natural na janela=358,93; mistura 3 slots com ordem no meio da mistura=209,03 (t=0,833); controle troca seca=498,48 (t=0,800)
+]]></output>
+        </test-case>
+        <test-case id="1004" name="ADR002_4_SkippingPoseOffscreenResumesAtCurrentTime" fullname="AnimationSpikeTests.ADR002_4_SkippingPoseOffscreenResumesAtCurrentTime" methodname="ADR002_4_SkippingPoseOffscreenResumesAtCurrentTime" classname="AnimationSpikeTests" runstate="Runnable" seed="525225433" result="Passed" start-time="2026-12-25 03:37:26Z" end-time="2026-12-25 03:37:26Z" duration="0.014642" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[ADR002_4 pulando Pose() de 0,50 a 1,17 s (atravessa as ordens B e C): diferença máx contra o ator sempre posado=0,00000 (graus ou mm) em 140 quadros
+]]></output>
+        </test-case>
+        <test-case id="1005" name="ADR002_5_AdditiveOnGuardHasNoDrift" fullname="AnimationSpikeTests.ADR002_5_AdditiveOnGuardHasNoDrift" methodname="ADR002_5_AdditiveOnGuardHasNoDrift" classname="AnimationSpikeTests" runstate="Runnable" seed="525916644" result="Passed" start-time="2026-12-25 03:37:26Z" end-time="2026-12-25 03:37:26Z" duration="0.112033" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[ADR002_5 aditiva Humanoid (SetLayerAdditive, referência = quadro 1 da guarda): pico do tranco=180,00 graus; no quadro de referência=0,0000; no fim do clipe=0,00; deriva após 20 trancos e peso 0=0,00000 graus / 0,00000 mm; sobre o passo no quadro de referência=0,0000
+]]></output>
+        </test-case>
+        <test-case id="1006" name="ADR002_Diag_PerBoneFrameJump" fullname="AnimationSpikeTests.ADR002_Diag_PerBoneFrameJump" methodname="ADR002_Diag_PerBoneFrameJump" classname="AnimationSpikeTests" runstate="Runnable" seed="408858775" result="Passed" start-time="2026-12-25 03:37:26Z" end-time="2026-12-25 03:37:26Z" duration="0.020742" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <reason>
+            <message><![CDATA[TwoHand: RightLowerArm=179,7@1,717 LeftLowerArm=175,7@1,567 RightHand=170,1@1,033 LeftUpperArm=130,5@1,500; Step: RightLowerArm=179,9@2,267 RightUpperArm=179,9@2,250 RightHand=23,6@0,367 LeftLowerArm=9,3@1,650; Combo: RightLowerArm=179,9@2,267 RightUpperArm=179,9@2,250 RightHand=23,6@0,367 LeftLowerArm=8,1@1,650; grafo simples TwoHand RightLowerArm: giro total máx/quadro=0,0 graus, só direção do osso (swing)=0,0 graus]]></message>
+          </reason>
+          <output><![CDATA[ADR002_Diag TwoHand: RightLowerArm=179,7@1,717 LeftLowerArm=175,7@1,567 RightHand=170,1@1,033 LeftUpperArm=130,5@1,500; Step: RightLowerArm=179,9@2,267 RightUpperArm=179,9@2,250 RightHand=23,6@0,367 LeftLowerArm=9,3@1,650; Combo: RightLowerArm=179,9@2,267 RightUpperArm=179,9@2,250 RightHand=23,6@0,367 LeftLowerArm=8,1@1,650; grafo simples TwoHand RightLowerArm: giro total máx/quadro=0,0 graus, só direção do osso (swing)=0,0 graus
+Saving results to: C:/Users/victo/AppData/LocalLow/DefaultCompany/spike-adrs\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

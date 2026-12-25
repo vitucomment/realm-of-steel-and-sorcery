@@ -1,0 +1,10 @@
+platform=WindowsPlayer dev=True backend=Mono unity=6000.7.1f1
+realmAssemblies=Realm.Core.Attributes,Realm.Foundation.Abstractions,Realm.Foundation.DevTools
+ServiceInstallerOK Realm.Core.Attributes.AttributesInstaller
+DevInstallerOK Realm.Foundation.DevTools.CoreDevInstaller order=0
+bench actors=20 steps=600 meanMs=0,1429 p50Ms=0,1427 p95Ms=0,2233 maxMs=0,3220
+anim actors=6 frames=600 perActorMeanMs=0,0403 p50=0,0393 p95=0,0493 max=0,0667
+anim actors=20 frames=600 perActorMeanMs=0,0438 p50=0,0430 p95=0,0513 max=0,0617
+attributes sheets=20 swaps=10 reads=800 gc0Collections=0 monoUsedDeltaBytes=0 sink=7687996 meanMs=0,0688 p50=0,0676 p95=0,0735 max=0,1564
+camera candidates=10 lastLocked=3 meanMs=0,0033 p50=0,0033 p95=0,0041 max=0,0132
+audio default buffer=1024x4 sampleRate=48000 dspLatencyMs=85,33; bestLatency(256) reset=True buffer=256x4 sampleRate=48000 dspLatencyMs=21,33 outputSampleRate=48000

@@ -1,3 +1,4 @@
+// PROTOTYPE - NOT FOR PRODUCTION
 using System;
 using System.Diagnostics;
 using System.Linq;
@@ -9,6 +10,7 @@ namespace Spike
     /// <summary>Roda no player: descobre e instancia instaladores (ADR-007 1/4) e mede a locomoção com 20 CCs (ADR-010 3, proxy).</summary>
     public sealed class PlayerProbe : MonoBehaviour
     {
+        [SerializeField] GameObject _animModel; [SerializeField] AnimationClip _twoHand, _step, _combo, _comboAdditive;
 #if ENABLE_IL2CPP
         const string Backend = "IL2CPP";
 #else
@@ -36,6 +38,10 @@ namespace Spike
                     }
             }
             sb.Append(LocomotionBench.Run(20, 600));
+            if (_animModel != null) { sb.Append(AnimationBench.Run(_animModel, _twoHand, _step, _combo, _comboAdditive, 6, 600)); sb.Append(AnimationBench.Run(_animModel, _twoHand, _step, _combo, _comboAdditive, 20, 600)); }
+            sb.Append(CostBenches.Attributes(20, 10, 600));
+            sb.Append(CostBenches.Camera(10, 600));
+            sb.Append(CostBenches.Audio());
             var path = Environment.GetCommandLineArgs().SkipWhile(x => x != "-spikeOut").Skip(1).FirstOrDefault() ?? (Application.persistentDataPath + "/spike-probe.txt");
             System.IO.File.WriteAllText(path, sb.ToString());
             UnityEngine.Debug.Log("SPIKE_PROBE\n" + sb);

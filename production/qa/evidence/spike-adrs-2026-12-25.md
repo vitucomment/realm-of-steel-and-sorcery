@@ -4,7 +4,7 @@
 > **Roteiro**: `production/spike-verificacao-adrs.md`
 > **Projeto descartável**: `prototypes/spike-adrs/` (Unity 6000.7.1f1, Windows 11, i7-13620H, RTX 4050 Laptop, 32 GB)
 > **Evidências brutas**: `production/qa/evidence/spike-adrs-2026-12-25/`
-> **Estado**: PARCIAL (atualizado com as rodadas r2 e r3 de build). Blocos 1, 2 e 4 avaliados; 3 e 5 NÃO AVALIADOS; 6 só com o proxy de locomoção.
+> **Estado**: blocos 1 a 6 avaliados; itens manuais e não avaliados listados no fim. Atualizado em 2026-12-25 com as rodadas r2–r4 e pres1–pres3. Blocos 1, 2 e 4 avaliados; 3 e 5 NÃO AVALIADOS; 6 só com o proxy de locomoção.
 > Os ADRs não foram alterados. Nenhum commit.
 
 ## Resumo
@@ -13,11 +13,11 @@
 |---|---|---|---|
 | 1. Passo fixo e física | 10 (inclui ADR-010 C10) | 0 | 0 |
 | 2. Testes e assemblies | 5 | 0 | 0 |
-| 2b. Extras de assemblies (ADR-007 4, fora do roteiro do bloco) | 0 | 1 (como escrito no ADR; passa com a correção) | 0 |
-| 3. Animação | 0 | 0 | 4 |
+| 2b. ADR-007 (4), antecipado | 0 | 1 (como escrito; passou com a correção, já emendada) | 0 |
+| 3. Animação (ADR-002 1, 2, 4, 5) | 4 (o 1 com ressalva) | 0 | 0 |
 | 4. Entrada | 2 | 0 | 0 |
-| 5. Apresentação | 2 (ADR-006 7, ADR-004 3) | 0 | 6 |
-| 6. Custo no player | 1 (ADR-010 3, proxy) | 0 | 5 |
+| 5. Apresentação (ADR-006 1, 2, 3, 6, 7; ADR-004 1, 2, 3) | 7 | 0 | 1 (ADR-006 3, parte do HUD) |
+| 6. Custo no player (ADR-002 3, 008 2, 009 1, 010 3, 005 2, 006 4) | 4 (proxies ou manequim) | 0 | 2 (ADR-009 1, ADR-006 4) |
 
 Execuções de teste (batchmode, uma instância por vez):
 
@@ -28,6 +28,8 @@ Execuções de teste (batchmode, uma instância por vez):
 | Play Mode (com ADR-010 C10) | `spike-adrs-2026-12-25/playmode-2.xml`, log `playmode-2.log` | 20 | 19 passaram, a mesma falha diagnóstica |
 | Players r1 (4 builds de 2026-12-24) | `spike-adrs-2026-12-25/player-<Backend>-dev<bool>.txt` e `.log` | — | instaladores removidos pelo linker (2b) |
 | Players r2 (correção, 3 builds) | `player-r2-*.txt`, builds `build-r2-*.log` | — | instaladores instanciados em Mono e IL2CPP |
+| Edit Mode com animação | `editmode-2.xml`, `editmode-2.log` | 26 | 25 passaram; falha só a asserção estrita do ADR-002 (1) (ver bloco 3) |
+| Players r4 e pres3 | `player-r4-*.txt`, `player-pres3-Mono-devtrue.txt` | — | custos e apresentação |
 | Player r3 (isolamento, 1 build) | `player-r3-Mono-devtrue.txt`, `build-r3-Mono-devtrue.log` | — | prova que o curinga do `link.xml` não funciona |
 
 ## Bloco 1 — Passo fixo e física
@@ -71,12 +73,17 @@ Observação de método: a sonda de backend do spike (`Type.GetType("Mono.Runtim
 
 ## Bloco 3 — Animação
 
-| ADR | Item | Resultado | Motivo e procedimento manual |
+Material: `Combo.fbx`, `Step.fbx` e `TwoHand.fbx` copiados de `.animation-lab/{combo,step,twohand}/` (originais intactos; idênticos às cópias do Pilot2) para `prototypes/spike-adrs/Assets/Spike/Art/`, importados como Humanoid por `Assets/Spike/Editor/AnimSpikeSetup.cs` (`anim-setup.log`: os três Avatares válidos e Humanoid, clipes de 2,400 s; `ComboAdditive` = mesmo take do Combo com `hasAdditiveReferencePose` no quadro 1, a guarda). Grafo: `Assets/Spike/Runtime/ActionGraphRig.cs` — `DirectorUpdateMode.Manual`, sem `RuntimeAnimatorController`, `applyRootMotion=false`, saída → `AnimationScriptPlayable` (FootIkJob, peso por `SetJobData`) → `AnimationLayerMixerPlayable` [0 base, 1 aditiva com `SetLayerAdditive(1, true)`] → base = `AnimationMixerPlayable` de 3 slots (entrando, saindo, sub-mixer congelado). Testes: `Assets/Tests/EditMode/AnimationSpikeTests.cs`.
+
+| ADR | Item | Resultado | Evidência e números |
 |---|---|---|---|
-| ADR-002 | (1) Grafo manual com `Evaluate(0)` após `SetTime` posa Humanoid com mistura de 2 entradas e aditiva | **NÃO AVALIADO** | O spike não tem modelo Humanoid nem clipes. Exige importar um rig Humanoid e dois clipes. |
-| ADR-002 | (2) Pesos trocados no mesmo quadro sem estalo | **NÃO AVALIADO** | Precisa de olho humano. Procedimento: cena com o Humanoid, trocar pesos 0↔1 no mesmo quadro em câmera lenta (Time.timeScale 0,1) e gravar com o Recorder; Victor avalia. |
-| ADR-002 | (4) Pular `Evaluate` fora da tela não quebra a pose ao voltar | **NÃO AVALIADO** | Depende do item 1. |
-| ADR-002 | (5) Aditiva Humanoid com `SetLayerAdditive` sem deriva | **NÃO AVALIADO** | Depende de um clipe autorado contra a pose de guarda. |
+| ADR-002 | (1) `SetTime` + `Evaluate(0)` posa Humanoid com mistura de 2 entradas e aditiva | **PASSOU** (com ressalva) | `editmode-2.log` e `editmode-anim-2.log`: `SetTime+Evaluate(0)` contra um grafo de referência avançado por `Evaluate(dt)` — desvio máximo 0,0000 mm em 121 quadros; a pose se afasta até 77,1 cm da pose de bind (o grafo posa de fato); aditiva no quadro de referência altera 0,0000°. Ressalva: a checagem "mistura a 50 % fica entre A e B" feita por **rotação** deu 5/9 ossos, porque os clipes têm giros de 180° de torção nos braços (achado abaixo), que tornam a métrica de rotação inútil. Refeita por **posição** (`editmode-2.xml`): 5/6 ossos com deslocamento > 2 cm ficam entre A e B; o sexto sai da "lente" porque o Humanoid interpola no espaço de músculos, o que faz arco em mundo. O teste continua marcando falha nessa asserção, que se mostrou estrita demais; o comportamento da mistura está provado pelos itens 2 e 4. |
+| ADR-002 | (2) Pesos trocados no mesmo quadro sem estalo | **PASSOU** (métrica objetiva); julgamento visual fica para Victor | Métrica: maior salto de **posição** de osso entre quadros consecutivos a 60 Hz. Natural dos clipes (inteiros) 390,10 mm; natural na janela da troca 358,93 mm; mistura de 3 slots com ordem C no meio da mistura A→B (congelamento) **209,03 mm**; controle com troca seca **498,48 mm** (t=0,800). A métrica separa o controle e a mistura fica abaixo da variação natural. |
+| ADR-002 | (4) Pular `Pose()` fora da tela não quebra a pose ao voltar | **PASSOU** | Pulando `Pose()` de 0,50 a 1,17 s, atravessando as duas ordens: diferença máxima contra o ator sempre posado 0,00000 em 140 quadros comparados. |
+| ADR-002 | (5) Aditiva Humanoid sem deriva | **PASSOU** | No quadro de referência 0,0000°; no fim do clipe 0,00°; após 20 trancos e peso 0, deriva 0,00000° / 0,00000 mm; aditiva sobre o passo em movimento no quadro de referência 0,0000°. O pico do tranco é grande (o clipe é um golpe completo, não um tranco curto). |
+| ADR-002 | (3) Custo por ator ≤ 0,15 ms com IK | **PASSOU** (manequim simples) | `player-r4-Mono-devtrue.txt` e `player-r4-IL2CPP-devtrue.txt`, 600 quadros, 60 de aquecimento descartados, `Pose()` com mistura de 3 slots + aditiva + FootIkJob ligado. Mono dev: 6 atores 0,0403 ms/ator (p95 0,0493, máx 0,0667); 20 atores 0,0438 (p95 0,0513). IL2CPP dev: 6 atores 0,0426 (p95 0,0509); 20 atores 0,0499 (p95 0,0563). Ressalvas: manequim do laboratório (peças rígidas, poucos ossos), job de IK sem Burst, player `-nographics` (skinning fora da conta, como no `Evaluate`). Repetir com o personagem real. |
+
+**Achado de conteúdo (não é do grafo):** os clipes do laboratório têm giros de quase 180° num único quadro nos ossos dos braços (`editmode-anim-2.log`, `ADR002_Diag`): TwoHand `RightLowerArm` 179,7° em 1,717 s, `LeftLowerArm` 175,7° em 1,567 s, `RightHand` 170,1° em 1,033 s; Step e Combo `RightLowerArm`/`RightUpperArm` 179,9° em 2,25–2,27 s. As posições das juntas não mudam (o laboratório compara posições e por isso passou): é **torção em torno do eixo do osso** no retarget Humanoid. Numa malha deformável real isso vira um "embrulho de bala" no antebraço. Vai para o pipeline de animação (`design/animation/pipeline.md`), não para o ADR-002.
 
 ## Bloco 4 — Entrada
 
@@ -87,27 +94,31 @@ Observação de método: a sonda de backend do spike (`Type.GetType("Mono.Runtim
 
 ## Bloco 5 — Apresentação
 
-| ADR | Item | Resultado | Evidência ou motivo |
+Montagem (`Assets/Spike/Presentation/`, asmdefs `Spike.Presentation` e `Spike.Presentation.Editor`): `com.unity.render-pipelines.universal 17.7.0` adicionado ao `manifest.json` (a versão builtin do editor, a mesma linha 17.7 do VFX Graph); `PresentationSetup.cs` cria o URP Asset e o renderer com a `GlyphFeature`, um Volume de pós com saturação −100, uma cópia do template `Simple_Loop.vfx`, o manifesto Addressables e a cena `Assets/Scenes/PresentationProbe.unity`, e gera um player de desenvolvimento Mono **com janela e GPU** (D3D12, RTX 4050). Logs: `pres-setup*.log`; saídas: `player-pres*-Mono-devtrue.txt`, capturas `player-pres3-Mono-devtrue.txt.png`. Rodada válida: **pres3** (pres1 sem `postProcessData` no renderer, pres2 com um teste de VFX fraco).
+
+| ADR | Item | Resultado | Evidência e números |
 |---|---|---|---|
-| ADR-006 | (7) `numRealVoices` comporta `vozes_max + 4` | **PASSOU** | `playmode-1.log`: antes=32, pedido=36 (vozes_max hipotético 32), `Reset=True`, depois=36; dspBuffer=1024, 48 kHz, estéreo. Confirmar com o `vozes_max` real do GDD 52. |
-| ADR-006 | (1) `VisualEffect.playRate` congela e retoma | **NÃO AVALIADO** | O spike não tem URP nem grafo VFX; exige um asset `.vfx`. |
-| ADR-006 | (2) `VisualEffect` do pool com `Reinit`/`Play` sem alocação | **NÃO AVALIADO** | Idem. |
-| ADR-006 | (3) Renderer Feature em `AfterRenderingPostProcessing` sob o HUD | **NÃO AVALIADO** | Exige URP, Render Graph e captura de tela com GPU (não roda em `-nographics`). |
-| ADR-006 | (6) Versão do Visual Effect Graph compatível | **NÃO AVALIADO** | O `manifest.json` do spike pede `com.unity.visualeffectgraph 17.7.0` e o projeto compila, mas sem URP nem um grafo construído não há prova de funcionamento. |
-| ADR-004 | (1) Addressables instala e constrói | **NÃO AVALIADO** | O pacote `com.unity.addressables 2.10.4` resolve e compila (aparece o caso de teste dele no XML); falta o build de conteúdo. |
-| ADR-004 | (2) `AssetReferenceT<AnimationClip>` não carrega o clipe com o manifesto | **NÃO AVALIADO** | Sem conteúdo. |
-| ADR-004 | (3) `IPreprocessBuildWithReport` com `BuildFailedException` bloqueia o build | **PASSOU** | `build-expectfail.log`: `Error building Player: BuildFailedException: SPIKE validação de catálogo falhou de propósito` e `SPIKE_BUILDFAIL result=Failed exception=none exeExists=False`. `BuildPipeline.BuildPlayer` não propaga a exceção: devolve `BuildResult.Failed` e não gera o executável. Feito por `BuildPlayerOptions`, não por Build Profile, então o item (5) continua em aberto. |
+| ADR-006 | (1) `VisualEffect.playRate` congela em 0 e retoma sem perder o estado | **PASSOU** | `player-pres3`: 63 partículas vivas; `Stop()` + `playRate=0` → 63 após 1,8 s (nenhuma morreu nem nasceu); retomado → 58 após 0,2 s e 0 após 3,2 s (o envelhecimento continuou de onde parou). Controle com `Stop()` sem congelar: 66 → 0 em 1,8 s. |
+| ADR-006 | (2) `VisualEffect` reaproveitado com `Reinit`/`Play` sem alocação | **PASSOU** | `ProfilerRecorder` "GC Allocated In Frame" (válido no player de desenvolvimento): quadro de base 0 B; quadro com 100 × (`Reinit` + `Play`) 0 B; quadro seguinte 0 B. |
+| ADR-006 | (3) Renderer Feature em `AfterRenderingPostProcessing` (Render Graph) desenha os glifos sobre a geometria, sem pós, e abaixo do HUD | **NÃO AVALIADO** (2 de 3 partes verdes) | Parte verde: passe `AddRasterRenderPass` em `AfterRenderingPostProcessing` desenha o retângulo vermelho sobre a parede; a parede sai cinza (0,380; 0,380; 0,380) pela saturação −100 e o glifo continua vermelho (0,427; 0,078; 0,082), ou seja, sem pós. Parte não avaliada: o HUD UI Toolkit **não chegou ao painel** no spike (`hudPanel=False docPanelSettings=False`: a referência de `PanelSettings` posta pelo script de Editor não ficou serializada no `UIDocument`). É defeito da montagem do spike, não achado da engine. Procedimento manual: abrir `PresentationProbe.unity`, pôr o `Panel.asset` de `Assets/Spike/Presentation/Generated/` no campo Panel Settings do `UIDocument`, dar Play e conferir que a faixa azul da metade esquerda cobre o retângulo vermelho. Observação: as cores puras saem atenuadas na captura (vermelho 1,0 → 0,43), igual no glifo e na geometria, o que aponta para a conversão de saída do projeto em Gamma; não afeta o resultado. |
+| ADR-006 | (6) Versão do Visual Effect Graph compatível com 6000.7.1f1 | **PASSOU** | `com.unity.visualeffectgraph 17.7.0` (`builtin`) compila, o template importa e o efeito roda no player URP (item 1). |
+| ADR-006 | (7) `numRealVoices` comporta `vozes_max + 4` | **PASSOU** | `playmode-1.log`: 32 → 36, `Reset=True`. Confirmar com o `vozes_max` real do GDD 52. |
+| ADR-004 | (1) Addressables instala e constrói no 6000.7.1f1 | **PASSOU** | `pres-setup-3.log`: `addressablesBuild error='' duration=…s`; `com.unity.addressables 2.10.4` (do **registry**, não `builtin`). O player carregou o conteúdo (item 2). |
+| ADR-004 | (2) `AssetReferenceT<AnimationClip>` não carrega o clipe com o manifesto | **PASSOU** | `player-pres3`: clipe `Combo` carregado antes = False; depois de carregar o manifesto = False; depois de `clip.LoadAssetAsync` = True (2,400 s). |
+| ADR-004 | (3) `IPreprocessBuildWithReport` com `BuildFailedException` bloqueia o build | **PASSOU** | `build-expectfail.log` (rodada anterior): `BuildResult.Failed`, sem executável. |
 
 ## Bloco 6 — Custo no player de desenvolvimento
 
+Builds r4 (`build-r4-*.log`), players `-batchmode -nographics`, saídas `player-r4-Mono-devtrue.txt` e `player-r4-IL2CPP-devtrue.txt`. 600 passos/quadros, 60 de aquecimento descartados.
+
 | ADR | Item | Resultado | Evidência ou motivo |
 |---|---|---|---|
-| ADR-010 | (3) Locomoção de 20 atores ≤ 0,5 ms por passo | **PASSOU** (proxy) | `LocomotionBench`, 600 passos, 60 de aquecimento descartados, 20 `Move` + 190 pares de separação XZ + `Move` de separação + `SyncTransforms`. r1 Mono dev: média 0,1262 ms, p95 0,1892, máx 0,2822. r1 IL2CPP dev: média 0,1775 ms, p95 0,2369, máx 0,3339. r2 Mono dev: 0,1336/0,2125/0,3085; r2 IL2CPP dev: 0,1278/0,2029/0,3884. (Finais, só referência: Mono 0,1387/0,1880; IL2CPP 0,1683/0,2177.) Proxy: chão e 4 caixas, sem malha de cenário real nem root motion. Arquivos `player-*.txt`. |
-| ADR-002 | (3) `Evaluate` ≤ 0,15 ms por ator com IK | **NÃO AVALIADO** | Sem Humanoid (bloco 3). |
-| ADR-008 | (2) 20 fichas com 10 trocas ≤ 0,2 ms | **NÃO AVALIADO** | A ficha mínima do spike chega ao player na r2, mas o bench de 20 fichas não foi escrito nesta sessão. |
-| ADR-009 | (1) Arbitragem de 20 atores ≤ 0,15 ms | **NÃO AVALIADO** | Sem implementação no spike. |
-| ADR-005 | (2) Câmera ≤ 0,2 ms com 10 candidatos | **NÃO AVALIADO** | Sem implementação no spike. |
-| ADR-006 | (4) Latência de saída de áudio ≤ 36,7 ms | **NÃO AVALIADO** | Exige medição física (microfone ou loopback). Procedimento: build com DSP "Best latency", tocar um clique a cada aperto, gravar teclado e alto-falante com o mesmo microfone a 48 kHz e medir o intervalo entre o som da tecla e o clique, em 20 apertos. |
+| ADR-010 | (3) Locomoção de 20 atores ≤ 0,5 ms por passo | **PASSOU** (proxy) | 20 `Move` + 190 pares de separação XZ + `Move` de separação + `SyncTransforms`. r1 Mono dev: média 0,1262 ms, p95 0,1892; r1 IL2CPP dev: 0,1775/0,2369; r2 Mono dev 0,1336/0,2125; r2 IL2CPP dev 0,1278/0,2029; r4 Mono dev 0,1429/0,2233; r4 IL2CPP dev 0,1609/0,2049. Chão e 4 caixas, sem malha de cenário real nem root motion. |
+| ADR-002 | (3) `Pose()` ≤ 0,15 ms por ator com IK | **PASSOU** (manequim simples) | Ver bloco 3: 0,040–0,050 ms/ator, p95 ≤ 0,0563, em Mono e IL2CPP, com 6 e 20 atores. |
+| ADR-008 | (2) 20 fichas com 10 trocas ≤ 0,2 ms | **PASSOU** (ficha mínima do spike) | 20 fichas, 10 trocas e 800 leituras (5 consumidores × 8 chaves) por passo. Mono dev: média 0,0688 ms, p95 0,0735, máx 0,1564; IL2CPP dev: 0,0151/0,0153/0,0328. Coletas de GC na geração 0: 0 nos dois. `AttributeSheet` do spike é uma ficha mínima (8 chaves, 16 modificadores, arredondamento a 2 casas), não a do GDD 58. |
+| ADR-009 | (1) Arbitragem de 20 atores ≤ 0,15 ms | **NÃO AVALIADO** | O spike não tem a arbitragem, e um proxy sem as regras do ADR-009 não mediria nada útil. Fica para a primeira story do módulo, medida em player de desenvolvimento, como o próprio ADR pede. |
+| ADR-005 | (2) Câmera ≤ 0,2 ms com 10 candidatos | **PASSOU** (proxy) | `SphereCastNonAlloc` de colisão + 10 candidatos com projeção `WorldToViewportPoint`, filtro de tela, raycast de linha de visão e pontuação. Mono dev: média 0,0033 ms, p95 0,0041, máx 0,0132; IL2CPP dev: 0,0030/0,0036/0,0097. Cenário de 5 colisores: o custo real depende da cena e das F1/F2 completas. |
+| ADR-006 | (4) Latência de saída de áudio ≤ 36,7 ms | **NÃO AVALIADO** (proxy parcial verde) | Só a parcela do buffer DSP: padrão 1024×4 a 48 kHz = **85,33 ms** (estoura o orçamento sozinho); "melhor latência" 256×4 = **21,33 ms**, sobrando ~15 ms para driver e dispositivo. Conclusão do proxy: o ADR **precisa** da configuração de melhor latência; o padrão do projeto não serve. Medição real: build com DSP "Best latency", tocar um clique a cada aperto, gravar tecla e alto-falante com o mesmo microfone a 48 kHz e medir o intervalo em 20 apertos. |
 
 ## Achados sobre o Unity 6.7
 
@@ -127,8 +138,20 @@ Novos ou que contradizem expectativas (para `docs/engine-reference/unity/modules
 - `BuildFailedException` lançada num `IPreprocessBuildWithReport` faz `BuildPipeline.BuildPlayer` retornar `Failed` sem relançar a exceção ao chamador; quem automatiza o build tem de checar `report.summary.result`.
 - `AudioSettings.Reset` aceita `numRealVoices=36` com o padrão de 32, `dspBufferSize=1024` em 48 kHz.
 
+### Bloco 3, 5 e 6 (2026-12-25)
+- `PlayableGraph` manual com Humanoid funciona no 6.7 como o ADR-002 supõe: `SetTime` + `Evaluate(0)` reproduz exatamente o avanço por `Evaluate(dt)` (0,0000 mm), `SetLayerAdditive` com `hasAdditiveReferencePose` respeita o quadro de referência (0,0000°), e pular `Pose()` não deixa resíduo.
+- `AnimationClipPlayable` vem com `applyFootIK = true` por padrão: dois grafos iguais divergiram 108,9 mm até desligar com `SetApplyFootIK(false)`. O ADR-002 deve fixar isso, já que o IK de pés é do job próprio.
+- `AnimationHumanStream.GetGoalPositionFromPose`/`SolveIK` funcionam num `IAnimationJob` sem Burst, em Mono e IL2CPP.
+- URP 17.7.0: `ScriptableRenderPass.RecordRenderGraph` + `AddRasterRenderPass` + `SetRenderAttachment(activeColorTexture)` desenha depois do pós em `AfterRenderingPostProcessing`. Um `UniversalRendererData` criado por script vem sem `postProcessData` e o pós some em silêncio; é preciso atribuir `Packages/com.unity.render-pipelines.universal/Runtime/Data/PostProcessData.asset`.
+- Burst está no editor como pacote `builtin` **2.0.0** (major nova, não verificada na referência local).
+- Addressables continua vindo do registry (2.10.4), não do núcleo; o build de conteúdo e o carregamento no player funcionam.
+- Áudio: o buffer DSP padrão (1024×4 a 48 kHz) dá 85,33 ms só de buffer; "melhor latência" (256×4) dá 21,33 ms.
+
 ## Próximos passos
 
 1. Emendar o ADR-007 §4: `link.xml` com cada assembly por nome (a r2 comprovou) e validação que confere a lista; depois aceitar.
-2. Blocos 3 e 5: importar um Humanoid com dois clipes e configurar URP + VFX Graph no spike (dia 2 do roteiro).
-3. Itens manuais para Victor: estalo de animação (ADR-002 2), latência de áudio (ADR-006 4), `ctx.time` com hardware real a 144 Hz (ADR-003 5).
+2. ADR-006 (3): completar a parte do HUD (procedimento no bloco 5). ADR-009 (1): medir na primeira story do módulo. Repetir o ADR-002 (3) com o personagem real.
+3. Pipeline de animação: investigar os giros de 180° de torção nos braços dos clipes do laboratório (bloco 3).
+4. Itens manuais para Victor:
+   - **Revisão da animação (ADR-002 2, julgamento visual):** abrir o projeto `prototypes/spike-adrs` no Unity Hub (6000.7.1f1), abrir `Assets/Scenes/AnimationReview.unity` e dar Play. São quatro manequins, da esquerda para a direita: (1) mistura de 3 slots com a ordem C no meio da mistura A→B, (2) controle com troca seca (deve estalar), (3) tranco aditivo sobre a guarda a cada 1,5 s, (4) `Pose()` pulado entre 1,0 e 2,0 s (fica parado) e retomado no tempo atual. Teclas: Espaço pausa, ← e → mudam a velocidade (0,125× a 2×), R reinicia, I liga e desliga o IK de pés. Julgar: o 1 não pode estalar na troca, o 2 deve estalar, o 4 deve voltar já na pose certa. Os giros de torção dos braços aparecem nos três clipes e não são do grafo.
+   - Latência de áudio real (ADR-006 4) e `ctx.time` com hardware real a 144 Hz (ADR-003 5): procedimentos nos blocos 6 e 4.

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Passed" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-25 03:36:50Z" end-time="2026-12-25 03:36:50Z" duration="0,0789092">
+  <test-suite type="TestSuite" id="1000" name="spike-adrs" fullname="spike-adrs" runstate="Runnable" testcasecount="26" result="Passed" start-time="2026-12-25 03:36:50Z" end-time="2026-12-25 03:36:50Z" duration="0.078909" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1033" name="Spike.Tests.EditMode.dll" fullname="C:/Igris/projetos/rpg-3d/prototypes/spike-adrs/Library/ScriptAssemblies/Spike.Tests.EditMode.dll" runstate="Runnable" testcasecount="25" result="Passed" start-time="2026-12-25 03:36:50Z" end-time="2026-12-25 03:36:50Z" duration="0.071845" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="138304" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestFixture" id="1001" name="AnimationSpikeTests" fullname="AnimationSpikeTests" classname="AnimationSpikeTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-25 03:36:50Z" end-time="2026-12-25 03:36:50Z" duration="0.070420" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1006" name="ADR002_Diag_PerBoneFrameJump" fullname="AnimationSpikeTests.ADR002_Diag_PerBoneFrameJump" methodname="ADR002_Diag_PerBoneFrameJump" classname="AnimationSpikeTests" runstate="Runnable" seed="1292630122" result="Passed" start-time="2026-12-25 03:36:50Z" end-time="2026-12-25 03:36:50Z" duration="0.057903" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <reason>
+            <message><![CDATA[TwoHand: RightLowerArm=179,7@1,717 LeftLowerArm=175,7@1,567 RightHand=170,1@1,033 LeftUpperArm=130,5@1,500; Step: RightLowerArm=179,9@2,267 RightUpperArm=179,9@2,250 RightHand=23,6@0,367 LeftLowerArm=9,3@1,650; Combo: RightLowerArm=179,9@2,267 RightUpperArm=179,9@2,250 RightHand=23,6@0,367 LeftLowerArm=8,1@1,650; ]]></message>
+          </reason>
+          <output><![CDATA[ADR002_Diag TwoHand: RightLowerArm=179,7@1,717 LeftLowerArm=175,7@1,567 RightHand=170,1@1,033 LeftUpperArm=130,5@1,500; Step: RightLowerArm=179,9@2,267 RightUpperArm=179,9@2,250 RightHand=23,6@0,367 LeftLowerArm=9,3@1,650; Combo: RightLowerArm=179,9@2,267 RightUpperArm=179,9@2,250 RightHand=23,6@0,367 LeftLowerArm=8,1@1,650; 
+Saving results to: C:/Users/victo/AppData/LocalLow/DefaultCompany/spike-adrs\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

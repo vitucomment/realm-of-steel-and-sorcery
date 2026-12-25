@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="4" result="Failed(Child)" total="4" passed="2" failed="2" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-25 03:36:26Z" end-time="2026-12-25 03:36:26Z" duration="0,2406991">
+  <test-suite type="TestSuite" id="1000" name="spike-adrs" fullname="spike-adrs" runstate="Runnable" testcasecount="25" result="Failed" site="Child" start-time="2026-12-25 03:36:26Z" end-time="2026-12-25 03:36:26Z" duration="0.240699" total="4" passed="2" failed="2" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1032" name="Spike.Tests.EditMode.dll" fullname="C:/Igris/projetos/rpg-3d/prototypes/spike-adrs/Library/ScriptAssemblies/Spike.Tests.EditMode.dll" runstate="Runnable" testcasecount="24" result="Failed" site="Child" start-time="2026-12-25 03:36:26Z" end-time="2026-12-25 03:36:26Z" duration="0.234362" total="4" passed="2" failed="2" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="121124" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestFixture" id="1001" name="AnimationSpikeTests" fullname="AnimationSpikeTests" classname="AnimationSpikeTests" runstate="Runnable" testcasecount="4" result="Failed" site="Child" start-time="2026-12-25 03:36:26Z" end-time="2026-12-25 03:36:26Z" duration="0.232794" total="4" passed="2" failed="2" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-case id="1002" name="ADR002_1_ManualGraphPosesHumanoidWithTwoInputMixAndAdditive" fullname="AnimationSpikeTests.ADR002_1_ManualGraphPosesHumanoidWithTwoInputMixAndAdditive" methodname="ADR002_1_ManualGraphPosesHumanoidWithTwoInputMixAndAdditive" classname="AnimationSpikeTests" runstate="Runnable" seed="1230291351" result="Failed" start-time="2026-12-25 03:36:26Z" end-time="2026-12-25 03:36:26Z" duration="0.053899" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[  Expected: less than 0.000500000024f
+  But was:  0.108852081f
+]]></message>
+            <stack-trace><![CDATA[at AnimationSpikeTests.ADR002_1_ManualGraphPosesHumanoidWithTwoInputMixAndAdditive () [0x003d0] in C:\Igris\projetos\rpg-3d\prototypes\spike-adrs\Assets\Tests\EditMode\AnimationSpikeTests.cs:76
+]]></stack-trace>
+          </failure>
+          <output><![CDATA[ADR002_1 SetTime+Evaluate(0) x Evaluate(dt): desvioMax=108,8521 mm em 121 quadros; afastamento da pose de bind=77,1 cm; mistura 50%: 5/9 ossos entre A e B; aditiva no quadro de referência: 0,0000 graus
+]]></output>
+        </test-case>
+        <test-case id="1003" name="ADR002_2_WeightSwapSameFrameHasNoPop" fullname="AnimationSpikeTests.ADR002_2_WeightSwapSameFrameHasNoPop" methodname="ADR002_2_WeightSwapSameFrameHasNoPop" classname="AnimationSpikeTests" runstate="Runnable" seed="1488685975" result="Failed" start-time="2026-12-25 03:36:26Z" end-time="2026-12-25 03:36:26Z" duration="0.024660" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[  controle: a troca seca precisa aparecer na métrica
+  Expected: greater than 181.944214f
+  But was:  178.616547f
+]]></message>
+            <stack-trace><![CDATA[at AnimationSpikeTests.ADR002_2_WeightSwapSameFrameHasNoPop () [0x00258] in C:\Igris\projetos\rpg-3d\prototypes\spike-adrs\Assets\Tests\EditMode\AnimationSpikeTests.cs:109
+]]></stack-trace>
+          </failure>
+          <output><![CDATA[ADR002_2 salto máx de rotação de osso entre quadros a 60 Hz: natural (clipes inteiros)=179,94 graus; natural na janela=178,66; mistura 3 slots com ordem no meio da mistura=172,39 (t=0,983); controle troca seca=178,62 (t=0,950)
+]]></output>
+        </test-case>
+        <test-case id="1004" name="ADR002_4_SkippingPoseOffscreenResumesAtCurrentTime" fullname="AnimationSpikeTests.ADR002_4_SkippingPoseOffscreenResumesAtCurrentTime" methodname="ADR002_4_SkippingPoseOffscreenResumesAtCurrentTime" classname="AnimationSpikeTests" runstate="Runnable" seed="436083121" result="Passed" start-time="2026-12-25 03:36:26Z" end-time="2026-12-25 03:36:26Z" duration="0.014589" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[ADR002_4 pulando Pose() de 0,50 a 1,17 s (atravessa as ordens B e C): diferença máx contra o ator sempre posado=0,00000 (graus ou mm) em 140 quadros
+]]></output>
+        </test-case>
+        <test-case id="1005" name="ADR002_5_AdditiveOnGuardHasNoDrift" fullname="AnimationSpikeTests.ADR002_5_AdditiveOnGuardHasNoDrift" methodname="ADR002_5_AdditiveOnGuardHasNoDrift" classname="AnimationSpikeTests" runstate="Runnable" seed="717806923" result="Passed" start-time="2026-12-25 03:36:26Z" end-time="2026-12-25 03:36:26Z" duration="0.125843" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[ADR002_5 aditiva Humanoid (SetLayerAdditive, referência = quadro 1 da guarda): pico do tranco=180,00 graus; no quadro de referência=0,0000; no fim do clipe=0,00; deriva após 20 trancos e peso 0=0,00000 graus / 0,00000 mm; sobre o passo no quadro de referência=0,0000
+Saving results to: C:/Users/victo/AppData/LocalLow/DefaultCompany/spike-adrs\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

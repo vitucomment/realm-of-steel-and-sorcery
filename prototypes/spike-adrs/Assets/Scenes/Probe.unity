@@ -148,6 +148,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 87cbd886bd5b5f24eb63054e640e27ce, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Spike.Runtime::Spike.PlayerProbe
+  _animModel: {fileID: 919132149155446097, guid: 12054f959b13794448584e7fea410f94, type: 3}
+  _twoHand: {fileID: -623603649343465320, guid: e04c6c12b2717fb4081f4e2ac8e92b71, type: 3}
+  _step: {fileID: -623603649343465320, guid: f1e9439228a61a84eb96ea197315b581, type: 3}
+  _combo: {fileID: -623603649343465320, guid: 12054f959b13794448584e7fea410f94, type: 3}
+  _comboAdditive: {fileID: -1609281748187839663, guid: 12054f959b13794448584e7fea410f94, type: 3}
 --- !u!4 &1042799070
 Transform:
   m_ObjectHideFlags: 0
