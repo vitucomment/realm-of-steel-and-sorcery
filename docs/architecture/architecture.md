@@ -317,9 +317,9 @@ public interface IStepEventSource<T> where T : unmanaged { SubscriptionToken Sub
 | ADR-009: Arbitragem e registro de atores | ✅ | ✅ | ✅ | Emenda ADR-002 (morte, `ActionFinished`), ADR-003 (pré-passo, LateUpdate), ADR-006 (assembly da fila), GDD 5 regra 8. Emendado em 2026-12-25 (C13 tipos do `IActionArbiter` em Abstractions) | ✅ |
 | ADR-010: Física, camadas, cápsulas e empurrões | ✅ | ✅ | ✅ | Emenda a linha do Ataque, ADR-003 (exceção do `Teleport`), ADR-007 (`Float3`), GDD 3 (pergunta resolvida, regra 11). Emendado em 2026-12-25 (C10 escrita do yaw, `GetSimulationYaw`) | ✅ |
 
-**ADR-001** foi escrito no Codex num formato curto e recebeu o retrofit ao modelo completo (Engine Compatibility, dependências, contratos, requisitos). Segue Proposed, como os demais.
+**ADR-001** foi escrito no Codex num formato curto e recebeu o retrofit ao modelo completo (Engine Compatibility, dependências, contratos, requisitos). Aceito em 2026-12-25 com os demais (ADRs 001–010 Accepted).
 
-**Cobertura** (matriz da revisão de 2026-12-25, [requirements-traceability.md](requirements-traceability.md)): de **93** TR-IDs, **70** cobertos por ADR Proposed, **6** parciais e **17** lacunas; nenhum Accepted ainda. Em Foundation/Core, a única lacuna é TR-input-003 (vibração, ADR-015). A contagem antiga (89 provisórios, 64 cobertos, 25 lacunas) era da linha de base [tr-baseline-provisorio.md](tr-baseline-provisorio.md).
+**Cobertura** (matriz da revisão de 2026-12-25, [requirements-traceability.md](requirements-traceability.md)): de **93** TR-IDs, **70** cobertos por ADR (todos Accepted em 2026-12-25), **6** parciais e **17** lacunas. Em Foundation/Core, a única lacuna é TR-input-003 (vibração, ADR-015). A contagem antiga (89 provisórios, 64 cobertos, 25 lacunas) era da linha de base [tr-baseline-provisorio.md](tr-baseline-provisorio.md).
 
 ## Required ADRs
 
