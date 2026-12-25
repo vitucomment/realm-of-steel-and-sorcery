@@ -1,7 +1,7 @@
 # Story 009: Nível de API .NET Standard 2.1 e template de módulo
 
 > **Epic**: Estrutura de código, contratos e testes
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: S
@@ -31,7 +31,7 @@
 
 *Do ADR-007 §1, escopo desta story (revisado no QL-STORY-READY):*
 
-- [ ] `PlayerSettings.GetApiCompatibilityLevel(NamedBuildTarget.Standalone)` é .NET Standard 2.1, e o método por trás do menu Realm > Novo módulo cria `Assets/Game/<Camada>/<Módulo>/Realm.<Camada>.<Módulo>.asmdef` com `name` e `rootNamespace` iguais, `autoReferenced: false`, referências sem `GUID:` e opção `noEngineReferences`; camada fora de Foundation/Core/Feature/Presentation, módulo vazio ou com caractere fora de `[A-Za-z0-9]`, ou asmdef já existente não cria nem sobrescreve nada e devolve erro
+- [x] `PlayerSettings.GetApiCompatibilityLevel(NamedBuildTarget.Standalone)` é .NET Standard 2.1, e o método por trás do menu Realm > Novo módulo cria `Assets/Game/<Camada>/<Módulo>/Realm.<Camada>.<Módulo>.asmdef` com `name` e `rootNamespace` iguais, `autoReferenced: false`, referências sem `GUID:` e opção `noEngineReferences`; camada fora de Foundation/Core/Feature/Presentation, módulo vazio ou com caractere fora de `[A-Za-z0-9]`, ou asmdef já existente não cria nem sobrescreve nada e devolve erro
 
 ---
 
@@ -59,6 +59,7 @@
 - `realm-of-steel-and-sorcery/ProjectSettings/ProjectSettings.asset` (nível de API)
 - `realm-of-steel-and-sorcery/Assets/Game/Tooling/Editor/Realm.Tooling.Editor.asmdef`
 - `realm-of-steel-and-sorcery/Assets/Game/Tooling/Editor/ModuleTemplate.cs`
+- `realm-of-steel-and-sorcery/Assets/Game/Tooling/Editor/ModuleTemplateWindow.cs` (janela do menu; acrescentado na revisão de 2026-12-25)
 - `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Tooling/ModuleTemplateTests.cs`
 
 ---
@@ -82,7 +83,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Tooling/ModuleTemplateTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] Exists — `ModuleTemplateTests.cs` 34/34 Passed (EditMode batchmode 2026-12-25; 159/159 no total) — `production/qa/evidence/estrutura-006-009-atores-001-editmode-results.xml`
 
 ---
 
@@ -90,3 +91,30 @@
 
 - Depends on: `production/epics/estrutura/story-007-matriz-e-check-assemblies.md` (linha da matriz para o asmdef de Editor)
 - Unlocks: os épicos de módulo usam o template para criar seus asmdefs
+
+---
+
+## Completion Notes
+
+*Provisório (2026-12-25, tools-programmer). Story não fechada: falta rodar o EditMode no editor.*
+
+**Calls beyond the design** (decisões não ditas na story):
+- Nível de API: `apiCompatibilityLevel: 6` (global) já era `NET_Standard`; o valor 6 = `ApiCompatibilityLevel.NET_Standard` ("Profile that targets .NET Standard 2.1" no `UnityEditor.CoreModule.xml` do 6000.7.1f1) foi confirmado compilando contra o `UnityEditor.CoreModule.dll` instalado. O mapa por plataforma estava vazio (`{}`); gravei `Standalone: 6` explícito para que `GetApiCompatibilityLevel(NamedBuildTarget.Standalone)` não dependa do padrão implícito. Outras plataformas ficam no padrão.
+- `raiz` de `ModuleTemplate.Create` é a raiz do projeto (a pasta que contém `Assets/`), e `Assets/` precisa existir; sem ela, erro. Assim o caminho gravado é literalmente `Assets/Game/<Camada>/<Módulo>/...`, como no AC.
+- Assinatura: `Create(layer, module, noEngineReferences, projectRoot, IReadOnlyList<string> references = null)` devolve `ModuleTemplateResult` (`Succeeded`, `AsmdefPath`, `Error`). O 5º parâmetro (referências por nome) não está na story; sem ele o critério "referências sem `GUID:`" seria vazio. Há uma sobrecarga `internal` com o gravador de texto injetável (`Action<string, string>`), usada só pelo teste de rollback; para isso `Realm.Tooling.Editor` concede `InternalsVisibleTo("Realm.Tests.EditMode.Foundation")`.
+- Validação com `\z` nas regex (não `$`, que aceitaria `"Damage\n"` e `"Realm.Shared\n"`), dividida em camada/módulo, referências e destino.
+- Recusas além do AC: módulo começando por dígito (namespace C# inválido), módulo terminando em `Debug` (guideline 7, recomendada na story), referência com caractere fora de nome de assembly (recusa `GUID:`), referência repetida ou ao próprio módulo, e pasta do módulo que já tem outro `.asmdef` (a Unity aceita um por pasta). Camada é comparada com grafia exata (`core` é recusado).
+- Gravação atômica: `.tmp` ao lado e `File.Move` (que nunca sobrescreve); em falha (`IOException`, `UnauthorizedAccessException`, `ArgumentException`, `NotSupportedException`), apaga o `.tmp` se for arquivo e só as pastas que a própria chamada criou, se ficaram vazias. Raiz com caractere inválido vira erro, não exceção.
+- O template não grava `.meta` (a Unity gera no `AssetDatabase.Refresh`) nem a linha da matriz; a janela lembra de acrescentá-la.
+- Menu: `Realm > Novo módulo...` abre `ModuleTemplateWindow` (`internal`, arquivo próprio; camada, módulo, "Sem engine", referências separadas por vírgula, padrão `Realm.Shared, Realm.Foundation.Abstractions`). A criação, o diálogo de erro, o `AssetDatabase.Refresh` e o `Close` rodam em `EditorApplication.delayCall`, fora do `OnGUI`; o caminho do asset é derivado de `projectRoot` com `Path.GetRelativePath`.
+- `Layers` e `DefaultReferences` são `ReadOnlyCollection<string>` (não arrays castáveis).
+- Formato do asmdef gerado: o mesmo dos asmdefs do projeto (4 espaços, LF, UTF-8 sem BOM, campos na ordem da Unity), com `includePlatforms: []`.
+- Asmdef `Realm.Tooling.Editor`: `includePlatforms: ["Editor"]`, `autoReferenced: false`, sem referências; namespace `Realm.Tooling.Editor`. Dentro desse namespace, o identificador `Editor` aponta para o namespace e não para `UnityEditor.Editor`: um inspetor futuro aqui precisa escrever `UnityEditor.Editor`.
+- Matriz: linha nova `Realm.Tooling.Editor` (internal/external vazios) e `Realm.Tooling.Editor` acrescentado ao `internal` de `Realm.Tests.EditMode.Foundation`, porque o asmdef de teste passou a referenciá-lo (sem isso a regra 1 falha; a falha foi vista antes da correção).
+
+## Closure (2026-12-25)
+**Completed**: 2026-12-25
+**Criteria**: 1/1 passing (todos os QA Test Cases + testes extras da revisão: `\n` final, rollback, referências inválidas, pasta de camada existente)
+**Deviations**: ADVISORY — sem captura da janela `Realm > Novo módulo...` em `production/qa/evidence/` (story de lógica; a captura exige o Editor com GUI; fazer na primeira vez que o template for usado de verdade). ADVISORY — o teste de nível de API passaria também pelo padrão global (já 6): não prova que a entrada `Standalone: 6` editada à mão é a lida; conferir abrindo Player Settings uma vez. ADVISORY — ADR-007 emendado (§2, §6, Amended By) para `Realm.Tooling.Editor` e a referência dos testes de Foundation. ADVISORY — `InternalsVisibleTo("Realm.Tests.EditMode.Foundation")` em `ModuleTemplate.cs` para o gravador injetável do teste de rollback.
+**Test Evidence**: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Tooling/ModuleTemplateTests.cs`
+**Reviewed by**: lead-programmer (LP-CODE-REVIEW CONCERNS C1–C4 → corrigidos), QL-TEST-COVERAGE (GAPS G1–G3 → corrigidos; G4 registrado acima; G5 fica para o épico de módulos), engine (CONCERNS: APIs de Editor fora da referência — verificadas empiricamente: compilam contra 6000.7.1f1 e os testes passam no editor; `DisplayDialog`/`Refresh` movidos para `delayCall`)

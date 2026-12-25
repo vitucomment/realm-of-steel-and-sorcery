@@ -7,7 +7,8 @@
         "Realm.Shared",
         "Realm.Foundation.Abstractions",
         "Realm.Foundation.Events",
-        "Realm.Tests.Support"
+        "Realm.Tests.Support",
+        "Realm.Tooling.Editor"
     ],
     "includePlatforms": [
         "Editor"
