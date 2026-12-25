@@ -12,9 +12,9 @@ namespace Realm.Foundation.Catalog
         T Get<T>(DefHandle handle) where T : Definition;
         /// <summary>Ex.: catalog.TryGet(id, out Item item, "Inventario").</summary>
         bool TryGet<T>(string id, out T def, string requester) where T : Definition;
-        /// <summary>Índice previsto em catalogo-002. Ex.: catalog.OfType("item").</summary>
+        /// <summary>Lista por tipo na ordem do manifesto. Ex.: catalog.OfType("item").</summary>
         IReadOnlyList<DefHandle> OfType(string type);
-        /// <summary>Índice previsto em catalogo-002. Ex.: catalog.WithTag(tagHandle).</summary>
+        /// <summary>Lista por tag na ordem do manifesto. Ex.: catalog.WithTag(tagHandle).</summary>
         IReadOnlyList<DefHandle> WithTag(DefHandle tag);
         /// <summary>Versão publicada, por exemplo 1 após o boot.</summary>
         int Version { get; }
@@ -24,8 +24,10 @@ namespace Realm.Foundation.Catalog
     public enum CatalogState
     {
         /// <summary>Antes de Build.</summary>
-        NotStarted,
+        NotInitialized,
         /// <summary>Após Build bem-sucedido.</summary>
-        Ready
+        Ready,
+        /// <summary>Falha de montagem, reservada para o tratamento em catalogo-018.</summary>
+        Failed
     }
 }

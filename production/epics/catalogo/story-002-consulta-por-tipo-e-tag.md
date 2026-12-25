@@ -1,12 +1,12 @@
 # Story 002: Consulta por tag devolve exatamente os 3 itens marcados e consulta por tipo devolve os 5
 
 > **Epic**: Banco de dados de conteúdo (catálogo)
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: S
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: —
+> **Last Updated**: 2026-12-25
 
 ## Context
 
@@ -32,7 +32,7 @@
 
 *Do GDD `design/gdd/banco-de-dados-de-conteudo.md`, escopo desta story:*
 
-- [ ] **GIVEN** 3 itens com a tag `arma.espada` e 2 sem, **WHEN** se consulta pela tag, **THEN** voltam exatamente os 3. **WHEN** se consulta pelo tipo `item`, **THEN** voltam os 5 (AC 11)
+- [x] **GIVEN** 3 itens com a tag `arma.espada` e 2 sem, **WHEN** se consulta pela tag, **THEN** voltam exatamente os 3. **WHEN** se consulta pelo tipo `item`, **THEN** voltam os 5 (AC 11)
 
 ---
 
@@ -79,7 +79,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Catalog/ContentCatalogTypeTagTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 225/225 — production/qa/evidence/sprint-002-editmode.xml
 
 ---
 
@@ -87,3 +87,14 @@
 
 - Depends on: `production/epics/catalogo/story-001-consulta-por-id-com-contrato-comum.md`
 - Unlocks: `production/epics/catalogo/story-022-devtools-do-catalogo.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-25
+**Criteria**: 1/1 passing
+**Test Evidence**: `production/qa/evidence/sprint-002-editmode.xml`
+**Reviewed by**: lead-programmer APPROVE, qa-lead ADEQUATE, unity-specialist aprovado. Revisão de engine pelo implementador, com revisão independente de código e QA.
+
+## Calls beyond the design
+
+- Índices somente leitura criados na montagem em ordem de manifesto. Aceita tag local ou canônica. Mede mil consultas por índice no Editor com as chaves preparadas fora do delegate.

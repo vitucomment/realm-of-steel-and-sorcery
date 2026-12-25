@@ -1,12 +1,12 @@
 # Story 004: Consulta por ID inexistente devolve "ausente" sem exceção e registra o ID e quem pediu
 
 > **Epic**: Banco de dados de conteúdo (catálogo)
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: S
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: —
+> **Last Updated**: 2026-12-25
 
 ## Context
 
@@ -31,7 +31,7 @@
 
 *Do GDD `design/gdd/banco-de-dados-de-conteudo.md`, escopo desta story:*
 
-- [ ] **GIVEN** o catálogo Pronto, **WHEN** se consulta `item.nao_existe`, **THEN** volta "ausente", o jogo não lança exceção e o log registra o ID e quem pediu (AC 8)
+- [x] **GIVEN** o catálogo Pronto, **WHEN** se consulta `item.nao_existe`, **THEN** volta "ausente", o jogo não lança exceção e o log registra o ID e quem pediu (AC 8)
 
 ---
 
@@ -82,7 +82,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Catalog/ContentCatalogMissingIdTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 225/225 — production/qa/evidence/sprint-002-editmode.xml
 
 ---
 
@@ -90,3 +90,14 @@
 
 - Depends on: `production/epics/catalogo/story-001-consulta-por-id-com-contrato-comum.md`
 - Unlocks: `production/epics/catalogo/story-022-devtools-do-catalogo.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-25
+**Criteria**: 1/1 passing
+**Test Evidence**: `production/qa/evidence/sprint-002-editmode.xml`
+**Reviewed by**: lead-programmer APPROVE, qa-lead ADEQUATE, unity-specialist aprovado. Revisão de engine pelo implementador, com revisão independente de código e QA.
+
+## Calls beyond the design
+
+- Erro inclui ID e solicitante. O teste de mil consultas válidas captura as strings fora do delegate para medir apenas consultas.

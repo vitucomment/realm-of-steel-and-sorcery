@@ -11,8 +11,10 @@ namespace Realm.Foundation.Catalog
     {
         private Dictionary<string, DefHandle> _handles;
         private Definition[] _definitions = Array.Empty<Definition>();
+        private Dictionary<string, IReadOnlyList<DefHandle>> _byType;
+        private Dictionary<DefHandle, IReadOnlyList<DefHandle>> _byTag;
 
-        /// <summary>Estado da montagem, inicialmente NotStarted.</summary>
+        /// <summary>Estado da montagem, inicialmente NotInitialized.</summary>
         public CatalogState State { get; private set; }
         /// <inheritdoc/>
         public int Version => State == CatalogState.Ready ? 1 : 0;
@@ -25,7 +27,7 @@ namespace Realm.Foundation.Catalog
             if (config == null) throw new ArgumentNullException(nameof(config));
 
             var entries = manifest.Definitions;
-            _handles = new Dictionary<string, DefHandle>(entries.Length, StringComparer.Ordinal);
+            _handles = new Dictionary<string, DefHandle>(entries.Length + manifest.Aliases.Length, StringComparer.Ordinal);
             _definitions = new Definition[entries.Length + 1];
             try
             {
@@ -38,9 +40,9 @@ namespace Realm.Foundation.Catalog
 #else
                     _definitions[handle.Value] = entries[i];
 #endif
-                    // Materializa a cópia somente leitura no boot, fora do combate.
-                    _ = _definitions[handle.Value].Tags;
                 }
+                FlattenAliases(manifest.Aliases);
+                BuildIndexes();
                 State = CatalogState.Ready;
             }
             catch
@@ -51,13 +53,21 @@ namespace Realm.Foundation.Catalog
         }
 
         /// <inheritdoc/>
-        public DefHandle Resolve(string id, string requester) =>
-            State == CatalogState.Ready && id != null && _handles.TryGetValue(id, out var handle)
-                ? handle : default;
+        public DefHandle Resolve(string id, string requester)
+        {
+            if (State != CatalogState.Ready)
+                Debug.LogError($"Catálogo: consulta antes do boot. ID '{id}', solicitante '{requester}'.");
+            else if (!string.IsNullOrEmpty(id) && _handles.TryGetValue(id, out var handle))
+                return handle;
+            else
+                Debug.LogError($"Catálogo: ID ausente '{id}', solicitante '{requester}'.");
+            return default;
+        }
 
         /// <inheritdoc/>
         public T Get<T>(DefHandle handle) where T : Definition =>
-            handle.IsValid && handle.Value < _definitions.Length ? _definitions[handle.Value] as T : null;
+            State == CatalogState.Ready && handle.IsValid && handle.Value < _definitions.Length
+                ? _definitions[handle.Value] as T : null;
 
         /// <inheritdoc/>
         public bool TryGet<T>(string id, out T def, string requester) where T : Definition
@@ -67,12 +77,88 @@ namespace Realm.Foundation.Catalog
         }
 
         /// <inheritdoc/>
-        public IReadOnlyList<DefHandle> OfType(string type) =>
-            throw new NotSupportedException("Índice por tipo previsto em catalogo-002.");
+        public IReadOnlyList<DefHandle> OfType(string type)
+        {
+            if (State != CatalogState.Ready)
+                Debug.LogError($"Catálogo: consulta antes do boot. Tipo '{type}'.");
+            else if (type != null && _byType.TryGetValue(type, out var items))
+                return items;
+            return Array.Empty<DefHandle>();
+        }
 
         /// <inheritdoc/>
-        public IReadOnlyList<DefHandle> WithTag(DefHandle tag) =>
-            throw new NotSupportedException("Índice por tag previsto em catalogo-002.");
+        public IReadOnlyList<DefHandle> WithTag(DefHandle tag)
+        {
+            if (State != CatalogState.Ready)
+                Debug.LogError($"Catálogo: consulta antes do boot. Tag {tag.Value}.");
+            else if (_byTag.TryGetValue(tag, out var items))
+                return items;
+            return Array.Empty<DefHandle>();
+        }
+
+        private void FlattenAliases(ReadOnlySpan<CatalogManifest.Alias> aliases)
+        {
+            if (aliases.IsEmpty) return;
+            var links = new Dictionary<string, string>(aliases.Length, StringComparer.Ordinal);
+            foreach (var alias in aliases)
+            {
+                if (!string.IsNullOrEmpty(alias.Source) && !string.IsNullOrEmpty(alias.Target)
+                    && !_handles.ContainsKey(alias.Source))
+                    links.Add(alias.Source, alias.Target);
+            }
+
+            // Percorre os elos originais mesmo se o sufixo já foi achatado para outra chave.
+            foreach (string source in links.Keys)
+            {
+                string id = source;
+                int hops = 0;
+                while (hops < CatalogConfig.MaxAliasChain && links.TryGetValue(id, out string target))
+                {
+                    id = target;
+                    hops++;
+                }
+                if (!links.ContainsKey(id) && _handles.TryGetValue(id, out var handle))
+                    _handles.Add(source, handle);
+            }
+        }
+
+        private void BuildIndexes()
+        {
+            var types = new Dictionary<string, List<DefHandle>>(StringComparer.Ordinal);
+            var tags = new Dictionary<DefHandle, List<DefHandle>>();
+            for (int i = 1; i < _definitions.Length; i++)
+            {
+                var definition = _definitions[i];
+                var handle = new DefHandle(i);
+                AddToIndex(types, definition.Type, handle);
+                foreach (var reference in definition.Tags)
+                {
+                    string id = reference.Id;
+                    if (string.IsNullOrEmpty(id)) continue;
+                    if (!id.StartsWith("tag.", StringComparison.Ordinal)) id = "tag." + id;
+                    if (_handles.TryGetValue(id, out var tag))
+                        AddToIndex(tags, tag, handle);
+                }
+            }
+            _byType = Freeze(types);
+            _byTag = Freeze(tags);
+        }
+
+        private static void AddToIndex<TKey>(Dictionary<TKey, List<DefHandle>> index, TKey key, DefHandle handle)
+        {
+            if (!index.TryGetValue(key, out var list))
+                index.Add(key, list = new List<DefHandle>());
+            // Todas as tags de uma definição são processadas juntas. Evita duplicatas locais e canônicas.
+            if (list.Count == 0 || list[list.Count - 1] != handle) list.Add(handle);
+        }
+
+        private static Dictionary<TKey, IReadOnlyList<DefHandle>> Freeze<TKey>(Dictionary<TKey, List<DefHandle>> source)
+        {
+            var result = new Dictionary<TKey, IReadOnlyList<DefHandle>>(source.Count, source.Comparer);
+            foreach (var pair in source)
+                result.Add(pair.Key, pair.Value.AsReadOnly());
+            return result;
+        }
 
         /// <summary>Libera cópias do Editor ao encerrar o contexto. Ex.: catalog.Dispose().</summary>
         public void Dispose()
@@ -87,7 +173,9 @@ namespace Realm.Foundation.Catalog
 #endif
             _definitions = Array.Empty<Definition>();
             _handles = null;
-            State = CatalogState.NotStarted;
+            _byType = null;
+            _byTag = null;
+            State = CatalogState.NotInitialized;
         }
     }
 }

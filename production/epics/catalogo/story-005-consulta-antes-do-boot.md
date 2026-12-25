@@ -1,12 +1,12 @@
 # Story 005: Consulta com o banco não inicializado devolve "ausente" com o log "consulta antes do boot"
 
 > **Epic**: Banco de dados de conteúdo (catálogo)
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: S
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: —
+> **Last Updated**: 2026-12-25
 
 ## Context
 
@@ -31,7 +31,7 @@
 
 *Do GDD `design/gdd/banco-de-dados-de-conteudo.md`, escopo desta story:*
 
-- [ ] **GIVEN** o banco ainda não inicializado, **WHEN** um sistema consulta qualquer ID, **THEN** volta "ausente" com o log "consulta antes do boot" (AC 9)
+- [x] **GIVEN** o banco ainda não inicializado, **WHEN** um sistema consulta qualquer ID, **THEN** volta "ausente" com o log "consulta antes do boot" (AC 9)
 
 ---
 
@@ -78,7 +78,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Catalog/ContentCatalogStateTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 225/225 — production/qa/evidence/sprint-002-editmode.xml
 
 ---
 
@@ -86,3 +86,14 @@
 
 - Depends on: `production/epics/catalogo/story-001-consulta-por-id-com-contrato-comum.md`
 - Unlocks: `production/epics/catalogo/story-018-falha-do-catalogo-leva-bootstrap-a-erro.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-25
+**Criteria**: 1/1 passing
+**Test Evidence**: `production/qa/evidence/sprint-002-editmode.xml`
+**Reviewed by**: lead-programmer APPROVE, qa-lead ADEQUATE, unity-specialist aprovado. Revisão de engine pelo implementador, com revisão independente de código e QA.
+
+## Calls beyond the design
+
+- NotStarted migrou para NotInitialized. Failed fica reservado à 018. A montagem é síncrona.
