@@ -13,7 +13,7 @@ Engine: Unity 6000.7.1f1
 | Debug e balanceamento | Foundation | 56 Debug | debug-e-balanceamento.md | 20 stories | Ready |
 | Frame data e arbitragem | Core | 5 Frame data | frame-data-e-arbitragem.md | 31 stories | Ready |
 | Input e controlador do jogador | Core | 1 Input | input-e-controlador-do-jogador.md | Not yet created | Ready |
-| Locomoção | Core | 3 Locomoção | locomocao.md | Not yet created | Ready |
+| Locomoção | Core | 3 Locomoção | locomocao.md | 26 stories | Ready |
 | Câmera de terceira pessoa e lock-on | Core | 2 Câmera | camera-e-lock-on.md | 26 stories | Ready |
 | Atributos, modificadores e recursos | Core | 58 Atributos | atributos-modificadores-e-recursos.md | 25 stories | Ready |
 | Dano e pipeline de acerto | Core | 15 Dano | dano-e-pipeline-de-acerto.md | 25 stories | Ready |

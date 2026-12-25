@@ -4,7 +4,7 @@
 > **GDD**: design/gdd/locomocao.md
 > **Architecture Module**: 3 Locomoção (`Realm.Core.Locomotion`)
 > **Status**: Ready
-> **Stories**: Not yet created — run `/create-stories locomocao`
+> **Stories**: 26 stories (ver tabela)
 > **Manifest Version**: 2026-12-25
 
 ## Overview
@@ -42,3 +42,34 @@ A Locomoção desloca o corpo no mundo. Cada ator tem uma cápsula cinemática (
   (a lead sign-off too for Visual/Feel)
 - Regras do `docs/architecture/control-manifest.md` (versão 2026-12-25) respeitadas
 - Extensão `*.DevTools` do módulo (painel ou sobreposição do GDD 56) entregue como última story deste épico, sobre o núcleo do épico `debug`
+
+## Stories
+
+| # | Story | Type | Status | ADR |
+|---|-------|------|--------|-----|
+| 001 | Definição `locomocao.<arquetipo>` e cápsula cinemática configurada | Logic | Ready | ADR-010 |
+| 002 | Camadas, matriz de colisão e validador de física que bloqueia o build | Logic | Ready | ADR-010 |
+| 003 | `Move` só na etapa 3, uma vez por ator em ordem de slot, igual a 30 e 60 Hz de render | Integration | Ready | ADR-003 |
+| 004 | F1: intensidade 0.75 dá 2.7 m/s, 0.5 dá 1.6 m/s e `correndo` dá 5.8 m/s | Logic | Ready | ADR-003 |
+| 005 | F1: mult_vel 2.0 limita o trote a 4.94 m/s | Logic | Ready | ADR-003 |
+| 006 | F2: trote em 0.24 s, parada em 0.16 s, inversão em 0.40 s | Logic | Ready | ADR-003 |
+| 007 | F3: giro de 180° em 0.25 s com o movimento já na direção nova | Logic | Ready | ADR-010 |
+| 008 | F4: guarda lateral a 2.2 m/s encarando o alvo, direção local (1, 0) | Logic | Ready | ADR-002 |
+| 009 | Travado e `correndo`: regime Livre a 5.8 m/s | Logic | Ready | ADR-002 |
+| 010 | F6: taxa 1.06 publicada ao animador | Logic | Ready | ADR-002 |
+| 011 | Ação a partir de 5.8 m/s desloca só os 0.5 m do root motion | Integration | Ready | ADR-002 |
+| 012 | Giro em ação = giro do clipe + giro limitado por `GetTurnLimit` | Logic | Ready | ADR-002 |
+| 013 | Mobilidade soma 0.5 m só dentro da janela | Logic | Ready | ADR-002 |
+| 014 | Empurrão de 4 m/s com tau 0.15 recua 0.6 m, igual a 30 e 60 Hz | Logic | Ready | ADR-010 |
+| 015 | Golpe de 1 m contra parede a 0.3 m para sem atravessar | Integration | Ready | ADR-010 |
+| 016 | Recorte entre atores com divisão do vão (≤ 1 mm, qualquer ordem de slot) | Logic | Ready | ADR-010 |
+| 017 | Separação suave com massa: chefe move ≤ 10% em ≤ 1 s | Integration | Ready | ADR-010 |
+| 018 | Três atores num canto sem oscilar nem entrar na parede | Integration | Ready | ADR-010 |
+| 019 | Pausa e hit-stop congelam Δroot e empurrão | Integration | Ready | ADR-010 |
+| 020 | Jogador e inimigo com trajetórias idênticas | Integration | Ready | ADR-010 |
+| 021 | `ILocomotionReader` devolve a raiz anterior guardada antes do giro | Integration | Ready | ADR-010 |
+| 022 | `Teleport` + `Move` parte da posição nova e iguala a raiz anterior | Integration | Ready | ADR-010 |
+| 023 | Fora da área jogável: volta ao último ponto com chão e registra erro | Integration | Ready | ADR-010 |
+| 024 | Intenção com direção nula vira intensidade 0 e é registrada | Logic | Ready | ADR-003 |
+| 025 | Orçamento com 20 atores (≤ 1.0 ms/quadro e ≤ 0,5 ms/passo) | Integration | Ready | ADR-010 |
+| 026 | DevTools: setas, regime, cápsula, colisões e teleporte | UI | Ready | ADR-010 |
