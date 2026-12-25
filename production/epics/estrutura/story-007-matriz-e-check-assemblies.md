@@ -1,7 +1,7 @@
 # Story 007: Matriz de assemblies e Check-Assemblies.ps1
 
 > **Epic**: Estrutura de código, contratos e testes
-> **Status**: In Progress
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: L
@@ -32,7 +32,7 @@
 
 *Do ADR-007 §7, escopo desta story (revisado no QL-STORY-READY):*
 
-- [ ] `tools/ci/Check-Assemblies.ps1` sai com código ≠ 0 e mensagem com o nome do asmdef e o número da regra para cada uma das 7 regras do ADR-007 §7, e com 0 no projeto limpo, conferido por `tools/ci/tests/Test-CheckAssemblies.ps1` (PowerShell 5.1, sem Pester) com uma pasta de fixtures por regra; "tem engine" = asmdef sem `noEngineReferences: true` ou com referência externa `Unity*`/`UnityEngine*`
+- [x] `tools/ci/Check-Assemblies.ps1` sai com código ≠ 0 e mensagem com o nome do asmdef e o número da regra para cada uma das 7 regras do ADR-007 §7, e com 0 no projeto limpo, conferido por `tools/ci/tests/Test-CheckAssemblies.ps1` (PowerShell 5.1, sem Pester) com uma pasta de fixtures por regra; "tem engine" = asmdef sem `noEngineReferences: true` ou com referência externa `Unity*`/`UnityEngine*`
 
 ---
 
@@ -90,7 +90,7 @@
 - Logic: `tools/ci/tests/Test-CheckAssemblies.ps1` must exist and pass (desvio aceito do test root da Unity: script de CI)
 - Documental: `production/qa/evidence/estrutura-007-evidence.md`
 
-**Status**: [ ] Not yet created
+**Status**: [x] Exists — `Test-CheckAssemblies.ps1` 14/14 PASS e `Check-Assemblies.ps1` OK (9 asmdefs) no projeto limpo, rodados no PowerShell 5.1 em 2026-12-25; registro em `production/qa/evidence/estrutura-007-evidence.md`
 
 ---
 
@@ -98,3 +98,10 @@
 
 - Depends on: `production/epics/estrutura/story-001-realm-shared.md`, `production/epics/estrutura/story-002-realm-foundation-abstractions.md`
 - Unlocks: `production/epics/estrutura/story-009-nivel-de-api-e-template-de-asmdef.md` (caso de fixture do template)
+
+## Completion Notes
+**Completed**: 2026-12-25
+**Criteria**: 1/1 passing (as 7 regras do ADR-007 §7 com fixture própria; projeto limpo sai com 0)
+**Deviations**: ADVISORY — evidência de teste fora do test root da Unity (script de CI), desvio já aceito na story. ADVISORY — rodado só no Windows PowerShell 5.1; o job `assemblies` do `.github/workflows/tests.yml` (pwsh, windows-latest) ainda não rodou: o primeiro push mostra. ADVISORY — a remoção de `Assets/TutorialInfo` + `Assets/Readme.asset` (exigida pela regra 7, autorizada por Victor em 2026-12-25) entrou por engano no commit 6268c82 da estrutura-004. `pureModules` 13 (Defense) e 16 (Posture) seguem provisórios na matriz.
+**Test Evidence**: `tools/ci/tests/Test-CheckAssemblies.ps1`, `production/qa/evidence/estrutura-007-evidence.md`
+**Reviewed by**: lead-programmer (LP-CODE-REVIEW CONCERNS → corrigido: regra 6 com Authoring de outro módulo, fixtures faltantes, asserções mais estritas, WARN para pureModules); QL-TEST-COVERAGE (lacunas corrigidas e reconferidas pelo Igris)

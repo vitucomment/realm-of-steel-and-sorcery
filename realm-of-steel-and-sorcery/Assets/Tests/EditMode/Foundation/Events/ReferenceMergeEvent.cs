@@ -6,9 +6,10 @@ namespace Realm.Tests.EditMode.Foundation.Events
     /// <c>Zeroed</c> verdadeiro se algum zerou (cura posterior não retira). A fusão real é do épico <c>atributos</c>.
     /// </summary>
     /// <remarks>
-    /// Fica no assembly de teste de Foundation, e não em <c>Realm.Tests.Support</c> como a story lista, porque
-    /// <c>Realm.Tests.EditMode.Foundation</c> não referencia <c>Realm.Tests.Support</c> e os asmdefs não podem
-    /// ser editados nesta story. Mover quando a referência existir.
+    /// Fica no assembly de teste de Foundation de propósito: usa <c>EventKey</c> de <c>Realm.Foundation.Events</c>,
+    /// e <c>Realm.Tests.Support</c> referencia só <c>Realm.Shared</c> e <c>Realm.Foundation.Abstractions</c>
+    /// (tools/ci/assembly-matrix.json). Movê-lo faria o Support, usado por todas as camadas de teste, depender
+    /// de uma implementação de produção. Decisão registrada na estrutura-004.
     /// </remarks>
     /// <example>
     /// <code>

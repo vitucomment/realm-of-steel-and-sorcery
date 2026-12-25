@@ -1,0 +1,7 @@
+{
+  "name": "Realm.Own.Editor",
+  "references": ["Realm.Own.DevTools"],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": true,
+  "noEngineReferences": true
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Realm.Pure4",
+  "references": ["Realm.Hidden"],
+  "includePlatforms": [],
+  "autoReferenced": false,
+  "noEngineReferences": true
+}

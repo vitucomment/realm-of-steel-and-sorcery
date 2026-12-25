@@ -1,0 +1,7 @@
+{
+  "name": "Realm.Tests.Y",
+  "references": [],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": false,
+  "noEngineReferences": true
+}

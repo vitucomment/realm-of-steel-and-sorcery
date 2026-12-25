@@ -1,5 +1,5 @@
 {
-  "_doc": "Matriz permitida (ADR-007 secao 7). Cada epico acrescenta a linha do seu asmdef junto com a coluna 'Depende de' da architecture.md. Externos: Unity.InputSystem so para Realm.Core.Input (+Authoring/DevTools); URP/VFX Graph so Presentation; UI Toolkit e Unity.Localization so asmdefs de UI (ADR-013); Unity.PerformanceTesting so testes; Unity.RenderPipelines.GPUDriven.Runtime para quem configura o GPU Resident Drawer (ADR-016). Sem aresta Input <-> Camera.",
+  "_doc": "Matriz permitida (ADR-007 secao 7). Cada epico acrescenta a linha do seu asmdef junto com a coluna 'Depende de' da architecture.md. Externos: Unity.InputSystem so para Realm.Core.Input (+Authoring/DevTools); URP/VFX Graph so Presentation; UI Toolkit e Unity.Localization so asmdefs de UI (ADR-013); Unity.PerformanceTesting so testes; Unity.RenderPipelines.GPUDriven.Runtime para quem configura o GPU Resident Drawer (ADR-016). Sem aresta Input <-> Camera. pureModules (numero -> nome): 5 = Realm.Core.FrameData, 15 = Realm.Core.Damage, 58 = Realm.Core.Attributes (confirmados no ADR-007/architecture.md); 13 Defesa = Realm.Core.Defense e 16 Postura = Realm.Core.Posture sao nomes provisorios, confirmar ao criar o asmdef.",
   "pureModules": [
     "Realm.Core.FrameData",
     "Realm.Core.Defense",
@@ -11,11 +11,11 @@
     "Realm.Shared": { "internal": [], "external": [] },
     "Realm.Foundation.Abstractions": { "internal": ["Realm.Shared"], "external": [] },
     "Realm.Foundation.Events": { "internal": ["Realm.Shared", "Realm.Foundation.Abstractions"], "external": [] },
-    "Realm.Tests.Support": { "internal": [], "external": [] },
-    "Realm.Tests.EditMode.Core": { "internal": [], "external": ["UnityEngine.TestRunner", "UnityEditor.TestRunner"] },
-    "Realm.Tests.EditMode.Feature": { "internal": [], "external": ["UnityEngine.TestRunner", "UnityEditor.TestRunner"] },
-    "Realm.Tests.EditMode.Foundation": { "internal": ["Realm.Shared", "Realm.Foundation.Abstractions", "Realm.Foundation.Events"], "external": ["UnityEngine.TestRunner", "UnityEditor.TestRunner"] },
-    "Realm.Tests.EditMode.Presentation": { "internal": [], "external": ["UnityEngine.TestRunner", "UnityEditor.TestRunner"] },
+    "Realm.Tests.Support": { "internal": ["Realm.Shared", "Realm.Foundation.Abstractions"], "external": [] },
+    "Realm.Tests.EditMode.Core": { "internal": ["Realm.Shared", "Realm.Foundation.Abstractions", "Realm.Tests.Support"], "external": ["UnityEngine.TestRunner", "UnityEditor.TestRunner"] },
+    "Realm.Tests.EditMode.Feature": { "internal": ["Realm.Shared", "Realm.Foundation.Abstractions", "Realm.Tests.Support"], "external": ["UnityEngine.TestRunner", "UnityEditor.TestRunner"] },
+    "Realm.Tests.EditMode.Foundation": { "internal": ["Realm.Shared", "Realm.Foundation.Abstractions", "Realm.Foundation.Events", "Realm.Tests.Support"], "external": ["UnityEngine.TestRunner", "UnityEditor.TestRunner"] },
+    "Realm.Tests.EditMode.Presentation": { "internal": ["Realm.Shared", "Realm.Foundation.Abstractions", "Realm.Tests.Support"], "external": ["UnityEngine.TestRunner", "UnityEditor.TestRunner"] },
     "Realm.Tests.PlayMode": { "internal": ["Realm.Tests.Support"], "external": ["UnityEngine.TestRunner", "Unity.PerformanceTesting"] }
   }
 }

@@ -1,0 +1,7 @@
+{
+  "name": "Realm.A",
+  "references": ["Realm.A.Editor"],
+  "includePlatforms": [],
+  "autoReferenced": false,
+  "noEngineReferences": true
+}

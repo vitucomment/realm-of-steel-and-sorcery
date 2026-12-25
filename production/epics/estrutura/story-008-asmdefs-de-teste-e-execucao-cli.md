@@ -1,7 +1,7 @@
 # Story 008: Asmdefs de teste conformes e execução por linha de comando
 
 > **Epic**: Estrutura de código, contratos e testes
-> **Status**: In Progress
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Integration
 > **Estimate**: S
@@ -31,7 +31,7 @@
 
 *Do ADR-007 §6, escopo desta story (revisado no QL-STORY-READY):*
 
-- [ ] Os asmdefs de EditMode por camada referenciam Shared, Abstractions e `Realm.Tests.Support`, e eles, `Realm.Tests.PlayMode` e `Realm.Tests.Support` têm `overrideReferences: true` com `nunit.framework.dll` e `UNITY_INCLUDE_TESTS` (EditMode com `includePlatforms: ["Editor"]`); `Unity.exe -batchmode -runTests -testPlatform EditMode -testResults <xml>` gera XML com `testcasecount > 0` e pelo menos um caso por asmdef de EditMode; o `packages-lock.json` mostra `"source": "builtin"` para os dois pacotes de teste
+- [x] Os asmdefs de EditMode por camada referenciam Shared, Abstractions e `Realm.Tests.Support`, e eles, `Realm.Tests.PlayMode` e `Realm.Tests.Support` têm `overrideReferences: true` com `nunit.framework.dll` e `UNITY_INCLUDE_TESTS` (EditMode com `includePlatforms: ["Editor"]`); `Unity.exe -batchmode -runTests -testPlatform EditMode -testResults <xml>` gera XML com `testcasecount > 0` e pelo menos um caso por asmdef de EditMode; o `packages-lock.json` mostra `"source": "builtin"` para os dois pacotes de teste
 
 ---
 
@@ -85,7 +85,7 @@
 **Required evidence**:
 - Integration: `production/qa/evidence/estrutura-008-editmode-results.xml` (XML da execução) + checagem dos JSONs
 
-**Status**: [ ] Not yet created
+**Status**: [x] Exists — `production/qa/evidence/estrutura-008-editmode-results.xml` (89/89 Passed: Core 1, Feature 1, Foundation 86, Presentation 1)
 
 ---
 
@@ -93,3 +93,16 @@
 
 - Depends on: `production/epics/estrutura/story-001-realm-shared.md`, `production/epics/estrutura/story-002-realm-foundation-abstractions.md`
 - Unlocks: None
+
+## Completion Notes
+**Completed**: 2026-12-25
+**Criteria**: 1/1 passing (AC-1: os 8 itens conferidos pelo QL contra os arquivos)
+**Deviations**: ADVISORY — o modo batchmode falha com lock se o Editor estiver com o projeto aberto: feche o Editor antes do comando. ADVISORY — PlayMode não foi rodado (o AC só exige EditMode); o primeiro teste PlayMode precisa de uma execução `-testPlatform PlayMode` própria como evidência. ADVISORY — o commit 6268c82 (estrutura-004) levou por engano a remoção já preparada de `Assets/TutorialInfo`; registrado, sem amend. Nota: o XML mostra `asserts="0"`, que parece ser o jeito como o runner do Unity relata (não verificado); o resultado vem de `result`/`failed`.
+**Test Evidence**: `production/qa/evidence/estrutura-008-editmode-results.xml`
+**Reviewed by**: lead-programmer (LP-CODE-REVIEW APPROVE); QL-TEST-COVERAGE ADEQUATE
+
+## Calls beyond the design
+Mantidas pelo Igris por delegação de Victor (modo automático, 2026-12-25); Victor pode mudar qualquer uma:
+- `Realm.Tests.Support` referencia só Shared e Abstractions (sem módulos de produção) · kept 2026-12-25
+- Teste trivial `EditModeRunner_DiscoversThisAssembly_RunsTest` em Core, Feature e Presentation para cada asmdef contribuir ≥ 1 caso · kept 2026-12-25
+- Referência a `Realm.Foundation.Events` só no asmdef de Foundation; cada módulo acrescenta a sua na própria story · kept 2026-12-25

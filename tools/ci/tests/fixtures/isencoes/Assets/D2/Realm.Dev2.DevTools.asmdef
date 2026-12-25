@@ -1,0 +1,7 @@
+{
+  "name": "Realm.Dev2.DevTools",
+  "references": ["Realm.Own.DevTools"],
+  "includePlatforms": [],
+  "autoReferenced": true,
+  "noEngineReferences": true
+}

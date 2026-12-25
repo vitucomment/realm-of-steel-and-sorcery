@@ -39,11 +39,11 @@ stories:
     name: "Asmdefs de teste conformes e execução por linha de comando"
     file: "production/epics/estrutura/story-008-asmdefs-de-teste-e-execucao-cli.md"
     priority: must-have
-    status: in-progress
+    status: done
     owner: ""
     estimate_days: 0.5
     blocker: ""
-    completed: ""
+    completed: "2026-12-25"
   - id: "estrutura-003"
     name: "StepEventChannel com buffer duplo e flush sem alocação"
     file: "production/epics/estrutura/story-003-step-event-channel-buffer-duplo.md"
@@ -57,16 +57,16 @@ stories:
     name: "Canal de eventos fundido por chave"
     file: "production/epics/estrutura/story-004-canal-fundido-por-chave.md"
     priority: must-have
-    status: in-progress
+    status: done
     owner: ""
     estimate_days: 1
     blocker: ""
-    completed: ""
+    completed: "2026-12-25"
   - id: "estrutura-005"
     name: "Canal sem fusão com Sequence, capacidade e política de transbordo"
     file: "production/epics/estrutura/story-005-canal-sem-fusao-capacidade-e-transbordo.md"
     priority: must-have
-    status: ready-for-dev
+    status: in-progress
     owner: ""
     estimate_days: 0.5
     blocker: ""
@@ -84,11 +84,11 @@ stories:
     name: "Matriz de assemblies e Check-Assemblies.ps1"
     file: "production/epics/estrutura/story-007-matriz-e-check-assemblies.md"
     priority: should-have
-    status: in-progress
+    status: done
     owner: ""
     estimate_days: 2.5
     blocker: ""
-    completed: ""
+    completed: "2026-12-25"
   - id: "estrutura-009"
     name: "Nível de API .NET Standard 2.1 e template de módulo"
     file: "production/epics/estrutura/story-009-nivel-de-api-e-template-de-asmdef.md"

@@ -1,0 +1,1 @@
+{"pureModules":[],"assemblies":{"Realm.Own":{"internal":["Realm.Own.Authoring"],"external":[]},"Realm.Own.Authoring":{"internal":[],"external":[]},"Realm.Own.DevTools":{"internal":[],"external":[]},"Realm.Dev2.DevTools":{"internal":["Realm.Own.DevTools"],"external":[]},"Realm.Own.Editor":{"internal":["Realm.Own.DevTools"],"external":[]}}}

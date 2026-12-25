@@ -10,29 +10,42 @@ function Run($case) {
   $out = & $ps -NoProfile -ExecutionPolicy Bypass -File $check -AssetsPath (Join-Path $dir 'Assets') -MatrixPath (Join-Path $dir 'assembly-matrix.json') 2>&1 | Out-String
   return @{ Code = $LASTEXITCODE; Out = $out }
 }
-function Expect($case, [int]$rule, [string[]]$names) {
+# $expected: lista de @(regra, nome, regexDaMensagem). Cada uma exige uma linha "[regra N] nome: ...msg".
+# Nenhuma linha de violacao pode ter regra fora do conjunto esperado.
+function Expect($case, $expected) {
   $r = Run $case
-  $ok = $r.Code -ne 0 -and $r.Out -match "regra $rule\]"
-  foreach ($n in $names) { if ($r.Out -notmatch [regex]::Escape($n)) { $ok = $false } }
-  $lines = ($r.Out -split "`r?`n") | Where-Object { $_ -match "regra $rule\]" }
-  if ($ok) { Write-Host "PASS $case (exit $($r.Code), regra $rule)" } else { Write-Host "FAIL $case (exit $($r.Code))"; Write-Host $r.Out; $script:fail++ }
+  $lines = @(($r.Out -split "`r?`n") | Where-Object { $_ -match '^\[regra \d\]' })
+  $problems = @()
+  if ($r.Code -eq 0) { $problems += 'exit 0 inesperado' }
+  $rules = @{}
+  foreach ($e in $expected) {
+    $rules[[string]$e[0]] = $true
+    $pat = '^\[regra ' + $e[0] + '\] ' + [regex]::Escape($e[1]) + ': .*' + $e[2]
+    if (-not ($lines | Where-Object { $_ -match $pat })) { $problems += "faltou linha: regra $($e[0]) $($e[1]) /$($e[2])/" }
+  }
+  foreach ($l in $lines) { if (-not $rules.ContainsKey($l.Substring(7, 1))) { $problems += "regra extra: $l" } }
+  if ($problems.Count -eq 0) { Write-Host "PASS $case (exit $($r.Code))" }
+  else { Write-Host "FAIL $case (exit $($r.Code))"; $problems | ForEach-Object { Write-Host "  $_" }; Write-Host $r.Out; $script:fail++ }
 }
-function ExpectOk($case) {
+function ExpectOk($case, $warn) {
   $r = Run $case
-  if ($r.Code -eq 0) { Write-Host "PASS $case (exit 0)" } else { Write-Host "FAIL $case (exit $($r.Code))"; Write-Host $r.Out; $script:fail++ }
+  $ok = ($r.Code -eq 0) -and -not ($r.Out -match '\[regra')
+  if ($warn -and $r.Out -notmatch 'WARN') { $ok = $false }
+  if ($ok) { Write-Host "PASS $case (exit 0)" } else { Write-Host "FAIL $case (exit $($r.Code))"; Write-Host $r.Out; $script:fail++ }
 }
-ExpectOk 'limpo'
-Expect 'regra-1' 1 @('Realm.Foundation.Abstractions')
-Expect 'regra-2' 2 @('Realm.Foo','Realm.Foo.DevTools')
-Expect 'regra-3' 3 @('Realm.Orphan')
-Expect 'regra-4' 4 @('Realm.Shared')
-Expect 'regra-5' 5 @('Realm.Shared','Realm.Ghost.Tests')
-Expect 'regra-6' 6 @('Realm.Pure1','Realm.Pure2','Realm.Pure3')
-Expect 'regra-7' 7 @('StrayScript.cs')
-Expect 'template/sem-linha' 3 @('Realm.Template.Sample')
-ExpectOk 'template/com-linha'
-# regra 1 por GUID: a referencia resolvida pelo .meta deve aparecer pelo nome do asmdef
-$r = Run 'regra-1'
-if ($r.Out -match 'Realm\.Foundation\.Events fora da matriz' -and $r.Out -match 'Unity\.InputSystem fora da matriz') { Write-Host 'PASS regra-1 GUID e externo' } else { Write-Host 'FAIL regra-1 GUID e externo'; $fail++ }
+ExpectOk 'limpo' $true     # pureModules da matriz sem asmdef: WARN, nao falha
+ExpectOk 'isencoes' $false
+ExpectOk 'ignorados' $false
+ExpectOk 'template/com-linha' $false
+Expect 'regra-1' @(@(1,'Realm.Foundation.Abstractions','Realm.Foundation.Events fora da matriz'), @(1,'Realm.Foundation.Abstractions','Unity.InputSystem fora da matriz'))
+Expect 'regra-2' @(@(2,'Realm.A','Realm.A.Editor'), @(2,'Realm.B','Realm.Other.Authoring'), @(2,'Realm.C','Realm.Tests.Y'), @(2,'Realm.Foo','Realm.Foo.DevTools'))
+Expect 'regra-3' @(,@(3,'Realm.Orphan','sem linha na matriz'))
+Expect 'regra-3-duplicado' @(,@(3,'Realm.Shared','asmdef duplicado'))
+Expect 'regra-3-sem-nome' @(,@(3,'N\Anon.asmdef','sem "name"'))
+Expect 'regra-4' @(,@(4,'Realm.Shared','autoReferenced'))
+Expect 'regra-5' @(,@(5,'Realm.Shared','Realm.Ghost.Tests'))
+Expect 'regra-6' @(@(6,'Realm.Pure1','Realm.Engine'), @(6,'Realm.Pure2','Unity.InputSystem'), @(6,'Realm.Pure3','sem noEngineReferences'), @(6,'Realm.Pure4','Realm.Hidden, que tem engine'), @(6,'Realm.Pure5','UnityEngine.Foo'))
+Expect 'regra-7' @(,@(7,'StrayScript.cs','fora de qualquer asmdef'))
+Expect 'template/sem-linha' @(,@(3,'Realm.Template.Sample','sem linha na matriz'))
 if ($fail -gt 0) { Write-Host "Test-CheckAssemblies: $fail falhas"; exit 1 }
 Write-Host 'Test-CheckAssemblies: tudo passou'; exit 0

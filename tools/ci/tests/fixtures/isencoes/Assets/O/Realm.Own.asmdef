@@ -1,0 +1,7 @@
+{
+  "name": "Realm.Own",
+  "references": ["Realm.Own.Authoring"],
+  "includePlatforms": [],
+  "autoReferenced": false,
+  "noEngineReferences": true
+}
