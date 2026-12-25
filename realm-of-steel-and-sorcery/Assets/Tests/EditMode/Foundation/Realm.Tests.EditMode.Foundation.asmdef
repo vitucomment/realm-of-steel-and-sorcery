@@ -5,7 +5,8 @@
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner",
         "Realm.Shared",
-        "Realm.Foundation.Abstractions"
+        "Realm.Foundation.Abstractions",
+        "Realm.Foundation.Events"
     ],
     "includePlatforms": [
         "Editor"
