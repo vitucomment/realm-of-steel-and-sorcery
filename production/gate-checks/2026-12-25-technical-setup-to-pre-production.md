@@ -105,3 +105,17 @@ Chain-of-Verification: 5 perguntas checadas — veredito inalterado.
 
 ### Next step (Seção 7, escolha recomendada no modo autônomo)
 Primeiro resolver as recomendações 1–2 e, se Victor aceitar os riscos, avançar o estágio. Em seguida, `/create-control-manifest` (opção [A] do menu da skill), depois o ADR de renderização e o `/vertical-slice`.
+
+---
+
+## Fechamento dos concerns e avanço de estágio (2026-12-25, Igris por delegação de Victor)
+
+- 1 Traceability: atualizada, 79 cobertos, todos Accepted, 0 Proposed (8fbfd4b e seguintes).
+- 2 Degrau pulado: registrado como decisão de salto em `memoria/decisoes.md` do Igris. O conteúdo do Technical Setup (pin da engine, ADRs, testes, CI) foi verificado por este gate; um gate retroativo não traria informação nova.
+- 3 ADR de renderização: ADR-016 aceito (5b36b79), spike 7/7.
+- 4 ADR-015: aceito (9dbc461).
+- 5 Parciais Foundation: ADR-013 aceito (01ca989), spike das verificações bloqueantes (7e9fdbf).
+- 9 Control manifest: gerado (1558502), TD-MANIFEST APPROVE (1fb96dc).
+- Riscos aceitos, não bloqueantes: 6 itens manuais do spike (cena AnimationReview, latência de áudio, 144 Hz), 7 orçamentos provisórios sem profiling, 8 pilar 4 e playtest no vertical slice.
+
+**Estágio avançado: Systems Design → Pre-Production** (`project.yaml`, `production/stage.txt`).
