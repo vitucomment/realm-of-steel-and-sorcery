@@ -9,7 +9,7 @@ Engine: Unity 6000.7.1f1
 | Bootstrap e estados de jogo | Foundation | 59 Bootstrap | bootstrap-e-estados-de-jogo.md | Not yet created | Ready |
 | Banco de dados de conteúdo (catálogo) | Foundation | 6 Catálogo | banco-de-dados-de-conteudo.md | Not yet created | Ready |
 | Registro de atores e spawner da arena | Foundation | Registro de atores | — | 17 stories | Ready |
-| Controlador de animação (ActionPlayer) | Foundation | 4 Animação | controlador-de-animacao.md | Not yet created | Ready |
+| Controlador de animação (ActionPlayer) | Foundation | 4 Animação | controlador-de-animacao.md | 19 stories | Ready |
 | Debug e balanceamento | Foundation | 56 Debug | debug-e-balanceamento.md | Not yet created | Ready |
 | Frame data e arbitragem | Core | 5 Frame data | frame-data-e-arbitragem.md | Not yet created | Ready |
 | Input e controlador do jogador | Core | 1 Input | input-e-controlador-do-jogador.md | Not yet created | Ready |

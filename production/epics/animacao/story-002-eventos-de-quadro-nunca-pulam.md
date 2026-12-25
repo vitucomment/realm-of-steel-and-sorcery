@@ -1,0 +1,96 @@
+# Story 002: Eventos de quadro nunca pulam, com queda de quadros e em loop
+
+> **Epic**: Controlador de animação (ActionPlayer)
+> **Status**: Ready
+> **Layer**: Foundation
+> **Type**: Logic
+> **Estimate**: M
+> **Manifest Version**: 2026-12-25
+> **Last Updated**: —
+
+## Context
+
+**GDD**: `design/gdd/controlador-de-animacao.md` (regra 7; F4; critério 2)
+**Requirement**: `TR-animacao-002`
+*(Requirement text lives in `docs/architecture/tr-registry.yaml` — read fresh at review time)*
+
+**ADR Governing Implementation**: ADR-002: Execução de ações e animação por PlayableGraph manual
+**ADR Decision Summary**: `eventos_quadro` da ação é a única fonte de eventos; o núcleo mantém um cursor de eventos com intervalo absoluto (anterior, atual], em ordem crescente de quadro e, no mesmo quadro, na ordem da lista, entregues em lote ordenado por (`ActorId`, quadro, índice) ao fim da etapa 3.
+**ADR Version**: 2026-12-24
+
+**Engine**: Unity 6000.7.1f1 | **Risk**: LOW
+**Engine Notes**: C# puro no núcleo. O lote usa `FrameEvent` de `Realm.Shared` e `IFrameEventSink.OnFrameEvents(ReadOnlySpan<FrameEvent>)`; zero alocação por passo.
+
+**Control Manifest Rules (this layer)**:
+- Required: eventos saem em ordem crescente de quadro e, no mesmo quadro, na ordem da lista; loops usam o intervalo absoluto de F4
+- Forbidden: `AnimationEvent`, `StateMachineBehaviour`, Timeline ou o componente `Animation` para lógica de jogo
+- Guardrail: zero alocação por passo de combate
+
+---
+
+## Acceptance Criteria
+
+*Do GDD `design/gdd/controlador-de-animacao.md`, critério 2:*
+
+- [ ] **GIVEN** eventos nos quadros 0, 12 e 14, **WHEN** a ação é avançada com passos que vão de 10 direto para 14, **THEN** disparam 0 (no início), depois 12 e 14 no mesmo passo, nessa ordem (F4). Em loop de 48 quadros, congelar em 46 e avançar até 50 após retomar. Exigir silêncio durante a pausa e eventos 47, 0 e 2 uma vez cada, nessa ordem.
+
+---
+
+## Implementation Notes
+
+*Do ADR-002 e do GDD, F4:*
+
+- `FrameEventCursor`: `dispara(e) ⇔ quadro_anterior < quadro(e) ≤ quadro_atual`; `quadro_anterior = −1` no início da ação, para o evento do quadro 0 disparar no primeiro passo.
+- Loop de N quadros: eventos locais em [0, N); emitir cada ocorrência `k × N + e` dentro do intervalo absoluto (anterior, atual], k ≥ 0, em ordem, mesmo atravessando vários ciclos. No exemplo N = 48, de 46 a 50, os eventos locais 47, 0 e 2 ocorrem nos absolutos 47, 48 e 50. O `FrameEvent.ReferenceFrame` emitido é o quadro **local** (47, 0, 2), como o critério pede; diga isso no doc comment.
+- "Congelar" no teste = velocidade efetiva 0 (delta zero); não depende da F1 completa da story 003, só de o núcleo aceitar delta 0.
+- Buffer do lote pré-alocado (capacidade declarada); um evento no último quadro sai antes de `ActionFinished`, no mesmo passo (edge case do GDD).
+- A posição de emissão (pose do osso, `PoseF` local à raiz) vem da trilha de combate: fora desta story; aqui o campo fica com o valor padrão até a story 010.
+
+---
+
+## Out of Scope
+
+- Story 005: eventos de ação interrompida
+- Story 010: trilha de combate (osso de emissão)
+- Entrega dos eventos ao Áudio (52), VFX (10) e Frame data (5): épicos deles
+
+---
+
+## Files
+
+- `realm-of-steel-and-sorcery/Assets/Game/Foundation/Animation/Core/FrameEventCursor.cs`
+- `realm-of-steel-and-sorcery/Assets/Game/Foundation/Animation/Core/FrameEventBatch.cs`
+- `realm-of-steel-and-sorcery/Assets/Game/Foundation/Animation/Core/ActionPlayerCore.cs`
+- `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Animation/FrameEventCursorTests.cs`
+
+---
+
+## QA Test Cases
+
+*Do qa-lead (QL-STORY-READY ADEQUATE, 2026-12-25):*
+
+- **AC-1**: eventos de quadro nunca pulam, inclusive no loop
+  - Given: ação sem loop com eventos nos quadros 0, 12 e 14
+  - When: o primeiro `Tick` (quadro_anterior −1 → 0) e depois um passo que leva o quadro_ref de 10 direto a 14
+  - Then: o evento 0 sai no primeiro passo; no passo 10 → 14 saem 12 e depois 14, no mesmo lote; nenhum se repete
+  - Given: ação em loop de 48 quadros com eventos 47, 0 e 2, parada no quadro 46 com velocidade local 0 por vários passos
+  - When: a velocidade volta e um passo leva o tempo absoluto de 46 a 50
+  - Then: nenhum evento durante a pausa; depois, 47, 0 e 2 uma vez cada, nessa ordem, emitidos com o quadro local (ADR-002)
+  - Edge cases: dois eventos no mesmo quadro saem na ordem da lista; evento no quadro_atual dispara e no quadro_anterior não (intervalo semiaberto de F4); um passo que atravessa dois ciclos emite cada ocorrência de cada ciclo, em ordem
+
+---
+
+## Test Evidence
+
+**Story Type**: Logic
+**Required evidence**:
+- Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Animation/FrameEventCursorTests.cs`: must exist and pass
+
+**Status**: [ ] Not yet created
+
+---
+
+## Dependencies
+
+- Depends on: `production/epics/animacao/story-001-acao-termina-no-tempo-e-quadro-certos.md`
+- Unlocks: `production/epics/animacao/story-005-acao-interrompida-nao-dispara-eventos-futuros.md`, `production/epics/animacao/story-013-mesma-acao-mesmos-quadros-para-jogador-e-inimigo.md`

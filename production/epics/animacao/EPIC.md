@@ -4,7 +4,7 @@
 > **GDD**: design/gdd/controlador-de-animacao.md
 > **Architecture Module**: 4 Animação (`Realm.Foundation.Animation`)
 > **Status**: Ready
-> **Stories**: Not yet created — run `/create-stories animacao`
+> **Stories**: 19 stories (ver tabela)
 > **Manifest Version**: 2026-12-25
 
 ## Overview
@@ -43,3 +43,27 @@ O ActionPlayer **toca** o corpo de cada ator, com o mesmo componente para jogado
   (a lead sign-off too for Visual/Feel)
 - Regras do `docs/architecture/control-manifest.md` (versão 2026-12-25) respeitadas
 - Extensão `*.DevTools` do módulo (painel ou sobreposição do GDD 56) entregue como última story deste épico, sobre o núcleo do épico `debug`
+
+## Stories
+
+| # | Story | Type | Status | ADR |
+|---|-------|------|--------|-----|
+| 001 | [Ação de 24 quadros a 30 fps termina em 0,8 s com último quadro_ref 48](story-001-acao-termina-no-tempo-e-quadro-certos.md) | Logic | Ready | ADR-002 |
+| 002 | [Eventos de quadro nunca pulam, com queda de quadros e em loop](story-002-eventos-de-quadro-nunca-pulam.md) | Logic | Ready | ADR-002 |
+| 003 | [Velocidade da ação com teto e piso, e velocidade local que congela](story-003-velocidade-da-acao-e-velocidade-local.md) | Logic | Ready | ADR-002 |
+| 004 | [Pausa do Bootstrap no quadro 20 retoma do quadro 20 sem eventos na pausa](story-004-pausa-do-bootstrap-retoma-no-mesmo-quadro.md) | Integration | Ready | ADR-002 |
+| 005 | [Ação interrompida no quadro 30 nunca dispara o evento do quadro 40](story-005-acao-interrompida-nao-dispara-eventos-futuros.md) | Logic | Ready | ADR-002 |
+| 006 | [Na metade de uma mistura de 0,08 s o quadro_ref já é pelo menos 2](story-006-tempo-corre-durante-a-mistura.md) | Logic | Ready | ADR-002 |
+| 007 | [Mistura efetiva de cancelamento é 0,05 e mistura que come a antecipação gera aviso](story-007-mistura-efetiva-e-aviso-de-validacao.md) | Logic | Ready | ADR-002 |
+| 008 | [Ação sem loop que termina sem nova ordem volta ao Neutro e toca a locomoção](story-008-fim-da-acao-volta-ao-neutro.md) | Logic | Ready | ADR-002 |
+| 009 | [Ordem nova no meio de uma mistura não faz nenhum osso saltar mais de 2 cm](story-009-ordem-no-meio-da-mistura-sem-salto.md) | Integration | Ready | ADR-002 |
+| 010 | [Clipe STEP com escala 1 avança 0,600 m e os pés plantados derivam menos de 1 cm](story-010-root-motion-do-clipe-step.md) | Integration | Ready | ADR-002 |
+| 011 | [A mesma ação a 60 fps e com quedas para 20 fps desloca o mesmo total](story-011-root-motion-igual-com-queda-de-quadros.md) | Logic | Ready | ADR-002 |
+| 012 | [Golpe contra parede a 0,3 m para na parede, termina no tempo e não pula eventos](story-012-golpe-contra-parede-para-e-termina-no-tempo.md) | Integration | Ready | ADR-010 |
+| 013 | [Inimigo e jogador com a mesma ação têm os mesmos quadros e eventos](story-013-mesma-acao-mesmos-quadros-para-jogador-e-inimigo.md) | Logic | Ready | ADR-002 |
+| 014 | [Inimigo fora da câmera dispara o evento de contato no mesmo quadro_ref](story-014-evento-fora-da-tela-no-mesmo-quadro.md) | Integration | Ready | ADR-002 |
+| 015 | [Ação de morte congela no último quadro e ordem posterior é ignorada com log](story-015-morte-congela-e-ignora-ordens.md) | Logic | Ready | ADR-002 |
+| 016 | [Ação com ID inexistente não toca nada, mantém o Neutro e registra o ID](story-016-acao-inexistente-nao-toca-nada.md) | Logic | Ready | ADR-002 |
+| 017 | [Arena do MVP com 6 atores visíveis custa em média até 2,0 ms de animação](story-017-orcamento-de-animacao-com-6-atores.md) | Integration | Ready | ADR-002 |
+| 018 | [Capturas frontal e lateral do golpe forte no quadro de impacto](story-018-capturas-do-golpe-forte-no-impacto.md) | Visual/Feel | Ready | ADR-002 |
+| 019 | [Extensão Animation.DevTools mostra, por ator, quadro, ação e eventos](story-019-devtools-sobreposicao-de-tempo-e-eventos.md) | UI | Ready | ADR-007 |
