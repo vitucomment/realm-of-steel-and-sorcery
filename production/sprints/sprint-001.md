@@ -11,7 +11,7 @@ Esqueleto de código do ADR-007 de pé e provado por teste em linha de comando: 
 | Projeto Unity 6000.7.1f1 com asmdefs de teste por camada | exists (`realm-of-steel-and-sorcery/Assets/Tests/`, /test-setup 7fbc90d) |
 | Execução EditMode em batchmode | exists (verificada 2026-12-25: 1/1 Passed) |
 | Decisão sobre dividir `Realm.Foundation.Abstractions` | decidido (TD nº 1: não dividir agora; um assembly com pastas por domínio) |
-| Arquivo do TD commitado e estrutura-002 atualizada com os contratos novos do lote | **missing** — fazer antes do início do sprint (fora de story: atualização de documento) |
+| Arquivo do TD commitado e estrutura-002 atualizada com os contratos novos do lote | exists (119b453, 550f09a) |
 
 Cena: nenhuma — o objetivo é lógica e testes, nada a rodar no Play Mode.
 
