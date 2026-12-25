@@ -34,7 +34,7 @@ A arquitetura-mestre proíbe setas de dependência para cima e exige que as ferr
 | Field | Value |
 |-------|-------|
 | **Depends On** | ADR-003 (composição pelo `GameRoot` e `SceneContext`, sem estático, sem domain reload). ADR-004 (definições como ScriptableObject e validação no Editor). Ambos Proposed. |
-| **Amends** | **ADR-003**: a composição deixa de ser uma lista de construtores em C# no `GameRoot` e passa a usar instaladores por módulo listados por tipo no `BootstrapConfig`, com fábricas preguiçosas. O Debug (56) sai dessa lista e é descoberto só em desenvolvimento. O texto e o diagrama do ADR-003 são atualizados junto. **ADR-004**: definições lidas por módulos sem engine são ScriptableObjects num assembly `*.Authoring`, que embrulham um tipo de dados simples do módulo. |
+| **Amends** | **ADR-003**: a composição deixa de ser uma lista de construtores em C# no `GameRoot` e passa a usar instaladores por módulo listados por tipo no `BootstrapConfig`, com fábricas preguiçosas. O Debug (56) sai dessa lista e é descoberto só em desenvolvimento. O texto e o diagrama do ADR-003 são atualizados junto. **ADR-004**: definições lidas por módulos sem engine são ScriptableObjects num assembly `*.Authoring`, que embrulham um tipo de dados simples do módulo. *(Emenda de 2026-12-24, revisão independente C2, C3 e C4.)* **ADR-002**: `IActionCommandSink` entra em Abstractions e `PlayResult` em Shared (C2); `ICombatSkeleton` passa a usar `PoseF`/`QuatF` de Shared (C4); `SetLocomotionIntent` usa `Float2` de Shared (C2). **ADR-005**: `ICameraInputSource` e `ICameraState` (sem `Transform`) entram em Abstractions, e `Realm.Core.Input` e `Realm.Core.Camera` deixam de se referenciar (C3). |
 | **Enables** | ADR-008, ADR-009, ADR-010 e o retrofit do ADR-001 (cada interface ganha um assembly dono); `/test-setup`; `/create-control-manifest` |
 | **Blocks** | O esqueleto do projeto (primeira story de Foundation) e toda story que crie código em `Assets/Game/` ou testes em `Assets/Tests/` |
 | **Ordering Note** | Os primeiros assemblies criados são `Realm.Shared` e `Realm.Foundation.Abstractions`. Nenhum módulo é escrito antes de existirem seu asmdef e sua linha na matriz. ADR-003, ADR-004 e ADR-007 são aceitos juntos. |
@@ -82,12 +82,12 @@ O custo são cerca de 40 asmdefs, contando Authoring, Editor e DevTools. Cada um
 ### 2. Assemblies comuns e padrões
 | Assembly | Camada | Conteúdo | Regras |
 |---|---|---|---|
-| `Realm.Shared` | Base | Tipos de valor e IDs usados por todos: `ActorId`, `DefHandle`, `ActionId`, `FrameEvent`, `SpeedSourceId`, `SourceId` (fonte de modificador e de escrita, ADR-008), chaves de atributo e de recurso; `Float3`, `CapsuleShape` e `PhysicsLayers` (emenda do ADR-010) | `noEngineReferences: true`. Só structs, enums e funções matemáticas próprias (os módulos puros não têm `Mathf` nem `Vector3`). |
-| `Realm.Foundation.Abstractions` | Foundation | **Todo contrato que um módulo sem engine consome:** `IServiceInstaller`, `IServiceRegistry`, `IServiceResolver`, `ISimulationStep`, `IStepEventSink<T>`/`IStepEventSource<T>`, `IGameOutcomeSink`, `IActionClock` (só leitura), a fonte de soltura de guarda, `IDataCatalog<T>`, `IDiagnosticSink`, `SubscriptionToken`, `IDevInstaller`, `DevInstallerAttribute`; com o ADR-009: `IActorRegistry`, `IActorLifecycleParticipant`, `ISpawnResultSink`, `SpawnRequest`/`SpawnTicket`/`ActorKind`, `IActionArbiter` (leitura), `IPresentationQueue` | `noEngineReferences: true`. Só interfaces, structs e atributos. |
+| `Realm.Shared` | Base | Tipos de valor e IDs usados por todos: `ActorId`, `DefHandle`, `ActionId`, `FrameEvent`, `SpeedSourceId`, `SourceId` (fonte de modificador e de escrita, ADR-008), chaves de atributo e de recurso; `Float3`, `CapsuleShape` e `PhysicsLayers` (emenda do ADR-010); `Float2`, `QuatF` (quaternion como 4 floats), `PoseF` (`Float3 Position` + `QuatF Rotation`) e `PlayResult` (emenda de 2026-12-24, revisão independente C2 e C4) | `noEngineReferences: true`. Só structs, enums e funções matemáticas próprias (os módulos puros não têm `Mathf` nem `Vector3`). |
+| `Realm.Foundation.Abstractions` | Foundation | **Todo contrato que um módulo sem engine consome:** `IServiceInstaller`, `IServiceRegistry`, `IServiceResolver`, `ISimulationStep`, `IStepEventSink<T>`/`IStepEventSource<T>`, `IGameOutcomeSink`, `IActionClock` (só leitura), a fonte de soltura de guarda, `IDataCatalog<T>`, `IDiagnosticSink`, `SubscriptionToken`, `IDevInstaller`, `DevInstallerAttribute`; com o ADR-009: `IActorRegistry`, `IActorLifecycleParticipant`, `ISpawnResultSink`, `SpawnRequest`/`SpawnTicket`/`ActorKind`, `IActionArbiter` (leitura), `IPresentationQueue`; com a emenda de 2026-12-24 (revisão independente C2 e C3): `IActionCommandSink` (ordens do 5 ao 4, por `ActorId`), `ICameraInputSource` (entrada de quadro da câmera, implementada pelo Input) e `ICameraState`/`LockTarget` (estado publicado pela câmera, sem `Transform`) | `noEngineReferences: true`. Só interfaces, structs e atributos. |
 | `Realm.Foundation.Events` | Foundation | `StepEventChannel<T>` (buffer duplo, fusão por chave, diagnóstico), flush da subetapa 6b (ADR-008) | `noEngineReferences: true`. Referencia só Shared e Abstractions. |
 | `Realm.Foundation.Actors` | Foundation | Registro de atores (ADR-009): slots, gerações, filas de nascimento e liberação | `noEngineReferences: true`. Referencia só Shared e Abstractions. O `ArenaSpawner` (com engine) fica no Bootstrap. |
 | `Realm.Foundation.Bootstrap` (59) | Foundation | `GameRoot`, `SceneContext`, estados, relógios, laço, `GameTimeBridge`, implementações de canais | Implementa os contratos de Abstractions. Nunca referencia um módulo acima. |
-| `Realm.Foundation.Catalog` (6), `Realm.Foundation.Animation` (4) | Foundation | Conforme ADR-004 e ADR-002. O `ActionPlayer` implementa `IActionClock` de Abstractions. | Referenciam Shared, Abstractions e, onde a matriz manda, Bootstrap. |
+| `Realm.Foundation.Catalog` (6), `Realm.Foundation.Animation` (4) | Foundation | Conforme ADR-004 e ADR-002. O `ActionPlayer` implementa `IActionClock` de Abstractions e, pelo serviço que encaminha por `ActorId`, `IActionCommandSink` (emenda C2). `IActionPlayer` continua neste assembly, por ator, consumido só por módulos com engine. | Referenciam Shared, Abstractions e, onde a matriz manda, Bootstrap. |
 | `Realm.<Camada>.<Módulo>.Authoring` | Mesma do módulo | ScriptableObjects das definições do módulo (ADR-004). Cada um embrulha um tipo de dados simples, `[Serializable]`, declarado no módulo. Também guarda o adaptador que registra esses dados no catálogo para `IDataCatalog<T>`. | Com engine. Referencia o módulo e o Catálogo. O módulo nunca referencia o próprio Authoring. |
 | `Realm.<Camada>.<Módulo>.Editor` | Editor | Validadores, inspetores, a ferramenta de pré-assar trilhas, `IPreprocessBuildWithReport` | `includePlatforms: ["Editor"]`. Nunca é referenciado por runtime. |
 
@@ -97,6 +97,8 @@ O custo são cerca de 40 asmdefs, contando Authoring, Editor e DevTools. Cada um
 `Realm.Core.FrameData` (5), `Realm.Core.Damage` (15), `Realm.Core.Attributes` (58), `Realm.Feature.Defense` (13) e `Realm.Feature.Posture` (16) têm `noEngineReferences: true`. Eles referenciam só `Realm.Shared`, `Realm.Foundation.Abstractions` e outros módulos sem engine. Com isso, o compilador garante que a lógica de combate não lê `Transform`, física nem o tempo da engine, e os testes rodam sem cena.
 
 Se um desses módulos precisar de algo que hoje está num assembly com engine, a resposta é mover o contrato para Abstractions, ou o tipo para Shared. Tirar o `noEngineReferences` exige emenda a este ADR.
+
+*(Emenda de 2026-12-24, revisão independente C2.)* Primeiro caso aplicado dessa regra: o Frame data (5) ordena ações ao 4 pela `IActionCommandSink` de Abstractions (`PlayResult PlayAction(ActorId, ActionId, bool isCancel)`, com `PlayResult` em Shared), e não pela `IActionPlayer` de `Realm.Foundation.Animation`, que tem engine.
 
 ### 4. Composição: instaladores e fábricas preguiçosas
 - Cada módulo de runtime tem um `<Módulo>Installer : IServiceInstaller`. No `Install`, ele só **registra fábricas**: `registry.Register<IAttributeReader>(r => new AttributeService(r.Resolve<IDataCatalog<ArchetypeData>>(), ...))`.
@@ -170,6 +172,7 @@ Se um desses módulos precisar de algo que hoje está num assembly com engine, a
   - Em IL2CPP, em `<Player>_Data/il2cpp_data/Metadata/global-metadata.dat` e em `GameAssembly.dll`.
   - A verificação falha se achar qualquer um deles.
 - **Código gerado pelo Input System.** A classe C# gerada a partir do `.inputactions` é gravada dentro de `Assets/Game/Core/Input/` (ou o asset é movido para lá), para que caia em `Realm.Core.Input` e não em `Assembly-CSharp`.
+- **Input × Câmera** *(emenda de 2026-12-24, revisão independente C3)*. `Realm.Core.Input` e `Realm.Core.Camera` **não se referenciam** em nenhuma direção: a Unity recusa referência circular entre asmdefs. O Input implementa `ICameraInputSource` e lê `ICameraState`; a Câmera implementa `ICameraState` e lê `ICameraInputSource`; os dois contratos moram em Abstractions. A matriz não tem a aresta Input ↔ Camera, e a regra 1 do `Check-Assemblies.ps1` a recusa.
 
 ### Architecture Diagram
 
@@ -223,6 +226,14 @@ public interface IServiceResolver {
 public interface IDataCatalog<T> {
     bool TryGet(DefHandle handle, out T data);
 }
+
+// Emenda de 2026-12-24, revisão independente C2 e C3 (assinaturas completas nos ADRs donos):
+public interface IActionCommandSink { PlayResult PlayAction(ActorId actor, ActionId action, bool isCancel); }   // ADR-002; 5 chama, 4 implementa
+public interface ICameraInputSource { /* bordas e delta de órbita de quadro, gestos de trava e troca */ }        // ADR-005; 1 implementa, 2 consome
+public interface ICameraState { /* Yaw, LockedTarget (ActorId), LockedDistance, LockChanged */ }               // ADR-005; 2 implementa, 1/3/5/10/50 leem
+
+// Realm.Shared, emenda C2 e C4 (sem engine):
+// Float2 { X, Y }   QuatF { X, Y, Z, W }   PoseF { Float3 Position; QuatF Rotation }   enum PlayResult { Played, IgnoredDead, UnknownAction }
 
 /// Instalador de desenvolvimento; só existe em assemblies *.DevTools.
 public interface IDevInstaller {

@@ -260,7 +260,7 @@ public interface IStepEventSource<T> where T : unmanaged { SubscriptionToken Sub
 | ADR-009: Arbitragem e registro de atores | ✅ | ✅ | ✅ | Emenda ADR-002 (morte, `ActionFinished`), ADR-003 (pré-passo, LateUpdate), ADR-006 (assembly da fila), GDD 5 regra 8 | ✅ |
 | ADR-010: Física, camadas, cápsulas e empurrões | ✅ | ✅ | ✅ | Emenda a linha do Ataque, ADR-003 (exceção do `Teleport`), ADR-007 (`Float3`), GDD 3 (pergunta resolvida, regra 11) | ✅ |
 
-**ADR-001** foi escrito no Codex num formato curto, sem Engine Compatibility, dependências nem tabela de requisitos. A decisão continua válida e é usada por 002 e 003; precisa de `/architecture-decision retrofit docs/architecture/ADR-001-resolucao-de-acertos.md` antes da aceitação.
+**ADR-001** foi escrito no Codex num formato curto, sem Engine Compatibility, dependências nem tabela de requisitos. A decisão continua válida e é usada por 002 e 003; precisa de `/architecture-decision retrofit docs/architecture/adr-001-resolucao-de-acertos.md` antes da aceitação.
 
 **Cobertura.** De 89 requisitos provisórios, **64 cobertos** e **25 lacunas** (v1.3: ADR-009 cobre TR-framedata-004; ADR-010 cobre TR-locomocao-003 e -004) (detalhe em [tr-baseline-provisorio.md](tr-baseline-provisorio.md)).
 

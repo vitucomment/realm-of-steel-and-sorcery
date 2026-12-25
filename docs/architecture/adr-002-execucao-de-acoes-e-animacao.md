@@ -32,10 +32,11 @@ Os sistemas Controlador de animação (4) e Frame data (5) precisam de um relóg
 
 | Field | Value |
 |-------|-------|
-| **Depends On** | ADR-001 (Proposed): a ordem do passo e os IDs estáveis de ator. ADR-003 (Proposed): dono do passo de simulação e do tempo de jogo. ADR-004 (Proposed): onde a definição `acao` e sua trilha de root motion são guardadas |
+| **Depends On** | ADR-003 (Proposed): dono do passo de simulação e do tempo de jogo. ADR-004 (Proposed): onde a definição `acao` e sua trilha de root motion são guardadas. *(Emenda de 2026-12-24, revisão independente C1: a dependência do documento 001 foi retirada para quebrar o ciclo. A ordem do passo vem do documento 003; o tipo `ActorId` mora em `Realm.Shared` e é atribuído pelo documento 009, que depende deste.)* |
 | **Enables** | ADR do Bootstrap (o passo precisa chamar o tique de ações na etapa 3); ADR de VFX e Áudio (consomem eventos de quadro); ADR da câmera (lê o Transform após o root motion) |
 | **Blocks** | Épicos de Controlador de animação (4), Frame data (5), Locomoção (3), Ataque (12), Defesa (13), Impacto (18), IA (20) e Chefes (21) |
 | **Ordering Note** | Este ADR fixa o contrato de tempo e eventos. O tamanho do passo (fixo ou variável) é decidido no ADR-003; este ADR funciona com qualquer delta ≥ 0 |
+| **Amended By** | *(emenda de 2026-12-24, revisão independente C2, C4, C5)* C2: o Frame data (5, sem engine) passa a ordenar ações por `IActionCommandSink` em `Realm.Foundation.Abstractions` (com `ActorId`), e `PlayResult` vai para `Realm.Shared`; `SetLocomotionIntent` usa `Float2`. C4: `ICombatSkeleton` devolve pose **local à raiz** em `PoseF` (`Realm.Shared`); a composição com a raiz é do Ataque (12), como no ADR-010 §5. C5: a Locomoção (3) é a dona do yaw da raiz; o `Tick` entrega o root motion em espaço local à raiz e não gira nada. Colocação dos tipos nos assemblies registrada no ADR-007 |
 
 ## Context
 
@@ -66,12 +67,19 @@ Cada ator tem um **ActionPlayer**, dividido em duas partes:
 2. **Pose (PlayableGraph manual).** Um `PlayableGraph` por ator com `DirectorUpdateMode.Manual` e uma `AnimationPlayableOutput` ligada ao `Animator` do ator, **sem `RuntimeAnimatorController`** e com `applyRootMotion = false`. O grafo nunca avança sozinho: a cada quadro de renderização em que o ator é visível, o núcleo escreve o tempo em cada `AnimationClipPlayable` com `SetTime` e chama `graph.Evaluate(0)`.
 
 **Root motion pré-assado.** Uma ferramenta de Editor amostra cada clipe com root motion na importação e grava na definição `acao` uma **trilha de raiz**: posição XZ e giro Y acumulados a 60 Hz de referência. Em execução, `delta = trilha(t_acao_atual) − trilha(t_acao_anterior)` com interpolação linear entre amostras, rotacionado pela frente do ator e multiplicado por `escala_root`. A Locomoção (3) aplica com colisão. O root motion nunca vem do `Animator`.
+*(Emenda de 2026-12-24, revisão independente C5.)* O ActionPlayer entrega o delta **em espaço local à raiz** (XZ e `YawDeg` do clipe, já multiplicados por `escala_root`), sem rotacioná-lo. Quem rotaciona o delta pela frente do ator é a Locomoção (3), depois de aplicar o giro (ver "Ordem dentro do passo").
 
-**Ossos de combate pré-assados.** A mesma ferramenta amostra, a 60 Hz e no espaço local da raiz do ator, os ossos que carregam hitboxes, hurtboxes e pontos de emissão de eventos (arma, mão, tronco, cabeça, membros e ossos de ponto fraco). Isso forma a **trilha de combate** da ação. Hitboxes e hurtboxes do Ataque (12) continuam "presas aos ossos", mas a posição do osso vem dessa trilha no `t_acao` atual, composta com o Transform simulado do ator. A pose visual nunca alimenta a lógica. Durante uma mistura, a lógica usa a trilha da ação nova (o tempo dela já corre desde o quadro 0). Na pose neutra, usa a trilha do clipe de locomoção de maior peso. O IK de pés é só visual e não entra na trilha.
+**Ossos de combate pré-assados.** A mesma ferramenta amostra, a 60 Hz e no espaço local da raiz do ator, os ossos que carregam hitboxes, hurtboxes e pontos de emissão de eventos (arma, mão, tronco, cabeça, membros e ossos de ponto fraco). Isso forma a **trilha de combate** da ação. Hitboxes e hurtboxes do Ataque (12) continuam "presas aos ossos", mas a posição do osso vem dessa trilha no `t_acao` atual, composta com o Transform simulado do ator. *(Emenda de 2026-12-24, revisão independente C4: o 4 **não** faz essa composição. `ICombatSkeleton` devolve a pose do osso **local à raiz**, tal como está na trilha; quem compõe é o Ataque (12) na etapa 4, a pose atual com a raiz atual e a anterior com a raiz anterior de `ILocomotionReader.GetPreviousSimulationPose`, como no ADR-010 §5. Assim a raiz entra uma vez só, e a pose anterior nunca é composta com a raiz atual.)* A pose visual nunca alimenta a lógica. Durante uma mistura, a lógica usa a trilha da ação nova (o tempo dela já corre desde o quadro 0). Na pose neutra, usa a trilha do clipe de locomoção de maior peso. O IK de pés é só visual e não entra na trilha.
 
 **Eventos de quadro só nos dados.** `eventos_quadro` da ação é a única fonte de eventos de gameplay, áudio e VFX. Nenhum `AnimationEvent` nos clipes, nenhum `StateMachineBehaviour`. A posição de emissão do evento vem da trilha de combate.
 
-**Ordem dentro do passo (etapa 3 do GDD 5, regra 15).** Para cada ator, em ordem crescente de `ActorId`: (1) avançar `t_acao`; (2) aplicar o giro permitido pela janela `giro` (5, regra 11); (3) obter o delta da trilha de raiz, rotacioná-lo pela frente **já girada** e entregá-lo à Locomoção (3), que o aplica com colisão ainda na etapa 3; (4) emitir eventos. A varredura da etapa 4 vê as posições finais do passo.
+**Ordem dentro do passo (etapa 3 do GDD 5, regra 15).** *(Emenda de 2026-12-24, revisão independente C5. O texto anterior dizia que o ActionPlayer aplicava o giro da janela `giro` dentro do `Tick` e rotacionava o delta pela frente já girada; isso foi retirado, porque o `IActionPlayer` não recebe alvo de giro e a raiz só é escrita pela Locomoção, ADR-010 §2. Continua valendo o princípio: o delta é rotacionado pela frente **já girada** do mesmo passo.)* A **Locomoção (3) é a dona do yaw da raiz.** Para cada ator, em ordem crescente de `ActorId`:
+- (a) o `Tick` do ActionPlayer avança `t_acao` e entrega o `RootMotionDelta` em espaço **local à raiz** (XZ e `YawDeg` do clipe), sem girar nem mover nada;
+- (b) a Locomoção aplica o giro total `yaw_total = YawDeg_clipe + clamp(yaw_intencao, ±GetTurnLimit × dt)`, em que `GetTurnLimit` vem do `IActionArbiter` (ADR-009 §5, graus por segundo de ação, 0 fora da janela `giro`), `dt` é o tempo de ação do passo e `yaw_intencao` é o giro até o alvo do instantâneo de entrada (alvo travado ou direção, ADR-005) ou da IA;
+- (c) a Locomoção rotaciona o delta XZ pela frente **nova**;
+- (d) a Locomoção chama `Move` com o deslocamento total (ADR-010 §2 e §6).
+
+Os eventos de quadro do passo saem no lote do fim da etapa 3 (abaixo). A varredura da etapa 4 vê as posições finais do passo.
 
 **Sem reentrada.** Durante o `Tick`, assinantes de eventos de quadro e de `ActionFinished` não chamam `PlayAction` nem `RequestLocalSpeed` com efeito imediato. Esses pedidos entram numa fila e valem a partir do próximo passo, como os forçados do ADR-001. Os eventos de um passo são entregues em **lote ordenado** por (`ActorId`, quadro, índice na lista), ao fim da etapa 3, independente da ordem de atualização.
 
@@ -82,12 +90,13 @@ Cada ator tem um **ActionPlayer**, dividido em duas partes:
 ```
 Tique de simulação (dono: Bootstrap, ordem do GDD 5 regra 15)
  1 Input/IA ─► pedidos
- 2 Arbitragem (5) ─► PlayAction(id, cancelamento)  ─┐
- 3 ActionPlayer.Tick(dt_jogo)  ◄────────────────────┘
+ 2 Arbitragem (5) ─► IActionCommandSink.PlayAction(ator, id, cancelamento)  ─┐   (emenda C2)
+ 3 ActionPlayer.Tick(dt_jogo)  ◄─────────────────────────────────────────────┘
       núcleo: t_acao += dt × vel_local × vel_acao
               quadro_ref, eventos (anterior, atual] ─► FrameEventBus ─► Áudio 52, VFX 10, 5
-              giro da janela (5) → rootDelta = trilha(t1) − trilha(t0) ─► Locomoção 3 aplica já na etapa 3
-              trilha de combate ─► ICombatSkeleton (ossos lógicos para 12, 52, 10)
+              rootDelta local à raiz = trilha(t1) − trilha(t0) ─► Locomoção 3 (emenda C5):
+                  yaw = YawDeg_clipe + giro limitado por GetTurnLimit (5) → rotaciona XZ → Move
+              trilha de combate ─► ICombatSkeleton (pose local à raiz para 12, 52, 10; emenda C4)
               fim do clipe ─► ActionFinished ─► 5
  4 Golpes (12/22) varrem janelas pelo quadro_ref
  5 Dano (15) resolve lote (ADR-001)
@@ -119,23 +128,41 @@ public interface IActionClock {
     event Action<ActorId, ActionId> ActionFinished;   // entregue no lote ordenado do fim da etapa 3, nunca no meio do Tick
 }
 
-/// Ordens do Frame data (5). Não recusa ordens válidas. Exceções (GDD 4, critérios 15 e 16):
-/// ator Morto → ignora e registra no log; ID inexistente no catálogo → não toca nada e registra erro.
+// Realm.Foundation.Abstractions (sem engine) — emenda de 2026-12-24, revisão independente C2.
+/// Ordens do Frame data (5) ao ActionPlayer, por ator. Implementado pelo serviço de ActionPlayers
+/// (Realm.Foundation.Animation), que encaminha ao IActionPlayer do ator. Único caminho do 5 até o 4.
+/// Não recusa ordens válidas. Exceções (GDD 4, critérios 15 e 16):
+/// ator Morto → IgnoredDead e log; ID inexistente no catálogo → UnknownAction, não toca nada e registra erro.
+public interface IActionCommandSink {
+    PlayResult PlayAction(ActorId actor, ActionId action, bool isCancel);
+}
+// Realm.Shared (sem engine): public enum PlayResult { Played, IgnoredDead, UnknownAction }
+
+// Realm.Foundation.Animation (com engine). Interface por ator, do lado com engine;
+/// consumida pela Locomoção (3) e pelo Impacto (18). O Frame data (5) nunca a vê (emenda C2).
 public interface IActionPlayer : IActionClock {
-    PlayResult PlayAction(ActionId action, bool isCancel);   // Played | IgnoredDead | UnknownAction
-    void SetLocomotionIntent(Vector2 localVelocity);   // Locomoção (3), na pose neutra
+    PlayResult PlayAction(ActionId action, bool isCancel);   // chamado só pela implementação de IActionCommandSink
+    void SetLocomotionIntent(Float2 localVelocity);    // Locomoção (3), na pose neutra (Float2 de Realm.Shared, emenda C2; antes Vector2)
     void PlayAdditiveReaction(ActionId reaction);      // Impacto (18)
     /// Vários pedidos ativos: vale o menor. Duração em tempo de jogo. Chamado durante o Tick, vale no próximo passo.
     void RequestLocalSpeed(SpeedSourceId source, float speed, float gameSeconds);
 }
 
-/// Posição lógica de um osso de combate neste passo (trilha de combate × Transform simulado).
+/// Pose lógica de um osso de combate neste passo, LOCAL À RAIZ do ator (trilha de combate no t_acao).
+/// Emenda de 2026-12-24, revisão independente C4: não compõe com o Transform simulado. O Ataque (12)
+/// compõe a atual com a raiz atual e a anterior com ILocomotionReader.GetPreviousSimulationPose (ADR-010 §5).
+/// Só tipos de Realm.Shared, para que o 12 possa ser sem engine; se for, o contrato vai para Abstractions (ADR-007 §3).
 public interface ICombatSkeleton {
-    Pose GetBone(CombatBoneId bone);           // passo atual
-    Pose GetBonePrevious(CombatBoneId bone);   // passo anterior, para a varredura do 12
+    PoseF GetBone(CombatBoneId bone);           // passo atual, local à raiz
+    PoseF GetBonePrevious(CombatBoneId bone);   // passo anterior, local à raiz, para a varredura do 12
 }
+// Realm.Shared (sem engine), emenda C4:
+//   public readonly struct QuatF { public readonly float X, Y, Z, W; }            // quaternion unitário
+//   public readonly struct PoseF { public readonly Float3 Position; public readonly QuatF Rotation; }
+// Conversão para UnityEngine.Pose só do lado com engine (ex.: FrameEventPresenter, gizmos).
 
-/// Saída por tique, consumida pela Locomoção (3).
+/// Saída por tique, consumida pela Locomoção (3). Espaço LOCAL À RAIZ (emenda C5): o Tick não rotaciona;
+/// a Locomoção aplica o giro e então rotaciona PlanarXZ pela frente nova.
 public readonly struct RootMotionDelta { public readonly Vector2 PlanarXZ; public readonly float YawDeg; }
 
 /// Eventos de quadro, em ordem, no passo em que ocorrem.
@@ -146,9 +173,11 @@ public readonly struct FrameEvent {
 /// sourceBone vem da trilha de combate (lógica), nunca da pose renderizada.
 public interface IFrameEventSink { void OnFrameEvents(ReadOnlySpan<FrameEvent> orderedBatch); }
 // Cada FrameEvent carrega também o Pose do osso de emissão, lido de ICombatSkeleton.
+// (Emenda C4: é um PoseF local à raiz, porque FrameEvent mora em Realm.Shared; o FrameEventPresenter,
+//  com engine, compõe com a raiz e converte para UnityEngine.Pose antes de pedir VFX e som.)
 ```
 
-O núcleo expõe `Tick(double gameDelta, out RootMotionDelta delta)` para o orquestrador do passo; nenhum outro sistema chama `Tick`.
+O núcleo expõe `Tick(double gameDelta, out RootMotionDelta delta)` para o orquestrador do passo; nenhum outro sistema chama `Tick`. *(Emenda C5: o `delta` sai em espaço local à raiz; o `Tick` não escreve yaw nem posição.)*
 
 ### Implementation Guidelines
 - O tempo de combate **must** vir só de `IActionClock`. Nenhum sistema **must ever** contar timer próprio para a mesma ação nem ler `Playable.GetTime()` como verdade.
@@ -170,6 +199,9 @@ O núcleo expõe `Tick(double gameDelta, out RootMotionDelta delta)` para o orqu
 - A trilha de raiz **must** ser regenerada pela ferramenta de importação sempre que o clipe mudar; a validação do Banco de dados (6) **must** rejeitar ação com `root_motion` e trilha ausente ou com hash de clipe divergente.
 - IK de pés **must** ficar num `AnimationScriptPlayable` desligável por peso e **must** ser desligado em ações de combate (GDD 4, regra 11).
 - Ações de morte **must** congelar no último quadro: o núcleo para em `duracao`, o grafo continua posando esse tempo.
+- *(Emenda de 2026-12-24, revisão independente C2.)* O Frame data (5) **must** ordenar ações só por `IActionCommandSink` (Abstractions); **must never** referenciar `Realm.Foundation.Animation` nem `IActionPlayer`.
+- *(Emenda C4.)* `ICombatSkeleton` **must** devolver pose local à raiz em `PoseF`; **must never** compor com o Transform do ator. A composição com a raiz atual e a anterior é do Ataque (12).
+- *(Emenda C5.)* O `Tick` **must** entregar o `RootMotionDelta` em espaço local à raiz e **must never** escrever rotação ou posição da raiz; giro e rotação do delta são da Locomoção (3).
 
 ## Alternatives Considered
 

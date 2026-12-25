@@ -37,33 +37,750 @@
 #   its fields sit two columns past the dash. Quote a value that holds ": ". A
 #   line in any other shape is reported as unsupported layout, with its number.
 
-version: 1
-last_updated: ""
+version: 2
+last_updated: "2026-12-24"
 
-requirements: []
+requirements:
+- id: TR-bootstrap-001
+  system: bootstrap
+  gdd: design/gdd/bootstrap-e-estados-de-jogo.md
+  requirement: "Cena persistente com raiz de composição, ordem de serviços por dados, injeção sem singleton estático e sem depender de domain reload"
+  created: 2026-12-24
+  revised: ""
+  status: active
 
-# --- EXAMPLE ENTRIES (remove when first real entries are added) ---
-#
-# - id: TR-combat-001
-#   system: combat
-#   gdd: design/gdd/combat-system.md
-#   requirement: "Player takes damage from enemies based on attack power minus defence"
-#   created: 2026-03-10
-#   revised: ""
-#   status: active
-#
-# - id: TR-combat-002
-#   system: combat
-#   gdd: design/gdd/combat-system.md
-#   requirement: "Combo window timing is 0.4 seconds between hits"
-#   created: 2026-03-10
-#   revised: "2026-04-01"
-#   status: active
-#
-# - id: TR-combat-003
-#   system: combat
-#   gdd: design/gdd/combat-system.md
-#   requirement: "Old damage formula using raw stats"
-#   created: 2026-03-10
-#   revised: ""
-#   status: "superseded-by: TR-combat-001"
+- id: TR-bootstrap-002
+  system: bootstrap
+  gdd: design/gdd/bootstrap-e-estados-de-jogo.md
+  requirement: "Dono único do estado global: máquina de estados com fila de transições com prioridade e pausa como modificador por pedidos"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-bootstrap-003
+  system: bootstrap
+  gdd: design/gdd/bootstrap-e-estados-de-jogo.md
+  requirement: "Dois relógios (tempo de jogo e tempo real de UI), escala de tempo com dono único e passo manual de 1/60 s"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-bootstrap-004
+  system: bootstrap
+  gdd: design/gdd/bootstrap-e-estados-de-jogo.md
+  requirement: "Transição de cena aditiva com participantes de prontidão, tela mínima e timeout, preparada para ganchos de save"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-bootstrap-005
+  system: bootstrap
+  gdd: design/gdd/bootstrap-e-estados-de-jogo.md
+  requirement: "Mapas de ação do Input System ativados por estado, sem teclas da pausa nem apertos antigos no buffer"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-catalogo-001
+  system: catalogo
+  gdd: design/gdd/banco-de-dados-de-conteudo.md
+  requirement: "Definições com ID estável, somente leitura em jogo, validadas antes do build com bloqueio"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-catalogo-002
+  system: catalogo
+  gdd: design/gdd/banco-de-dados-de-conteudo.md
+  requirement: "Consulta por ID, tipo e tag em tempo constante, handles resolvidos uma vez, sem alocação no combate"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-catalogo-003
+  system: catalogo
+  gdd: design/gdd/banco-de-dados-de-conteudo.md
+  requirement: "Assets pesados fora do catálogo (referência Addressables) e metadados carregados no boot"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-catalogo-004
+  system: catalogo
+  gdd: design/gdd/banco-de-dados-de-conteudo.md
+  requirement: "Recarga validada do catálogo entre passos e tabela de apelidos/aposentados para migrar saves"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-animacao-001
+  system: animacao
+  gdd: design/gdd/controlador-de-animacao.md
+  requirement: "Relógio de ação por ator em tempo de jogo, com velocidade local por pedidos (menor vence), única fonte de tempo do combate"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-animacao-002
+  system: animacao
+  gdd: design/gdd/controlador-de-animacao.md
+  requirement: "Eventos de quadro nunca pulados (intervalo absoluto, inclusive em loop e com queda de quadros)"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-animacao-003
+  system: animacao
+  gdd: design/gdd/controlador-de-animacao.md
+  requirement: "Root motion XZ e giro Y extraído por passo e entregue como delta à Locomoção"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-animacao-004
+  system: animacao
+  gdd: design/gdd/controlador-de-animacao.md
+  requirement: "Tempo, eventos e root motion continuam fora da tela; só a pose é pulada; orçamento de 2,0 ms"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-animacao-005
+  system: animacao
+  gdd: design/gdd/controlador-de-animacao.md
+  requirement: "Esqueleto Humanoid compartilhado e Generic próprio, camada aditiva de reação e IK de pés desligável"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-camera-001
+  system: camera
+  gdd: design/gdd/camera-e-lock-on.md
+  requirement: "Câmera própria com órbita em tempo real e seguimento em tempo de jogo, rodando após a interpolação visual"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-camera-002
+  system: camera
+  gdd: design/gdd/camera-e-lock-on.md
+  requirement: "Registro de candidatos de lock-on com pontuação, troca, transferência e quebra por linha de visão"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-camera-003
+  system: camera
+  gdd: design/gdd/camera-e-lock-on.md
+  requirement: "Colisão por varredura em esfera sem alocação, com retorno lento, e yaw publicado ao Input"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-camera-004
+  system: camera
+  gdd: design/gdd/camera-e-lock-on.md
+  requirement: "Serviço de tremor com teto e escala, e publicação do alvo travado a HUD, Frame data e Locomoção"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-vfx-001
+  system: vfx
+  gdd: design/gdd/vfx-e-particulas.md
+  requirement: "Efeitos por ID com âncora, pool pré-aquecido sem criar/destruir na luta e devolução ao sair da cena"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-vfx-002
+  system: vfx
+  gdd: design/gdd/vfx-e-particulas.md
+  requirement: "Orçamento de custo e de partículas por quadro com reservas e descarte por prioridade"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-vfx-003
+  system: vfx
+  gdd: design/gdd/vfx-e-particulas.md
+  requirement: "Sinais de combate em renderizador dedicado, sem oclusão, tamanho mínimo, nunca cortados"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-vfx-004
+  system: vfx
+  gdd: design/gdd/vfx-e-particulas.md
+  requirement: "Efeitos presos ao ator avançam com a velocidade efetiva dele (congelam no hit-stop)"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-framedata-001
+  system: framedata
+  gdd: design/gdd/frame-data-e-arbitragem.md
+  requirement: "Janelas avaliadas pelo quadro de referência do relógio de ação, em tempo de ação do ator"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-framedata-002
+  system: framedata
+  gdd: design/gdd/frame-data-e-arbitragem.md
+  requirement: "Ordem fixa do passo de combate (pedidos, animação, locomoção, varredura, pipeline) por orquestrador"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-framedata-003
+  system: framedata
+  gdd: design/gdd/frame-data-e-arbitragem.md
+  requirement: "Validação das fichas de quadros (janelas, fases, ligações) no build"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-framedata-004
+  system: framedata
+  gdd: design/gdd/frame-data-e-arbitragem.md
+  requirement: "Runtime de arbitragem por ator: buffer único, aceitação, prioridade no mesmo passo, pedidos forçados e API de consulta (estado, janelas, quadros restantes)"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-input-001
+  system: input
+  gdd: design/gdd/input-e-controlador-do-jogador.md
+  requirement: "Leitura exclusiva pelo Input System, com mapas gameplay/interface/debug e troca automática de esquema"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-input-002
+  system: input
+  gdd: design/gdd/input-e-controlador-do-jogador.md
+  requirement: "Reconhecedor de gestos em tempo real de UI, entregando pedidos por carimbo de tempo no mesmo passo"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-input-003
+  system: input
+  gdd: design/gdd/input-e-controlador-do-jogador.md
+  requirement: "Serviço de vibração do controle com escala configurável e pedidos de outros sistemas"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-input-004
+  system: input
+  gdd: design/gdd/input-e-controlador-do-jogador.md
+  requirement: "Remapeamento por rebinding com sobrescritas persistidas, tratamento de controle desconectado"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-locomocao-001
+  system: locomocao
+  gdd: design/gdd/locomocao.md
+  requirement: "Cápsula cinemática (CharacterController) movida só dentro do passo fixo de 60 Hz, estável a 30/60 Hz de render"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-locomocao-002
+  system: locomocao
+  gdd: design/gdd/locomocao.md
+  requirement: "Aplicação do delta de root motion com colisão e publicação de velocidade/regime ao animador"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-locomocao-003
+  system: locomocao
+  gdd: design/gdd/locomocao.md
+  requirement: "Colisão entre atores, separação suave e matriz de camadas físicas (cenário, atores, hurtboxes, câmera)"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-locomocao-004
+  system: locomocao
+  gdd: design/gdd/locomocao.md
+  requirement: "Empurrões externos com decaimento aplicados em qualquer regime"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-atributos-001
+  system: atributos
+  gdd: design/gdd/atributos-modificadores-e-recursos.md
+  requirement: "Ficha por ator com modificadores (plano/percentual/multiplicador), cache com chaves sujas e leitura no instante"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-atributos-002
+  system: atributos
+  gdd: design/gdd/atributos-modificadores-e-recursos.md
+  requirement: "Recursos (vida, mana, postura) com API alterar(delta, fonte), limites e eventos de mudança"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-atributos-003
+  system: atributos
+  gdd: design/gdd/atributos-modificadores-e-recursos.md
+  requirement: "Catálogo de atributos e arquétipos como definições do banco, injetadas sem estático"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-atributos-004
+  system: atributos
+  gdd: design/gdd/atributos-modificadores-e-recursos.md
+  requirement: "Persistência de primários e reconstrução de modificadores pelas fontes (VS)"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-inventario-001
+  system: inventario
+  gdd: design/gdd/inventario.md
+  requirement: "Instâncias de item com ID estável nunca reaproveitado, consulta sem alocação e eventos para view model"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-inventario-002
+  system: inventario
+  gdd: design/gdd/inventario.md
+  requirement: "Seção de save própria com versão de formato e IDs migráveis por apelidos (VS)"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-inventario-003
+  system: inventario
+  gdd: design/gdd/inventario.md
+  requirement: "Abertura da tela pausa o jogo por pedido com motivo e bloqueia input de gameplay"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-debug-001
+  system: debug
+  gdd: design/gdd/debug-e-balanceamento.md
+  requirement: "Código de debug em assembly condicional, ausente do build final"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-debug-002
+  system: debug
+  gdd: design/gdd/debug-e-balanceamento.md
+  requirement: "Passo único de simulação sob pausa exclusiva e escala de tempo via Bootstrap"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-debug-003
+  system: debug
+  gdd: design/gdd/debug-e-balanceamento.md
+  requirement: "Recarga a quente de definições com validação, sem afetar ações em curso"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-debug-004
+  system: debug
+  gdd: design/gdd/debug-e-balanceamento.md
+  requirement: "Painéis e gizmos lendo view models de debug de cada sistema, com teto de custo e sem custo desligado"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-dano-001
+  system: dano
+  gdd: design/gdd/dano-e-pipeline-de-acerto.md
+  requirement: "Lote síncrono de acertos por passo, ordenação determinística e estágios em ordem fixa"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-dano-002
+  system: dano
+  gdd: design/gdd/dano-e-pipeline-de-acerto.md
+  requirement: "Um acerto por golpe e alvo (conjunto consumido), IDs de golpe atribuídos antes das consultas"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-dano-003
+  system: dano
+  gdd: design/gdd/dano-e-pipeline-de-acerto.md
+  requirement: "Morte no lote, derrota prevalece na morte simultânea, sem inserção de dano por assinantes"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-dano-004
+  system: dano
+  gdd: design/gdd/dano-e-pipeline-de-acerto.md
+  requirement: "Evento acerto resolvido entregue uma vez a HUD, VFX, Áudio e IA, sem alocação e com diagnóstico de lote cheio"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-equipamento-001
+  system: equipamento
+  gdd: design/gdd/equipamento-modular-visivel.md
+  requirement: "Malhas de peça skinned religadas aos ossos do esqueleto de referência pelo nome, sem custo por quadro"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-equipamento-002
+  system: equipamento
+  gdd: design/gdd/equipamento-modular-visivel.md
+  requirement: "Máscara de corpo e combinação de peças com orçamento de draw calls e memória por personagem"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-equipamento-003
+  system: equipamento
+  gdd: design/gdd/equipamento-modular-visivel.md
+  requirement: "Validação no import de malhas (ossos, linhas de corte, triângulos) por ferramenta de Editor"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-equipamento-004
+  system: equipamento
+  gdd: design/gdd/equipamento-modular-visivel.md
+  requirement: "Pré-carga Addressables das malhas da cena antes de Jogando, via prontidão"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-equipamento-005
+  system: equipamento
+  gdd: design/gdd/equipamento-modular-visivel.md
+  requirement: "Arma presa por ponto de fixação com ossos de hitbox acessíveis ao esqueleto de combate"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-ataque-001
+  system: ataque
+  gdd: design/gdd/ataque-corpo-a-corpo.md
+  requirement: "Varredura de hitboxes da pose anterior à atual com subpassos, após a locomoção e antes do pipeline"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-ataque-002
+  system: ataque
+  gdd: design/gdd/ataque-corpo-a-corpo.md
+  requirement: "Hurtboxes e hitboxes como volumes presos a ossos, com hurtbox de ponto fraco ligável por janela"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-ataque-003
+  system: ataque
+  gdd: design/gdd/ataque-corpo-a-corpo.md
+  requirement: "Conjuntos de golpes (grafo de combo, técnicas) como definições validadas no build"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-defesa-001
+  system: defesa
+  gdd: design/gdd/defesa-esquiva-parry-e-bloqueio.md
+  requirement: "Avaliador do estágio 2 (parry/bloqueio) por janela e arco, pulado por golpes imbloqueáveis"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-defesa-002
+  system: defesa
+  gdd: design/gdd/defesa-esquiva-parry-e-bloqueio.md
+  requirement: "Esquiva gasta o golpe (golpe_id consumido por alvo) sem dano tardio na janela"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-defesa-003
+  system: defesa
+  gdd: design/gdd/defesa-esquiva-parry-e-bloqueio.md
+  requirement: "Soltura de guarda consumida após os contatos e pedidos forçados arbitrados no passo seguinte"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-postura-001
+  system: postura
+  gdd: design/gdd/postura.md
+  requirement: "Postura como recurso dos Atributos, alterada só pela API, com regeneração em tempo de jogo"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-postura-002
+  system: postura
+  gdd: design/gdd/postura.md
+  requirement: "Quebra emite pedido forçado ao Frame data, com Morte vencendo no mesmo acerto"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-postura-003
+  system: postura
+  gdd: design/gdd/postura.md
+  requirement: "Estado de postura por ator sem estático, resetado ao recarregar a arena"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-impacto-001
+  system: impacto
+  gdd: design/gdd/impacto-hit-stop-e-reacao.md
+  requirement: "Hit-stop local por pedido de velocidade ao animador, sem parar o mundo"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-impacto-002
+  system: impacto
+  gdd: design/gdd/impacto-hit-stop-e-reacao.md
+  requirement: "Lentidão global no golpe final de chefe via pedido ao Bootstrap"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-impacto-003
+  system: impacto
+  gdd: design/gdd/impacto-hit-stop-e-reacao.md
+  requirement: "Pedidos de tremor à câmera e de efeitos a VFX/Áudio no mesmo passo do acerto"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-impacto-004
+  system: impacto
+  gdd: design/gdd/impacto-hit-stop-e-reacao.md
+  requirement: "Reações forçadas por nível de impacto vs super armor, com camada aditiva para tranco"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-ia-001
+  system: ia
+  gdd: design/gdd/ia-de-inimigos.md
+  requirement: "NavMesh da arena assado no Editor, caminho calculado sem mover o ator, NavMesh por zona no 1A"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-ia-002
+  system: ia
+  gdd: design/gdd/ia-de-inimigos.md
+  requirement: "Percepção (visão, audição, linha de visão) com consultas físicas sem alocação"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-ia-003
+  system: ia
+  gdd: design/gdd/ia-de-inimigos.md
+  requirement: "Ciclo de decisão a 10 Hz escalonado entre inimigos, com orçamento de CPU para N inimigos"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-ia-004
+  system: ia
+  gdd: design/gdd/ia-de-inimigos.md
+  requirement: "Leitura atrasada da ação pública do jogador por consulta ao Frame data"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-ia-005
+  system: ia
+  gdd: design/gdd/ia-de-inimigos.md
+  requirement: "Gerador aleatório com semente por inimigo, reprodutível dada a mesma cena"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-ia-006
+  system: ia
+  gdd: design/gdd/ia-de-inimigos.md
+  requirement: "Arquétipos como definições de catálogo com referências a atributos, equipamento e golpes"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-chefes-001
+  system: chefes
+  gdd: design/gdd/chefes.md
+  requirement: "Fases por ator com limiar de vida, piso de proteção e transição obrigatória no pipeline"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-chefes-002
+  system: chefes
+  gdd: design/gdd/chefes.md
+  requirement: "Hurtboxes de ponto fraco ligadas por janela das fichas e priorizadas na resolução do golpe"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-chefes-003
+  system: chefes
+  gdd: design/gdd/chefes.md
+  requirement: "Definição de chefe e padrões validados no build (conjunto, fase, ligações)"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-chefes-004
+  system: chefes
+  gdd: design/gdd/chefes.md
+  requirement: "Golpe perigoso com sinal vermelho imbloqueável desde o quadro 0, nunca cortado"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-loot-001
+  system: loot
+  gdd: design/gdd/loot-desenhado.md
+  requirement: "Cálculo de drop no mesmo passo do evento de morte, a partir do equipamento atual"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-loot-002
+  system: loot
+  gdd: design/gdd/loot-desenhado.md
+  requirement: "Objeto de coleta no mundo com malha Addressable, pool e posicionamento sem atravessar paredes"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-loot-003
+  system: loot
+  gdd: design/gdd/loot-desenhado.md
+  requirement: "Sistema de interação/coleta (alcance, cone, prompt, gesto) com Inventário e Equipamento atômicos"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-loot-004
+  system: loot
+  gdd: design/gdd/loot-desenhado.md
+  requirement: "Validação de build do drop_fixo contra o equipamento do chefe e persistência de drops (VS)"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-hud-001
+  system: hud
+  gdd: design/gdd/hud-de-combate.md
+  requirement: "HUD em UI Toolkit de runtime com um documento por bloco, escala de UI e margens de segurança"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-hud-002
+  system: hud
+  gdd: design/gdd/hud-de-combate.md
+  requirement: "View models com eventos de Atributos, Dano, Chefes e Câmera, zero alocação por quadro"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-hud-003
+  system: hud
+  gdd: design/gdd/hud-de-combate.md
+  requirement: "Orçamento de 0,5 ms por quadro e ordem de desenho do overlay em relação ao pós-processamento e aos sinais"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-hud-004
+  system: hud
+  gdd: design/gdd/hud-de-combate.md
+  requirement: "Acessibilidade de UI (contraste, tamanho de texto, localização de textos)"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-audio-001
+  system: audio
+  gdd: design/gdd/audio.md
+  requirement: "Serviço de áudio por evento ID, pool de fontes emprestáveis, mixer com barramentos e limite de repetição"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-audio-002
+  system: audio
+  gdd: design/gdd/audio.md
+  requirement: "Sinais de combate nunca cortados, com vozes reservadas"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-audio-003
+  system: audio
+  gdd: design/gdd/audio.md
+  requirement: "Sons em tempo real (sem efeito de hit-stop), pausa por barramento e snapshots de estado"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-audio-004
+  system: audio
+  gdd: design/gdd/audio.md
+  requirement: "Ouvinte híbrido na câmera com atenuação pela distância ao jogador e licença/origem validadas no catálogo"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-camera-005
+  system: camera
+  gdd: design/gdd/camera-e-lock-on.md
+  requirement: "Fade do jogador por dither (não alfa) abaixo de dist_fade_jogador, compatível com o estilo pintado e a ordenação de transparência"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-bootstrap-006
+  system: bootstrap
+  gdd: design/gdd/bootstrap-e-estados-de-jogo.md
+  requirement: "Telas de sistema (pausa, carregamento, derrota, erro) navegáveis por teclado e controle, foco inicial definido, textos com folga de 30% para localização, em UiTime"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-catalogo-005
+  system: catalogo
+  gdd: design/gdd/banco-de-dados-de-conteudo.md
+  requirement: "chave_nome de localização por definição, com textos em tabela de localização fora da definição (Localization é pacote do núcleo no 6.7)"
+  created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-inventario-004
+  system: inventario
+  gdd: design/gdd/inventario.md
+  requirement: "Tela de inventário do MVP (abas por categoria, foco por teclado e controle, marca de novo, equipar, comparação do atributo principal) alimentada por view model sem alocação"
+  created: 2026-12-24
+  revised: ""
+  status: active

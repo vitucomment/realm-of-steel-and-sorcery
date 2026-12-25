@@ -39,7 +39,7 @@ A entrega segue um padrão único (`IStepEventSink<T>`), que também serve ao In
 
 | Field | Value |
 |-------|-------|
-| **Depends On** | ADR-003, ADR-004 e ADR-007, todos Proposed e a aceitar antes da implementação. O ADR-009 fixa quem atribui o `ActorId`; aqui só se assume a forma descrita em Key Interfaces. |
+| **Depends On** | ADR-003, ADR-004 e ADR-007, todos Proposed e a aceitar antes da implementação. Quem atribui o `ActorId` é decidido pelo documento 009, que depende deste; aqui só se usa a forma do tipo (em `Realm.Shared`), sem depender do documento 009 (emenda C1, 2026-12-24). |
 | **Amends** | **ADR-003**: acrescenta a subetapa `SimStage.EventFlush` (6b) e a entrega no `LateUpdate` quando nenhum passo roda no quadro. **GDD 58, regra 8**: Dano, Postura e Magia decidem pelo resultado devolvido pela alteração, não pelo evento (texto do GDD atualizado junto). |
 | **Enables** | ADR-013 (o HUD consome os eventos de passo), ADR-012 (o equipamento empurra modificadores), retrofit do ADR-001 (o Dano escreve a vida e decide a morte pelo retorno) |
 | **Blocks** | Épicos de Atributos (58), Postura (16), Dano (15), Inventário (35) e HUD (50) |

@@ -32,7 +32,7 @@ O jogo precisa de um dono único para o estado global, os relógios, a pausa e a
 
 | Field | Value |
 |-------|-------|
-| **Depends On** | ADR-001 (Proposed): ordem do lote de acertos dentro do passo. ADR-002 (Proposed): `ActionPlayer.Tick` é a etapa 3 do passo |
+| **Depends On** | Nenhuma. Este ADR é a raiz do grafo: define as etapas do passo, que os ADRs 001 (lote de acertos, etapas 4–6) e 002 (`ActionPlayer.Tick`, etapa 3) ocupam. Eles dependem deste, não o contrário. *(Emenda de 2026-12-24, revisão independente C1.)* |
 | **Enables** | ADR-004 (catálogo: inicializado primeiro pelo Bootstrap); ADRs de câmera, VFX e áudio (relógios e interpolação) |
 | **Blocks** | Épicos de Bootstrap (59), Debug (56), Input (1) e de qualquer sistema com tempo de jogo |
 | **Ordering Note** | Emendado pelo ADR-007 (composição por instaladores, Debug fora da lista). ADR-002 deixou o tamanho do passo para este ADR; aqui ele vira fixo. Os GDDs que testam a 30 e 60 Hz (Locomoção F2/F5) continuam válidos: a simulação é sempre 60 Hz, a taxa de renderização varia |

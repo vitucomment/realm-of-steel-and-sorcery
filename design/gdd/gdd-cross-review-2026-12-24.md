@@ -32,4 +32,4 @@ Executar `powershell -NoProfile -File tools/Test-Gdd.ps1` na raiz. O teste confe
 
 ## Próxima validação
 
-Priorizar os casos do [ADR 001](../../docs/architecture/ADR-001-resolucao-de-acertos.md) e validar os sistemas modificados em nova revisão. Manter o gate técnico aberto até verificar as demais decisões de arquitetura e o fluxo de interface.
+Priorizar os casos do [ADR 001](../../docs/architecture/adr-001-resolucao-de-acertos.md) e validar os sistemas modificados em nova revisão. Manter o gate técnico aberto até verificar as demais decisões de arquitetura e o fluxo de interface.

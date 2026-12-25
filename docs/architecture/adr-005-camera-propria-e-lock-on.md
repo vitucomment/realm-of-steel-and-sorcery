@@ -36,6 +36,7 @@ A câmera do GDD 2 usa dois relógios (órbita em tempo real, seguimento em temp
 | **Enables** | ADR-006 (VFX: profundidade de projeção do glifo e distância jogador–alvo publicadas pela câmera) |
 | **Blocks** | Épicos de Câmera (2), Input (1) (direção relativa à câmera), HUD (50) (alvo travado) |
 | **Ordering Note** | Substitui a menção a `CinemachineBrain` no ADR-003, etapa 4 do `LateUpdate` |
+| **Amended By** | *(emenda de 2026-12-24, revisão independente C3 e C6)* C3: a entrada da câmera passa por `ICameraInputSource` e o estado publicado por `ICameraState`, os dois em `Realm.Foundation.Abstractions` (colocação registrada no ADR-007); `Realm.Core.Input` e `Realm.Core.Camera` não se referenciam. C6: a "máscara `CameraOccluder`" é `1 << PhysicsLayers.Environment` (camada 6 do ADR-010) |
 
 ## Context
 
@@ -57,11 +58,12 @@ O GDD 2 pede: órbita em tempo real de interface; seguimento suave em tempo de j
 2. **Relógios.** Órbita e gesto de troca usam `uiDelta`; suavização de posição e mira (F4), mistura de enquadramento e retorno da colisão usam `gameDelta`. Com `gameDelta = 0` a câmera congela, mas a órbita continua bloqueada pelo mapa de interface (ADR-003).
 3. **Alvo de seguimento.** O ponto de câmera é um Transform filho do **filho visual** do jogador (ADR-003), para não tremer em degraus de 1/60 s.
 4. **Registro de candidatos.** Atores travaveis registram um `ILockOnCandidate` no `LockOnRegistry` da cena ao nascer e removem ao morrer ou desativar. Pontos de trava são Transforms do filho visual. O dono marca "não travável" (ex.: Chefes 21 na transição de fase).
-5. **Seleção e manutenção da trava.** F1 (pontuação), F2 (gesto), regra 9 (transferência com precedência da troca de fase) e regra 10 (quebra) rodam no rig. A linha de visão usa `Physics.Linecast` com a máscara `CameraOccluder`; a perda de visão conta em tempo de jogo.
+5. **Seleção e manutenção da trava.** F1 (pontuação), F2 (gesto), regra 9 (transferência com precedência da troca de fase) e regra 10 (quebra) rodam no rig. A linha de visão usa `Physics.Linecast` com a máscara `CameraOccluder`; a perda de visão conta em tempo de jogo. *(Emenda de 2026-12-24, revisão independente C6: em todo este ADR, "máscara `CameraOccluder`" é `1 << PhysicsLayers.Environment`, a camada 6 do ADR-010 §1. Não existe camada `CameraOccluder`. Cenário que não deve ocluir a câmera vai na camada 7, `EnvironmentNoCamera`.)*
 6. **Colisão.** `Physics.SphereCast` do ponto de seguimento à posição desejada na máscara `CameraOccluder`; aproxima na hora, volta com `tau_retorno_colisao`. Abaixo de `dist_fade_jogador`, pede ao jogador o fade do material (regra 12).
 7. **Tremor.** `RequestShake(intensidade, duracao, fonte)` soma pedidos ativos limitados por `amp_max`, multiplicados por `config_tremor` (F6). Ruído determinístico por semente; aplicado só ao Transform da câmera, nunca ao ponto de seguimento.
 8. **Publicação como entrada do jogador.** O rig publica `Yaw`, `LockedTarget` (ator + ponto ou nenhum) e `LockedDistance` (jogador–alvo). Esses valores são **entrada do jogador**, escolhidos na taxa de quadros: a etapa 1 de cada passo copia `Yaw` e o `ActorId` de `LockedTarget` para o instantâneo de entrada daquele passo, e toda a simulação usa só esse instantâneo. Leitores da simulação (Frame data no giro, Locomoção na guarda, IA) resolvem o `ActorId` e usam a **raiz de simulação** ou o `ICombatSkeleton` do alvo, **nunca** o Transform do ponto de trava no filho visual. Um quadro de atraso é aceito.
 9. **Entrada da câmera.** Órbita, tecla de trava e gesto de troca são lidos pelo rig no `LateUpdate`, a partir de um buffer de bordas e deltas **de quadro** mantido pelo Input (1) e separado do buffer de gameplay: as bordas são gravadas por callback (como no ADR-003) e consumidas uma vez pelo rig; o delta da órbita é acumulado desde o último `LateUpdate`. A câmera é apresentação, então lê na taxa de quadros; a simulação só vê o resultado pelo instantâneo do item 8.
+   *(Emenda de 2026-12-24, revisão independente C3.)* Esse buffer é exposto pelo contrato `ICameraInputSource`, em `Realm.Foundation.Abstractions`, com tipos simples sem engine. O Input (1) o implementa; a Câmera (2) o consome. No sentido contrário, o Input lê o `ICameraState`, que também mora em Abstractions e identifica o alvo travado por `ActorId`, sem `Transform`. O `ILockOnCandidate`, que tem `Transform`, fica no módulo da câmera. Assim `Realm.Core.Input` e `Realm.Core.Camera` não se referenciam em nenhuma direção, e a referência circular entre os dois asmdefs (que a Unity recusa) deixa de existir. O comportamento do item (bordas por callback, consumo único, delta acumulado desde o último `LateUpdate`) não muda.
 10. **Colisão com trava.** Com trava ativa, além do `SphereCast` até a posição desejada, um `Linecast` do ponto de seguimento ao ponto de trava; se bloqueado, a câmera se aproxima ao longo dessa linha até liberar a visão (GDD 2, regra 12).
 11. **Estados (regra 15).** Em Carregando, o rig não roda (câmera parada no último quadro, sob o fade). Ao entrar em Jogando, posiciona-se direto atrás do jogador com **corte**, zerando suavizações e mistura (CA18). Em Derrota e na pausa, `gameDelta = 0` congela tudo.
 
@@ -79,12 +81,25 @@ CameraRig
 ### Key Interfaces
 
 ```csharp
+// Realm.Foundation.Abstractions (sem engine) — emenda de 2026-12-24, revisão independente C3.
 public interface ICameraState {
     float Yaw { get; }                       // graus, mundo
     LockTarget? LockedTarget { get; }        // ActorId + índice do ponto de trava
     float LockedDistance { get; }            // jogador–alvo, metros
     event Action<LockTarget?> LockChanged;
 }
+public readonly struct LockTarget { public readonly ActorId Actor; public readonly int LockPointIndex; }   // sem Transform
+
+/// Entrada de quadro da câmera (item 9), separada do buffer de gameplay. Implementada pelo Input (1),
+/// consumida só pelo CameraRig (2) no LateUpdate. Bordas gravadas por callback e consumidas uma vez;
+/// o delta da órbita é acumulado desde a última leitura. Sem tipos da engine.
+public interface ICameraInputSource {
+    Float2 ConsumeOrbitDelta();                          // delta de órbita do quadro (X = yaw, Y = pitch), unidades do mapa; zera ao ler
+    bool ConsumeLockPressed();                           // borda da tecla de trava (travar/destravar)
+    bool ConsumeSwitchGesture(out Float2 direction);     // gesto de troca de alvo neste quadro e sua direção na tela
+}
+
+// Realm.Core.Camera (com engine): fica no módulo da câmera, porque tem Transform.
 public interface ILockOnCandidate {
     ActorId Actor { get; }
     IReadOnlyList<Transform> LockPoints { get; }
