@@ -1,12 +1,17 @@
 {
     "name": "Realm.Tests.Support",
     "rootNamespace": "Realm.Tests.Support",
-    "references": [],
+    "references": [
+        "Realm.Shared",
+        "Realm.Foundation.Abstractions"
+    ],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,
-    "overrideReferences": false,
-    "precompiledReferences": [],
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
     "autoReferenced": false,
     "defineConstraints": [
         "UNITY_INCLUDE_TESTS"

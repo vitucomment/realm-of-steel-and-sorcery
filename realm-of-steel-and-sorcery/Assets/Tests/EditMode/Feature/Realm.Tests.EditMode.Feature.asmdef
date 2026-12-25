@@ -3,7 +3,10 @@
     "rootNamespace": "Realm.Tests.EditMode.Feature",
     "references": [
         "UnityEngine.TestRunner",
-        "UnityEditor.TestRunner"
+        "UnityEditor.TestRunner",
+        "Realm.Shared",
+        "Realm.Foundation.Abstractions",
+        "Realm.Tests.Support"
     ],
     "includePlatforms": [
         "Editor"

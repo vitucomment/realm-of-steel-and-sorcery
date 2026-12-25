@@ -1,12 +1,12 @@
 # Story 008: Asmdefs de teste conformes e execução por linha de comando
 
 > **Epic**: Estrutura de código, contratos e testes
-> **Status**: Ready
+> **Status**: In Progress
 > **Layer**: Foundation
 > **Type**: Integration
 > **Estimate**: S
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: 2026-12-25 (QL-STORY-READY sprint 1)
+> **Last Updated**: 2026-12-25
 
 ## Context
 

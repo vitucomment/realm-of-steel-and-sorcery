@@ -39,7 +39,7 @@ stories:
     name: "Asmdefs de teste conformes e execução por linha de comando"
     file: "production/epics/estrutura/story-008-asmdefs-de-teste-e-execucao-cli.md"
     priority: must-have
-    status: ready-for-dev
+    status: in-progress
     owner: ""
     estimate_days: 0.5
     blocker: ""
@@ -57,7 +57,7 @@ stories:
     name: "Canal de eventos fundido por chave"
     file: "production/epics/estrutura/story-004-canal-fundido-por-chave.md"
     priority: must-have
-    status: ready-for-dev
+    status: in-progress
     owner: ""
     estimate_days: 1
     blocker: ""
