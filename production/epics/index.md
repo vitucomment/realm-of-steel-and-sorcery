@@ -16,7 +16,7 @@ Engine: Unity 6000.7.1f1
 | Locomoção | Core | 3 Locomoção | locomocao.md | Not yet created | Ready |
 | Câmera de terceira pessoa e lock-on | Core | 2 Câmera | camera-e-lock-on.md | Not yet created | Ready |
 | Atributos, modificadores e recursos | Core | 58 Atributos | atributos-modificadores-e-recursos.md | 25 stories | Ready |
-| Dano e pipeline de acerto | Core | 15 Dano | dano-e-pipeline-de-acerto.md | Not yet created | Ready |
+| Dano e pipeline de acerto | Core | 15 Dano | dano-e-pipeline-de-acerto.md | 25 stories | Ready |
 
 ## Ordem de entrega (PR-EPIC, 2026-12-25)
 
