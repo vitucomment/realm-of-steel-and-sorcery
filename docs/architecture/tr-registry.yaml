@@ -772,9 +772,11 @@ requirements:
 - id: TR-catalogo-005
   system: catalogo
   gdd: design/gdd/banco-de-dados-de-conteudo.md
-  requirement: "chave_nome de localização por definição, com textos em tabela de localização fora da definição (Localization é pacote do núcleo no 6.7)"
+  # antes (2026-12-24): "chave_nome de localização por definição, com textos em tabela de localização fora da definição (Localization é pacote do núcleo no 6.7)"
+  # revisado em 2026-12-25 (ADR-013): no 6.7 a localização é sistema embutido do editor; o pacote com.unity.localization 2.0.0 só o estende
+  requirement: "chave_nome de localização por definição, com textos em tabela de localização embutida do 6.7, fora da definição"
   created: 2026-12-24
-  revised: ""
+  revised: 2026-12-25
   status: active
 
 - id: TR-inventario-004

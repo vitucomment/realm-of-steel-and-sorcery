@@ -88,6 +88,7 @@ state_ownership:
     referenced_by:
       - docs/architecture/adr-003-bootstrap-passo-de-simulacao-e-estados.md
       - docs/architecture/adr-002-execucao-de-acoes-e-animacao.md
+      - docs/architecture/adr-013-ui-de-runtime-hud-telas-e-inventario.md
     added: 2026-12-24
     revised: ""
   - state: content_definitions
@@ -99,6 +100,7 @@ state_ownership:
     referenced_by:
       - docs/architecture/adr-004-catalogo-de-conteudo.md
       - docs/architecture/adr-002-execucao-de-acoes-e-animacao.md
+      - docs/architecture/adr-013-ui-de-runtime-hud-telas-e-inventario.md
     added: 2026-12-24
     revised: ""
   - state: combat_bone_poses
@@ -254,8 +256,19 @@ state_ownership:
       - docs/architecture/adr-005-camera-propria-e-lock-on.md
       - docs/architecture/adr-006-apresentacao-vfx-e-audio.md
       - docs/architecture/adr-007-estrutura-de-codigo-assemblies-debug-e-testes.md
+      - docs/architecture/adr-013-ui-de-runtime-hud-telas-e-inventario.md
     added: 2026-12-24
     revised: 2026-12-25
+  - state: ui_screen_stack
+    status: active
+    owner_system: presentation-ui (Realm.Presentation.Ui)
+    adr: docs/architecture/adr-013-ui-de-runtime-hud-telas-e-inventario.md
+    interface: "IUiScreenStack (Push/Remove/Top); só o topo recebe navegação e gestos; camada Sistema acima de Menus"
+    write_access: "telas de UI (SystemScreens 59, Menus 35/51)"
+    referenced_by:
+      - docs/architecture/adr-013-ui-de-runtime-hud-telas-e-inventario.md
+    added: 2026-12-25
+    revised: ""
 
 interfaces:
   - contract: play_action
@@ -384,6 +397,7 @@ interfaces:
     referenced_by:
       - docs/architecture/adr-008-atributos-recursos-e-eventos-de-passo.md
       - docs/architecture/adr-001-resolucao-de-acertos.md
+      - docs/architecture/adr-013-ui-de-runtime-hud-telas-e-inventario.md
     added: 2026-12-24
     revised: ""
   - contract: action_arbiter_query
@@ -447,6 +461,7 @@ interfaces:
     signal_signature: "IStepEventSink<CombatStateChanged> na 6b"
     referenced_by:
       - docs/architecture/adr-009-arbitragem-e-registro-de-atores.md
+      - docs/architecture/adr-013-ui-de-runtime-hud-telas-e-inventario.md
     added: 2026-12-24
     revised: 2026-12-25
   - contract: actor_lifecycle
@@ -534,6 +549,7 @@ interfaces:
     signal_signature: "IStepEventSink<HitResolved> na 6b; unmanaged, sem fusão, Sequence, capacidade = lote; não dispara VFX/som de impacto (vêm do 18)"
     referenced_by:
       - docs/architecture/adr-001-resolucao-de-acertos.md
+      - docs/architecture/adr-013-ui-de-runtime-hud-telas-e-inventario.md
     added: 2026-12-24
     revised: ""
   - contract: actor_died
@@ -549,6 +565,7 @@ interfaces:
     signal_signature: "IStepEventSink<ActorDied>(alvo, atacante, origem) na 6b"
     referenced_by:
       - docs/architecture/adr-001-resolucao-de-acertos.md
+      - docs/architecture/adr-013-ui-de-runtime-hud-telas-e-inventario.md
     added: 2026-12-24
     revised: ""
   - contract: phase_threshold
@@ -562,6 +579,7 @@ interfaces:
     signal_signature: "IStepEventSink<PhaseThresholdReached>(chefe, limiar) na 6b, uma vez por limiar"
     referenced_by:
       - docs/architecture/adr-001-resolucao-de-acertos.md
+      - docs/architecture/adr-013-ui-de-runtime-hud-telas-e-inventario.md
     added: 2026-12-24
     revised: ""
   - contract: phase_guard_write
@@ -631,6 +649,7 @@ interfaces:
       - docs/architecture/adr-003-bootstrap-passo-de-simulacao-e-estados.md
       - docs/architecture/adr-009-arbitragem-e-registro-de-atores.md
       - docs/architecture/adr-007-estrutura-de-codigo-assemblies-debug-e-testes.md
+      - docs/architecture/adr-013-ui-de-runtime-hud-telas-e-inventario.md
     added: 2026-12-24
     revised: 2026-12-25
   - contract: rumble_output
@@ -643,6 +662,73 @@ interfaces:
     signal_signature: "IRumbleOutput.SetFrameIntensity(float raw01), em Realm.Foundation.Abstractions; uma vez por LateUpdate, mesmo com 0. Pedido da simulação por IPresentationQueue.RequestRumble(in RumbleRequest { Intensity, Duration, ClockOwner }) (emenda ao ADR-006 na aceitação do ADR-015); envelope no despachante em ΔGameTime × EffectiveSpeed do dono, máximo das entradas, pausa esvazia"
     referenced_by:
       - docs/architecture/adr-015-vibracao-do-controle.md
+    added: 2026-12-25
+    revised: ""
+  - contract: ui_frame_tick
+    status: active
+    pattern: direct_call
+    producer: bootstrap (59) (orquestrador do LateUpdate)
+    consumers:
+      - hud-de-combate (50)
+      - presentation-ui (telas de sistema 59, inventário 35)
+    adr: docs/architecture/adr-013-ui-de-runtime-hud-telas-e-inventario.md
+    signal_signature: "IUiFrameDriver.LateTick() na etapa 7 do LateUpdate, depois do despachante; UiFrame { UiDelta, UiTime, GameTime, IsPaused, State }"
+    referenced_by:
+      - docs/architecture/adr-013-ui-de-runtime-hud-telas-e-inventario.md
+    added: 2026-12-25
+    revised: ""
+  - contract: ui_command_source
+    status: active
+    pattern: queue
+    producer: input (1)
+    consumers:
+      - hud-de-combate (50)
+      - presentation-ui (telas de sistema, inventário)
+    adr: docs/architecture/adr-013-ui-de-runtime-hud-telas-e-inventario.md
+    signal_signature: "IUiCommandSource { ActiveScheme, BindingsVersion, Consume(UiGesture), CopyBindingLabel(UiGesture, Span<char>) } em Realm.Foundation.Abstractions; bordas por callback, consumo único no LateTick"
+    referenced_by:
+      - docs/architecture/adr-013-ui-de-runtime-hud-telas-e-inventario.md
+    added: 2026-12-25
+    revised: ""
+  - contract: inventory_mark_seen
+    status: active
+    pattern: direct_call
+    producer: tela de inventário (Presentation)
+    consumers:
+      - inventario (35)
+    adr: docs/architecture/adr-013-ui-de-runtime-hud-telas-e-inventario.md
+    signal_signature: "IInventorySeenMarker.MarkSeen(ReadOnlySpan<long>) em Realm.Feature.Inventory; no máximo 1 chamada por quadro, só IDs na área visível; idempotente, ignora removidos, não publica evento, O(k) sem alocação (assinatura final no épico do 35)"
+    referenced_by:
+      - docs/architecture/adr-013-ui-de-runtime-hud-telas-e-inventario.md
+    added: 2026-12-25
+    revised: ""
+  - contract: ui_write_requests
+    status: active
+    pattern: direct_call
+    producer: presentation-ui (telas); o HUD não tem nenhuma
+    consumers:
+      - bootstrap (59)
+      - inventario (35)
+      - equipamento-modular (36)
+      - audio (52)
+    adr: docs/architecture/adr-013-ui-de-runtime-hud-telas-e-inventario.md
+    signal_signature: "Lista fechada: IGameClock.RequestPause/Dispose, IGameState.RequestTransition, IInventorySeenMarker.MarkSeen, pedidos equipar/desequipar (ADR-012), IPresentationQueue.RequestSound(som.ui.*, Anchor.Ui)"
+    referenced_by:
+      - docs/architecture/adr-013-ui-de-runtime-hud-telas-e-inventario.md
+    added: 2026-12-25
+    revised: ""
+  - contract: text_localizer
+    status: active
+    pattern: direct_call
+    producer: presentation-ui (Realm.Presentation.Ui)
+    consumers:
+      - hud-de-combate (50)
+      - telas de sistema (59)
+      - tela de inventário (35)
+    adr: docs/architecture/adr-013-ui-de-runtime-hud-telas-e-inventario.md
+    signal_signature: "ITextLocalizer : IReadinessParticipant { TextHandle Resolve(table, key) na carga; string Get(TextHandle) em cache sem alocação; LocaleVersion }"
+    referenced_by:
+      - docs/architecture/adr-013-ui-de-runtime-hud-telas-e-inventario.md
     added: 2026-12-25
     revised: ""
 
@@ -724,6 +810,15 @@ performance_budgets:
     referenced_by:
       - docs/architecture/adr-001-resolucao-de-acertos.md
     added: 2026-12-24
+    revised: ""
+  - system: hud
+    status: active
+    budget_ms: 0.5
+    adr: docs/architecture/adr-013-ui-de-runtime-hud-telas-e-inventario.md
+    notes: "LateTick do HUD + UI Toolkit no PS_Hud, com chefe e alvo travado; 0 B de GC por quadro (GDD 50, F3)"
+    referenced_by:
+      - docs/architecture/adr-013-ui-de-runtime-hud-telas-e-inventario.md
+    added: 2026-12-25
     revised: ""
 
 # Example:
@@ -982,6 +1077,36 @@ api_decisions:
       - docs/architecture/adr-015-vibracao-do-controle.md
     added: 2026-12-25
     revised: ""
+  - purpose: runtime_ui
+    status: active
+    api: "UI Toolkit de runtime; PanelSettings ScreenSpaceOverlay como assets (PS_Hud 0, PS_Menus 100, PS_Sistema 200), ScaleWithScreenSize 1920x1080 match 1; um UIDocument por bloco; display none; apresentadores explícitos"
+    not: "UGUI/Canvas, IMGUI, PanelRenderMode.WorldSpace, data binding de runtime (dataSource/DataBinding), PanelSettings criado ou atribuído por script, UIDocument.enabled alternado em jogo"
+    adr: docs/architecture/adr-013-ui-de-runtime-hud-telas-e-inventario.md
+    reason: "Recomendação da referência para o 6.7, orçamento e alocação mensuráveis, overlay acima do pós e dos glifos; defeito do spike com PanelSettings por script"
+    referenced_by:
+      - docs/architecture/adr-013-ui-de-runtime-hud-telas-e-inventario.md
+    added: 2026-12-25
+    revised: ""
+  - purpose: localization
+    status: active
+    api: "Localização embutida do 6.7 (com.unity.modules.localizationruntime, Unity.Localization): tabelas Conteudo/UI/Sistema, pt-BR base com FallbackCode, PreloadSelectedLocaleAndFallbacks, ReferencedAssetProvider"
+    not: "Pacote com.unity.localization 2.0.0 (exige Addressables 4.0.1), texto exibido em definição, Resources"
+    adr: docs/architecture/adr-013-ui-de-runtime-hud-telas-e-inventario.md
+    reason: "Cobre o MVP sem dependência nova e mantém o Addressables 2.10.4 do ADR-004"
+    referenced_by:
+      - docs/architecture/adr-013-ui-de-runtime-hud-telas-e-inventario.md
+    added: 2026-12-25
+    revised: ""
+  - purpose: ui_input
+    status: active
+    api: "Navegação nativa do UI Toolkit pelo mapa de UI das ações do projeto (NavigationMove/Submit/Cancel) + IUiCommandSource para gestos e rótulos"
+    not: "EventSystem/InputSystemUIInputModule em cena, Keyboard.current/Gamepad.current na Presentation, ClickEvent sozinho para confirmar"
+    adr: docs/architecture/adr-013-ui-de-runtime-hud-telas-e-inventario.md
+    reason: "A rota do módulo não leva teclado ao UI Toolkit (KnownLimitations do Input System 6.7.0); Unity.InputSystem só no 1"
+    referenced_by:
+      - docs/architecture/adr-013-ui-de-runtime-hud-telas-e-inventario.md
+    added: 2026-12-25
+    revised: ""
 
 forbidden_patterns:
   - pattern: parallel_action_timer
@@ -1193,6 +1318,42 @@ forbidden_patterns:
     description: "Retomar vibração em curso ao sair da pausa (PauseHaptics/ResumeHaptics ou envelope preservado)."
     why: "GDD 1, Edge Cases: a vibração em curso para ao pausar e pedidos com tempo parado são descartados."
     adr: docs/architecture/adr-015-vibracao-do-controle.md
+    added: 2026-12-25
+  - pattern: ui_writes_simulation
+    status: active
+    description: "UI escrever estado de jogo fora da lista ui_write_requests, ou o HUD receber qualquer contrato de escrita."
+    why: "A apresentação só lê e pede (princípio 2; GDD 50, regra 9)."
+    adr: docs/architecture/adr-013-ui-de-runtime-hud-telas-e-inventario.md
+    added: 2026-12-25
+  - pattern: hud_per_frame_allocation
+    status: active
+    description: "string.Format, interpolação, concatenação, ToString(), LINQ, lambda capturando ou new no LateTick do HUD; animar width/left/top por quadro."
+    why: "Zero alocação e 0,5 ms do GDD 50; usar SetText(int/Span), style.scale e style.translate."
+    adr: docs/architecture/adr-013-ui-de-runtime-hud-telas-e-inventario.md
+    added: 2026-12-25
+  - pattern: scripted_panel_settings
+    status: active
+    description: "Criar PanelSettings ou atribuir UIDocument.panelSettings por código de runtime, ou por script de Editor sem SerializedObject e salvar."
+    why: "No spike a referência não serializou e o HUD não chegou ao painel."
+    adr: docs/architecture/adr-013-ui-de-runtime-hud-telas-e-inventario.md
+    added: 2026-12-25
+  - pattern: ui_polls_systems_per_frame
+    status: active
+    description: "View model consultar um sistema a cada quadro para descobrir mudança (exceto ICameraState, ponto de trava e IGameClock)."
+    why: "Mudanças chegam por IStepEventSink<T> (ADR-008); canal faltante é do dono declarar."
+    adr: docs/architecture/adr-013-ui-de-runtime-hud-telas-e-inventario.md
+    added: 2026-12-25
+  - pattern: event_system_in_scene
+    status: active
+    description: "EventSystem ou InputSystemUIInputModule em qualquer cena de jogo."
+    why: "Troca a rota de entrada do UI Toolkit e perde o teclado."
+    adr: docs/architecture/adr-013-ui-de-runtime-hud-telas-e-inventario.md
+    added: 2026-12-25
+  - pattern: display_text_in_definition
+    status: active
+    description: "Definição de conteúdo guardar texto exibido em vez de chave de localização."
+    why: "GDD 6, regra 1 (TR-catalogo-005)."
+    adr: docs/architecture/adr-013-ui-de-runtime-hud-telas-e-inventario.md
     added: 2026-12-25
 
 # Example:

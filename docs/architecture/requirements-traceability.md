@@ -7,9 +7,9 @@ Engine: Unity 6000.7.1f1 (6.7 LTS), URP 17.7.0
 ## Coverage Summary
 - Total requirements: 93
 - Covered (Accepted): 0 (0%) — nenhum ADR está Accepted
-- Covered (Proposed): 71 (76%) — 2026-12-25, depois da revisão: TR-input-003 passou a ADR-015 (Proposed)
-- Partial: 6
-- Gaps: 16
+- Covered (Proposed): 77 (83%) — 2026-12-25, depois da revisão: TR-input-003 passou a ADR-015 (Proposed); TR-hud-001, -003, -004, TR-bootstrap-006, TR-inventario-004 e TR-catalogo-005 passaram a ADR-013 (Proposed)
+- Partial: 3
+- Gaps: 13
 - Nota: os ADRs 001–010 foram aceitos depois desta matriz (commit eda29a3); as contagens de Accepted só são refeitas pela próxima `/architecture-review`.
 
 ## Full Matrix
@@ -96,18 +96,18 @@ Engine: Unity 6000.7.1f1 (6.7 LTS), URP 17.7.0
 | TR-loot-002 | loot-desenhado.md | Objeto de coleta no mundo com malha Addressable, pool e posicionamento sem atravessar paredes | Core | GAP | ❌ GAP |
 | TR-loot-003 | loot-desenhado.md | Sistema de interação/coleta (alcance, cone, prompt, gesto) com Inventário e Equipamento atômicos | Input | GAP (ADR-010 só reserva a camada Interactable) | ❌ GAP |
 | TR-loot-004 | loot-desenhado.md | Validação de build do drop_fixo contra o equipamento do chefe e persistência de drops (VS) | Save | ADR-004 (validação); persistência VS sem ADR | ⚠️ Parcial |
-| TR-hud-001 | hud-de-combate.md | HUD em UI Toolkit de runtime com um documento por bloco, escala de UI e margens de segurança | UI | GAP | ❌ GAP |
+| TR-hud-001 | hud-de-combate.md | HUD em UI Toolkit de runtime com um documento por bloco, escala de UI e margens de segurança | UI | ADR-013 | 🟡 Coberto (Proposed) |
 | TR-hud-002 | hud-de-combate.md | View models com eventos de Atributos, Dano, Chefes e Câmera, zero alocação por quadro | UI | ADR-008 | 🟡 Coberto (Proposed) |
-| TR-hud-003 | hud-de-combate.md | Orçamento de 0,5 ms por quadro e ordem de desenho do overlay em relação ao pós-processamento e aos sinais | UI | ADR-006 fixa glifos abaixo do HUD; orçamento e documento do HUD sem ADR (ADR-013) | ⚠️ Parcial |
-| TR-hud-004 | hud-de-combate.md | Acessibilidade de UI (contraste, tamanho de texto, localização de textos) | UI | GAP | ❌ GAP |
+| TR-hud-003 | hud-de-combate.md | Orçamento de 0,5 ms por quadro e ordem de desenho do overlay em relação ao pós-processamento e aos sinais | UI | ADR-013 (orçamento, ordem dos painéis) + ADR-006 (glifos sob o HUD) | 🟡 Coberto (Proposed) |
+| TR-hud-004 | hud-de-combate.md | Acessibilidade de UI (contraste, tamanho de texto, localização de textos) | UI | ADR-013 | 🟡 Coberto (Proposed) |
 | TR-audio-001 | audio.md | Serviço de áudio por evento ID, pool de fontes emprestáveis, mixer com barramentos e limite de repetição | Audio | ADR-006 | 🟡 Coberto (Proposed) |
 | TR-audio-002 | audio.md | Sinais de combate nunca cortados, com vozes reservadas | Audio | ADR-006 | 🟡 Coberto (Proposed) |
 | TR-audio-003 | audio.md | Sons em tempo real (sem efeito de hit-stop), pausa por barramento e snapshots de estado | Audio | ADR-006, ADR-003 | 🟡 Coberto (Proposed) |
 | TR-audio-004 | audio.md | Ouvinte híbrido na câmera com atenuação pela distância ao jogador e licença/origem validadas no catálogo | Audio | ADR-006, ADR-004 | 🟡 Coberto (Proposed) |
 | TR-camera-005 | camera-e-lock-on.md | Fade do jogador por dither (não alfa) abaixo de dist_fade_jogador, compatível com o estilo pintado e a ordenação de transparência | Rendering | ADR-005 decide o gatilho; shader/material de dither em URP sem ADR | ⚠️ Parcial |
-| TR-bootstrap-006 | bootstrap-e-estados-de-jogo.md | Telas de sistema (pausa, carregamento, derrota, erro) navegáveis por teclado e controle, foco inicial definido, textos com folga de 30% para localização, em UiTime | UI | ADR-003 (UiTime, mapa ui); tecnologia de UI das telas sem ADR | ⚠️ Parcial |
-| TR-catalogo-005 | banco-de-dados-de-conteudo.md | chave_nome de localização por definição, com textos em tabela de localização fora da definição (Localization é pacote do núcleo no 6.7) | Core | ADR-004 (contrato comum); tecnologia da tabela de textos sem ADR | ⚠️ Parcial |
-| TR-inventario-004 | inventario.md | Tela de inventário do MVP (abas por categoria, foco por teclado e controle, marca de novo, equipar, comparação do atributo principal) alimentada por view model sem alocação | UI | GAP | ❌ GAP |
+| TR-bootstrap-006 | bootstrap-e-estados-de-jogo.md | Telas de sistema (pausa, carregamento, derrota, erro) navegáveis por teclado e controle, foco inicial definido, textos com folga de 30% para localização, em UiTime | UI | ADR-003 (UiTime, mapa ui) + ADR-013 (tecnologia, foco, +30%) | 🟡 Coberto (Proposed) |
+| TR-catalogo-005 | banco-de-dados-de-conteudo.md | chave_nome de localização por definição, com textos em tabela de localização embutida do 6.7, fora da definição | Core | ADR-004 (contrato comum) + ADR-013 (localização embutida do 6.7) | 🟡 Coberto (Proposed) |
+| TR-inventario-004 | inventario.md | Tela de inventário do MVP (abas por categoria, foco por teclado e controle, marca de novo, equipar, comparação do atributo principal) alimentada por view model sem alocação | UI | ADR-013 (o equipar depende do ADR-012) | 🟡 Coberto (Proposed) |
 
 ## Known Gaps
 | TR-ID | Requisito (resumo) | ADR sugerido | Prazo |
@@ -119,10 +119,10 @@ Engine: Unity 6000.7.1f1 (6.7 LTS), URP 17.7.0
 | TR-equipamento-001, -002, -003, -005 | Religação de malhas, máscara/draw calls, validação de import, ponto de fixação da arma | ADR-012 Equipamento modular | Antes do épico 36 |
 | TR-ia-001, -002, -003, -005 | NavMesh (API NavWorld do 6.7), percepção, decisão escalonada e orçamento, RNG com semente | ADR-011 IA | Antes do épico 20 |
 | TR-loot-002, -003 | Objeto de coleta em pool; interação/coleta atômica | ADR-014 Interação e coleta | Antes do épico 37 |
-| TR-hud-001, -004 | HUD em UI Toolkit; acessibilidade e localização | ADR-013 HUD (incluir telas de sistema e inventário) | Antes do épico 50 |
-| TR-inventario-004 | Tela de inventário | ADR-013 (ampliado) | Antes do épico 35 (UI) |
+| ~~TR-hud-001, -004~~ | HUD em UI Toolkit; acessibilidade e localização | **Escrito em 2026-12-25:** ADR-013 UI de runtime (Proposed; também cobre TR-hud-003, TR-bootstrap-006 e TR-catalogo-005) | Aceitar antes do épico 50 |
+| ~~TR-inventario-004~~ | Tela de inventário | **Escrito em 2026-12-25:** ADR-013 (Proposed; o equipar depende do ADR-012) | Aceitar antes do épico 35 (UI) |
 
-Parciais (⚠️): TR-loot-004, TR-ia-004, TR-hud-003, TR-camera-005, TR-bootstrap-006 e TR-catalogo-005 têm parte do requisito sem ADR.
+Parciais (⚠️): TR-loot-004, TR-ia-004 e TR-camera-005 têm parte do requisito sem ADR. TR-hud-003, TR-bootstrap-006 e TR-catalogo-005 passaram a 🟡 com o ADR-013 (2026-12-25).
 
 ## Superseded Requirements
 Nenhum. (Os GDDs 3, 5, 15, 58 e 59 foram emendados pelos ADRs depois da linha de base; as emendas mudaram o texto, não a intenção dos requisitos registrados.)
