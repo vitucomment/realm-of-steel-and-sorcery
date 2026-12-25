@@ -167,7 +167,7 @@ Camadas conforme o mapa da `architecture.md` v1.6: Foundation (59 Bootstrap, 6 C
 
 **Câmera (ADR-005)**
 - **A câmera é atualizada só pelo orquestrador, depois da pose (etapa 4 do `LateUpdate`)** — source: ADR-005, ADR-003
-- **Leitores do passo usam o valor de `ICameraState` publicado no último `LateUpdate`; a entrada da câmera passa por `ICameraInputSource`** — source: ADR-005 (emenda C3)
+- **Na simulação, só o Input (1) lê o `ICameraState` (o publicado no último `LateUpdate`), na etapa 1, ao montar o instantâneo; Frame data e Locomoção leem o yaw pelo instantâneo, nunca direto. A entrada da câmera passa por `ICameraInputSource`** — source: ADR-005 (emendas C3 e C12)
 - **Órbita em tempo de interface; seguimento, mistura e retorno em tempo de jogo** — source: ADR-005
 - **Ponto de seguimento e pontos de trava ficam no filho visual interpolado** — source: ADR-005
 - **Leitores da simulação usam o instantâneo de entrada do passo e a raiz de simulação/`ICombatSkeleton` do alvo, composta com a raiz lida em `ILocomotionReader`** — source: ADR-005 (emenda C12)
@@ -449,6 +449,7 @@ These APIs are deprecated, removed or forbidden for Unity 6.7 in this project:
 - Dependências só para baixo entre camadas (Presentation → Feature → Core → Foundation → `Realm.Shared`) — source: architecture.md, ADR-007
 - Um asmdef de runtime nunca referencia `*.DevTools`, `*.Editor`, `*.Authoring` de outro módulo ou `Realm.Tests.*` [runtime_references_devtools_assembly] — source: ADR-007
 - Os módulos 5, 13, 15, 16 e 58 (e o registro de atores) mantêm `noEngineReferences: true` e só referenciam assemblies sem engine; contrato consumido por módulo sem engine mora em `Realm.Foundation.Abstractions` ou no próprio módulo — source: ADR-007 §3, ADR-009
+- `Realm.Shared`, `Realm.Foundation.Abstractions`, `Realm.Foundation.Events` e `Realm.Foundation.Actors` têm `noEngineReferences: true`; Abstractions contém só interfaces, structs e atributos, sem tipo da engine (`Vector3`, `Quaternion`, `Transform`, `MonoBehaviour` e afins) — source: ADR-007 §3 (matriz de assemblies)
 - Contratos em módulos separados `*.Contracts` não são usados no MVP (Abstractions único; dividir se passar de ~30 tipos) — source: ADR-007 (Alternative 4)
 - Um assembly por módulo, não por camada — source: ADR-007 (Alternative 1)
 - Código de desenvolvimento nunca em `#if` dentro de módulo de runtime (exceção: descoberta de `DevInstaller` no `GameRoot`); `*.DevTools` com `defineConstraints: ["UNITY_EDITOR || DEVELOPMENT_BUILD"]`, lendo só por `I<Módulo>DevView` e escrevendo só por canais públicos; nada de `IDebugViewRegistry` no runtime — source: ADR-007 §5 (Alternatives 2 e 3)
@@ -465,7 +466,25 @@ These APIs are deprecated, removed or forbidden for Unity 6.7 in this project:
 
 ## Notas da geração (2026-12-25)
 
-- **Revisão técnica (TD-MANIFEST): NOT ASSESSED** — o technical-director não entregou o veredito a tempo (parou no limite de turnos). Rodar o gate de novo antes de a primeira story embutir esta versão.
+- **Revisão técnica (TD-MANIFEST): APPROVE** em 2026-12-25 — ver a seção "Revisão TD-MANIFEST (2026-12-25)" abaixo.
 - **Entradas da referência da engine deixadas de fora** (não se aplicam a um jogo de PC com URP, sem Entities): DOTS/Entities (`ComponentSystem`, `ComponentDataFromEntity<T>`, write groups, `PlaybackPolicy`), WebGL 1.0, Oculus XR Plugin, Netcode, itens de Android/iOS/XR. **Sem resolução:** `ProcessorInstance.CreationParameters` e `HierarchySearchProvider` (não está claro se o projeto os usa).
 - **Melhores práticas da referência não copiadas:** "Async/Await for Asset Loading" (o ADR-004 decide catálogo síncrono e assets pesados sob demanda pelo dono) e as seções de DOTS/Burst/Netcode (fora do escopo dos ADRs).
 - **Débito previsto:** se o Addressables falhar no 6.7, o ADR-004 (Risks) admite referência direta só em assets do MVP, com débito registrado; a regra "`AssetReferenceT<T>` sempre" continua valendo até lá.
+
+---
+
+## Revisão TD-MANIFEST (2026-12-25)
+
+**Veredito: APPROVE** (technical-director, com as duas correções abaixo já aplicadas; a versão do manifesto continua 2026-12-25, porque nenhuma regra mudou de sentido em relação aos ADRs).
+
+**Conferência mecânica**
+- Padrões proibidos: o registro (`docs/registry/architecture.yaml`) tem **48** entradas em `forbidden_patterns`, todas `active`; as 48 aparecem no manifesto pelo ID, e em cada uma a linha cita o mesmo ADR que o registro. Nenhuma faltando.
+- ADRs: os 13 Accepted (001–010, 013, 015, 016) são citados. Nenhuma regra cita ADR Proposed ou inexistente; a única menção a ADR-011 é o orçamento de IA, marcado como estimativa com fonte na `architecture.md`.
+
+**Amostragem contra o texto dos ADRs (conferidas, corretas):** raiz de simulação só na etapa 3 (ADR-010 C10/C14), sem `MaterialPropertyBlock` no mundo (ADR-016), `PanelSettings` serializado (ADR-013), UI escreve só pelos contratos do §4 (ADR-013), vibração só pelo `RumbleService` (ADR-015), Render Graph obrigatório (ADR-016), Input × Câmera sem referência (ADR-007 §7, ADR-005 C3), `link.xml` por nome completo (ADR-007, emenda do spike), `SetApplyFootIK(false)` (ADR-002, emenda do spike), orçamento de locomoção 0,5 ms por passo (ADR-010 §Performance), alocação zero com `Is.Not.AllocatingGCMemory()` (ADR-008).
+
+**Correções aplicadas**
+1. Câmera (Core): a regra dizia "leitores do passo usam o `ICameraState`", o que contradiz a emenda C12 do ADR-005 (na simulação, só o Input lê, na etapa 1). Reescrita.
+2. Cross-Cutting: faltava a regra de que o próprio `Realm.Foundation.Abstractions` (e Shared, Events, Actors) é `noEngineReferences: true` e só tem interfaces, structs e atributos (ADR-007 §3). Acrescentada.
+
+**Pendente (não bloqueia):** `ProcessorInstance.CreationParameters` e `HierarchySearchProvider` seguem sem resolução (ver notas da geração); orçamento de IA depende do ADR-011.
