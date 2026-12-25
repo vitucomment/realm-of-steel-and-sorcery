@@ -6,8 +6,8 @@ Engine: Unity 6000.7.1f1 (6.7 LTS), URP 17.7.0
 
 ## Coverage Summary
 - Total requirements: 95
-- Covered (Accepted): 70 (74%) — ADRs 001–010 Accepted em 2026-12-25 (eda29a3); atualizado mecanicamente: linhas cujos ADRs são todos ≤ 010
-- Covered (Proposed): 9 (9%) — só as que dependem de ADR-013, 015 ou 016 — 2026-12-25, integração do ADR-016: entraram TR-vfx-005 e TR-vfx-006, os dois cobertos (Proposed); 2026-12-25, depois da revisão: TR-input-003 passou a ADR-015 (Proposed); TR-hud-001, -003, -004, TR-bootstrap-006, TR-inventario-004 e TR-catalogo-005 passaram a ADR-013 (Proposed)
+- Covered (Accepted): 71 (75%) — ADRs 001–010 Accepted em 2026-12-25 (eda29a3); atualizado mecanicamente: linhas cujos ADRs são todos ≤ 010
+- Covered (Proposed): 8 (8%) — só as que dependem de ADR-013, 015 ou 016 — 2026-12-25, integração do ADR-016: entraram TR-vfx-005 e TR-vfx-006, os dois cobertos (Proposed); 2026-12-25, depois da revisão: TR-input-003 passou a ADR-015 (Proposed); TR-hud-001, -003, -004, TR-bootstrap-006, TR-inventario-004 e TR-catalogo-005 passaram a ADR-013 (Proposed)
 - Partial: 3
 - Gaps: 13
 - Nota (ADR-016, 2026-12-25): os requisitos de renderização que vêm da art bible (2.2, 2.3, 4.4, 8.B) e de `design/accessibility-requirements.md` (brilho/gama, reduzir flashes, sem desfoque de movimento) não têm GDD, e o `tr-registry.yaml` só aceita GDD como fonte. Ficam como requisitos do próprio ADR-016 (seção Requirements), sem TR-ID.
@@ -45,7 +45,7 @@ Engine: Unity 6000.7.1f1 (6.7 LTS), URP 17.7.0
 | TR-framedata-004 | frame-data-e-arbitragem.md | Runtime de arbitragem por ator: buffer único, aceitação, prioridade no mesmo passo, pedidos forçados e API de consulta (estado, janelas, quadros restantes) | Core | ADR-009, ADR-002 (C2 resolvido: `IActionCommandSink`) | ✅ Coberto (Accepted) |
 | TR-input-001 | input-e-controlador-do-jogador.md | Leitura exclusiva pelo Input System, com mapas gameplay/interface/debug e troca automática de esquema | Input | ADR-003 | ✅ Coberto (Accepted) |
 | TR-input-002 | input-e-controlador-do-jogador.md | Reconhecedor de gestos em tempo real de UI, entregando pedidos por carimbo de tempo no mesmo passo | Input | ADR-003, ADR-005 (C3 resolvido) | ✅ Coberto (Accepted) |
-| TR-input-003 | input-e-controlador-do-jogador.md | Serviço de vibração do controle com escala configurável e pedidos de outros sistemas | Input | ADR-015 (2026-12-25; emenda o ADR-006 na aceitação) | 🟡 Coberto (Proposed) |
+| TR-input-003 | input-e-controlador-do-jogador.md | Serviço de vibração do controle com escala configurável e pedidos de outros sistemas | Input | ADR-015 (2026-12-25; emenda o ADR-006 na aceitação) | ✅ Coberto (Accepted) |
 | TR-input-004 | input-e-controlador-do-jogador.md | Remapeamento por rebinding com sobrescritas persistidas, tratamento de controle desconectado | Input | GAP | ❌ GAP |
 | TR-locomocao-001 | locomocao.md | Cápsula cinemática (CharacterController) movida só dentro do passo fixo de 60 Hz, estável a 30/60 Hz de render | Physics | ADR-003, ADR-010 | ✅ Coberto (Accepted) |
 | TR-locomocao-002 | locomocao.md | Aplicação do delta de root motion com colisão e publicação de velocidade/regime ao animador | Physics | ADR-002 | ✅ Coberto (Accepted) |

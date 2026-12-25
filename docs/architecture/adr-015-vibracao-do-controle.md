@@ -1,7 +1,7 @@
 # ADR-015: Vibração do controle — pedido pela fila de apresentação, envelope em tempo de jogo e motores escritos só pelo Input
 
 ## Status
-Proposed
+Accepted
 
 ## Date
 2026-12-25
