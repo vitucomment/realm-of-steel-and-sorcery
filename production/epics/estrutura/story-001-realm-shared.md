@@ -6,7 +6,7 @@
 > **Type**: Logic
 > **Estimate**: M
 > **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Last Updated**: 2026-12-25 (acrescentado `ActorId.None`, lacuna achada nas stories do épico atores)
 
 ## Context
 
@@ -32,7 +32,7 @@
 
 *Do ADR-007 §2, escopo desta story:*
 
-- [ ] `Realm.Shared.asmdef` em `Assets/Game/Shared/` com `noEngineReferences: true`, `autoReferenced: false` e sem referências, contendo só structs, enums e classes `static` de matemática própria, com os tipos `ActorId(Slot, Generation)`, `DefHandle`, `ActionId`, `FrameEvent`, `SpeedSourceId`, `SourceId`, `AttributeKey`, `ResourceKey`, `Float2`, `Float3`, `QuatF`, `PoseF`, `CapsuleShape`, `PhysicsLayers` e `PlayResult`; `ActorId` com igualdade e hash por (Slot, Generation)
+- [ ] `Realm.Shared.asmdef` em `Assets/Game/Shared/` com `noEngineReferences: true`, `autoReferenced: false` e sem referências, contendo só structs, enums e classes `static` de matemática própria, com os tipos `ActorId(Slot, Generation)`, `DefHandle`, `ActionId`, `FrameEvent`, `SpeedSourceId`, `SourceId`, `AttributeKey`, `ResourceKey`, `Float2`, `Float3`, `QuatF`, `PoseF`, `CapsuleShape`, `PhysicsLayers` e `PlayResult`; `ActorId` com igualdade e hash por (Slot, Generation) e a constante `ActorId.None` com slot −1 (ADR-009), diferente de qualquer ator válido
 
 ---
 
@@ -43,6 +43,7 @@
 - Pasta `Assets/Game/Shared/`, asmdef e namespace `Realm.Shared`. É o primeiro assembly do projeto (Ordering Note do ADR-007).
 - Só structs, enums e funções matemáticas próprias: os módulos puros não têm `Mathf` nem `Vector3`. `PoseF` = `Float3 Position` + `QuatF Rotation`; `QuatF` é quaternion como 4 floats.
 - `ActorId` é `readonly struct` com `IEquatable<ActorId>`, `==`/`!=` e `GetHashCode` sem alocar; `default(ActorId)` nunca é um ator válido (o registro de atores do ADR-009 atribui IDs; slot 0 é o ambiente, slot 1 o jogador).
+- `Slot` é `int` (o ADR-009 fixa `ActorId.None` com slot −1). `default(ActorId)` = (0, 0) não é ator válido porque o ambiente (slot 0) nasce com geração ≥ 1 (story 001 do épico `atores`).
 - `SourceId` inclui o valor `Debug` (ADR-008 §8 usa `SourceId.Debug`).
 - Os campos exatos de `FrameEvent`, `PlayResult`, `CapsuleShape` e `PhysicsLayers` vêm dos ADRs que os introduzem (002, 010). Onde o ADR não fixa um campo, crie o mínimo e deixe a story do módulo dono acrescentar.
 - `[assembly: InternalsVisibleTo("Realm.Tests.EditMode.Foundation")]` só se o teste precisar de algo `internal`.
@@ -79,7 +80,7 @@
   - Then: nenhum nome começa com `UnityEngine` ou `UnityEditor`
   - Given: `ActorId(3,1)` e `ActorId(3,1)`
   - Then: `Equals`, `==` e `GetHashCode` coincidem
-  - Edge cases: `(3,1)` ≠ `(3,2)` (geração velha); `(3,1)` ≠ `(4,1)`; `default(ActorId)` ≠ qualquer ator válido; comparar não aloca
+  - Edge cases: `ActorId.None.Slot == -1` e `None` ≠ `default(ActorId)`; `(3,1)` ≠ `(3,2)` (geração velha); `(3,1)` ≠ `(4,1)`; `default(ActorId)` ≠ qualquer ator válido; comparar não aloca
 
 ---
 

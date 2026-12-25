@@ -1,0 +1,92 @@
+# Story 003: ActiveSlots devolve os slots vivos em ordem crescente e só muda quando a fila é aplicada
+
+> **Epic**: Registro de atores e spawner da arena
+> **Status**: Ready
+> **Layer**: Foundation
+> **Type**: Logic
+> **Estimate**: S
+> **Manifest Version**: 2026-12-25
+> **Last Updated**: —
+
+## Context
+
+**GDD**: — (épico sem GDD; fonte: ADR-009 §1, "Iteração", e Implementation Guidelines 1 e 13)
+**Requirement**: N/A — sem TR registrado; o registro serve TR-framedata-004 e os TRs de Locomoção e Dano que endereçam atores por `ActorId`
+*(Requirement text lives in `docs/architecture/tr-registry.yaml` — read fresh at review time)*
+
+**ADR Governing Implementation**: ADR-009: Runtime de arbitragem do Frame data e registro de atores
+**ADR Decision Summary**: `IActorRegistry.ActiveSlots` é um `ReadOnlySpan<int>` dos slots vivos em ordem crescente, refeito só quando a fila é aplicada; toda etapa que itera atores usa essa ordem.
+**ADR Version**: 2026-12-24
+
+**Engine**: Unity 6000.7.1f1 | **Risk**: LOW
+**Engine Notes**: C# puro, .NET Standard 2.1 (`ReadOnlySpan<int>`).
+
+**Control Manifest Rules (this layer)**:
+- Required: toda etapa que itera atores usa `IActorRegistry.ActiveSlots`, em ordem crescente de slot
+- Forbidden: nunca guardar `ReadOnlySpan<int> ActiveSlots` nem um slot cru fora da iteração corrente
+- Forbidden: nunca ordenar atores pela hierarquia da cena ou por `GetInstanceID`
+
+---
+
+## Acceptance Criteria
+
+*Do ADR-009 §1 e Implementation Guidelines 1 e 13, escopo desta story:*
+
+- [ ] `ActiveSlots` lista os slots vivos (o 0 incluído) em ordem estritamente crescente, qualquer que seja a ordem dos nascimentos e liberações; entre duas aplicações da fila, pedidos novos não mudam o conteúdo nem o tamanho do span
+
+---
+
+## Implementation Notes
+
+*Do ADR-009 §1:*
+
+- Array `int[] activeSlots` pré-alocado com `max_atores` e um contador; reescrito por completo (varredura dos `occupied[]` em ordem) só dentro da aplicação da fila.
+- `ActiveSlots => new ReadOnlySpan<int>(activeSlots, 0, activeCount)`: sem cópia, sem alocação.
+- O slot 0 entra no span: quem não quer o ambiente pula `slot == 0` pelo `GetKind` (decisão desta story, coerente com "slots vivos"; o ADR não exclui o 0).
+- O teste não guarda o span entre aplicações; lê de novo depois de cada uma (diretriz 13).
+
+---
+
+## Out of Scope
+
+- Story 004: a fila em si
+- Story 011: verificação de alocação
+
+---
+
+## Files
+
+- `realm-of-steel-and-sorcery/Assets/Game/Foundation/Actors/ActorRegistry.cs`
+- `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Actors/ActorRegistryActiveSlotsTests.cs`
+
+---
+
+## QA Test Cases
+
+*Do qa-lead (QL-STORY-READY ADEQUATE, 2026-12-25):*
+
+- **AC-1**: ordem crescente e estabilidade entre aplicações
+  - Given: nascimentos aplicados em lotes que ocupam os slots fora de ordem (ex.: liberar 2 e 4 e reocupar só o 4 por ordem de pedidos)
+  - When: lê `ActiveSlots` depois de cada `ApplyPending()`
+  - Then: o span tem o 0 e os vivos em ordem estritamente crescente, sem repetição, e `Length` = número de vivos
+  - Given: span lido e copiado para um array do teste
+  - When: novos `RequestSpawn`/`RequestRelease` sem aplicar
+  - Then: uma nova leitura de `ActiveSlots` é igual à cópia (conteúdo e tamanho)
+  - Edge cases: registro só com o ambiente → [0]; todos os slots ocupados → [0..max−1]; o teste nunca reusa um span de antes da aplicação (diretriz 13)
+
+---
+
+## Test Evidence
+
+**Story Type**: Logic
+**Required evidence**:
+- Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Actors/ActorRegistryActiveSlotsTests.cs`: must exist and pass
+
+**Status**: [ ] Not yet created
+
+---
+
+## Dependencies
+
+- Depends on: `production/epics/atores/story-002-menor-slot-livre-e-geracao.md`
+- Unlocks: `production/epics/atores/story-004-fila-liberacoes-antes-de-nascimentos.md`
