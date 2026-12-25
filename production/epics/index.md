@@ -7,7 +7,7 @@ Engine: Unity 6000.7.1f1
 |------|-------|--------|-----|---------|--------|
 | Estrutura de código, contratos e testes | Foundation | Esqueleto do ADR-007 | — | 9 stories | Ready |
 | Bootstrap e estados de jogo | Foundation | 59 Bootstrap | bootstrap-e-estados-de-jogo.md | Not yet created | Ready |
-| Banco de dados de conteúdo (catálogo) | Foundation | 6 Catálogo | banco-de-dados-de-conteudo.md | Not yet created | Ready |
+| Banco de dados de conteúdo (catálogo) | Foundation | 6 Catálogo | banco-de-dados-de-conteudo.md | 22 stories | Ready |
 | Registro de atores e spawner da arena | Foundation | Registro de atores | — | 17 stories | Ready |
 | Controlador de animação (ActionPlayer) | Foundation | 4 Animação | controlador-de-animacao.md | 19 stories | Ready |
 | Debug e balanceamento | Foundation | 56 Debug | debug-e-balanceamento.md | Not yet created | Ready |
