@@ -110,6 +110,7 @@ Se um desses módulos precisar de algo que hoje está num assembly com engine, a
 - **Stripping.**
   - Todo instalador tem `[UnityEngine.Scripting.Preserve]` na classe e no construtor, quando o assembly tem engine.
   - Um `link.xml` em `Assets/Game/` preserva os tipos `Realm.*.*Installer` de todos os assemblies. Isso cobre os módulos sem engine, que não enxergam `PreserveAttribute`.
+    *(Emenda de 2026-12-25, spike de verificação, item 4.)* O curinga no **nome do assembly** (`<assembly fullname="Realm.*">`) não casa com nada no linker do 6.7: com stripping Medium, o `Realm.Core.Attributes` saiu do player e nenhum instalador foi criado. Por isso o `link.xml` lista **cada assembly `Realm.*` pelo nome completo**, e dentro de cada um preserva `<type fullname="Realm.*Installer" preserve="all"/>` (o curinga em `type` funciona). A validação do Editor (ADR-004) compara essa lista com os asmdefs `Realm.*` do projeto e recusa o build se faltar algum. Evidência: `production/qa/evidence/spike-adrs-2026-12-25.md`, builds r2 e r3 em Mono e IL2CPP.
   - Os assemblies `*.DevTools` têm `[assembly: UnityEngine.Scripting.AlwaysLinkAssembly]`, porque nada os referencia.
 
 ### 5. Ferramentas de desenvolvimento (`*.DevTools`)
@@ -194,7 +195,7 @@ Assets/
 │   ├── EditMode/<Camada>/<Módulo>/  Realm.Tests.EditMode.<Camada>
 │   ├── PlayMode/<Sistema>/          Realm.Tests.PlayMode
 │   └── Support/                     Realm.Tests.Support
-└── Game/link.xml                    preserva Realm.*.*Installer
+└── Game/link.xml                    preserva *Installer, um <assembly> por nome completo (emenda 2026-12-25)
 
 Referências (setas = "depende de"):
   Presentation ─► Feature ─► Core ─► Foundation ─► Abstractions ─► Shared
@@ -329,7 +330,7 @@ internal interface IAttributesDevView {
 
 ## Risks
 - **A restrição `||` não funcionar no 6.7.** Mitigação: verificação 1 no spike. O plano B é um símbolo próprio, `REALM_DEV`, definido no perfil de build de desenvolvimento e sempre no Editor (Player Settings > Scripting Define Symbols), usado como restrição única.
-- **Stripping removendo instaladores criados por reflexão** (IL2CPP, ou Mono acima de Minimal). Mitigação: `[Preserve]`, `link.xml` para todos os `*Installer` e `AlwaysLinkAssembly` nos `*.DevTools`; verificação 4 em IL2CPP e em Mono, com stripping Medium.
+- **Stripping removendo instaladores criados por reflexão** (IL2CPP, ou Mono acima de Minimal). Mitigação: `[Preserve]`, `link.xml` para todos os `*Installer` e `AlwaysLinkAssembly` nos `*.DevTools`; verificação 4 em IL2CPP e em Mono, com stripping Medium. *(2026-12-25: a verificação 4 falhou com curinga no nome do assembly e passou com os nomes por extenso. Risco residual: um módulo novo fora da lista, coberto pela validação do Editor.)*
 - **Matriz desatualizada.** Mitigação: o script falha para asmdef sem linha. A revisão da arquitetura inclui a matriz.
 - **Testes fora de `Assets/`, ou asmdef de teste mal formado, dando falso "Passed".** Mitigação: diretriz 11, verificação 3 e o modelo gerado pelo menu.
 - **Reprodutibilidade entre backends.** Mitigação: o determinismo é garantido dentro do mesmo backend. Um teste de fumaça no Player do backend escolhido compara um cenário gravado com o resultado do Editor. Se divergir, o ADR-001 é revisto (aritmética de ponto fixo nas partes críticas).
