@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Reflection;
 using NUnit.Framework;
 using Realm.Foundation.Abstractions;
@@ -339,6 +340,74 @@ namespace Realm.Tests.EditMode.Foundation.Events
             // Act / Assert
             Assert.Throws<InvalidOperationException>(() => channel.Subscribe(new CountingSink()));
             Assert.That(channel.SubscriberCount, NUnit.Framework.Is.EqualTo(1));
+        }
+
+        [Test]
+        public void Flush_SubscriberThrows_PropagatesNextSubscriberMissesBatchAndChannelStaysUsable()
+        {
+            // Arrange
+            var log = new List<(string Sink, int[] Values)>();
+            var channel = new StepEventChannel<TestEvent>(Capacity);
+            var thrower = new RecordingSink("A", log);
+            bool fail = true;
+            thrower.OnReceive = () =>
+            {
+                if (fail) throw new InvalidOperationException("assinante com defeito");
+            };
+            channel.Subscribe(thrower);
+            channel.Subscribe(new RecordingSink("B", log));
+            channel.Publish(in E1);
+
+            // Act
+            Assert.Throws<InvalidOperationException>(() => channel.Flush());
+            fail = false;
+            channel.Publish(in E2);
+            channel.Flush();
+
+            // Assert: B perdeu o lote [1] (já trocado, não reentregue); o canal segue entregando.
+            Assert.That(log.Select(e => e.Sink + ":" + string.Join(",", e.Values)),
+                NUnit.Framework.Is.EqualTo(new[] { "A:1", "A:2", "B:2" }));
+        }
+
+        [Test]
+        public void Subscribe_CalledInsideOnEvents_ThrowsInvalidOperation()
+        {
+            // Arrange
+            var log = new List<(string Sink, int[] Values)>();
+            var channel = new StepEventChannel<TestEvent>(Capacity);
+            var sink = new RecordingSink("A", log);
+            Exception caught = null;
+            sink.OnReceive = () =>
+            {
+                try { channel.Subscribe(new CountingSink()); }
+                catch (Exception e) { caught = e; }
+            };
+            channel.Subscribe(sink);
+            channel.Publish(in E1);
+
+            // Act
+            channel.Flush();
+
+            // Assert
+            Assert.That(caught, NUnit.Framework.Is.TypeOf<InvalidOperationException>());
+            Assert.That(channel.SubscriberCount, NUnit.Framework.Is.EqualTo(1));
+        }
+
+        [Test]
+        public void Subscribe_SameInstanceTwice_ReceivesBatchTwice()
+        {
+            // Arrange
+            var channel = new StepEventChannel<TestEvent>(Capacity);
+            var sink = new CountingSink();
+            channel.Subscribe(sink);
+            channel.Subscribe(sink);
+            channel.Publish(in E1);
+
+            // Act
+            channel.Flush();
+
+            // Assert
+            Assert.That(sink.Calls, NUnit.Framework.Is.EqualTo(2));
         }
 
         [Test]

@@ -1,7 +1,7 @@
 # Story 003: StepEventChannel com buffer duplo e flush sem alocação
 
 > **Epic**: Estrutura de código, contratos e testes
-> **Status**: In Progress
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: M
@@ -87,7 +87,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Events/StepEventChannelTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] Exists — 19 testes desta story passam (EditMode batchmode 2026-12-25; 70/70 no assembly)
 
 ---
 
@@ -95,3 +95,21 @@
 
 - Depends on: `production/epics/estrutura/story-002-realm-foundation-abstractions.md`
 - Unlocks: `production/epics/estrutura/story-004-canal-fundido-por-chave.md`, `production/epics/estrutura/story-005-canal-sem-fusao-capacidade-e-transbordo.md`, `production/epics/estrutura/story-006-inscricao-so-na-composicao.md`
+
+## Completion Notes
+**Completed**: 2026-12-25
+**Criteria**: 1/1 passing (AC-1 e todos os casos do QA cobertos por `StepEventChannelTests.cs`)
+**Deviations**: ADVISORY — o teste de alocação mede o Mono do Editor; zero alocação num player IL2CPP só se prova com `ProfilerRecorder` de GC.Alloc num development build (fica para o perf do M1). ADVISORY — LP-CODE-REVIEW CONCERNS resolvidos nesta story com 3 testes (assinante que lança, Subscribe dentro de OnEvents, mesma instância duas vezes); notas repassadas à estrutura-004 (gancho de ordenação) e à bootstrap-006 (proteger o laço de flush).
+**Test Evidence**: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Events/StepEventChannelTests.cs`
+**Reviewed by**: lead-programmer (LP-CODE-REVIEW CONCERNS → revisado: testes acrescentados); QL-TEST-COVERAGE ADEQUATE; revisão de engine (unity-specialist) aprovada
+
+## Calls beyond the design
+Mantidas pelo Igris por delegação de Victor (modo automático, 2026-12-25); Victor pode mudar qualquer uma:
+- Capacidade obrigatória e > 0, sem padrão (`StepEventChannel.cs`) · kept 2026-12-25
+- Tabela fixa de 8 assinantes por padrão; `Subscribe` lança quando enche (só na composição) · kept 2026-12-25
+- `Publish` devolve `bool`; com o lote cheio descarta o evento mais novo, `OnOverflow` vazio até a 005 · kept 2026-12-25
+- `Subscribe` devolve `default(SubscriptionToken)` até a 006 · kept 2026-12-25
+- Mesma instância inscrita duas vezes recebe o lote duas vezes (a 006 deve identificar a inscrição, não a instância, no descarte do token) · kept 2026-12-25
+- `Flush`/`Subscribe` dentro de `OnEvents` lançam; exceção de assinante propaga e os seguintes perdem o lote · kept 2026-12-25
+- Classe não `sealed`, com `virtual Append`/`OnOverflow` e `protected PendingEvents` para 004/005; só thread principal · kept 2026-12-25
+

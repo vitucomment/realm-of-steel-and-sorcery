@@ -40,6 +40,8 @@
 
 ## Implementation Notes
 
+- *Da estrutura-003 (LP-CODE-REVIEW, 2026-12-25):* exceção de um assinante propaga do `Flush` do canal e os assinantes seguintes daquele canal perdem o lote (comportamento testado). O laço que dá flush em todos os canais na subetapa 6b deve proteger cada `Flush` (try/catch por canal, com diagnóstico), para que um assinante com defeito não derrube o flush dos canais seguintes no mesmo passo.
+
 - *Da estrutura-002 (LP-CODE-REVIEW, 2026-12-25):* `SimStage` nasceu em `Abstractions/Composition/SimStage.cs` sem valores. Esta story fixa os valores **explícitos** (1–6, mais `PhysicsSync` para 3b e `EventFlush` para 6b), porque a ordem do passo depende deles; não confiar na numeração implícita.
 
 *Do ADR-003 §4 e Implementation Guidelines; ADR-007 §4 (ordem dos `ISimulationStep`):*

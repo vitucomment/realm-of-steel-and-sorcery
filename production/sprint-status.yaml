@@ -48,11 +48,11 @@ stories:
     name: "StepEventChannel com buffer duplo e flush sem alocação"
     file: "production/epics/estrutura/story-003-step-event-channel-buffer-duplo.md"
     priority: must-have
-    status: in-progress
-    owner: ""
+    status: done
+    owner: "engine-programmer"
     estimate_days: 1
     blocker: ""
-    completed: ""
+    completed: "2026-12-25"
   - id: "estrutura-004"
     name: "Canal de eventos fundido por chave"
     file: "production/epics/estrutura/story-004-canal-fundido-por-chave.md"

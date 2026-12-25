@@ -38,6 +38,8 @@
 
 ## Implementation Notes
 
+- *Da estrutura-003 (LP-CODE-REVIEW, 2026-12-25):* o `StepEventChannel<T>` expõe `protected Span<T> PendingEvents`, `virtual bool Append(in T)` e `virtual void OnOverflow(in T)`, mas um `Append` sobrescrito só funde no lugar ou acrescenta no fim. A entrega ordenada por (`Slot`, índice da chave) do ADR-008 §5 pede inserção ordenada ou um gancho antes da entrega (ex.: `protected virtual void OnBeforeDeliver()` chamado no `Flush` antes de trocar o buffer). Decidir aqui; o ajuste não quebra a 003.
+
 *Do ADR-008 §5:*
 
 - O canal é genérico: ele não conhece `Before`/`After`/`Zeroed`. A semântica de `ResourceChanged` (Before do primeiro `Alter`, After/Max/LastSource do último, Zeroed se algum zerou; cura posterior não retira o "zerou") é a função `merge` que o 58 vai passar. Aqui ela é testada com um evento falso e uma **fusão de referência** em `Realm.Tests.Support`.
