@@ -225,7 +225,7 @@ public interface ICombatShapeQuery {
 7. O empurrão **deve** usar a integral analítica da F5 com o tempo local do ator. Integração explícita por Euler é proibida.
 8. **Nunca** usar `Rigidbody`, `Physics.Simulate` ou triggers (`OnTriggerEnter`) para lógica de jogo no MVP.
 9. **Nunca** usar o Character Controller do Entities.
-10. A raiz de simulação **só deve** ser escrita por `Move` ou `ILocomotionTeleport`. Escrever `transform.position` diretamente é proibido.
+10. A raiz de simulação **só deve** ser escrita por `Move` ou `ILocomotionTeleport`. Escrever `transform.position` diretamente é proibido. *(Emenda de 2026-12-25, conflito C14: exceção da §2 "Yaw da raiz por passo" (C10): a Locomoção escreve o yaw da raiz na etapa 3, antes do `Move` do mesmo passo. O spike confirmou que o `Move` não desfaz essa rotação.)*
 11. **Nunca** usar `CharacterController.velocity` nem `OnControllerColliderHit`.
 12. O estado de chão **deve** vir do `Move` principal.
 13. `Interactable` e `Hazard` **devem** usar colliders não-trigger.

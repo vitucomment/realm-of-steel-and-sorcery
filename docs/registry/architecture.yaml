@@ -40,7 +40,10 @@
 #   unsupported layout, with its number.
 
 version: 1
-last_updated: "2026-12-24"
+last_updated: "2026-12-25"
+# 2026-12-25 (C14 da revisão de arquitetura de 2026-12-25): entradas alinhadas às
+# emendas C2–C5 (2026-12-24) e C10–C13 (2026-12-25) dos ADRs 002, 005, 006, 007,
+# 009 e 010. Valores antigos ficam em comentário junto de cada entrada revisada.
 
 # ─── STATE OWNERSHIP ─────────────────────────────────────────────────────────
 # Who is the authoritative owner of each piece of shared game state.
@@ -102,13 +105,18 @@ state_ownership:
     status: active
     owner_system: controlador-de-animacao (4)
     adr: docs/architecture/adr-002-execucao-de-acoes-e-animacao.md
-    interface: "ICombatSkeleton.GetBone/GetBonePrevious (trilha de combate pré-assada)"
+    # antes (2026-12-24): interface "ICombatSkeleton.GetBone/GetBonePrevious (trilha de combate pré-assada)"
+    interface: "ICombatSkeleton.GetBone/GetBonePrevious -> PoseF LOCAL À RAIZ do ator (PoseF/QuatF em Realm.Shared), trilha de combate pré-assada no t_acao; o 4 nunca compõe com o Transform simulado (ADR-002, emenda C4)"
     write_access: ActionPlayer-only
+    notes: "Quem precisa do osso em mundo compõe com a raiz de simulação de ILocomotionReader: o Ataque (12) compõe a pose atual com a raiz atual e a anterior com GetPreviousSimulationPose (ADR-010 §5); o despachante de apresentação e o FrameEventPresenter compõem a âncora Bone com a raiz do passo (ADR-006, C11); leitores do alvo travado compõem com a raiz do alvo (ADR-005, C12)"
     referenced_by:
       - docs/architecture/adr-002-execucao-de-acoes-e-animacao.md
       - docs/architecture/adr-003-bootstrap-passo-de-simulacao-e-estados.md
+      - docs/architecture/adr-005-camera-propria-e-lock-on.md
+      - docs/architecture/adr-006-apresentacao-vfx-e-audio.md
+      - docs/architecture/adr-010-fisica-camadas-capsulas-e-empurroes.md
     added: 2026-12-24
-    revised: ""
+    revised: 2026-12-25
   - state: actor_attributes
     status: active
     owner_system: atributos (58)
@@ -155,13 +163,14 @@ state_ownership:
     status: active
     owner_system: frame-data (5)
     adr: docs/architecture/adr-009-arbitragem-e-registro-de-atores.md
-    interface: "IActionArbiter.GetCombatState/GetCurrentAction/IsInvulnerable/GetSuperArmorLevel; canal CombatStateChanged"
+    # antes (2026-12-24): interface "IActionArbiter.GetCombatState/..." (o ADR-009 chama o método de GetState)
+    interface: "IActionArbiter.GetState/GetCurrentAction/IsInvulnerable/GetSuperArmorLevel (Realm.Foundation.Abstractions, com CombatState; emenda C13); canal CombatStateChanged"
     write_access: "só o 5, na etapa 2 (forçado aplicado depois de PlayAction)"
     referenced_by:
       - docs/architecture/adr-009-arbitragem-e-registro-de-atores.md
       - docs/architecture/adr-001-resolucao-de-acertos.md
     added: 2026-12-24
-    revised: ""
+    revised: 2026-12-25
   - state: actor_identity
     status: active
     owner_system: registro de atores (Foundation)
@@ -176,12 +185,16 @@ state_ownership:
     status: active
     owner_system: locomocao (3)
     adr: docs/architecture/adr-010-fisica-camadas-capsulas-e-empurroes.md
-    interface: "ILocomotionReader (posição atual e anterior, velocidade, chão)"
-    write_access: "só CharacterController.Move na etapa 3 ou ILocomotionTeleport"
+    # antes (2026-12-24): interface "ILocomotionReader (posição atual e anterior, velocidade, chão)";
+    #   write_access "só CharacterController.Move na etapa 3 ou ILocomotionTeleport"
+    interface: "ILocomotionReader: GetSimulationPosition, GetSimulationYaw (emenda C10), GetPreviousSimulationPose (posição e yaw do passo anterior), GetLocalVelocity, IsGrounded"
+    write_access: "só a Locomoção (3): posição por CharacterController.Move na etapa 3; yaw da raiz na etapa 3, antes do Move, por rotação só em Y (transform.rotation), sem os efeitos do Teleport (ADR-010 §2 'Yaw da raiz por passo', emenda C10; dona do yaw pela emenda C5 do ADR-002); fora da etapa 3, posição e yaw só por ILocomotionTeleport"
+    notes: "Ordem da etapa 3 por slot: guardar raiz anterior (posição e yaw) → giro (regime Em ação: YawDeg do clipe + clamp(yaw_intencao, ±GetTurnLimit × dt); Livre e Guarda: F3 do GDD 3) → rotação do delta local pela frente nova → Move"
     referenced_by:
       - docs/architecture/adr-010-fisica-camadas-capsulas-e-empurroes.md
+      - docs/architecture/adr-002-execucao-de-acoes-e-animacao.md
     added: 2026-12-24
-    revised: ""
+    revised: 2026-12-25
   - state: life_state
     status: active
     owner_system: dano-e-pipeline-de-acerto (15)
@@ -234,13 +247,15 @@ state_ownership:
     status: active
     owner_system: camera (2)
     adr: docs/architecture/adr-005-camera-propria-e-lock-on.md
-    interface: "ICameraState.Yaw / LockedTarget / LockedDistance; a simulação lê só o instantâneo de entrada do passo"
+    # antes (2026-12-24): interface "ICameraState.Yaw / LockedTarget / LockedDistance; a simulação lê só o instantâneo de entrada do passo"
+    interface: "ICameraState.Yaw / LockedTarget (LockTarget = ActorId + índice do ponto, sem Transform) / LockedDistance, em Realm.Foundation.Abstractions (emenda C3). Leitores: Input (1), que copia para o instantâneo na etapa 1; HUD (50) e VFX (10) na apresentação. Frame data (5), Locomoção (3) e IA (20) leem só o instantâneo (emenda C12)"
     write_access: camera-only
     referenced_by:
       - docs/architecture/adr-005-camera-propria-e-lock-on.md
       - docs/architecture/adr-006-apresentacao-vfx-e-audio.md
+      - docs/architecture/adr-007-estrutura-de-codigo-assemblies-debug-e-testes.md
     added: 2026-12-24
-    revised: ""
+    revised: 2026-12-25
 
 interfaces:
   - contract: play_action
@@ -250,12 +265,14 @@ interfaces:
     consumers:
       - controlador-de-animacao (4)
     adr: docs/architecture/adr-002-execucao-de-acoes-e-animacao.md
-    signal_signature: "PlayResult PlayAction(ActionId, bool isCancel)"
+    # antes (2026-12-24): signal_signature "PlayResult PlayAction(ActionId, bool isCancel)"
+    signal_signature: "IActionCommandSink.PlayAction(ActorId actor, ActionId action, bool isCancel) -> PlayResult; contrato em Realm.Foundation.Abstractions, PlayResult em Realm.Shared; implementado pelo serviço de ActionPlayers (4), que encaminha ao IActionPlayer do ator; o 5 nunca referencia Realm.Foundation.Animation nem IActionPlayer (ADR-002, emenda C2)"
     referenced_by:
       - docs/architecture/adr-002-execucao-de-acoes-e-animacao.md
       - docs/architecture/adr-009-arbitragem-e-registro-de-atores.md
+      - docs/architecture/adr-007-estrutura-de-codigo-assemblies-debug-e-testes.md
     added: 2026-12-24
-    revised: ""
+    revised: 2026-12-25
   - contract: frame_events
     status: active
     pattern: event_bus
@@ -264,12 +281,14 @@ interfaces:
       - FrameEventPresenter (ADR-006), que traduz para VFX (10) e Áudio (52)
       - frame-data (5)
     adr: docs/architecture/adr-002-execucao-de-acoes-e-animacao.md
-    signal_signature: "IFrameEventSink.OnFrameEvents(ReadOnlySpan<FrameEvent>) em lote ordenado no fim da etapa 3"
+    # antes (2026-12-24): sem a nota sobre o espaço da pose do osso de emissão
+    signal_signature: "IFrameEventSink.OnFrameEvents(ReadOnlySpan<FrameEvent>) em lote ordenado no fim da etapa 3; cada FrameEvent carrega o PoseF do osso de emissão LOCAL À RAIZ (Realm.Shared); o FrameEventPresenter (com engine) compõe com a raiz e converte para UnityEngine.Pose (ADR-002, emenda C4)"
     referenced_by:
       - docs/architecture/adr-002-execucao-de-acoes-e-animacao.md
       - docs/architecture/adr-009-arbitragem-e-registro-de-atores.md
+      - docs/architecture/adr-006-apresentacao-vfx-e-audio.md
     added: 2026-12-24
-    revised: ""
+    revised: 2026-12-25
   - contract: root_motion_delta
     status: active
     pattern: direct_call
@@ -277,12 +296,14 @@ interfaces:
     consumers:
       - locomocao (3)
     adr: docs/architecture/adr-002-execucao-de-acoes-e-animacao.md
-    signal_signature: "ActionPlayer.Tick(double, out RootMotionDelta)"
+    # antes (2026-12-24): signal_signature "ActionPlayer.Tick(double, out RootMotionDelta)"
+    signal_signature: "ActionPlayer.Tick(double, out RootMotionDelta): delta em espaço LOCAL À RAIZ (PlanarXZ e YawDeg do clipe × escala_root); o Tick não gira nem move a raiz; a Locomoção (3) aplica o giro, rotaciona o XZ pela frente nova e chama Move (ADR-002, emenda C5; ADR-010 §6, emenda C10)"
     referenced_by:
       - docs/architecture/adr-002-execucao-de-acoes-e-animacao.md
       - docs/architecture/adr-003-bootstrap-passo-de-simulacao-e-estados.md
+      - docs/architecture/adr-010-fisica-camadas-capsulas-e-empurroes.md
     added: 2026-12-24
-    revised: ""
+    revised: 2026-12-25
   - contract: simulation_step
     status: active
     pattern: direct_call
@@ -369,19 +390,24 @@ interfaces:
     status: active
     pattern: direct_call
     producer: frame-data (5)
+    # antes (2026-12-24): consumidores sem a Locomoção, HUD numerado 31 (o HUD de combate é o 50),
+    #   e sem a colocação dos tipos da assinatura
     consumers:
+      - locomocao (3) (GetTurnLimit e HasMobility na etapa 3, ADR-002 emenda C5)
       - defesa (13)
       - impacto (18)
       - ia (20)
-      - hud (31)
+      - hud-de-combate (50)
       - debug (56)
     adr: docs/architecture/adr-009-arbitragem-e-registro-de-atores.md
-    signal_signature: "IActionArbiter (leitura em Realm.Foundation.Abstractions)"
+    signal_signature: "IActionArbiter (leitura em Realm.Foundation.Abstractions); CombatState, WindowKind, ActionRequest, ActionCategory e RequestSource moram também em Abstractions (emenda C13); ForcedRequest, ForcedKind e CombatStateChanged ficam no 5"
     referenced_by:
       - docs/architecture/adr-009-arbitragem-e-registro-de-atores.md
       - docs/architecture/adr-001-resolucao-de-acertos.md
+      - docs/architecture/adr-002-execucao-de-acoes-e-animacao.md
+      - docs/architecture/adr-007-estrutura-de-codigo-assemblies-debug-e-testes.md
     added: 2026-12-24
-    revised: ""
+    revised: 2026-12-25
   - contract: action_request
     status: active
     pattern: queue
@@ -411,8 +437,9 @@ interfaces:
     status: active
     pattern: event_bus
     producer: frame-data (5)
+    # antes (2026-12-24): HUD numerado 31 (o HUD de combate é o 50)
     consumers:
-      - hud (31)
+      - hud-de-combate (50)
       - ia (20)
       - audio (52)
       - debug (56)
@@ -421,7 +448,7 @@ interfaces:
     referenced_by:
       - docs/architecture/adr-009-arbitragem-e-registro-de-atores.md
     added: 2026-12-24
-    revised: ""
+    revised: 2026-12-25
   - contract: actor_lifecycle
     status: active
     pattern: direct_call
@@ -460,10 +487,25 @@ interfaces:
       - ia (20)
       - debug (56)
     adr: docs/architecture/adr-010-fisica-camadas-capsulas-e-empurroes.md
-    signal_signature: "ILocomotionReader; ILocomotionTeleport para registro e retorno fora da área"
+    # antes (2026-12-24): signal_signature "ILocomotionReader; ILocomotionTeleport para registro e retorno fora da área"
+    signal_signature: "ILocomotionReader (inclui GetSimulationYaw, emenda C10, e GetPreviousSimulationPose), usado pelo 12 para compor o ICombatSkeleton local à raiz; ILocomotionTeleport para registro e retorno fora da área"
     referenced_by:
       - docs/architecture/adr-010-fisica-camadas-capsulas-e-empurroes.md
+      - docs/architecture/adr-002-execucao-de-acoes-e-animacao.md
     added: 2026-12-24
+    revised: 2026-12-25
+  - contract: camera_input
+    status: active
+    pattern: direct_call
+    producer: input (1) (implementa)
+    consumers:
+      - camera (2) (CameraRig, no LateUpdate)
+    adr: docs/architecture/adr-005-camera-propria-e-lock-on.md
+    signal_signature: "ICameraInputSource.ConsumeOrbitDelta() -> Float2 / ConsumeLockPressed() / ConsumeSwitchGesture(out Float2), em Realm.Foundation.Abstractions; bordas de quadro, consumo único; Realm.Core.Input e Realm.Core.Camera não se referenciam (ADR-005 emenda C3; ADR-007 §7)"
+    referenced_by:
+      - docs/architecture/adr-005-camera-propria-e-lock-on.md
+      - docs/architecture/adr-007-estrutura-de-codigo-assemblies-debug-e-testes.md
+    added: 2026-12-25
     revised: ""
   - contract: damage_stages
     status: active
@@ -582,12 +624,15 @@ interfaces:
       - vfx (10)
       - audio (52)
     adr: docs/architecture/adr-006-apresentacao-vfx-e-audio.md
-    signal_signature: "IPresentationQueue.RequestVfx/RequestSignal/RequestSound, entregue no LateUpdate"
+    # antes (2026-12-24): signal_signature "IPresentationQueue.RequestVfx/RequestSignal/RequestSound, entregue no LateUpdate"
+    signal_signature: "IPresentationQueue.RequestVfx/StopVfx/RequestSignal/RequestSound, entregue no LateUpdate; contrato em Realm.Foundation.Abstractions (ADR-009) com Anchor (Float3), SignalType e ContinuousId (emenda C11); âncora Bone = PoseF local composta com a raiz de simulação do passo"
     referenced_by:
       - docs/architecture/adr-006-apresentacao-vfx-e-audio.md
       - docs/architecture/adr-003-bootstrap-passo-de-simulacao-e-estados.md
+      - docs/architecture/adr-009-arbitragem-e-registro-de-atores.md
+      - docs/architecture/adr-007-estrutura-de-codigo-assemblies-debug-e-testes.md
     added: 2026-12-24
-    revised: ""
+    revised: 2026-12-25
 
 performance_budgets:
   - target_fps: 60
@@ -1069,10 +1114,34 @@ forbidden_patterns:
     added: 2026-12-24
   - pattern: charactercontroller_move_outside_stage3
     status: active
-    description: "CharacterController.Move fora da etapa 3, ou escrita direta de transform.position da raiz."
+    description: "CharacterController.Move fora da etapa 3, ou escrita direta de transform.position da raiz. (Revisto 2026-12-25, C10: a rotação só em Y da raiz pela Locomoção na etapa 3, antes do Move, é permitida; ver locomotion_root.)"
     why: "Raiz fora do passo; Move desfaz teleporte sem sincronização."
     adr: docs/architecture/adr-010-fisica-camadas-capsulas-e-empurroes.md
     added: 2026-12-24
+  - pattern: frame_data_references_animation_assembly
+    status: active
+    description: "O Frame data (5) referenciar Realm.Foundation.Animation ou IActionPlayer; ordens ao 4 só por IActionCommandSink (Abstractions)."
+    why: "O 5 é sem engine (ADR-007 §3); a referência não compila e reabre o C2."
+    adr: docs/architecture/adr-002-execucao-de-acoes-e-animacao.md
+    added: 2026-12-25
+  - pattern: input_camera_cross_reference
+    status: active
+    description: "Realm.Core.Input e Realm.Core.Camera se referenciarem em qualquer direção; ligam-se só por ICameraInputSource e ICameraState em Abstractions."
+    why: "A Unity recusa referência circular entre asmdefs (ADR-005 emenda C3, ADR-007 §7)."
+    adr: docs/architecture/adr-007-estrutura-de-codigo-assemblies-debug-e-testes.md
+    added: 2026-12-25
+  - pattern: combat_skeleton_world_pose
+    status: active
+    description: "ICombatSkeleton compor a pose com o Transform do ator, ou um leitor usar a pose local como se fosse de mundo, ou compor a pose anterior com a raiz atual."
+    why: "A raiz entraria duas vezes ou nenhuma; a varredura do 12 e as âncoras de osso sairiam erradas (ADR-002 emenda C4, ADR-010 §5)."
+    adr: docs/architecture/adr-002-execucao-de-acoes-e-animacao.md
+    added: 2026-12-25
+  - pattern: action_tick_writes_root
+    status: active
+    description: "ActionPlayer.Tick girar ou mover a raiz, ou entregar o RootMotionDelta já rotacionado; escrever o yaw da raiz por Teleport a cada passo."
+    why: "A Locomoção é a dona do yaw (ADR-002 emenda C5); Teleport por passo zeraria empurrão e igualaria a raiz anterior à atual (ADR-010 emenda C10)."
+    adr: docs/architecture/adr-002-execucao-de-acoes-e-animacao.md
+    added: 2026-12-25
   - pattern: damage_outside_pipeline
     status: active
     description: "Escrever vida por fora do lote do 15 (exceto DevTools por SourceId.Debug)."

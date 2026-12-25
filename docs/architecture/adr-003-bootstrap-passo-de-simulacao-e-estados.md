@@ -85,7 +85,7 @@ alpha = acumulador / (1/60)   // para interpolação visual
 0. **Pré-passo do registro de atores** *(emenda do ADR-009)*: liberações e nascimentos pendentes são aplicados, na ordem da fila, antes de qualquer etapa.
 1. Input (1) e IA (20) criam pedidos (Input lê o que o Input System acumulou desde o último passo).
 2. Arbitragem (5): forçados e buffer, ordens ao 4.
-3. `ActionPlayer.Tick` de todos os atores em ordem de `ActorId` (ADR-002): tempo, giro, root motion aplicado pela Locomoção (3) com colisão, eventos em lote. A Locomoção também integra a velocidade livre dos atores em Livre nesta etapa.
+3. `ActionPlayer.Tick` de todos os atores em ordem de `ActorId` (ADR-002): tempo, giro, root motion aplicado pela Locomoção (3) com colisão, eventos em lote. *(Emenda de 2026-12-25, conflito C14: conforme a emenda C5 do ADR-002, o `Tick` só avança o tempo e entrega o root motion local à raiz; o giro é aplicado pela Locomoção (3), dona do yaw, antes do `Move`.)* A Locomoção também integra a velocidade livre dos atores em Livre nesta etapa.
    - **3b.** `Physics.SyncTransforms()` (com `autoSyncTransforms` desligado), para as consultas verem as posições finais. Não há `Physics.Simulate` no MVP: não existem corpos dinâmicos no combate. Quando o VS trouxer ragdoll (19), `Physics.Simulate(dt)` entra nesta subetapa.
 4. Golpes (12/22) varrem janelas pelo `ICombatSkeleton` (ADR-002).
 5. Dano (15) resolve o lote (ADR-001).
@@ -171,7 +171,7 @@ public interface IInterpolated { void Capture(); void Interpolate(float alpha); 
 - No Editor, apertar Play em qualquer cena **must** iniciar pela cena Bootstrap (`EditorSceneManager.playModeStartScene`), que depois carrega a cena aberta.
 - `BootstrapConfig` **must never** ser alterado em runtime.
 - `Application.runInBackground` **must** ser `true`, para a perda de foco ser tratada pela regra 16 do GDD 59 e não pelo congelamento da engine.
-- `ActorId` **must** ser atribuído pelo registro de atores (ADR-001), nunca por `GetInstanceID`/`EntityId`.
+- `ActorId` **must** ser atribuído pelo registro de atores (ADR-009), nunca por `GetInstanceID`/`EntityId`. *(Emenda de 2026-12-25, conflito C14 da revisão independente: o texto citava "registro de atores (ADR-001)"; o dono do registro e do `ActorId (Slot, Generation)` é o ADR-009 §1. Nenhuma decisão muda.)*
 
 ## Alternatives Considered
 
