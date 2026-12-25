@@ -1,0 +1,1 @@
+{ "name": "Realm.Foundation.DevTools", "references": ["Realm.Foundation.Abstractions"], "autoReferenced": false, "defineConstraints": ["UNITY_EDITOR || DEVELOPMENT_BUILD"], "noEngineReferences": false }

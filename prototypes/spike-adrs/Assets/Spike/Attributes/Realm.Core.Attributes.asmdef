@@ -1,0 +1,1 @@
+{ "name": "Realm.Core.Attributes", "references": ["Realm.Shared", "Realm.Foundation.Abstractions"], "autoReferenced": false, "noEngineReferences": true }

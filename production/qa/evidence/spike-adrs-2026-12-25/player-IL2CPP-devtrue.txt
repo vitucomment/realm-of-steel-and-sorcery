@@ -1,0 +1,3 @@
+platform=WindowsPlayer dev=True backend=Mono unity=6000.7.1f1
+realmAssemblies=Realm.Foundation.Abstractions
+bench actors=20 steps=600 meanMs=0,1775 p50Ms=0,1764 p95Ms=0,2369 maxMs=0,3339

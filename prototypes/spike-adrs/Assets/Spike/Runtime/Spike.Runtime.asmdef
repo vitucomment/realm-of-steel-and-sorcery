@@ -1,0 +1,1 @@
+{ "name": "Spike.Runtime", "references": ["Realm.Shared", "Realm.Foundation.Abstractions", "Realm.Core.Attributes", "Unity.InputSystem"], "autoReferenced": true }

@@ -1,0 +1,5 @@
+platform=WindowsPlayer dev=True backend=Mono unity=6000.7.1f1
+realmAssemblies=Realm.Core.Attributes,Realm.Foundation.Abstractions,Realm.Foundation.DevTools
+ServiceInstallerOK Realm.Core.Attributes.AttributesInstaller
+DevInstallerOK Realm.Foundation.DevTools.CoreDevInstaller order=0
+bench actors=20 steps=600 meanMs=0,1336 p50Ms=0,1320 p95Ms=0,2125 maxMs=0,3085

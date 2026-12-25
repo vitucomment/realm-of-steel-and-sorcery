@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="20" result="Failed(Child)" total="20" passed="19" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-25 03:27:44Z" end-time="2026-12-25 03:27:44Z" duration="0,42151">
+  <test-suite type="TestSuite" id="1026" name="spike-adrs" fullname="spike-adrs" runstate="Runnable" testcasecount="20" result="Failed" site="Child" start-time="2026-12-25 03:27:44Z" end-time="2026-12-25 03:27:44Z" duration="0.421510" total="20" passed="19" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1048" name="Spike.Tests.PlayMode.dll" fullname="C:/Igris/projetos/rpg-3d/prototypes/spike-adrs/Library/ScriptAssemblies/Spike.Tests.PlayMode.dll" runstate="Runnable" testcasecount="20" result="Failed" site="Child" start-time="2026-12-25 03:27:44Z" end-time="2026-12-25 03:27:44Z" duration="0.415905" total="20" passed="19" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="77028" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestFixture" id="1027" name="PhysicsSpikeTests" fullname="PhysicsSpikeTests" classname="PhysicsSpikeTests" runstate="Runnable" testcasecount="20" result="Failed" site="Child" start-time="2026-12-25 03:27:44Z" end-time="2026-12-25 03:27:44Z" duration="0.414593" total="20" passed="19" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-case id="1040" name="ADR003_1_Diag_ControllerQueryPoseAfterMove" fullname="PhysicsSpikeTests.ADR003_1_Diag_ControllerQueryPoseAfterMove" methodname="ADR003_1_Diag_ControllerQueryPoseAfterMove" classname="PhysicsSpikeTests" runstate="Runnable" seed="1872082499" result="Passed" start-time="2026-12-25 03:27:44Z" end-time="2026-12-25 03:27:44Z" duration="0.013378" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <reason>
+            <message><![CDATA[criado+sync: ve0=False ve0(todas camadas)=False layer=8; apos Move x=5,00: ve0=False ve5=False; apos SyncTransforms: ve0=False ve5=False; apos tocar transform+Sync: ve0=False ve5=False; apos desligar/religar CC: ve0=False ve5=True; apos 2o Move x=8,00: ve5=True ve8=False; apos Physics.Simulate(1e-4) (diagnostico): ve5=False ve8=True x=8,00]]></message>
+          </reason>
+          <output><![CDATA[ADR003_1_Diag criado+sync: ve0=False ve0(todas camadas)=False layer=8; apos Move x=5,00: ve0=False ve5=False; apos SyncTransforms: ve0=False ve5=False; apos tocar transform+Sync: ve0=False ve5=False; apos desligar/religar CC: ve0=False ve5=True; apos 2o Move x=8,00: ve5=True ve8=False; apos Physics.Simulate(1e-4) (diagnostico): ve5=False ve8=True x=8,00
+]]></output>
+        </test-case>
+        <test-case id="1041" name="ADR003_1_QueriesSeeControllerRootAfterSync" fullname="PhysicsSpikeTests.ADR003_1_QueriesSeeControllerRootAfterSync" methodname="ADR003_1_QueriesSeeControllerRootAfterSync" classname="PhysicsSpikeTests" runstate="Runnable" seed="490524481" result="Failed" start-time="2026-12-25 03:27:44Z" end-time="2026-12-25 03:27:44Z" duration="0.005216" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[  a cápsula do CC nas consultas não acompanhou Move + SyncTransforms
+  Expected: True
+  But was:  False
+]]></message>
+            <stack-trace><![CDATA[at PhysicsSpikeTests.ADR003_1_QueriesSeeControllerRootAfterSync () [0x00097] in C:\Igris\projetos\rpg-3d\prototypes\spike-adrs\Assets\Tests\PlayMode\PhysicsSpikeTests.cs:215
+]]></stack-trace>
+          </failure>
+          <output><![CDATA[ADR003_1 consulta contra ActorBody: antes ve0=True; apos Move+SyncTransforms ve5=False ve0(antiga)=True
+]]></output>
+        </test-case>
+        <test-case id="1042" name="ADR003_1_ScriptModeDoesNotSimulateAutomatically" fullname="PhysicsSpikeTests.ADR003_1_ScriptModeDoesNotSimulateAutomatically" methodname="ADR003_1_ScriptModeDoesNotSimulateAutomatically" classname="PhysicsSpikeTests" runstate="Runnable" seed="1382086362" result="Passed" start-time="2026-12-25 03:27:44Z" end-time="2026-12-25 03:27:44Z" duration="0.292966" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[ADR003_1 rigidbody y apos 15 FixedUpdates em Script=10,0000
+]]></output>
+        </test-case>
+        <test-case id="1039" name="ADR003_1_SyncTransformsMakesMoveAndEnvironmentSweepsCoherent" fullname="PhysicsSpikeTests.ADR003_1_SyncTransformsMakesMoveAndEnvironmentSweepsCoherent" methodname="ADR003_1_SyncTransformsMakesMoveAndEnvironmentSweepsCoherent" classname="PhysicsSpikeTests" runstate="Runnable" seed="1072189480" result="Passed" start-time="2026-12-25 03:27:44Z" end-time="2026-12-25 03:27:44Z" duration="0.002160" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[ADR003_1 ray antes da sync x=2,500, depois x=5,500, cc.x apos Move=4,950; consulta ve CC na posicao nova sem sync=False, na antiga=False; apos 3b nova=False, antiga=False
+]]></output>
+        </test-case>
+        <test-case id="1044" name="ADR003_3_AdditiveLoadAndUnloadKeepPersistentScene" fullname="PhysicsSpikeTests.ADR003_3_AdditiveLoadAndUnloadKeepPersistentScene" methodname="ADR003_3_AdditiveLoadAndUnloadKeepPersistentScene" classname="PhysicsSpikeTests" runstate="Runnable" seed="1990938487" result="Passed" start-time="2026-12-25 03:27:44Z" end-time="2026-12-25 03:27:44Z" duration="0.005455" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[ADR003_3 apos descarga: persistente=True ativa=InitTestScene23f030d2-0b71-4934-83a1-62929bb94b83 arenaMarker=False
+]]></output>
+        </test-case>
+        <test-case id="1045" name="ADR003_5_InputTimeBaseObservation" fullname="PhysicsSpikeTests.ADR003_5_InputTimeBaseObservation" methodname="ADR003_5_InputTimeBaseObservation" classname="PhysicsSpikeTests" runstate="Runnable" seed="1523262617" result="Passed" start-time="2026-12-25 03:27:44Z" end-time="2026-12-25 03:27:44Z" duration="0.002707" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[ADR003_5 base de tempo: InputState.currentTime=0,4160 realtimeSinceStartupAsDouble=0,4160 Time.unscaledTimeAsDouble=0,4159
+]]></output>
+        </test-case>
+        <test-case id="1043" name="ADR005_1_SphereCastUsesSceneSyncedAtStep3b" fullname="PhysicsSpikeTests.ADR005_1_SphereCastUsesSceneSyncedAtStep3b" methodname="ADR005_1_SphereCastUsesSceneSyncedAtStep3b" classname="PhysicsSpikeTests" runstate="Runnable" seed="2123613444" result="Passed" start-time="2026-12-25 03:27:44Z" end-time="2026-12-25 03:27:44Z" duration="0.001111" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[ADR005_1 spherecast dist antes=2,250 depois=5,250
+]]></output>
+        </test-case>
+        <test-case id="1046" name="ADR006_7_NumRealVoicesAcceptsVoicesMaxPlus4" fullname="PhysicsSpikeTests.ADR006_7_NumRealVoicesAcceptsVoicesMaxPlus4" methodname="ADR006_7_NumRealVoicesAcceptsVoicesMaxPlus4" classname="PhysicsSpikeTests" runstate="Runnable" seed="956718883" result="Passed" start-time="2026-12-25 03:27:44Z" end-time="2026-12-25 03:27:44Z" duration="0.060450" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[ADR006_7 numRealVoices antes=32 pedido=36 Reset=True depois=36 dspBuffer=1024 sampleRate=48000 speakerMode=Stereo
+]]></output>
+        </test-case>
+        <test-case id="1028" name="ADR010_0_SavedSettingsWereActiveBeforeSetUp" fullname="PhysicsSpikeTests.ADR010_0_SavedSettingsWereActiveBeforeSetUp" methodname="ADR010_0_SavedSettingsWereActiveBeforeSetUp" classname="PhysicsSpikeTests" runstate="Runnable" seed="1878068107" result="Passed" start-time="2026-12-25 03:27:44Z" end-time="2026-12-25 03:27:44Z" duration="0.000696" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1030" name="ADR010_1_ActorBodyControllersPassThroughEachOther" fullname="PhysicsSpikeTests.ADR010_1_ActorBodyControllersPassThroughEachOther" methodname="ADR010_1_ActorBodyControllersPassThroughEachOther" classname="PhysicsSpikeTests" runstate="Runnable" seed="856928430" result="Passed" start-time="2026-12-25 03:27:44Z" end-time="2026-12-25 03:27:44Z" duration="0.000845" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[ADR010_1 cc-cc ignorado: a.x=4,0000 b.x=2,0000 flags=None
+]]></output>
+        </test-case>
+        <test-case id="1031" name="ADR010_1_Control_ActorBodyControllersBlockWhenMatrixPairEnabled" fullname="PhysicsSpikeTests.ADR010_1_Control_ActorBodyControllersBlockWhenMatrixPairEnabled" methodname="ADR010_1_Control_ActorBodyControllersBlockWhenMatrixPairEnabled" classname="PhysicsSpikeTests" runstate="Runnable" seed="79178955" result="Passed" start-time="2026-12-25 03:27:44Z" end-time="2026-12-25 03:27:44Z" duration="0.000856" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[ADR010_1 controle cc-cc ligado: a.x=0,9500 flags=Sides
+]]></output>
+        </test-case>
+        <test-case id="1029" name="ADR010_1_MoveCollidesWithEnvironmentLayer" fullname="PhysicsSpikeTests.ADR010_1_MoveCollidesWithEnvironmentLayer" methodname="ADR010_1_MoveCollidesWithEnvironmentLayer" classname="PhysicsSpikeTests" runstate="Runnable" seed="81199583" result="Passed" start-time="2026-12-25 03:27:44Z" end-time="2026-12-25 03:27:44Z" duration="0.000880" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[ADR010_1 wall: x=1,9500 flags=Sides
+]]></output>
+        </test-case>
+        <test-case id="1033" name="ADR010_2_Control_DefaultMinMoveDistanceDropsTenthOfMillimeter" fullname="PhysicsSpikeTests.ADR010_2_Control_DefaultMinMoveDistanceDropsTenthOfMillimeter" methodname="ADR010_2_Control_DefaultMinMoveDistanceDropsTenthOfMillimeter" classname="PhysicsSpikeTests" runstate="Runnable" seed="1947488824" result="Passed" start-time="2026-12-25 03:27:44Z" end-time="2026-12-25 03:27:44Z" duration="0.000805" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[ADR010_2 controle min=0.001: 100x0.1mm -> 0,0000 mm
+]]></output>
+        </test-case>
+        <test-case id="1032" name="ADR010_2_MinMoveDistanceZeroAppliesTenthOfMillimeter" fullname="PhysicsSpikeTests.ADR010_2_MinMoveDistanceZeroAppliesTenthOfMillimeter" methodname="ADR010_2_MinMoveDistanceZeroAppliesTenthOfMillimeter" classname="PhysicsSpikeTests" runstate="Runnable" seed="1303122304" result="Passed" start-time="2026-12-25 03:27:44Z" end-time="2026-12-25 03:27:44Z" duration="0.000772" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[ADR010_2 min=0: 1x0.1mm -> 0,10000 mm; 100x0.1mm -> 10,0000 mm
+]]></output>
+        </test-case>
+        <test-case id="1034" name="ADR010_4_QueriesIgnoreTriggers" fullname="PhysicsSpikeTests.ADR010_4_QueriesIgnoreTriggers" methodname="ADR010_4_QueriesIgnoreTriggers" classname="PhysicsSpikeTests" runstate="Runnable" seed="1345542221" result="Passed" start-time="2026-12-25 03:27:44Z" end-time="2026-12-25 03:27:44Z" duration="0.001476" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[ADR010_4 triggers: off ray=False sphere=False; on ray=True sphere=True
+]]></output>
+        </test-case>
+        <test-case id="1035" name="ADR010_4_RaycastIgnoresBackfaces" fullname="PhysicsSpikeTests.ADR010_4_RaycastIgnoresBackfaces" methodname="ADR010_4_RaycastIgnoresBackfaces" classname="PhysicsSpikeTests" runstate="Runnable" seed="196660356" result="Passed" start-time="2026-12-25 03:27:44Z" end-time="2026-12-25 03:27:44Z" duration="0.001889" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[ADR010_4 backface ray: off=False frontFaceOff=True on=True
+]]></output>
+        </test-case>
+        <test-case id="1036" name="ADR010_4_SphereCastIgnoresBackfaces" fullname="PhysicsSpikeTests.ADR010_4_SphereCastIgnoresBackfaces" methodname="ADR010_4_SphereCastIgnoresBackfaces" classname="PhysicsSpikeTests" runstate="Runnable" seed="598341356" result="Passed" start-time="2026-12-25 03:27:44Z" end-time="2026-12-25 03:27:44Z" duration="0.000828" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[ADR010_4 backface sphere: off=False on=True
+]]></output>
+        </test-case>
+        <test-case id="1038" name="ADR010_5_Control_DirectTransformWriteIsUndoneByMove" fullname="PhysicsSpikeTests.ADR010_5_Control_DirectTransformWriteIsUndoneByMove" methodname="ADR010_5_Control_DirectTransformWriteIsUndoneByMove" classname="PhysicsSpikeTests" runstate="Runnable" seed="2019071572" result="Passed" start-time="2026-12-25 03:27:44Z" end-time="2026-12-25 03:27:44Z" duration="0.000692" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[ADR010_5 controle escrita direta: x=0,2000
+]]></output>
+        </test-case>
+        <test-case id="1037" name="ADR010_5_TeleportThenMoveStartsFromNewPosition" fullname="PhysicsSpikeTests.ADR010_5_TeleportThenMoveStartsFromNewPosition" methodname="ADR010_5_TeleportThenMoveStartsFromNewPosition" classname="PhysicsSpikeTests" runstate="Runnable" seed="1712136038" result="Passed" start-time="2026-12-25 03:27:44Z" end-time="2026-12-25 03:27:44Z" duration="0.000926" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[ADR010_5 teleport+move: x=10,1000; consulta sem sync global logo apos Teleport: ve em x=10 True, ve na origem False
+]]></output>
+        </test-case>
+        <test-case id="1047" name="ADR010_C10_RotateRootEachStepBeforeMove" fullname="PhysicsSpikeTests.ADR010_C10_RotateRootEachStepBeforeMove" methodname="ADR010_C10_RotateRootEachStepBeforeMove" classname="PhysicsSpikeTests" runstate="Runnable" seed="1993729233" result="Passed" start-time="2026-12-25 03:27:44Z" end-time="2026-12-25 03:27:44Z" duration="0.005037" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[ADR010_C10 120 passos girando 3 graus/passo: saltoMax=0,0000 mm erroPassoMax=0,0001 mm desvioDirMax=0,0198 graus rotacaoFinalErr=0,0000 graus; parede: avancou=1,9500 m (esperado ~1,95) flags=Sides
+Saving results to: C:/Users/victo/AppData/LocalLow/DefaultCompany/spike-adrs\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

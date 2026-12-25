@@ -1,0 +1,11 @@
+<linker>
+  <!-- ADR-007 §4. 1ª rodada (2026-12-24) só tinha o curinga abaixo e o linker removeu os assemblies. -->
+  <assembly fullname="Realm.*">
+    <type fullname="Realm.*Installer" preserve="all"/>
+  </assembly>
+  <!-- 2ª rodada (2026-12-25): nomes por extenso -->
+  <assembly fullname="Realm.Core.Attributes">
+    <type fullname="Realm.*Installer" preserve="all"/>
+  </assembly>
+  <assembly fullname="Realm.Foundation.DevTools" preserve="all"/>
+</linker>
