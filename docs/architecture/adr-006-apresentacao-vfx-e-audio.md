@@ -152,7 +152,7 @@ public readonly struct Anchor { /* Bone(ActorId, CombatBoneId) | World(Float3) |
 
 ## Risks
 - **Picos declarados errados estourarem a GPU.** Mitigação: o Debug (56) compara reserva declarada com a contagem real em desenvolvimento (leitura lenta permitida só lá).
-- **Latência de áudio acima da meta no PC.** Mitigação: verificação 4; ajustar a configuração de DSP pela API nova do 6.7.
+- **Latência de áudio acima da meta no PC.** Mitigação: verificação 4; ajustar a configuração de DSP pela API nova do 6.7. *(Emenda de 2026-12-25, spike de verificação: o buffer padrão de 1024×4 já soma 85,3 ms, acima dos 36,7 ms. O projeto usa a configuração de "melhor latência" (256×4, 21,3 ms de buffer). A medição de ponta a ponta com microfone continua pendente com Victor.)*
 - **`playRate` 0 não congelar algum bloco do VFX Graph.** Mitigação: verificação 1; fallback `pause = true`.
 
 ## GDD Requirements Addressed
