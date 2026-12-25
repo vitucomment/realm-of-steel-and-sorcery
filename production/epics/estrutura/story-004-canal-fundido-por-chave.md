@@ -1,12 +1,12 @@
 # Story 004: Canal de eventos fundido por chave
 
 > **Epic**: Estrutura de código, contratos e testes
-> **Status**: Ready
+> **Status**: In Progress
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: M
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: —
+> **Last Updated**: 2026-12-25
 
 ## Context
 

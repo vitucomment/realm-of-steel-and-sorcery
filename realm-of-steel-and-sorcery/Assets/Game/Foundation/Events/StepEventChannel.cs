@@ -16,7 +16,8 @@ namespace Realm.Foundation.Events
     /// <para>Os dois buffers e a tabela de assinantes são alocados no construtor e nunca crescem.
     /// <see cref="Publish"/> e <see cref="Flush"/> não alocam.</para>
     /// <para>Thread-safety: não é thread-safe. Use só na thread principal (passo de simulação e LateUpdate).</para>
-    /// <para>Pontos de extensão: a fusão por chave (story 004) sobrescreve <see cref="Append"/>;
+    /// <para>Pontos de extensão: a fusão por chave (story 004) sobrescreve <see cref="Append"/> e
+    /// <see cref="OnBeforeDeliver"/>;
     /// o transbordo com diagnóstico e o <c>Sequence</c> (story 005) sobrescrevem <see cref="Append"/>
     /// e/ou <see cref="OnOverflow"/>.</para>
     /// </remarks>
@@ -123,6 +124,9 @@ namespace Realm.Foundation.Events
         {
             if (_flushing) throw new InvalidOperationException("Flush reentrante: não chame Flush dentro de OnEvents.");
 
+            if (_writeCount == 0) return;
+
+            OnBeforeDeliver();
             int count = _writeCount;
             if (count == 0) return;
 
@@ -158,6 +162,15 @@ namespace Realm.Foundation.Events
             if (_writeCount == _write.Length) return false;
             _write[_writeCount++] = evt;
             return true;
+        }
+
+        /// <summary>
+        /// Chamado por <see cref="Flush"/> com lote não vazio, antes da troca de buffer e da entrega, mesmo sem
+        /// assinantes. A subclasse pode reescrever ou reordenar <see cref="PendingEvents"/> no lugar (a story 004
+        /// ordena por chave aqui). Padrão: nada. Não pode alocar nem publicar neste canal.
+        /// </summary>
+        protected virtual void OnBeforeDeliver()
+        {
         }
 
         /// <summary>
