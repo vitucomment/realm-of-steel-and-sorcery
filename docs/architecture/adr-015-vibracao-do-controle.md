@@ -212,7 +212,7 @@ public interface IRumbleSettings {
 |------------|-------------|--------------------------|
 | input-e-controlador-do-jogador.md | Regra 13: serviço de vibração, pedidos (intensidade 0–1, duração) do Impacto e de outros sistemas | `RequestRumble` na fila, envelope no despachante, `RumbleService` como dono dos motores |
 | input-e-controlador-do-jogador.md | Regra 13 e critério 12: `× escala_vibracao`, 0 desliga, teto `vibracao_max` | `min(bruta × escala, vibracao_max)` no `RumbleService`; teste EditMode com os três casos do critério |
-| input-e-controlador-do-jogador.md | Regra 13: sem vibração com Teclado+Mouse | Saída 0 e `ResetHaptics` no controle anterior quando o esquema muda |
+| input-e-controlador-do-jogador.md | Regra 13: sem vibração com Teclado+Mouse | Saída 0 e `SetMotorSpeeds(0, 0)` no controle anterior quando o esquema muda (como no §3; `ResetHaptics` só no descarte) *(correção de texto, 2026-12-25)* |
 | input-e-controlador-do-jogador.md | Edge Cases: pedido com tempo parado descartado; vibração em curso para ao pausar | §4: envelope esvaziado com `IsPaused`/`GameScale == 0`; sem `ResumeHaptics` |
 | input-e-controlador-do-jogador.md | Regra 15: sem estado estático, criado pelo Bootstrap | `RumbleService` e `RumbleEnvelope` registrados pelos instaladores (ADR-007) |
 | input-e-controlador-do-jogador.md | Regra 12: controle desconectado | Referência solta sem escrita; a pausa por "controle" limpa o envelope |
