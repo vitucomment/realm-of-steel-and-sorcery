@@ -1,0 +1,1 @@
+{"pureModules":["Realm.Pure"],"assemblies":{"Realm.Shared":{"internal":[],"external":[]},"Realm.Foundation.Abstractions":{"internal":["Realm.Shared"],"external":[]},"Realm.Tests.EditMode.X":{"internal":["Realm.Shared"],"external":["UnityEngine.TestRunner"]}}}

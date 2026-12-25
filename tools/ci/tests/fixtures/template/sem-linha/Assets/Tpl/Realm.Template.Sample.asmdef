@@ -1,0 +1,7 @@
+{
+  "name": "Realm.Template.Sample",
+  "references": ["Realm.Shared"],
+  "includePlatforms": [],
+  "autoReferenced": false,
+  "noEngineReferences": true
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Realm.Foo.DevTools",
+  "references": [],
+  "includePlatforms": [],
+  "autoReferenced": false,
+  "noEngineReferences": true
+}

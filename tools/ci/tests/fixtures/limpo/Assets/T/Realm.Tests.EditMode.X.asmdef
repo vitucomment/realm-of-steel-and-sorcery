@@ -1,0 +1,7 @@
+{
+  "name": "Realm.Tests.EditMode.X",
+  "references": ["UnityEngine.TestRunner","Realm.Shared"],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": false,
+  "noEngineReferences": false
+}

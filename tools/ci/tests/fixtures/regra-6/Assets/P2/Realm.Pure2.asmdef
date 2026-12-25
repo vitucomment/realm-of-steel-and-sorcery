@@ -1,0 +1,7 @@
+{
+  "name": "Realm.Pure2",
+  "references": ["Unity.InputSystem"],
+  "includePlatforms": [],
+  "autoReferenced": false,
+  "noEngineReferences": true
+}

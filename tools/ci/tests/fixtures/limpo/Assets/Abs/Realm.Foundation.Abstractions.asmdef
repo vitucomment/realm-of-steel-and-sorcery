@@ -1,0 +1,7 @@
+{
+  "name": "Realm.Foundation.Abstractions",
+  "references": ["GUID:aaaa1111"],
+  "includePlatforms": [],
+  "autoReferenced": false,
+  "noEngineReferences": true
+}
