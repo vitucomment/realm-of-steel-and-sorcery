@@ -1,4 +1,10 @@
+<!-- PROTOTYPE - NOT FOR PRODUCTION -->
 # Spike de verificação dos ADRs 001–010
+
+**Hipótese:** as premissas de engine dos ADRs 001–010 valem no Unity 6.7 (passo fixo, CharacterController, assemblies, testes, entrada, custo).
+**Como rodar:** Unity.exe -batchmode -projectPath prototypes/spike-adrs -runTests -testPlatform EditMode|PlayMode -testResults <xml>.
+**Status:** em andamento (blocos 1, 2 e 4 concluídos em 2026-12-25).
+**Achados:** física e entrada confirmadas; curinga em <assembly> no link.xml não preserva assemblies (ADR-007 §4 precisa listar por nome); consultas de física não veem a cápsula do CharacterController sem Physics.Simulate.
 
 Projeto Unity 6000.7.1f1 descartável. Ele testa as premissas de engine dos ADRs antes da aceitação. Não é código de jogo e nada daqui vai para `realm-of-steel-and-sorcery/`.
 
