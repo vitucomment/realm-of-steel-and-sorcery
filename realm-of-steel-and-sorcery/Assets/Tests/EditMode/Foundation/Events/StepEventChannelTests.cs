@@ -5,6 +5,7 @@ using System.Reflection;
 using NUnit.Framework;
 using Realm.Foundation.Abstractions;
 using Realm.Foundation.Events;
+using Realm.Shared;
 using UnityEngine.TestTools.Constraints;
 using Is = UnityEngine.TestTools.Constraints.Is;
 
@@ -56,6 +57,11 @@ namespace Realm.Tests.EditMode.Foundation.Events
         }
 
         /// <summary>Assinante sem alocação: só conta chamadas e soma valores.</summary>
+        private sealed class Diagnostics : IDiagnosticSink
+        {
+            public void Report(DiagnosticCode code, ActorId actor, int detail) { }
+        }
+
         private sealed class CountingSink : IStepEventSink<TestEvent>
         {
             public int Calls;
@@ -99,11 +105,22 @@ namespace Realm.Tests.EditMode.Foundation.Events
         }
 
         [Test]
+        public void Seal_WithoutDiagnostics_RejectsIncompleteComposition()
+        {
+#pragma warning disable CS0618
+            var channel = new StepEventChannel<TestEvent>(Capacity);
+#pragma warning restore CS0618
+
+            Assert.Throws<InvalidOperationException>(() => channel.Seal());
+            Assert.IsFalse(channel.IsSealed);
+        }
+
+        [Test]
         public void Flush_ThreeSubscribersThreeEvents_EachReceivesBatchInSubscriptionOrder()
         {
             // Arrange
             var log = new List<(string Sink, int[] Values)>();
-            var channel = new StepEventChannel<TestEvent>(Capacity);
+            var channel = new StepEventChannel<TestEvent>(Capacity, OverflowPolicy.DropNewest, new Diagnostics());
             channel.Subscribe(new RecordingSink("A", log));
             channel.Subscribe(new RecordingSink("B", log));
             channel.Subscribe(new RecordingSink("C", log));
@@ -128,7 +145,7 @@ namespace Realm.Tests.EditMode.Foundation.Events
         {
             // Arrange
             var log = new List<(string Sink, int[] Values)>();
-            var channel = new StepEventChannel<TestEvent>(Capacity);
+            var channel = new StepEventChannel<TestEvent>(Capacity, OverflowPolicy.DropNewest, new Diagnostics());
             var b = new RecordingSink("B", log);
             bool published = false;
             b.OnReceive = () =>
@@ -165,7 +182,7 @@ namespace Realm.Tests.EditMode.Foundation.Events
         public void Flush_WarmedUpChannelAndSubscribers_DoesNotAllocate()
         {
             // Arrange
-            var channel = new StepEventChannel<TestEvent>(Capacity);
+            var channel = new StepEventChannel<TestEvent>(Capacity, OverflowPolicy.DropNewest, new Diagnostics());
             var a = new CountingSink();
             var b = new CountingSink();
             var c = new CountingSink();
@@ -190,7 +207,7 @@ namespace Realm.Tests.EditMode.Foundation.Events
         public void PublishAndFlush_WarmedUpWithRepublishingSubscriber_DoesNotAllocate()
         {
             // Arrange
-            var channel = new StepEventChannel<TestEvent>(Capacity);
+            var channel = new StepEventChannel<TestEvent>(Capacity, OverflowPolicy.DropNewest, new Diagnostics());
             var counter = new CountingSink();
             var republisher = new RepublishingSink(channel, E4);
             channel.Subscribe(counter);
@@ -213,7 +230,7 @@ namespace Realm.Tests.EditMode.Foundation.Events
         public void Flush_NoEvents_CallsNoSubscriber()
         {
             // Arrange
-            var channel = new StepEventChannel<TestEvent>(Capacity);
+            var channel = new StepEventChannel<TestEvent>(Capacity, OverflowPolicy.DropNewest, new Diagnostics());
             var sink = new CountingSink();
             channel.Subscribe(sink);
 
@@ -228,7 +245,7 @@ namespace Realm.Tests.EditMode.Foundation.Events
         public void Flush_NoSubscribers_DiscardsBatch()
         {
             // Arrange
-            var channel = new StepEventChannel<TestEvent>(Capacity);
+            var channel = new StepEventChannel<TestEvent>(Capacity, OverflowPolicy.DropNewest, new Diagnostics());
             PublishThree(channel);
 
             // Act
@@ -246,7 +263,7 @@ namespace Realm.Tests.EditMode.Foundation.Events
         public void Flush_TwiceInARow_SecondDeliversNothing()
         {
             // Arrange
-            var channel = new StepEventChannel<TestEvent>(Capacity);
+            var channel = new StepEventChannel<TestEvent>(Capacity, OverflowPolicy.DropNewest, new Diagnostics());
             var sink = new CountingSink();
             channel.Subscribe(sink);
             PublishThree(channel);
@@ -266,7 +283,7 @@ namespace Realm.Tests.EditMode.Foundation.Events
         {
             // Arrange
             var log = new List<(string Sink, int[] Values)>();
-            var channel = new StepEventChannel<TestEvent>(Capacity);
+            var channel = new StepEventChannel<TestEvent>(Capacity, OverflowPolicy.DropNewest, new Diagnostics());
             channel.Subscribe(new RecordingSink("A", log));
 
             // Act
@@ -289,7 +306,7 @@ namespace Realm.Tests.EditMode.Foundation.Events
         public void Publish_BatchFull_ReturnsFalseAndKeepsOldestEvents()
         {
             // Arrange
-            var channel = new StepEventChannel<TestEvent>(capacity: 2);
+            var channel = new StepEventChannel<TestEvent>(2, OverflowPolicy.DropNewest, new Diagnostics());
             var sink = new CountingSink();
             channel.Subscribe(sink);
 
@@ -310,21 +327,21 @@ namespace Realm.Tests.EditMode.Foundation.Events
         public void Constructor_NonPositiveCapacity_ThrowsArgumentOutOfRange(int capacity)
         {
             // Arrange / Act / Assert
-            Assert.Throws<ArgumentOutOfRangeException>(() => new StepEventChannel<TestEvent>(capacity));
+            Assert.Throws<ArgumentOutOfRangeException>(() => new StepEventChannel<TestEvent>(capacity, OverflowPolicy.DropNewest, new Diagnostics()));
         }
 
         [Test]
         public void Constructor_NonPositiveMaxSubscribers_ThrowsArgumentOutOfRange()
         {
             // Arrange / Act / Assert
-            Assert.Throws<ArgumentOutOfRangeException>(() => new StepEventChannel<TestEvent>(Capacity, 0));
+            Assert.Throws<ArgumentOutOfRangeException>(() => new StepEventChannel<TestEvent>(Capacity, OverflowPolicy.DropNewest, new Diagnostics(), 0));
         }
 
         [Test]
         public void Subscribe_NullSink_ThrowsArgumentNull()
         {
             // Arrange
-            var channel = new StepEventChannel<TestEvent>(Capacity);
+            var channel = new StepEventChannel<TestEvent>(Capacity, OverflowPolicy.DropNewest, new Diagnostics());
 
             // Act / Assert
             Assert.Throws<ArgumentNullException>(() => channel.Subscribe(null));
@@ -334,7 +351,7 @@ namespace Realm.Tests.EditMode.Foundation.Events
         public void Subscribe_TableFull_ThrowsInvalidOperation()
         {
             // Arrange
-            var channel = new StepEventChannel<TestEvent>(Capacity, maxSubscribers: 1);
+            var channel = new StepEventChannel<TestEvent>(Capacity, OverflowPolicy.DropNewest, new Diagnostics(), maxSubscribers: 1);
             channel.Subscribe(new CountingSink());
 
             // Act / Assert
@@ -347,7 +364,7 @@ namespace Realm.Tests.EditMode.Foundation.Events
         {
             // Arrange
             var log = new List<(string Sink, int[] Values)>();
-            var channel = new StepEventChannel<TestEvent>(Capacity);
+            var channel = new StepEventChannel<TestEvent>(Capacity, OverflowPolicy.DropNewest, new Diagnostics());
             var thrower = new RecordingSink("A", log);
             bool fail = true;
             thrower.OnReceive = () =>
@@ -374,7 +391,7 @@ namespace Realm.Tests.EditMode.Foundation.Events
         {
             // Arrange
             var log = new List<(string Sink, int[] Values)>();
-            var channel = new StepEventChannel<TestEvent>(Capacity);
+            var channel = new StepEventChannel<TestEvent>(Capacity, OverflowPolicy.DropNewest, new Diagnostics());
             var sink = new RecordingSink("A", log);
             Exception caught = null;
             sink.OnReceive = () =>
@@ -397,7 +414,7 @@ namespace Realm.Tests.EditMode.Foundation.Events
         public void Subscribe_SameInstanceTwice_ReceivesBatchTwice()
         {
             // Arrange
-            var channel = new StepEventChannel<TestEvent>(Capacity);
+            var channel = new StepEventChannel<TestEvent>(Capacity, OverflowPolicy.DropNewest, new Diagnostics());
             var sink = new CountingSink();
             channel.Subscribe(sink);
             channel.Subscribe(sink);
@@ -415,7 +432,7 @@ namespace Realm.Tests.EditMode.Foundation.Events
         {
             // Arrange
             var log = new List<(string Sink, int[] Values)>();
-            var channel = new StepEventChannel<TestEvent>(Capacity);
+            var channel = new StepEventChannel<TestEvent>(Capacity, OverflowPolicy.DropNewest, new Diagnostics());
             var reentrant = new RecordingSink("A", log);
             bool reenter = true;
             reentrant.OnReceive = () =>
@@ -456,7 +473,7 @@ namespace Realm.Tests.EditMode.Foundation.Events
         public void Channel_ImplementsStepEventSource()
         {
             // Arrange
-            var channel = new StepEventChannel<TestEvent>(Capacity);
+            var channel = new StepEventChannel<TestEvent>(Capacity, OverflowPolicy.DropNewest, new Diagnostics());
 
             // Act
             IStepEventSource<TestEvent> source = channel;

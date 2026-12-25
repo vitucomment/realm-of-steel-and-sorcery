@@ -1,0 +1,1182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="167" result="Passed" total="167" passed="167" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0,2308724">
+  <test-suite type="TestSuite" id="1000" name="realm-of-steel-and-sorcery" fullname="realm-of-steel-and-sorcery" runstate="Runnable" testcasecount="167" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.230872" total="167" passed="167" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1003" name="Realm.Tests.EditMode.Core.dll" fullname="C:/Igris/projetos/rpg-3d/realm-of-steel-and-sorcery/Library/ScriptAssemblies/Realm.Tests.EditMode.Core.dll" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.024748" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="62532" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1004" name="Realm" fullname="Realm" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.024171" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1005" name="Tests" fullname="Realm.Tests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.024023" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1006" name="EditMode" fullname="Realm.Tests.EditMode" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.023933" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1007" name="Core" fullname="Realm.Tests.EditMode.Core" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.023824" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1001" name="CoreInfrastructureTests" fullname="Realm.Tests.EditMode.Core.CoreInfrastructureTests" classname="Realm.Tests.EditMode.Core.CoreInfrastructureTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.022976" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1002" name="EditModeRunner_DiscoversThisAssembly_RunsTest" fullname="Realm.Tests.EditMode.Core.CoreInfrastructureTests.EditModeRunner_DiscoversThisAssembly_RunsTest" methodname="EditModeRunner_DiscoversThisAssembly_RunsTest" classname="Realm.Tests.EditMode.Core.CoreInfrastructureTests" runstate="Runnable" seed="854929188" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.011104" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+    <test-suite type="Assembly" id="1010" name="Realm.Tests.EditMode.Feature.dll" fullname="C:/Igris/projetos/rpg-3d/realm-of-steel-and-sorcery/Library/ScriptAssemblies/Realm.Tests.EditMode.Feature.dll" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.001940" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="62532" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1011" name="Realm" fullname="Realm" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.001341" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1012" name="Tests" fullname="Realm.Tests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.001227" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1013" name="EditMode" fullname="Realm.Tests.EditMode" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.001150" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1014" name="Feature" fullname="Realm.Tests.EditMode.Feature" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.001055" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1008" name="FeatureInfrastructureTests" fullname="Realm.Tests.EditMode.Feature.FeatureInfrastructureTests" classname="Realm.Tests.EditMode.Feature.FeatureInfrastructureTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000938" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1009" name="EditModeRunner_DiscoversThisAssembly_RunsTest" fullname="Realm.Tests.EditMode.Feature.FeatureInfrastructureTests.EditModeRunner_DiscoversThisAssembly_RunsTest" methodname="EditModeRunner_DiscoversThisAssembly_RunsTest" classname="Realm.Tests.EditMode.Feature.FeatureInfrastructureTests" runstate="Runnable" seed="1987511176" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000434" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+    <test-suite type="Assembly" id="1201" name="Realm.Tests.EditMode.Foundation.dll" fullname="C:/Igris/projetos/rpg-3d/realm-of-steel-and-sorcery/Library/ScriptAssemblies/Realm.Tests.EditMode.Foundation.dll" runstate="Runnable" testcasecount="164" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.195185" total="164" passed="164" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="62532" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1202" name="Realm" fullname="Realm" runstate="Runnable" testcasecount="164" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.195005" total="164" passed="164" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1203" name="Tests" fullname="Realm.Tests" runstate="Runnable" testcasecount="164" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.194919" total="164" passed="164" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1204" name="EditMode" fullname="Realm.Tests.EditMode" runstate="Runnable" testcasecount="164" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.194832" total="164" passed="164" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1205" name="Foundation" fullname="Realm.Tests.EditMode.Foundation" runstate="Runnable" testcasecount="164" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.194727" total="164" passed="164" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestSuite" id="1210" name="Abstractions" fullname="Realm.Tests.EditMode.Foundation.Abstractions" runstate="Runnable" testcasecount="36" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.039609" total="36" passed="36" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-suite type="TestFixture" id="1160" name="AbstractionsAssemblyTests" fullname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests" classname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests" runstate="Runnable" testcasecount="36" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.039321" total="36" passed="36" failed="0" inconclusive="0" skipped="0" asserts="0">
+                  <properties />
+                  <test-case id="1162" name="AbstractionsAssembly_PublicTypes_AreOnlyInterfacesStructsEnumsOrAttributes" fullname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests.AbstractionsAssembly_PublicTypes_AreOnlyInterfacesStructsEnumsOrAttributes" methodname="AbstractionsAssembly_PublicTypes_AreOnlyInterfacesStructsEnumsOrAttributes" classname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests" runstate="Runnable" seed="617673721" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.002508" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1164" name="AbstractionsAssembly_PublicTypes_ContainAllContractsOfSection2AndAmendment" fullname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests.AbstractionsAssembly_PublicTypes_ContainAllContractsOfSection2AndAmendment" methodname="AbstractionsAssembly_PublicTypes_ContainAllContractsOfSection2AndAmendment" classname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests" runstate="Runnable" seed="1957043585" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.002375" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1165" name="AbstractionsAssembly_PublicTypes_HaveExactlyTheSingleNamespace" fullname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests.AbstractionsAssembly_PublicTypes_HaveExactlyTheSingleNamespace" methodname="AbstractionsAssembly_PublicTypes_HaveExactlyTheSingleNamespace" classname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests" runstate="Runnable" seed="139841607" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000346" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1163" name="AbstractionsAssembly_ReferencedAssemblies_HaveNoUnityEngine" fullname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests.AbstractionsAssembly_ReferencedAssemblies_HaveNoUnityEngine" methodname="AbstractionsAssembly_ReferencedAssemblies_HaveNoUnityEngine" classname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests" runstate="Runnable" seed="1379757564" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000533" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1193" name="ActionPhase_Values_AreExactlyNonePreparacaoAtivaRecuperacaoInOrder" fullname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests.ActionPhase_Values_AreExactlyNonePreparacaoAtivaRecuperacaoInOrder" methodname="ActionPhase_Values_AreExactlyNonePreparacaoAtivaRecuperacaoInOrder" classname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests" runstate="Runnable" seed="18908756" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000452" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1161" name="Asmdef_ReadAsJson_HasNoEngineNoAutoReferenceAndOnlyRealmShared" fullname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests.Asmdef_ReadAsJson_HasNoEngineNoAutoReferenceAndOnlyRealmShared" methodname="Asmdef_ReadAsJson_HasNoEngineNoAutoReferenceAndOnlyRealmShared" classname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests" runstate="Runnable" seed="1238480307" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000964" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1168" name="CollectPublicTypes_AssemblyWithPublicNestedType_IncludesTheNestedType" fullname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests.CollectPublicTypes_AssemblyWithPublicNestedType_IncludesTheNestedType" methodname="CollectPublicTypes_AssemblyWithPublicNestedType_IncludesTheNestedType" classname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests" runstate="Runnable" seed="845816607" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.001147" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-suite type="ParameterizedMethod" id="1180" name="HasExactNamespace_Namespace_RejectsSuffixAndPrefix" fullname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests.HasExactNamespace_Namespace_RejectsSuffixAndPrefix" classname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.001675" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                    <properties />
+                    <test-case id="1176" name="HasExactNamespace_Namespace_RejectsSuffixAndPrefix(&quot;Realm.Foundation.Abstractions&quot;,True)" fullname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests.HasExactNamespace_Namespace_RejectsSuffixAndPrefix(&quot;Realm.Foundation.Abstractions&quot;,True)" methodname="HasExactNamespace_Namespace_RejectsSuffixAndPrefix" classname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests" runstate="Runnable" seed="440115501" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000733" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1177" name="HasExactNamespace_Namespace_RejectsSuffixAndPrefix(&quot;Realm.Foundation.Abstractions.Combat&quot;,False)" fullname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests.HasExactNamespace_Namespace_RejectsSuffixAndPrefix(&quot;Realm.Foundation.Abstractions.Combat&quot;,False)" methodname="HasExactNamespace_Namespace_RejectsSuffixAndPrefix" classname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests" runstate="Runnable" seed="566349880" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000071" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1178" name="HasExactNamespace_Namespace_RejectsSuffixAndPrefix(&quot;Realm.Foundation&quot;,False)" fullname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests.HasExactNamespace_Namespace_RejectsSuffixAndPrefix(&quot;Realm.Foundation&quot;,False)" methodname="HasExactNamespace_Namespace_RejectsSuffixAndPrefix" classname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests" runstate="Runnable" seed="1445042758" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000050" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1179" name="HasExactNamespace_Namespace_RejectsSuffixAndPrefix(null,False)" fullname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests.HasExactNamespace_Namespace_RejectsSuffixAndPrefix(null,False)" methodname="HasExactNamespace_Namespace_RejectsSuffixAndPrefix" classname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests" runstate="Runnable" seed="1947143160" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000056" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                  </test-suite>
+                  <test-case id="1184" name="IActionArbiterGetMobilitySpeed_ActorId_ReturnsFloat" fullname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests.IActionArbiterGetMobilitySpeed_ActorId_ReturnsFloat" methodname="IActionArbiterGetMobilitySpeed_ActorId_ReturnsFloat" classname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests" runstate="Runnable" seed="2125008419" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000719" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1185" name="IActionArbiterGetPhase_ActorId_ReturnsActionPhase" fullname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests.IActionArbiterGetPhase_ActorId_ReturnsActionPhase" methodname="IActionArbiterGetPhase_ActorId_ReturnsActionPhase" classname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests" runstate="Runnable" seed="1401215339" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000117" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1199" name="IActionArbiterHasMobility_ActorId_IsKeptAndReturnsBool" fullname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests.IActionArbiterHasMobility_ActorId_IsKeptAndReturnsBool" methodname="IActionArbiterHasMobility_ActorId_IsKeptAndReturnsBool" classname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests" runstate="Runnable" seed="1593883109" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000104" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1181" name="IActionClock_Events_AreNone" fullname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests.IActionClock_Events_AreNone" methodname="IActionClock_Events_AreNone" classname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests" runstate="Runnable" seed="508949440" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000703" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1188" name="IActionClockProviderGet_ActorId_ReturnsIActionClock" fullname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests.IActionClockProviderGet_ActorId_ReturnsIActionClock" methodname="IActionClockProviderGet_ActorId_ReturnsIActionClock" classname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests" runstate="Runnable" seed="912083637" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000130" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1187" name="IActionFinishedSinkOnActionsFinished_SpanOfActionFinished_ReturnsVoid" fullname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests.IActionFinishedSinkOnActionsFinished_SpanOfActionFinished_ReturnsVoid" methodname="IActionFinishedSinkOnActionsFinished_SpanOfActionFinished_ReturnsVoid" classname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests" runstate="Runnable" seed="604259466" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000117" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-suite type="ParameterizedMethod" id="1192" name="IArenaLimits_Property_IsInt" fullname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests.IArenaLimits_Property_IsInt" classname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000870" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                    <properties />
+                    <test-case id="1189" name="IArenaLimits_Property_IsInt(&quot;MaxActors&quot;)" fullname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests.IArenaLimits_Property_IsInt(&quot;MaxActors&quot;)" methodname="IArenaLimits_Property_IsInt" classname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests" runstate="Runnable" seed="78663578" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000253" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1190" name="IArenaLimits_Property_IsInt(&quot;MaxActiveHitWindows&quot;)" fullname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests.IArenaLimits_Property_IsInt(&quot;MaxActiveHitWindows&quot;)" methodname="IArenaLimits_Property_IsInt" classname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests" runstate="Runnable" seed="876947873" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000055" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1191" name="IArenaLimits_Property_IsInt(&quot;MaxTargets&quot;)" fullname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests.IArenaLimits_Property_IsInt(&quot;MaxTargets&quot;)" methodname="IArenaLimits_Property_IsInt" classname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests" runstate="Runnable" seed="698241312" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000049" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                  </test-suite>
+                  <test-case id="1186" name="ICameraInputSource_Members_AreOrbitLockEdgesAndHeldWithoutSwitchGesture" fullname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests.ICameraInputSource_Members_AreOrbitLockEdgesAndHeldWithoutSwitchGesture" methodname="ICameraInputSource_Members_AreOrbitLockEdgesAndHeldWithoutSwitchGesture" classname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests" runstate="Runnable" seed="464834366" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000282" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1182" name="IDevInstallerInstall_Parameter_IsIDevScope" fullname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests.IDevInstallerInstall_Parameter_IsIDevScope" methodname="IDevInstallerInstall_Parameter_IsIDevScope" classname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests" runstate="Runnable" seed="787486171" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000540" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1195" name="IDevScope_Contract_InheritsIServiceResolverAndHasClassConstrainedPublish" fullname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests.IDevScope_Contract_InheritsIServiceResolverAndHasClassConstrainedPublish" methodname="IDevScope_Contract_InheritsIServiceResolverAndHasClassConstrainedPublish" classname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests" runstate="Runnable" seed="540411943" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000971" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1194" name="IDiagnosticTap_AttachAndDetach_TakeIDiagnosticSinkAndReturnVoid" fullname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests.IDiagnosticTap_AttachAndDetach_TakeIDiagnosticSinkAndReturnVoid" methodname="IDiagnosticTap_AttachAndDetach_TakeIDiagnosticSinkAndReturnVoid" classname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests" runstate="Runnable" seed="43955060" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000150" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1183" name="IGuardReleaseSource_SourceFile_IsInSimulationFolder" fullname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests.IGuardReleaseSource_SourceFile_IsInSimulationFolder" methodname="IGuardReleaseSource_SourceFile_IsInSimulationFolder" classname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests" runstate="Runnable" seed="208616516" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.003456" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1169" name="IsAllowedKind_PublicDelegate_IsRejected" fullname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests.IsAllowedKind_PublicDelegate_IsRejected" methodname="IsAllowedKind_PublicDelegate_IsRejected" classname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests" runstate="Runnable" seed="430374002" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000216" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1200" name="ISimulationStepStep_InSimTick_ReturnsVoid" fullname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests.ISimulationStepStep_InSimTick_ReturnsVoid" methodname="ISimulationStepStep_InSimTick_ReturnsVoid" classname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests" runstate="Runnable" seed="818726582" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000432" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-suite type="ParameterizedMethod" id="1175" name="IsInDomainFolder_RelativePath_AcceptsOnlyTheTenFolders" fullname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests.IsInDomainFolder_RelativePath_AcceptsOnlyTheTenFolders" classname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.001203" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+                    <properties />
+                    <test-case id="1170" name="IsInDomainFolder_RelativePath_AcceptsOnlyTheTenFolders(&quot;Loose.cs&quot;,False)" fullname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests.IsInDomainFolder_RelativePath_AcceptsOnlyTheTenFolders(&quot;Loose.cs&quot;,False)" methodname="IsInDomainFolder_RelativePath_AcceptsOnlyTheTenFolders" classname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests" runstate="Runnable" seed="183208286" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000251" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1171" name="IsInDomainFolder_RelativePath_AcceptsOnlyTheTenFolders(&quot;Misc/Loose.cs&quot;,False)" fullname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests.IsInDomainFolder_RelativePath_AcceptsOnlyTheTenFolders(&quot;Misc/Loose.cs&quot;,False)" methodname="IsInDomainFolder_RelativePath_AcceptsOnlyTheTenFolders" classname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests" runstate="Runnable" seed="1095177687" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000080" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1172" name="IsInDomainFolder_RelativePath_AcceptsOnlyTheTenFolders(&quot;combat/IActionArbiter.cs&quot;,False)" fullname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests.IsInDomainFolder_RelativePath_AcceptsOnlyTheTenFolders(&quot;combat/IActionArbiter.cs&quot;,False)" methodname="IsInDomainFolder_RelativePath_AcceptsOnlyTheTenFolders" classname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests" runstate="Runnable" seed="107912037" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000049" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1173" name="IsInDomainFolder_RelativePath_AcceptsOnlyTheTenFolders(&quot;Combat/IActionArbiter.cs&quot;,True)" fullname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests.IsInDomainFolder_RelativePath_AcceptsOnlyTheTenFolders(&quot;Combat/IActionArbiter.cs&quot;,True)" methodname="IsInDomainFolder_RelativePath_AcceptsOnlyTheTenFolders" classname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests" runstate="Runnable" seed="1636977527" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000051" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1174" name="IsInDomainFolder_RelativePath_AcceptsOnlyTheTenFolders(&quot;Simulation/IGuardReleaseSource.cs&quot;,True)" fullname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests.IsInDomainFolder_RelativePath_AcceptsOnlyTheTenFolders(&quot;Simulation/IGuardReleaseSource.cs&quot;,True)" methodname="IsInDomainFolder_RelativePath_AcceptsOnlyTheTenFolders" classname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests" runstate="Runnable" seed="1144315983" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000058" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                  </test-suite>
+                  <test-case id="1167" name="PublicTopLevelTypes_EachOne_HasOwnFileInADomainFolder" fullname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests.PublicTopLevelTypes_EachOne_HasOwnFileInADomainFolder" methodname="PublicTopLevelTypes_EachOne_HasOwnFileInADomainFolder" classname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests" runstate="Runnable" seed="466211192" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.011780" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1166" name="SourceFiles_UnderAbstractionsRoot_AreAllInsideTheTenDomainFolders" fullname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests.SourceFiles_UnderAbstractionsRoot_AreAllInsideTheTenDomainFolders" methodname="SourceFiles_UnderAbstractionsRoot_AreAllInsideTheTenDomainFolders" classname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests" runstate="Runnable" seed="1367685573" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.001255" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-suite type="ParameterizedMethod" id="1198" name="StepEventChannel_GenericArgument_IsConstrainedToUnmanaged" fullname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests.StepEventChannel_GenericArgument_IsConstrainedToUnmanaged" classname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.002183" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                    <properties />
+                    <test-case id="1196" name="StepEventChannel_GenericArgument_IsConstrainedToUnmanaged(Realm.Foundation.Abstractions.IStepEventSink`1[T])" fullname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests.StepEventChannel_GenericArgument_IsConstrainedToUnmanaged(Realm.Foundation.Abstractions.IStepEventSink`1[T])" methodname="StepEventChannel_GenericArgument_IsConstrainedToUnmanaged" classname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests" runstate="Runnable" seed="1124582525" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.001461" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1197" name="StepEventChannel_GenericArgument_IsConstrainedToUnmanaged(Realm.Foundation.Abstractions.IStepEventSource`1[T])" fullname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests.StepEventChannel_GenericArgument_IsConstrainedToUnmanaged(Realm.Foundation.Abstractions.IStepEventSource`1[T])" methodname="StepEventChannel_GenericArgument_IsConstrainedToUnmanaged" classname="Realm.Tests.EditMode.Foundation.Abstractions.AbstractionsAssemblyTests" runstate="Runnable" seed="1553308117" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000098" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                  </test-suite>
+                </test-suite>
+              </test-suite>
+              <test-suite type="TestSuite" id="1209" name="Actors" fullname="Realm.Tests.EditMode.Foundation.Actors" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.008721" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-suite type="TestFixture" id="1145" name="ActorRegistrySlotTests" fullname="Realm.Tests.EditMode.Foundation.Actors.ActorRegistrySlotTests" classname="Realm.Tests.EditMode.Foundation.Actors.ActorRegistrySlotTests" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.008412" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+                  <properties />
+                  <test-suite type="ParameterizedMethod" id="1149" name="BelowReservedCapacity_Throws" fullname="Realm.Tests.EditMode.Foundation.Actors.ActorRegistrySlotTests.BelowReservedCapacity_Throws" classname="Realm.Tests.EditMode.Foundation.Actors.ActorRegistrySlotTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.002540" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                    <properties />
+                    <test-case id="1146" name="BelowReservedCapacity_Throws(-1)" fullname="Realm.Tests.EditMode.Foundation.Actors.ActorRegistrySlotTests.BelowReservedCapacity_Throws(-1)" methodname="BelowReservedCapacity_Throws" classname="Realm.Tests.EditMode.Foundation.Actors.ActorRegistrySlotTests" runstate="Runnable" seed="1417512876" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.002071" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1147" name="BelowReservedCapacity_Throws(0)" fullname="Realm.Tests.EditMode.Foundation.Actors.ActorRegistrySlotTests.BelowReservedCapacity_Throws(0)" methodname="BelowReservedCapacity_Throws" classname="Realm.Tests.EditMode.Foundation.Actors.ActorRegistrySlotTests" runstate="Runnable" seed="340500025" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000076" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1148" name="BelowReservedCapacity_Throws(1)" fullname="Realm.Tests.EditMode.Foundation.Actors.ActorRegistrySlotTests.BelowReservedCapacity_Throws(1)" methodname="BelowReservedCapacity_Throws" classname="Realm.Tests.EditMode.Foundation.Actors.ActorRegistrySlotTests" runstate="Runnable" seed="616992144" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000045" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                  </test-suite>
+                  <test-case id="1155" name="DefaultActorId_IsNotTheEnvironment" fullname="Realm.Tests.EditMode.Foundation.Actors.ActorRegistrySlotTests.DefaultActorId_IsNotTheEnvironment" methodname="DefaultActorId_IsNotTheEnvironment" classname="Realm.Tests.EditMode.Foundation.Actors.ActorRegistrySlotTests" runstate="Runnable" seed="53601184" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000602" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1159" name="EnemiesAndBossesFillingRegistry_NeverGetSlot0Or1" fullname="Realm.Tests.EditMode.Foundation.Actors.ActorRegistrySlotTests.EnemiesAndBossesFillingRegistry_NeverGetSlot0Or1" methodname="EnemiesAndBossesFillingRegistry_NeverGetSlot0Or1" classname="Realm.Tests.EditMode.Foundation.Actors.ActorRegistrySlotTests" runstate="Runnable" seed="1660313048" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000607" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1156" name="EnemyBossPlayerAppliedTogether_PlayerGetsSlot1AndEnemyBossGet2And3" fullname="Realm.Tests.EditMode.Foundation.Actors.ActorRegistrySlotTests.EnemyBossPlayerAppliedTogether_PlayerGetsSlot1AndEnemyBossGet2And3" methodname="EnemyBossPlayerAppliedTogether_PlayerGetsSlot1AndEnemyBossGet2And3" classname="Realm.Tests.EditMode.Foundation.Actors.ActorRegistrySlotTests" runstate="Runnable" seed="259182435" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000590" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1152" name="EnvironmentRequest_PreservesOriginalAndConsumesNoSlot" fullname="Realm.Tests.EditMode.Foundation.Actors.ActorRegistrySlotTests.EnvironmentRequest_PreservesOriginalAndConsumesNoSlot" methodname="EnvironmentRequest_PreservesOriginalAndConsumesNoSlot" classname="Realm.Tests.EditMode.Foundation.Actors.ActorRegistrySlotTests" runstate="Runnable" seed="1607706724" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000229" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1151" name="GetKind_EmptySlotOrNone_Throws" fullname="Realm.Tests.EditMode.Foundation.Actors.ActorRegistrySlotTests.GetKind_EmptySlotOrNone_Throws" methodname="GetKind_EmptySlotOrNone_Throws" classname="Realm.Tests.EditMode.Foundation.Actors.ActorRegistrySlotTests" runstate="Runnable" seed="1097767248" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000239" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1154" name="NewRegistry_Slot0IsAliveEnvironmentWithGenerationAtLeastOne" fullname="Realm.Tests.EditMode.Foundation.Actors.ActorRegistrySlotTests.NewRegistry_Slot0IsAliveEnvironmentWithGenerationAtLeastOne" methodname="NewRegistry_Slot0IsAliveEnvironmentWithGenerationAtLeastOne" classname="Realm.Tests.EditMode.Foundation.Actors.ActorRegistrySlotTests" runstate="Runnable" seed="2116115453" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.001097" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1158" name="OnlyEnemiesRequested_Slot1StaysFree" fullname="Realm.Tests.EditMode.Foundation.Actors.ActorRegistrySlotTests.OnlyEnemiesRequested_Slot1StaysFree" methodname="OnlyEnemiesRequested_Slot1StaysFree" classname="Realm.Tests.EditMode.Foundation.Actors.ActorRegistrySlotTests" runstate="Runnable" seed="1117058611" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000229" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1150" name="OnlyReservedSlots_EnemyAndBossCannotSpawn" fullname="Realm.Tests.EditMode.Foundation.Actors.ActorRegistrySlotTests.OnlyReservedSlots_EnemyAndBossCannotSpawn" methodname="OnlyReservedSlots_EnemyAndBossCannotSpawn" classname="Realm.Tests.EditMode.Foundation.Actors.ActorRegistrySlotTests" runstate="Runnable" seed="578604881" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000284" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1157" name="SecondPlayerWithSlot1Occupied_DoesNotOccupySlotNorChangePlayer" fullname="Realm.Tests.EditMode.Foundation.Actors.ActorRegistrySlotTests.SecondPlayerWithSlot1Occupied_DoesNotOccupySlotNorChangePlayer" methodname="SecondPlayerWithSlot1Occupied_DoesNotOccupySlotNorChangePlayer" classname="Realm.Tests.EditMode.Foundation.Actors.ActorRegistrySlotTests" runstate="Runnable" seed="17370629" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000283" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1153" name="TwoPlayersInOneBatch_OnlyOneGenerationIsAssigned" fullname="Realm.Tests.EditMode.Foundation.Actors.ActorRegistrySlotTests.TwoPlayersInOneBatch_OnlyOneGenerationIsAssigned" methodname="TwoPlayersInOneBatch_OnlyOneGenerationIsAssigned" classname="Realm.Tests.EditMode.Foundation.Actors.ActorRegistrySlotTests" runstate="Runnable" seed="1065243748" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000247" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                </test-suite>
+              </test-suite>
+              <test-suite type="TestSuite" id="1208" name="Events" fullname="Realm.Tests.EditMode.Foundation.Events" runstate="Runnable" testcasecount="67" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.045858" total="67" passed="67" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-suite type="TestFixture" id="1070" name="MergingStepEventChannelTests" fullname="Realm.Tests.EditMode.Foundation.Events.MergingStepEventChannelTests" classname="Realm.Tests.EditMode.Foundation.Events.MergingStepEventChannelTests" runstate="Runnable" testcasecount="16" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.016219" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+                  <properties />
+                  <test-case id="1076" name="test_merging_channel_bitset_order_holds_past_64_keys" fullname="Realm.Tests.EditMode.Foundation.Events.MergingStepEventChannelTests.test_merging_channel_bitset_order_holds_past_64_keys" methodname="test_merging_channel_bitset_order_holds_past_64_keys" classname="Realm.Tests.EditMode.Foundation.Events.MergingStepEventChannelTests" runstate="Runnable" seed="161635145" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.002812" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1083" name="test_merging_channel_consecutive_batches_do_not_carry_accumulated_state" fullname="Realm.Tests.EditMode.Foundation.Events.MergingStepEventChannelTests.test_merging_channel_consecutive_batches_do_not_carry_accumulated_state" methodname="test_merging_channel_consecutive_batches_do_not_carry_accumulated_state" classname="Realm.Tests.EditMode.Foundation.Events.MergingStepEventChannelTests" runstate="Runnable" seed="1007026895" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000945" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1087" name="test_merging_channel_constructor_validates_arguments" fullname="Realm.Tests.EditMode.Foundation.Events.MergingStepEventChannelTests.test_merging_channel_constructor_validates_arguments" methodname="test_merging_channel_constructor_validates_arguments" classname="Realm.Tests.EditMode.Foundation.Events.MergingStepEventChannelTests" runstate="Runnable" seed="1963738143" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000703" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1084" name="test_merging_channel_flush_without_subscribers_discards_and_resets_accumulated_state" fullname="Realm.Tests.EditMode.Foundation.Events.MergingStepEventChannelTests.test_merging_channel_flush_without_subscribers_discards_and_resets_accumulated_state" methodname="test_merging_channel_flush_without_subscribers_discards_and_resets_accumulated_state" classname="Realm.Tests.EditMode.Foundation.Events.MergingStepEventChannelTests" runstate="Runnable" seed="1972477685" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000301" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1072" name="test_merging_channel_keys_published_out_of_order_delivered_by_slot_then_index" fullname="Realm.Tests.EditMode.Foundation.Events.MergingStepEventChannelTests.test_merging_channel_keys_published_out_of_order_delivered_by_slot_then_index" methodname="test_merging_channel_keys_published_out_of_order_delivered_by_slot_then_index" classname="Realm.Tests.EditMode.Foundation.Events.MergingStepEventChannelTests" runstate="Runnable" seed="756687885" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000381" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-suite type="ParameterizedMethod" id="1081" name="test_merging_channel_out_of_range_key_dropped_with_one_diagnostic_and_others_delivered" fullname="Realm.Tests.EditMode.Foundation.Events.MergingStepEventChannelTests.test_merging_channel_out_of_range_key_dropped_with_one_diagnostic_and_others_delivered" classname="Realm.Tests.EditMode.Foundation.Events.MergingStepEventChannelTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.002530" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                    <properties />
+                    <test-case id="1077" name="test_merging_channel_out_of_range_key_dropped_with_one_diagnostic_and_others_delivered(4,0,EventKeySlotOutOfRange,4)" fullname="Realm.Tests.EditMode.Foundation.Events.MergingStepEventChannelTests.test_merging_channel_out_of_range_key_dropped_with_one_diagnostic_and_others_delivered(4,0,EventKeySlotOutOfRange,4)" methodname="test_merging_channel_out_of_range_key_dropped_with_one_diagnostic_and_others_delivered" classname="Realm.Tests.EditMode.Foundation.Events.MergingStepEventChannelTests" runstate="Runnable" seed="1018526046" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.001502" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1078" name="test_merging_channel_out_of_range_key_dropped_with_one_diagnostic_and_others_delivered(-1,0,EventKeySlotOutOfRange,-1)" fullname="Realm.Tests.EditMode.Foundation.Events.MergingStepEventChannelTests.test_merging_channel_out_of_range_key_dropped_with_one_diagnostic_and_others_delivered(-1,0,EventKeySlotOutOfRange,-1)" methodname="test_merging_channel_out_of_range_key_dropped_with_one_diagnostic_and_others_delivered" classname="Realm.Tests.EditMode.Foundation.Events.MergingStepEventChannelTests" runstate="Runnable" seed="723611157" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000116" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1079" name="test_merging_channel_out_of_range_key_dropped_with_one_diagnostic_and_others_delivered(0,3,EventKeyIndexOutOfRange,3)" fullname="Realm.Tests.EditMode.Foundation.Events.MergingStepEventChannelTests.test_merging_channel_out_of_range_key_dropped_with_one_diagnostic_and_others_delivered(0,3,EventKeyIndexOutOfRange,3)" methodname="test_merging_channel_out_of_range_key_dropped_with_one_diagnostic_and_others_delivered" classname="Realm.Tests.EditMode.Foundation.Events.MergingStepEventChannelTests" runstate="Runnable" seed="1674153152" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000098" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1080" name="test_merging_channel_out_of_range_key_dropped_with_one_diagnostic_and_others_delivered(0,-1,EventKeyIndexOutOfRange,-1)" fullname="Realm.Tests.EditMode.Foundation.Events.MergingStepEventChannelTests.test_merging_channel_out_of_range_key_dropped_with_one_diagnostic_and_others_delivered(0,-1,EventKeyIndexOutOfRange,-1)" methodname="test_merging_channel_out_of_range_key_dropped_with_one_diagnostic_and_others_delivered" classname="Realm.Tests.EditMode.Foundation.Events.MergingStepEventChannelTests" runstate="Runnable" seed="1086300305" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000091" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                  </test-suite>
+                  <test-case id="1086" name="test_merging_channel_publish_and_flush_do_not_allocate" fullname="Realm.Tests.EditMode.Foundation.Events.MergingStepEventChannelTests.test_merging_channel_publish_and_flush_do_not_allocate" methodname="test_merging_channel_publish_and_flush_do_not_allocate" classname="Realm.Tests.EditMode.Foundation.Events.MergingStepEventChannelTests" runstate="Runnable" seed="1406498316" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.001712" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1085" name="test_merging_channel_publish_inside_on_events_starts_fresh_next_batch" fullname="Realm.Tests.EditMode.Foundation.Events.MergingStepEventChannelTests.test_merging_channel_publish_inside_on_events_starts_fresh_next_batch" methodname="test_merging_channel_publish_inside_on_events_starts_fresh_next_batch" classname="Realm.Tests.EditMode.Foundation.Events.MergingStepEventChannelTests" runstate="Runnable" seed="707759362" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000420" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1073" name="test_merging_channel_reference_merge_takes_before_from_first_and_rest_from_last" fullname="Realm.Tests.EditMode.Foundation.Events.MergingStepEventChannelTests.test_merging_channel_reference_merge_takes_before_from_first_and_rest_from_last" methodname="test_merging_channel_reference_merge_takes_before_from_first_and_rest_from_last" classname="Realm.Tests.EditMode.Foundation.Events.MergingStepEventChannelTests" runstate="Runnable" seed="926484998" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.002225" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1074" name="test_merging_channel_reference_merge_zeroed_false_when_no_event_zeroed" fullname="Realm.Tests.EditMode.Foundation.Events.MergingStepEventChannelTests.test_merging_channel_reference_merge_zeroed_false_when_no_event_zeroed" methodname="test_merging_channel_reference_merge_zeroed_false_when_no_event_zeroed" classname="Realm.Tests.EditMode.Foundation.Events.MergingStepEventChannelTests" runstate="Runnable" seed="343464077" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000313" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1071" name="test_merging_channel_same_key_three_events_delivers_one_and_merges_twice_in_insertion_order" fullname="Realm.Tests.EditMode.Foundation.Events.MergingStepEventChannelTests.test_merging_channel_same_key_three_events_delivers_one_and_merges_twice_in_insertion_order" methodname="test_merging_channel_same_key_three_events_delivers_one_and_merges_twice_in_insertion_order" classname="Realm.Tests.EditMode.Foundation.Events.MergingStepEventChannelTests" runstate="Runnable" seed="44408816" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000763" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1082" name="test_merging_channel_single_event_on_key_does_not_call_merge" fullname="Realm.Tests.EditMode.Foundation.Events.MergingStepEventChannelTests.test_merging_channel_single_event_on_key_does_not_call_merge" methodname="test_merging_channel_single_event_on_key_does_not_call_merge" classname="Realm.Tests.EditMode.Foundation.Events.MergingStepEventChannelTests" runstate="Runnable" seed="884827579" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000318" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1075" name="test_merging_channel_worst_case_all_keys_of_all_actors_delivered_without_diagnostic" fullname="Realm.Tests.EditMode.Foundation.Events.MergingStepEventChannelTests.test_merging_channel_worst_case_all_keys_of_all_actors_delivered_without_diagnostic" methodname="test_merging_channel_worst_case_all_keys_of_all_actors_delivered_without_diagnostic" classname="Realm.Tests.EditMode.Foundation.Events.MergingStepEventChannelTests" runstate="Runnable" seed="1915192635" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000646" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                </test-suite>
+                <test-suite type="TestFixture" id="1088" name="StepEventChannelOverflowTests" fullname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelOverflowTests" classname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelOverflowTests" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.008277" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+                  <properties />
+                  <test-case id="1101" name="Constructor_InvalidArguments_Throw" fullname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelOverflowTests.Constructor_InvalidArguments_Throw" methodname="Constructor_InvalidArguments_Throw" classname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelOverflowTests" runstate="Runnable" seed="941111525" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000921" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1090" name="NextSequence_NewChannel_IsZero" fullname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelOverflowTests.NextSequence_NewChannel_IsZero" methodname="NextSequence_NewChannel_IsZero" classname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelOverflowTests" runstate="Runnable" seed="1634228009" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000195" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-suite type="ParameterizedMethod" id="1095" name="Publish_AfterFlushOfFullBatch_CapacityFitsAgain" fullname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelOverflowTests.Publish_AfterFlushOfFullBatch_CapacityFitsAgain" classname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelOverflowTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.001979" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                    <properties />
+                    <test-case id="1093" name="Publish_AfterFlushOfFullBatch_CapacityFitsAgain(Throw)" fullname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelOverflowTests.Publish_AfterFlushOfFullBatch_CapacityFitsAgain(Throw)" methodname="Publish_AfterFlushOfFullBatch_CapacityFitsAgain" classname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelOverflowTests" runstate="Runnable" seed="300622716" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.001333" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1094" name="Publish_AfterFlushOfFullBatch_CapacityFitsAgain(DropNewest)" fullname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelOverflowTests.Publish_AfterFlushOfFullBatch_CapacityFitsAgain(DropNewest)" methodname="Publish_AfterFlushOfFullBatch_CapacityFitsAgain" classname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelOverflowTests" runstate="Runnable" seed="1243707497" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000125" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                  </test-suite>
+                  <test-case id="1100" name="Publish_BaseChannelWithPolicy_AppliesPolicyWithoutSequence" fullname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelOverflowTests.Publish_BaseChannelWithPolicy_AppliesPolicyWithoutSequence" methodname="Publish_BaseChannelWithPolicy_AppliesPolicyWithoutSequence" classname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelOverflowTests" runstate="Runnable" seed="1171623276" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000729" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1092" name="Publish_DropNewestThirdEventOnCapacityTwo_DropsItReportsOneDiagnosticAndDeliversFirstTwo" fullname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelOverflowTests.Publish_DropNewestThirdEventOnCapacityTwo_DropsItReportsOneDiagnosticAndDeliversFirstTwo" methodname="Publish_DropNewestThirdEventOnCapacityTwo_DropsItReportsOneDiagnosticAndDeliversFirstTwo" classname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelOverflowTests" runstate="Runnable" seed="278846699" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000372" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1099" name="Publish_EventPublishedInsideOnEvents_GetsNextSequenceInFollowingBatch" fullname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelOverflowTests.Publish_EventPublishedInsideOnEvents_GetsNextSequenceInFollowingBatch" methodname="Publish_EventPublishedInsideOnEvents_GetsNextSequenceInFollowingBatch" classname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelOverflowTests" runstate="Runnable" seed="1013471329" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000370" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-suite type="ParameterizedMethod" id="1098" name="Publish_RejectedOrDroppedEvent_DoesNotConsumeSequence" fullname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelOverflowTests.Publish_RejectedOrDroppedEvent_DoesNotConsumeSequence" classname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelOverflowTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000872" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                    <properties />
+                    <test-case id="1096" name="Publish_RejectedOrDroppedEvent_DoesNotConsumeSequence(Throw)" fullname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelOverflowTests.Publish_RejectedOrDroppedEvent_DoesNotConsumeSequence(Throw)" methodname="Publish_RejectedOrDroppedEvent_DoesNotConsumeSequence" classname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelOverflowTests" runstate="Runnable" seed="1683674772" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000337" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1097" name="Publish_RejectedOrDroppedEvent_DoesNotConsumeSequence(DropNewest)" fullname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelOverflowTests.Publish_RejectedOrDroppedEvent_DoesNotConsumeSequence(DropNewest)" methodname="Publish_RejectedOrDroppedEvent_DoesNotConsumeSequence" classname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelOverflowTests" runstate="Runnable" seed="734771863" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000089" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                  </test-suite>
+                  <test-case id="1089" name="Publish_ThreeEventsThenTwo_DeliversInInsertionOrderWithSequence012Then34" fullname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelOverflowTests.Publish_ThreeEventsThenTwo_DeliversInInsertionOrderWithSequence012Then34" methodname="Publish_ThreeEventsThenTwo_DeliversInInsertionOrderWithSequence012Then34" classname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelOverflowTests" runstate="Runnable" seed="1125592175" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000363" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1091" name="Publish_ThrowPolicyThirdEventOnCapacityTwo_ThrowsAndBatchKeepsFirstTwo" fullname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelOverflowTests.Publish_ThrowPolicyThirdEventOnCapacityTwo_ThrowsAndBatchKeepsFirstTwo" methodname="Publish_ThrowPolicyThirdEventOnCapacityTwo_ThrowsAndBatchKeepsFirstTwo" classname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelOverflowTests" runstate="Runnable" seed="1472540496" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000395" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1102" name="PublishAndFlush_WarmedUpDropNewestWithOverflow_DoesNotAllocate" fullname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelOverflowTests.PublishAndFlush_WarmedUpDropNewestWithOverflow_DoesNotAllocate" methodname="PublishAndFlush_WarmedUpDropNewestWithOverflow_DoesNotAllocate" classname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelOverflowTests" runstate="Runnable" seed="2122971321" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000387" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                </test-suite>
+                <test-suite type="TestFixture" id="1103" name="StepEventChannelTests" fullname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelTests" classname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelTests" runstate="Runnable" testcasecount="21" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.011311" total="21" passed="21" failed="0" inconclusive="0" skipped="0" asserts="0">
+                  <properties />
+                  <test-case id="1124" name="Assembly_EventsModule_ReferencesNoUnityAssembly" fullname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelTests.Assembly_EventsModule_ReferencesNoUnityAssembly" methodname="Assembly_EventsModule_ReferencesNoUnityAssembly" classname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelTests" runstate="Runnable" seed="554388267" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000238" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1125" name="Channel_ImplementsStepEventSource" fullname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelTests.Channel_ImplementsStepEventSource" methodname="Channel_ImplementsStepEventSource" classname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelTests" runstate="Runnable" seed="1939496407" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000401" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-suite type="ParameterizedMethod" id="1116" name="Constructor_NonPositiveCapacity_ThrowsArgumentOutOfRange" fullname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelTests.Constructor_NonPositiveCapacity_ThrowsArgumentOutOfRange" classname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000585" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                    <properties />
+                    <test-case id="1114" name="Constructor_NonPositiveCapacity_ThrowsArgumentOutOfRange(0)" fullname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelTests.Constructor_NonPositiveCapacity_ThrowsArgumentOutOfRange(0)" methodname="Constructor_NonPositiveCapacity_ThrowsArgumentOutOfRange" classname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelTests" runstate="Runnable" seed="997281426" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000198" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1115" name="Constructor_NonPositiveCapacity_ThrowsArgumentOutOfRange(-1)" fullname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelTests.Constructor_NonPositiveCapacity_ThrowsArgumentOutOfRange(-1)" methodname="Constructor_NonPositiveCapacity_ThrowsArgumentOutOfRange" classname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelTests" runstate="Runnable" seed="1870637961" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000071" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                  </test-suite>
+                  <test-case id="1117" name="Constructor_NonPositiveMaxSubscribers_ThrowsArgumentOutOfRange" fullname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelTests.Constructor_NonPositiveMaxSubscribers_ThrowsArgumentOutOfRange" methodname="Constructor_NonPositiveMaxSubscribers_ThrowsArgumentOutOfRange" classname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelTests" runstate="Runnable" seed="1943465649" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000245" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1123" name="Flush_CalledInsideOnEvents_ThrowsInvalidOperationAndChannelStaysUsable" fullname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelTests.Flush_CalledInsideOnEvents_ThrowsInvalidOperationAndChannelStaysUsable" methodname="Flush_CalledInsideOnEvents_ThrowsInvalidOperationAndChannelStaysUsable" classname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelTests" runstate="Runnable" seed="1983227829" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.001396" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1112" name="Flush_ManyCyclesAlternatingBuffers_DeliversEachBatchOnceInOrder" fullname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelTests.Flush_ManyCyclesAlternatingBuffers_DeliversEachBatchOnceInOrder" methodname="Flush_ManyCyclesAlternatingBuffers_DeliversEachBatchOnceInOrder" classname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelTests" runstate="Runnable" seed="1080133520" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000329" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1109" name="Flush_NoEvents_CallsNoSubscriber" fullname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelTests.Flush_NoEvents_CallsNoSubscriber" methodname="Flush_NoEvents_CallsNoSubscriber" classname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelTests" runstate="Runnable" seed="103055175" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000150" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1110" name="Flush_NoSubscribers_DiscardsBatch" fullname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelTests.Flush_NoSubscribers_DiscardsBatch" methodname="Flush_NoSubscribers_DiscardsBatch" classname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelTests" runstate="Runnable" seed="622724286" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000184" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1106" name="Flush_SubscriberPublishesInsideOnEvents_CurrentBatchUnchangedAndEventLeavesNextFlush" fullname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelTests.Flush_SubscriberPublishesInsideOnEvents_CurrentBatchUnchangedAndEventLeavesNextFlush" methodname="Flush_SubscriberPublishesInsideOnEvents_CurrentBatchUnchangedAndEventLeavesNextFlush" classname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelTests" runstate="Runnable" seed="1557453463" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000842" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1120" name="Flush_SubscriberThrows_PropagatesNextSubscriberMissesBatchAndChannelStaysUsable" fullname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelTests.Flush_SubscriberThrows_PropagatesNextSubscriberMissesBatchAndChannelStaysUsable" methodname="Flush_SubscriberThrows_PropagatesNextSubscriberMissesBatchAndChannelStaysUsable" classname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelTests" runstate="Runnable" seed="1137181612" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.001619" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1105" name="Flush_ThreeSubscribersThreeEvents_EachReceivesBatchInSubscriptionOrder" fullname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelTests.Flush_ThreeSubscribersThreeEvents_EachReceivesBatchInSubscriptionOrder" methodname="Flush_ThreeSubscribersThreeEvents_EachReceivesBatchInSubscriptionOrder" classname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelTests" runstate="Runnable" seed="760548967" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000387" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1111" name="Flush_TwiceInARow_SecondDeliversNothing" fullname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelTests.Flush_TwiceInARow_SecondDeliversNothing" methodname="Flush_TwiceInARow_SecondDeliversNothing" classname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelTests" runstate="Runnable" seed="1485760851" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000237" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1107" name="Flush_WarmedUpChannelAndSubscribers_DoesNotAllocate" fullname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelTests.Flush_WarmedUpChannelAndSubscribers_DoesNotAllocate" methodname="Flush_WarmedUpChannelAndSubscribers_DoesNotAllocate" classname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelTests" runstate="Runnable" seed="2047847667" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000278" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1113" name="Publish_BatchFull_ReturnsFalseAndKeepsOldestEvents" fullname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelTests.Publish_BatchFull_ReturnsFalseAndKeepsOldestEvents" methodname="Publish_BatchFull_ReturnsFalseAndKeepsOldestEvents" classname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelTests" runstate="Runnable" seed="164774822" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000335" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1108" name="PublishAndFlush_WarmedUpWithRepublishingSubscriber_DoesNotAllocate" fullname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelTests.PublishAndFlush_WarmedUpWithRepublishingSubscriber_DoesNotAllocate" methodname="PublishAndFlush_WarmedUpWithRepublishingSubscriber_DoesNotAllocate" classname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelTests" runstate="Runnable" seed="2065686309" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000287" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1104" name="Seal_WithoutDiagnostics_RejectsIncompleteComposition" fullname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelTests.Seal_WithoutDiagnostics_RejectsIncompleteComposition" methodname="Seal_WithoutDiagnostics_RejectsIncompleteComposition" classname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelTests" runstate="Runnable" seed="1681074190" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000243" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1121" name="Subscribe_CalledInsideOnEvents_ThrowsInvalidOperation" fullname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelTests.Subscribe_CalledInsideOnEvents_ThrowsInvalidOperation" methodname="Subscribe_CalledInsideOnEvents_ThrowsInvalidOperation" classname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelTests" runstate="Runnable" seed="1145029485" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000478" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1118" name="Subscribe_NullSink_ThrowsArgumentNull" fullname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelTests.Subscribe_NullSink_ThrowsArgumentNull" methodname="Subscribe_NullSink_ThrowsArgumentNull" classname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelTests" runstate="Runnable" seed="221080879" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000216" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1122" name="Subscribe_SameInstanceTwice_ReceivesBatchTwice" fullname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelTests.Subscribe_SameInstanceTwice_ReceivesBatchTwice" methodname="Subscribe_SameInstanceTwice_ReceivesBatchTwice" classname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelTests" runstate="Runnable" seed="582616044" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000143" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1119" name="Subscribe_TableFull_ThrowsInvalidOperation" fullname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelTests.Subscribe_TableFull_ThrowsInvalidOperation" methodname="Subscribe_TableFull_ThrowsInvalidOperation" classname="Realm.Tests.EditMode.Foundation.Events.StepEventChannelTests" runstate="Runnable" seed="300894607" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000239" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                </test-suite>
+                <test-suite type="TestFixture" id="1126" name="StepEventSubscriptionTests" fullname="Realm.Tests.EditMode.Foundation.Events.StepEventSubscriptionTests" classname="Realm.Tests.EditMode.Foundation.Events.StepEventSubscriptionTests" runstate="Runnable" testcasecount="18" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.009048" total="18" passed="18" failed="0" inconclusive="0" skipped="0" asserts="0">
+                  <properties />
+                  <test-case id="1140" name="Dispose_AfterSeal_StillRemovesSubscriber" fullname="Realm.Tests.EditMode.Foundation.Events.StepEventSubscriptionTests.Dispose_AfterSeal_StillRemovesSubscriber" methodname="Dispose_AfterSeal_StillRemovesSubscriber" classname="Realm.Tests.EditMode.Foundation.Events.StepEventSubscriptionTests" runstate="Runnable" seed="2060744686" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.001105" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1135" name="Dispose_DefaultToken_DoesNothingAndReportsNoDiagnostic" fullname="Realm.Tests.EditMode.Foundation.Events.StepEventSubscriptionTests.Dispose_DefaultToken_DoesNothingAndReportsNoDiagnostic" methodname="Dispose_DefaultToken_DoesNothingAndReportsNoDiagnostic" classname="Realm.Tests.EditMode.Foundation.Events.StepEventSubscriptionTests" runstate="Runnable" seed="2114885228" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000335" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1138" name="Dispose_OneOfTwoSubscriptionsOfSameInstance_InstanceReceivesOnce" fullname="Realm.Tests.EditMode.Foundation.Events.StepEventSubscriptionTests.Dispose_OneOfTwoSubscriptionsOfSameInstance_InstanceReceivesOnce" methodname="Dispose_OneOfTwoSubscriptionsOfSameInstance_InstanceReceivesOnce" classname="Realm.Tests.EditMode.Foundation.Events.StepEventSubscriptionTests" runstate="Runnable" seed="584461997" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000297" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1136" name="Dispose_RefusedTokenAfterSeal_DoesNothingAndReportsNoExtraDiagnostic" fullname="Realm.Tests.EditMode.Foundation.Events.StepEventSubscriptionTests.Dispose_RefusedTokenAfterSeal_DoesNothingAndReportsNoExtraDiagnostic" methodname="Dispose_RefusedTokenAfterSeal_DoesNothingAndReportsNoExtraDiagnostic" classname="Realm.Tests.EditMode.Foundation.Events.StepEventSubscriptionTests" runstate="Runnable" seed="718806071" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000213" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1137" name="Dispose_StaleTokenOfAAfterBReusesSameSlot_BStaysSubscribedAndReceives" fullname="Realm.Tests.EditMode.Foundation.Events.StepEventSubscriptionTests.Dispose_StaleTokenOfAAfterBReusesSameSlot_BStaysSubscribedAndReceives" methodname="Dispose_StaleTokenOfAAfterBReusesSameSlot_BStaysSubscribedAndReceives" classname="Realm.Tests.EditMode.Foundation.Events.StepEventSubscriptionTests" runstate="Runnable" seed="1565797145" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000400" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1133" name="Dispose_TokenOfAlreadyDeliveredSinkInsideOnEvents_CurrentBatchUnchanged" fullname="Realm.Tests.EditMode.Foundation.Events.StepEventSubscriptionTests.Dispose_TokenOfAlreadyDeliveredSinkInsideOnEvents_CurrentBatchUnchanged" methodname="Dispose_TokenOfAlreadyDeliveredSinkInsideOnEvents_CurrentBatchUnchanged" classname="Realm.Tests.EditMode.Foundation.Events.StepEventSubscriptionTests" runstate="Runnable" seed="1098329052" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000317" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1131" name="Dispose_TokenOfBBeforeFlush_OnlyAAndCReceive" fullname="Realm.Tests.EditMode.Foundation.Events.StepEventSubscriptionTests.Dispose_TokenOfBBeforeFlush_OnlyAAndCReceive" methodname="Dispose_TokenOfBBeforeFlush_OnlyAAndCReceive" classname="Realm.Tests.EditMode.Foundation.Events.StepEventSubscriptionTests" runstate="Runnable" seed="1182820710" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000268" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1132" name="Dispose_TokenOfCInsideOnEventsOfA_BReceivesAndCDoesNotInThatBatch" fullname="Realm.Tests.EditMode.Foundation.Events.StepEventSubscriptionTests.Dispose_TokenOfCInsideOnEventsOfA_BReceivesAndCDoesNotInThatBatch" methodname="Dispose_TokenOfCInsideOnEventsOfA_BReceivesAndCDoesNotInThatBatch" classname="Realm.Tests.EditMode.Foundation.Events.StepEventSubscriptionTests" runstate="Runnable" seed="2012508404" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000389" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1134" name="Dispose_Twice_RemovesOnceAndReportsNoDiagnostic" fullname="Realm.Tests.EditMode.Foundation.Events.StepEventSubscriptionTests.Dispose_Twice_RemovesOnceAndReportsNoDiagnostic" methodname="Dispose_Twice_RemovesOnceAndReportsNoDiagnostic" classname="Realm.Tests.EditMode.Foundation.Events.StepEventSubscriptionTests" runstate="Runnable" seed="327607455" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000248" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1142" name="Flush_SubscriberThrowsAfterDisposingAnother_DisposedOneStaysRemoved" fullname="Realm.Tests.EditMode.Foundation.Events.StepEventSubscriptionTests.Flush_SubscriberThrowsAfterDisposingAnother_DisposedOneStaysRemoved" methodname="Flush_SubscriberThrowsAfterDisposingAnother_DisposedOneStaysRemoved" classname="Realm.Tests.EditMode.Foundation.Events.StepEventSubscriptionTests" runstate="Runnable" seed="610128803" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000378" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1143" name="PublishAndFlush_WithDisposeInsideOnEventsAndSkippedSubscriber_DoesNotAllocate" fullname="Realm.Tests.EditMode.Foundation.Events.StepEventSubscriptionTests.PublishAndFlush_WithDisposeInsideOnEventsAndSkippedSubscriber_DoesNotAllocate" methodname="PublishAndFlush_WithDisposeInsideOnEventsAndSkippedSubscriber_DoesNotAllocate" classname="Realm.Tests.EditMode.Foundation.Events.StepEventSubscriptionTests" runstate="Runnable" seed="1738220839" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000472" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1141" name="Release_TokenFromAnotherChannel_IsIgnored" fullname="Realm.Tests.EditMode.Foundation.Events.StepEventSubscriptionTests.Release_TokenFromAnotherChannel_IsIgnored" methodname="Release_TokenFromAnotherChannel_IsIgnored" classname="Realm.Tests.EditMode.Foundation.Events.StepEventSubscriptionTests" runstate="Runnable" seed="1980400617" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000188" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1129" name="Seal_CalledTwice_StaysSealedAndRefusesWithOneDiagnosticPerSubscribe" fullname="Realm.Tests.EditMode.Foundation.Events.StepEventSubscriptionTests.Seal_CalledTwice_StaysSealedAndRefusesWithOneDiagnosticPerSubscribe" methodname="Seal_CalledTwice_StaysSealedAndRefusesWithOneDiagnosticPerSubscribe" classname="Realm.Tests.EditMode.Foundation.Events.StepEventSubscriptionTests" runstate="Runnable" seed="1627568852" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000165" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1139" name="Subscribe_AfterDisposeOfMiddleSubscriber_NewOneIsDeliveredLast" fullname="Realm.Tests.EditMode.Foundation.Events.StepEventSubscriptionTests.Subscribe_AfterDisposeOfMiddleSubscriber_NewOneIsDeliveredLast" methodname="Subscribe_AfterDisposeOfMiddleSubscriber_NewOneIsDeliveredLast" classname="Realm.Tests.EditMode.Foundation.Events.StepEventSubscriptionTests" runstate="Runnable" seed="1586205917" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000247" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1127" name="Subscribe_AfterSeal_ReturnsDefaultTokenOneDiagnosticAndNoException" fullname="Realm.Tests.EditMode.Foundation.Events.StepEventSubscriptionTests.Subscribe_AfterSeal_ReturnsDefaultTokenOneDiagnosticAndNoException" methodname="Subscribe_AfterSeal_ReturnsDefaultTokenOneDiagnosticAndNoException" classname="Realm.Tests.EditMode.Foundation.Events.StepEventSubscriptionTests" runstate="Runnable" seed="1720263014" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000532" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1144" name="Subscribe_AfterSealAndDispose_DoNotAllocate" fullname="Realm.Tests.EditMode.Foundation.Events.StepEventSubscriptionTests.Subscribe_AfterSealAndDispose_DoNotAllocate" methodname="Subscribe_AfterSealAndDispose_DoNotAllocate" classname="Realm.Tests.EditMode.Foundation.Events.StepEventSubscriptionTests" runstate="Runnable" seed="1735094692" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000240" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1130" name="Subscribe_AfterSealOnMergingChannel_ReportsDiagnostic" fullname="Realm.Tests.EditMode.Foundation.Events.StepEventSubscriptionTests.Subscribe_AfterSealOnMergingChannel_ReportsDiagnostic" methodname="Subscribe_AfterSealOnMergingChannel_ReportsDiagnostic" classname="Realm.Tests.EditMode.Foundation.Events.StepEventSubscriptionTests" runstate="Runnable" seed="1520615420" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000489" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1128" name="Subscribe_BeforeSeal_ReturnsValidTokenOwnedByChannel" fullname="Realm.Tests.EditMode.Foundation.Events.StepEventSubscriptionTests.Subscribe_BeforeSeal_ReturnsValidTokenOwnedByChannel" methodname="Subscribe_BeforeSeal_ReturnsValidTokenOwnedByChannel" classname="Realm.Tests.EditMode.Foundation.Events.StepEventSubscriptionTests" runstate="Runnable" seed="1673102095" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000299" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                </test-suite>
+              </test-suite>
+              <test-suite type="TestSuite" id="1207" name="Shared" fullname="Realm.Tests.EditMode.Foundation.Shared" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.011565" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-suite type="TestFixture" id="1056" name="SharedAssemblyTests" fullname="Realm.Tests.EditMode.Foundation.Shared.SharedAssemblyTests" classname="Realm.Tests.EditMode.Foundation.Shared.SharedAssemblyTests" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.011161" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+                  <properties />
+                  <test-case id="1061" name="ActionFinished_PublicInstanceFields_AreExactlyActorIdAndActionId" fullname="Realm.Tests.EditMode.Foundation.Shared.SharedAssemblyTests.ActionFinished_PublicInstanceFields_AreExactlyActorIdAndActionId" methodname="ActionFinished_PublicInstanceFields_AreExactlyActorIdAndActionId" classname="Realm.Tests.EditMode.Foundation.Shared.SharedAssemblyTests" runstate="Runnable" seed="1265929206" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.002141" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1069" name="ActorId_Comparisons_DoNotAllocate" fullname="Realm.Tests.EditMode.Foundation.Shared.SharedAssemblyTests.ActorId_Comparisons_DoNotAllocate" methodname="ActorId_Comparisons_DoNotAllocate" classname="Realm.Tests.EditMode.Foundation.Shared.SharedAssemblyTests" runstate="Runnable" seed="2082663416" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000629" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1067" name="ActorId_DifferentSlot_IsNotEqual" fullname="Realm.Tests.EditMode.Foundation.Shared.SharedAssemblyTests.ActorId_DifferentSlot_IsNotEqual" methodname="ActorId_DifferentSlot_IsNotEqual" classname="Realm.Tests.EditMode.Foundation.Shared.SharedAssemblyTests" runstate="Runnable" seed="370161026" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000217" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1064" name="ActorId_SameSlotAndGeneration_EqualsOperatorAndHashAgree" fullname="Realm.Tests.EditMode.Foundation.Shared.SharedAssemblyTests.ActorId_SameSlotAndGeneration_EqualsOperatorAndHashAgree" methodname="ActorId_SameSlotAndGeneration_EqualsOperatorAndHashAgree" classname="Realm.Tests.EditMode.Foundation.Shared.SharedAssemblyTests" runstate="Runnable" seed="483631404" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000375" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1066" name="ActorId_StaleGeneration_IsNotEqual" fullname="Realm.Tests.EditMode.Foundation.Shared.SharedAssemblyTests.ActorId_StaleGeneration_IsNotEqual" methodname="ActorId_StaleGeneration_IsNotEqual" classname="Realm.Tests.EditMode.Foundation.Shared.SharedAssemblyTests" runstate="Runnable" seed="704163583" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000284" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1068" name="ActorIdDefault_ComparedToNoneAndFirstEnvironmentId_IsDifferentFromBoth" fullname="Realm.Tests.EditMode.Foundation.Shared.SharedAssemblyTests.ActorIdDefault_ComparedToNoneAndFirstEnvironmentId_IsDifferentFromBoth" methodname="ActorIdDefault_ComparedToNoneAndFirstEnvironmentId_IsDifferentFromBoth" classname="Realm.Tests.EditMode.Foundation.Shared.SharedAssemblyTests" runstate="Runnable" seed="1420015194" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000185" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1065" name="ActorIdNone_Slot_IsMinusOne" fullname="Realm.Tests.EditMode.Foundation.Shared.SharedAssemblyTests.ActorIdNone_Slot_IsMinusOne" methodname="ActorIdNone_Slot_IsMinusOne" classname="Realm.Tests.EditMode.Foundation.Shared.SharedAssemblyTests" runstate="Runnable" seed="1850697964" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000101" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1057" name="Asmdef_ReadAsJson_HasNoEngineNoAutoReferenceAndNoReferences" fullname="Realm.Tests.EditMode.Foundation.Shared.SharedAssemblyTests.Asmdef_ReadAsJson_HasNoEngineNoAutoReferenceAndNoReferences" methodname="Asmdef_ReadAsJson_HasNoEngineNoAutoReferenceAndNoReferences" classname="Realm.Tests.EditMode.Foundation.Shared.SharedAssemblyTests" runstate="Runnable" seed="894316203" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000577" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1060" name="NamedMembers_ByReflection_ActionIdNoneFactionIdNeutralSourceIdDebugExist" fullname="Realm.Tests.EditMode.Foundation.Shared.SharedAssemblyTests.NamedMembers_ByReflection_ActionIdNoneFactionIdNeutralSourceIdDebugExist" methodname="NamedMembers_ByReflection_ActionIdNoneFactionIdNeutralSourceIdDebugExist" classname="Realm.Tests.EditMode.Foundation.Shared.SharedAssemblyTests" runstate="Runnable" seed="2105894776" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000269" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1062" name="PrimaryStats_PublicInstanceFields_AreExactlyTheFourPrimariesAsInt" fullname="Realm.Tests.EditMode.Foundation.Shared.SharedAssemblyTests.PrimaryStats_PublicInstanceFields_AreExactlyTheFourPrimariesAsInt" methodname="PrimaryStats_PublicInstanceFields_AreExactlyTheFourPrimariesAsInt" classname="Realm.Tests.EditMode.Foundation.Shared.SharedAssemblyTests" runstate="Runnable" seed="1111936479" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000411" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1059" name="SharedAssembly_PublicTypes_AreOnlyStructsEnumsOrStaticClasses" fullname="Realm.Tests.EditMode.Foundation.Shared.SharedAssemblyTests.SharedAssembly_PublicTypes_AreOnlyStructsEnumsOrStaticClasses" methodname="SharedAssembly_PublicTypes_AreOnlyStructsEnumsOrStaticClasses" classname="Realm.Tests.EditMode.Foundation.Shared.SharedAssemblyTests" runstate="Runnable" seed="1008384059" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000438" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1058" name="SharedAssembly_PublicTypes_ContainsAllTwentyNamedTypes" fullname="Realm.Tests.EditMode.Foundation.Shared.SharedAssemblyTests.SharedAssembly_PublicTypes_ContainsAllTwentyNamedTypes" methodname="SharedAssembly_PublicTypes_ContainsAllTwentyNamedTypes" classname="Realm.Tests.EditMode.Foundation.Shared.SharedAssemblyTests" runstate="Runnable" seed="1984757645" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000352" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1063" name="SharedAssembly_ReferencedAssemblies_HaveNoUnityEngineOrUnityEditor" fullname="Realm.Tests.EditMode.Foundation.Shared.SharedAssemblyTests.SharedAssembly_ReferencedAssemblies_HaveNoUnityEngineOrUnityEditor" methodname="SharedAssembly_ReferencedAssemblies_HaveNoUnityEngineOrUnityEditor" classname="Realm.Tests.EditMode.Foundation.Shared.SharedAssemblyTests" runstate="Runnable" seed="1091964558" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000228" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                </test-suite>
+              </test-suite>
+              <test-suite type="TestFixture" id="1015" name="TestInfrastructureTests" fullname="Realm.Tests.EditMode.Foundation.TestInfrastructureTests" classname="Realm.Tests.EditMode.Foundation.TestInfrastructureTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000646" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1016" name="EditModeRunner_DiscoversThisAssembly_RunsTest" fullname="Realm.Tests.EditMode.Foundation.TestInfrastructureTests.EditModeRunner_DiscoversThisAssembly_RunsTest" methodname="EditModeRunner_DiscoversThisAssembly_RunsTest" classname="Realm.Tests.EditMode.Foundation.TestInfrastructureTests" runstate="Runnable" seed="2109634287" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000129" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestSuite" id="1206" name="Tooling" fullname="Realm.Tests.EditMode.Foundation.Tooling" runstate="Runnable" testcasecount="34" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.087687" total="34" passed="34" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-suite type="TestFixture" id="1017" name="ModuleTemplateTests" fullname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests" classname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests" runstate="Runnable" testcasecount="34" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.084313" total="34" passed="34" failed="0" inconclusive="0" skipped="0" asserts="0">
+                  <properties />
+                  <test-case id="1018" name="ApiCompatibilityLevel_Standalone_IsNetStandard21" fullname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests.ApiCompatibilityLevel_Standalone_IsNetStandard21" methodname="ApiCompatibilityLevel_Standalone_IsNetStandard21" classname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests" runstate="Runnable" seed="1081579248" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.008898" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1049" name="Create_AsmdefAlreadyExists_ReturnsErrorAndKeepsContent" fullname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests.Create_AsmdefAlreadyExists_ReturnsErrorAndKeepsContent" methodname="Create_AsmdefAlreadyExists_ReturnsErrorAndKeepsContent" classname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests" runstate="Runnable" seed="265976022" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.010823" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1020" name="Create_CoreDamage_NameEqualsRootNamespaceAndAutoReferencedFalse" fullname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests.Create_CoreDamage_NameEqualsRootNamespaceAndAutoReferencedFalse" methodname="Create_CoreDamage_NameEqualsRootNamespaceAndAutoReferencedFalse" classname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests" runstate="Runnable" seed="1476079740" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.005715" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1019" name="Create_CoreDamage_WritesAsmdefAtModulePath" fullname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests.Create_CoreDamage_WritesAsmdefAtModulePath" methodname="Create_CoreDamage_WritesAsmdefAtModulePath" classname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests" runstate="Runnable" seed="1608990221" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.003238" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1050" name="Create_FolderHasOtherAsmdef_ReturnsErrorAndWritesNothing" fullname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests.Create_FolderHasOtherAsmdef_ReturnsErrorAndWritesNothing" methodname="Create_FolderHasOtherAsmdef_ReturnsErrorAndWritesNothing" classname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests" runstate="Runnable" seed="1474542671" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.002545" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-suite type="ParameterizedMethod" id="1040" name="Create_InvalidModule_ReturnsErrorAndCreatesNothing" fullname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests.Create_InvalidModule_ReturnsErrorAndCreatesNothing" classname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.010168" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+                    <properties />
+                    <test-case id="1031" name="Create_InvalidModule_ReturnsErrorAndCreatesNothing(&quot;&quot;)" fullname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests.Create_InvalidModule_ReturnsErrorAndCreatesNothing(&quot;&quot;)" methodname="Create_InvalidModule_ReturnsErrorAndCreatesNothing" classname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests" runstate="Runnable" seed="458458558" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.001459" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1032" name="Create_InvalidModule_ReturnsErrorAndCreatesNothing(null)" fullname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests.Create_InvalidModule_ReturnsErrorAndCreatesNothing(null)" methodname="Create_InvalidModule_ReturnsErrorAndCreatesNothing" classname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests" runstate="Runnable" seed="160093921" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000908" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1033" name="Create_InvalidModule_ReturnsErrorAndCreatesNothing(&quot;Da-mage&quot;)" fullname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests.Create_InvalidModule_ReturnsErrorAndCreatesNothing(&quot;Da-mage&quot;)" methodname="Create_InvalidModule_ReturnsErrorAndCreatesNothing" classname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests" runstate="Runnable" seed="134170894" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000958" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1034" name="Create_InvalidModule_ReturnsErrorAndCreatesNothing(&quot;Dam age&quot;)" fullname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests.Create_InvalidModule_ReturnsErrorAndCreatesNothing(&quot;Dam age&quot;)" methodname="Create_InvalidModule_ReturnsErrorAndCreatesNothing" classname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests" runstate="Runnable" seed="54600061" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.001038" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1035" name="Create_InvalidModule_ReturnsErrorAndCreatesNothing(&quot;Danoç&quot;)" fullname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests.Create_InvalidModule_ReturnsErrorAndCreatesNothing(&quot;Danoç&quot;)" methodname="Create_InvalidModule_ReturnsErrorAndCreatesNothing" classname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests" runstate="Runnable" seed="471359558" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000879" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1036" name="Create_InvalidModule_ReturnsErrorAndCreatesNothing(&quot;2D&quot;)" fullname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests.Create_InvalidModule_ReturnsErrorAndCreatesNothing(&quot;2D&quot;)" methodname="Create_InvalidModule_ReturnsErrorAndCreatesNothing" classname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests" runstate="Runnable" seed="1323740557" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000825" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1037" name="Create_InvalidModule_ReturnsErrorAndCreatesNothing(&quot;DamageDebug&quot;)" fullname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests.Create_InvalidModule_ReturnsErrorAndCreatesNothing(&quot;DamageDebug&quot;)" methodname="Create_InvalidModule_ReturnsErrorAndCreatesNothing" classname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests" runstate="Runnable" seed="646793299" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.001007" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1038" name="Create_InvalidModule_ReturnsErrorAndCreatesNothing(&quot;Debug&quot;)" fullname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests.Create_InvalidModule_ReturnsErrorAndCreatesNothing(&quot;Debug&quot;)" methodname="Create_InvalidModule_ReturnsErrorAndCreatesNothing" classname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests" runstate="Runnable" seed="637217250" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000834" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1039" name="Create_InvalidModule_ReturnsErrorAndCreatesNothing(&quot;Damage\n&quot;)" fullname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests.Create_InvalidModule_ReturnsErrorAndCreatesNothing(&quot;Damage\n&quot;)" methodname="Create_InvalidModule_ReturnsErrorAndCreatesNothing" classname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests" runstate="Runnable" seed="1736961749" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000972" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                  </test-suite>
+                  <test-suite type="ParameterizedMethod" id="1047" name="Create_InvalidReference_ReturnsErrorAndCreatesNothing" fullname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests.Create_InvalidReference_ReturnsErrorAndCreatesNothing" classname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.006970" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+                    <properties />
+                    <test-case id="1041" name="Create_InvalidReference_ReturnsErrorAndCreatesNothing(&quot;GUID:0962051b8ccb4108a9e4c370f552c060&quot;)" fullname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests.Create_InvalidReference_ReturnsErrorAndCreatesNothing(&quot;GUID:0962051b8ccb4108a9e4c370f552c060&quot;)" methodname="Create_InvalidReference_ReturnsErrorAndCreatesNothing" classname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests" runstate="Runnable" seed="938979654" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.001301" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1042" name="Create_InvalidReference_ReturnsErrorAndCreatesNothing(&quot;&quot;)" fullname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests.Create_InvalidReference_ReturnsErrorAndCreatesNothing(&quot;&quot;)" methodname="Create_InvalidReference_ReturnsErrorAndCreatesNothing" classname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests" runstate="Runnable" seed="1740884259" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000961" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1043" name="Create_InvalidReference_ReturnsErrorAndCreatesNothing(&quot;Realm.Core.Damage&quot;)" fullname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests.Create_InvalidReference_ReturnsErrorAndCreatesNothing(&quot;Realm.Core.Damage&quot;)" methodname="Create_InvalidReference_ReturnsErrorAndCreatesNothing" classname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests" runstate="Runnable" seed="1547446846" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000879" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1044" name="Create_InvalidReference_ReturnsErrorAndCreatesNothing(&quot;Realm.Shared\n&quot;)" fullname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests.Create_InvalidReference_ReturnsErrorAndCreatesNothing(&quot;Realm.Shared\n&quot;)" methodname="Create_InvalidReference_ReturnsErrorAndCreatesNothing" classname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests" runstate="Runnable" seed="712454149" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.001205" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1045" name="Create_InvalidReference_ReturnsErrorAndCreatesNothing(&quot;Realm Shared&quot;)" fullname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests.Create_InvalidReference_ReturnsErrorAndCreatesNothing(&quot;Realm Shared&quot;)" methodname="Create_InvalidReference_ReturnsErrorAndCreatesNothing" classname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests" runstate="Runnable" seed="1780363576" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000874" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1046" name="Create_InvalidReference_ReturnsErrorAndCreatesNothing(&quot;Realm..Shared&quot;)" fullname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests.Create_InvalidReference_ReturnsErrorAndCreatesNothing(&quot;Realm..Shared&quot;)" methodname="Create_InvalidReference_ReturnsErrorAndCreatesNothing" classname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests" runstate="Runnable" seed="1657355193" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000807" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                  </test-suite>
+                  <test-case id="1052" name="Create_LayerFolderAlreadyExists_CreatesOnlyModuleFolder" fullname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests.Create_LayerFolderAlreadyExists_CreatesOnlyModuleFolder" methodname="Create_LayerFolderAlreadyExists_CreatesOnlyModuleFolder" classname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests" runstate="Runnable" seed="2043297792" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.003710" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-suite type="ParameterizedMethod" id="1030" name="Create_LayerOutsideList_ReturnsErrorAndCreatesNothing" fullname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests.Create_LayerOutsideList_ReturnsErrorAndCreatesNothing" classname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.005897" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+                    <properties />
+                    <test-case id="1025" name="Create_LayerOutsideList_ReturnsErrorAndCreatesNothing(&quot;Shared&quot;)" fullname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests.Create_LayerOutsideList_ReturnsErrorAndCreatesNothing(&quot;Shared&quot;)" methodname="Create_LayerOutsideList_ReturnsErrorAndCreatesNothing" classname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests" runstate="Runnable" seed="992075850" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.001472" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1026" name="Create_LayerOutsideList_ReturnsErrorAndCreatesNothing(&quot;core&quot;)" fullname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests.Create_LayerOutsideList_ReturnsErrorAndCreatesNothing(&quot;core&quot;)" methodname="Create_LayerOutsideList_ReturnsErrorAndCreatesNothing" classname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests" runstate="Runnable" seed="588306874" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000902" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1027" name="Create_LayerOutsideList_ReturnsErrorAndCreatesNothing(&quot;Editor&quot;)" fullname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests.Create_LayerOutsideList_ReturnsErrorAndCreatesNothing(&quot;Editor&quot;)" methodname="Create_LayerOutsideList_ReturnsErrorAndCreatesNothing" classname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests" runstate="Runnable" seed="1164410273" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000932" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1028" name="Create_LayerOutsideList_ReturnsErrorAndCreatesNothing(&quot;&quot;)" fullname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests.Create_LayerOutsideList_ReturnsErrorAndCreatesNothing(&quot;&quot;)" methodname="Create_LayerOutsideList_ReturnsErrorAndCreatesNothing" classname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests" runstate="Runnable" seed="1137134912" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000871" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1029" name="Create_LayerOutsideList_ReturnsErrorAndCreatesNothing(null)" fullname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests.Create_LayerOutsideList_ReturnsErrorAndCreatesNothing(null)" methodname="Create_LayerOutsideList_ReturnsErrorAndCreatesNothing" classname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests" runstate="Runnable" seed="737963114" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000882" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                  </test-suite>
+                  <test-suite type="ParameterizedMethod" id="1024" name="Create_NoEngineOption_WritesNoEngineReferencesFlag" fullname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests.Create_NoEngineOption_WritesNoEngineReferencesFlag" classname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.007326" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                    <properties />
+                    <test-case id="1022" name="Create_NoEngineOption_WritesNoEngineReferencesFlag(True)" fullname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests.Create_NoEngineOption_WritesNoEngineReferencesFlag(True)" methodname="Create_NoEngineOption_WritesNoEngineReferencesFlag" classname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests" runstate="Runnable" seed="1683892817" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.003761" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1023" name="Create_NoEngineOption_WritesNoEngineReferencesFlag(False)" fullname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests.Create_NoEngineOption_WritesNoEngineReferencesFlag(False)" methodname="Create_NoEngineOption_WritesNoEngineReferencesFlag" classname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests" runstate="Runnable" seed="1265493009" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.003056" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                  </test-suite>
+                  <test-case id="1048" name="Create_RepeatedReference_ReturnsErrorAndCreatesNothing" fullname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests.Create_RepeatedReference_ReturnsErrorAndCreatesNothing" methodname="Create_RepeatedReference_ReturnsErrorAndCreatesNothing" classname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests" runstate="Runnable" seed="391809335" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.001208" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1051" name="Create_RootWithoutAssetsFolder_ReturnsErrorAndCreatesNothing" fullname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests.Create_RootWithoutAssetsFolder_ReturnsErrorAndCreatesNothing" methodname="Create_RootWithoutAssetsFolder_ReturnsErrorAndCreatesNothing" classname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests" runstate="Runnable" seed="1459320475" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.001169" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1055" name="Create_TmpPathIsDirectory_ReturnsErrorAndWritesNoAsmdef" fullname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests.Create_TmpPathIsDirectory_ReturnsErrorAndWritesNoAsmdef" methodname="Create_TmpPathIsDirectory_ReturnsErrorAndWritesNoAsmdef" classname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests" runstate="Runnable" seed="568580830" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.003658" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1021" name="Create_WithReferences_WritesNamesWithoutGuidPrefix" fullname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests.Create_WithReferences_WritesNamesWithoutGuidPrefix" methodname="Create_WithReferences_WritesNamesWithoutGuidPrefix" classname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests" runstate="Runnable" seed="390187246" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.003950" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1053" name="Create_WriteFailsAfterTmpWritten_RemovesTmpAndCreatedFolders" fullname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests.Create_WriteFailsAfterTmpWritten_RemovesTmpAndCreatedFolders" methodname="Create_WriteFailsAfterTmpWritten_RemovesTmpAndCreatedFolders" classname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests" runstate="Runnable" seed="1484087389" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.003151" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1054" name="Create_WriteFailsWithLayerFolderPresent_KeepsLayerFolderAndRemovesModuleFolder" fullname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests.Create_WriteFailsWithLayerFolderPresent_KeepsLayerFolderAndRemovesModuleFolder" methodname="Create_WriteFailsWithLayerFolderPresent_KeepsLayerFolderAndRemovesModuleFolder" classname="Realm.Tests.EditMode.Foundation.Tooling.ModuleTemplateTests" runstate="Runnable" seed="1638975229" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.002711" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                </test-suite>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+    <test-suite type="Assembly" id="1213" name="Realm.Tests.EditMode.Presentation.dll" fullname="C:/Igris/projetos/rpg-3d/realm-of-steel-and-sorcery/Library/ScriptAssemblies/Realm.Tests.EditMode.Presentation.dll" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.001426" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="62532" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1214" name="Realm" fullname="Realm" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.001145" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1215" name="Tests" fullname="Realm.Tests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.001046" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1216" name="EditMode" fullname="Realm.Tests.EditMode" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000964" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1217" name="Presentation" fullname="Realm.Tests.EditMode.Presentation" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000857" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1211" name="PresentationInfrastructureTests" fullname="Realm.Tests.EditMode.Presentation.PresentationInfrastructureTests" classname="Realm.Tests.EditMode.Presentation.PresentationInfrastructureTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000745" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1212" name="EditModeRunner_DiscoversThisAssembly_RunsTest" fullname="Realm.Tests.EditMode.Presentation.PresentationInfrastructureTests.EditModeRunner_DiscoversThisAssembly_RunsTest" methodname="EditModeRunner_DiscoversThisAssembly_RunsTest" classname="Realm.Tests.EditMode.Presentation.PresentationInfrastructureTests" runstate="Runnable" seed="610459432" result="Passed" start-time="2026-12-25 22:49:11Z" end-time="2026-12-25 22:49:11Z" duration="0.000249" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Saving results to: C:/Users/victo/AppData/LocalLow/DefaultCompany/realm-of-steel-and-sorcery\TestResults.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -104,7 +104,7 @@ namespace Realm.Foundation.Events
             EventMerge<T> merge,
             IDiagnosticSink diagnostics,
             int maxSubscribers = DefaultMaxSubscribers)
-            : base(CheckedCapacity(actors, keysPerActor), maxSubscribers)
+            : base(CheckedCapacity(actors, keysPerActor), diagnostics, maxSubscribers)
         {
             _keyOf = keyOf ?? throw new ArgumentNullException(nameof(keyOf));
             _merge = merge ?? throw new ArgumentNullException(nameof(merge));

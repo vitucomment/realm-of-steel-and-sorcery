@@ -161,7 +161,7 @@ Camadas conforme o mapa da `architecture.md` v1.6: Foundation (59 Bootstrap, 6 C
 - **`AttributeService` é `internal`, com implementação explícita; toda escrita de recurso passa por `IResourceWriter.Alter` com um `ResourceWriteReason`** — source: ADR-008
 - **Só os assemblies da matriz referenciam `Realm.Core.Attributes.Writing`, que tem `autoReferenced: false`** — source: ADR-008
 - **Quem decide morte, quebra ou falta de mana usa o `ResourceChange` devolvido, nunca o evento** — source: ADR-008
-- **Inscrições em `IStepEventSink<T>` só na composição; o `SubscriptionToken` é descartado com o contexto** — source: ADR-008
+- **Inscrições em `IStepEventSink<T>` só na composição; o `SubscriptionToken` é descartado com o contexto** — source: ADR-008 *(estrutura-006: a composição chama `Seal()` nos canais depois de instalar; inscrição depois disso é recusada com `SubscribeAfterSeal`)*
 - **Tipos de evento são `unmanaged`, pertencem ao assembly do dono e têm capacidade declarada ou são fundidos por chave** — source: ADR-008
 - **Canais de passo esvaziam na subetapa 6b (`EventFlush`) com buffer duplo; sem passo no quadro, no `LateUpdate` antes do despachante** — source: ADR-008, ADR-003
 - **Para ordenar, `Array.Sort(arr, 0, n, comparer)` com comparador em cache** — source: ADR-008

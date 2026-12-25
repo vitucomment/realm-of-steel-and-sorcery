@@ -1,12 +1,12 @@
 # Story 006: Inscrição em canais só na composição, com token descartável
 
 > **Epic**: Estrutura de código, contratos e testes
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: S
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: 2026-12-25 (QL-STORY-READY sprint 1)
+> **Last Updated**: 2026-12-25
 
 ## Context
 
@@ -31,7 +31,7 @@
 
 *Do ADR-008 §5, escopo desta story (revisado no QL-STORY-READY):*
 
-- [ ] O canal tem `Seal()`, chamado ao fim da composição; `Subscribe` depois de `Seal` devolve `default(SubscriptionToken)` e reporta um diagnóstico, sem exceção; descartar o token remove o assinante, e se o descarte ocorrer durante um flush ele não é mais chamado naquele lote enquanto os demais seguem recebendo; descarte duplo e descarte de `default` não fazem nada
+- [x] O canal tem `Seal()`, chamado ao fim da composição; `Subscribe` depois de `Seal` devolve `default(SubscriptionToken)` e reporta um diagnóstico, sem exceção; descartar o token remove o assinante, e se o descarte ocorrer durante um flush ele não é mais chamado naquele lote enquanto os demais seguem recebendo; descarte duplo e descarte de `default` não fazem nada
 
 ---
 
@@ -81,7 +81,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Events/StepEventSubscriptionTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 167/167 ? production/qa/evidence/estrutura-006-atores-001-editmode.xml
 
 ---
 
@@ -89,3 +89,22 @@
 
 - Depends on: `production/epics/estrutura/story-003-step-event-channel-buffer-duplo.md`
 - Unlocks: None
+
+---
+
+## Completion Notes
+
+**Completed**: 2026-12-25
+**Criteria**: 1/1 passing
+**Test Evidence**: `production/qa/evidence/estrutura-006-atores-001-editmode.xml`
+**Reviewed by**: lead-programmer CONCERNS (recusa silenciosa corrigida), qa-lead ADEQUATE, unity-specialist sem bloqueios.
+
+## Calls beyond the design
+
+- **Abstractions (mínimo):** `SubscriptionToken` ganhou campos (dono, índice, geração), `IsValid` e `IDisposable`; novo contrato `ISubscriptionOwner` (`Composition/ISubscriptionOwner.cs`, `Release(in SubscriptionToken)`) para o token alcançar o canal sem o Abstractions conhecer o Events. Não está na lista de Key Interfaces do ADR-008 — registrado no ADR/manifest.
+- **`DiagnosticCode.SubscribeAfterSeal = 4`** (novo valor).
+- **`MergingStepEventChannel<T>`** passa o `diagnostics` à base por um novo construtor `protected` (transbordo continua silencioso; só a recusa de inscrição usa o sink). Sem isso a fusão recusaria em silêncio.
+- Construtor sem diagn?stico obsoleto. Migrar para (capacity, overflow, diagnostics). Seal falha na composi??o se faltar o destino. Teste de regress?o em StepEventChannelTests falhou antes da corre??o e passou depois.
+- `Subscribe(null)` depois do selo continua lançando `ArgumentNullException` (erro de programação, não inscrição fora da composição).
+- Antes do selo, `Subscribe` durante o flush e tabela cheia continuam lançando (comportamento da 003); depois do selo vira recusa com diagnóstico.
+- Índice livre é reaproveitado, mas o assinante novo entra no fim da ordem de entrega.

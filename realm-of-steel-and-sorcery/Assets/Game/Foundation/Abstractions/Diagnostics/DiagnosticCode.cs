@@ -26,5 +26,12 @@ namespace Realm.Foundation.Abstractions
         /// <c>detail</c> = capacidade do lote.
         /// </summary>
         EventChannelOverflow = 3,
+
+        /// <summary>
+        /// Canal de eventos de passo (estrutura-006): <c>Subscribe</c> chamado depois de <c>Seal()</c>, fora da
+        /// composição; a inscrição foi recusada e o token devolvido é <c>default</c> (ADR-008 §5).
+        /// <c>detail</c> = assinantes inscritos no momento da recusa.
+        /// </summary>
+        SubscribeAfterSeal = 4,
     }
 }

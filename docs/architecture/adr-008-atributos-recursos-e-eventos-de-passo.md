@@ -137,6 +137,7 @@ Dano, Postura e HUD precisam dessas interfaces antes de qualquer código.
 ### 5. Eventos de passo: canal, entrega e fusão
 - **Onde cada parte mora.**
   - Os **contratos** ficam em `Realm.Foundation.Abstractions`: `IStepEventSink<T>`, `IStepEventSource<T>` e `SubscriptionToken`.
+  - *(Emenda de 2026-12-25, estrutura-006)* `SubscriptionToken` é `readonly struct : IDisposable` (índice + geração) e alcança o canal por um contrato novo em Abstractions, `ISubscriptionOwner { void Release(in SubscriptionToken token); }`, que os canais de `Realm.Foundation.Events` implementam explicitamente. Depois de `Seal()` (chamado pela composição), `Subscribe` é recusado com o diagnóstico `SubscribeAfterSeal = 4` (detail = assinantes inscritos). Outros diagnósticos dos canais: `EventKeySlotOutOfRange = 1`, `EventKeyIndexOutOfRange = 2` (estrutura-004), `EventChannelOverflow = 3` (estrutura-005).
   - A **implementação** fica em `Realm.Foundation.Events`, sem engine: `StepEventChannel<T>`. Ela tem lógica (buffer duplo, fusão, diagnóstico), por isso não pode ficar em Abstractions.
   - Os **tipos de evento** pertencem ao dono do domínio: `AttributeChanged` e `ResourceChanged` em `Realm.Core.Attributes`, `ItemChanged` no Inventário, e assim por diante.
 - **Subetapa 6b, `SimStage.EventFlush`** (emenda ao ADR-003). Depois de todos os participantes da etapa 6, o `SimulationLoop` faz o flush de todos os canais **na ordem fixada nos dados da composição** (`BootstrapConfig`). A ordem padrão é: Atributos, Postura, Dano, Chefes, Câmera, Inventário, Loot.
