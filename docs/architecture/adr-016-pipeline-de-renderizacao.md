@@ -1,7 +1,7 @@
 # ADR-016: Pipeline de renderização: URP Forward+, GI por Adaptive Probe Volumes, pós por Volume, cores protegidas e perfis de PC
 
 ## Status
-Proposed
+Accepted
 
 ## Date
 2026-12-25
