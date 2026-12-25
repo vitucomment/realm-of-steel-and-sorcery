@@ -6,7 +6,7 @@
 > **Type**: Integration
 > **Estimate**: S
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: —
+> **Last Updated**: 2026-12-25 (QL-STORY-READY sprint 1)
 
 ## Context
 
@@ -71,6 +71,7 @@
 - **AC-1**: conformidade e execução
   - Given: os asmdefs de EditMode por camada, PlayMode e Support
   - Then: os JSONs mostram `overrideReferences: true`, `nunit.framework.dll` e `UNITY_INCLUDE_TESTS`; EditMode tem `includePlatforms: ["Editor"]`; nenhum usa `optionalUnityReferences`
+  - Then: `references` de cada asmdef de EditMode contém `Realm.Shared`, `Realm.Foundation.Abstractions` e `Realm.Tests.Support`; `Realm.Tests.Support` referencia só `Realm.Shared` e `Realm.Foundation.Abstractions` (decidido pelo Igris 2026-12-25)
   - Given: `-batchmode -runTests -testPlatform EditMode -testResults <xml>` com o projeto fechado
   - Then: o XML tem `testcasecount > 0` e cada asmdef de EditMode contribui com pelo menos 1 caso
   - Then: o `packages-lock.json` mostra `"source": "builtin"` nos dois pacotes de teste

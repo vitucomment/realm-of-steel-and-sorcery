@@ -6,7 +6,7 @@
 > **Type**: Logic
 > **Estimate**: S
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: 2026-12-25 (desbloqueada: decisão do Igris de seguir o ADR-003 e a regra 15.6 do GDD 5; o critério 8 do GDD 1 fica desatualizado e deve ser alinhado)
+> **Last Updated**: 2026-12-25 (QL-STORY-READY sprint 1)
 
 ## Context
 
@@ -43,7 +43,7 @@
 - **GDD 1** (critério 8 e borda): ao desligar o mapa na pausa, o Input entrega `fim_bloqueio` **antes** da pausa congelar o mundo, no mesmo passo; ao despausar, é preciso apertar de novo.
 - **ADR-003 §5** e **GDD 5 regra 15.6**: ao entrar na pausa, o Input só **guarda** que Defesa estava segurada; ao **sair**, se ela já não estiver segurada, emite a soltura com o tempo da retomada, consumida na etapa 6 do primeiro `Tick`. Se continuar segurada, o bloqueio continua (e a regra 10 do GDD 1 diz que o botão fica bloqueado até soltar, o que deixa o bloqueio preso até a soltura física).
 - As duas versões davam resultados observáveis diferentes; o critério e o título já seguem o ADR. O GDD 1 (critério 8) deve ser alinhado na próxima revisão de design.
-- Seja qual for a decisão, a soltura vai pela fonte de soltura de guarda (story 011), não pelo `IActionRequestSink`.
+- Seja qual for a decisão, a soltura vai pela `IGuardReleaseSource` (story 011; a classe concreta `GuardReleaseSource` implementa a interface), não pelo `IActionRequestSink`.
 
 ---
 
@@ -68,7 +68,7 @@
 - **AC-1**: soltura de guarda na retomada, etapa 6 (ADR-003)
   - Given: Defesa em Segurando (`bloqueio` já emitido) e `IGameClock` falso entrando em pausa
   - When: Defesa é solta durante a pausa e depois a pausa termina
-  - Then: nada é publicado na fonte de soltura de guarda durante a pausa; no primeiro `Tick` após a retomada a soltura aparece com carimbo = tempo da retomada e é consumida na etapa 6; nada vai ao `IActionRequestSink`
+  - Then: nada é publicado pela `IGuardReleaseSource` durante a pausa; no primeiro `Tick` após a retomada a soltura aparece com carimbo = tempo da retomada e é consumida na etapa 6; nada vai ao `IActionRequestSink`
   - Given: Defesa ainda segurada na retomada
   - Then: nenhuma soltura é emitida; a soltura física posterior segue a story 011
   - Edge cases: Defesa apertada antes de `t_segurar` na entrada da pausa segue a story 004 (sem soltura); soltar e re-apertar durante a pausa e retomar com ela segurada não emite soltura; o relógio de jogo não avança na pausa

@@ -6,7 +6,7 @@
 > **Type**: Logic
 > **Estimate**: S
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: 2026-12-25 (lote do TD)
+> **Last Updated**: 2026-12-25 (QL-STORY-READY sprint 1)
 
 ## Context
 
@@ -43,8 +43,9 @@
 - Asmdef `Realm.Foundation.Actors` em `Assets/Game/Foundation/Actors/`, `noEngineReferences: true`, `autoReferenced: false`, referências `Realm.Shared` e `Realm.Foundation.Abstractions`, gerado pelo template de asmdef do épico `estrutura`.
 - `ActorRegistry : IActorRegistry`, C# puro, recebe `max_atores` por construtor (decisão 15 do lote do TD: o valor é `ArenaData.MaxActors` da definição de arena do Bootstrap, lido pelos módulos sem engine por `IArenaLimits.MaxActors` de Abstractions; aqui é só um parâmetro inteiro, sem referência a `ArenaDefinition`). Nada estático.
 - O ambiente ocupa o slot 0 com geração ≥ 1, para que `default(ActorId)` (slot 0, geração 0) nunca seja confundido com ele (story-001 do `estrutura`: `default(ActorId)` nunca é um ator válido).
-- Slot 1 reservado ao jogador: o nascimento de `Player` vai para o 1; inimigos e chefes procuram a partir do 2. Um segundo `Player` com o slot 1 ocupado é recusado como na story 006 (interpretação desta story do "slot 1 é sempre o jogador"; registrar na revisão se o TD quiser outra regra).
-- `GetKind`/`FromSlot` entram aqui na forma mínima que o teste usa; o resto da fila vem nas stories 002–004.
+- Slot 1 reservado ao jogador: o nascimento de `Player` vai para o 1; inimigos e chefes procuram a partir do 2. Um segundo `Player` com o slot 1 ocupado é recusado (regra confirmada, decidido pelo Igris 2026-12-25). Aqui o teste só verifica que ele não ocupa slot e não altera o jogador; a asserção `OnSpawnResolved(ticket, ActorId.None)` com diagnóstico fica no QA da story 006.
+- `GetKind`/`FromSlot` entram aqui na forma mínima que o teste usa.
+- **Mínimo de fila desta story (decidido pelo Igris 2026-12-25):** `RequestSpawn`/`ApplyPending` só no mínimo para o teste pôr Player, Enemy e Boss nos slots, sem as garantias da story 004 (efeito só na aplicação, liberações antes de nascimentos, ordem por ticket, capacidade e esvaziamento da fila), que a 004 implementa e testa. Membros de `IActorRegistry` ainda não implementados viram stubs que lançam `NotImplementedException`.
 
 ---
 
@@ -74,7 +75,7 @@
   - Then: o slot 0 está vivo, com `ActorKind.Environment`, geração ≥ 1, e `ActiveSlots` é [0]
   - Given: pedidos na ordem Enemy, Boss, Player, aplicados juntos
   - Then: o Player recebe o slot 1; Enemy e Boss recebem 2 e 3 (nunca 0 nem 1), mesmo pedidos antes do Player
-  - Edge cases: `default(ActorId)` (slot 0, geração 0) não é o ambiente (`IsAlive == false`); segundo Player com o slot 1 ocupado é recusado (`ActorId.None`) sem mexer no jogador atual; registro com só Enemy pedidos deixa o slot 1 livre
+  - Edge cases: `default(ActorId)` (slot 0, geração 0) não é o ambiente (`IsAlive == false`); segundo Player pedido e aplicado com o slot 1 ocupado não ocupa slot e não altera o jogador: `FromSlot(1)`, `GetKind(FromSlot(1))` e `ActiveSlots` iguais aos de antes do pedido (a asserção `OnSpawnResolved(ticket, ActorId.None)` com diagnóstico está no QA da story 006; decidido pelo Igris 2026-12-25); registro com só Enemy pedidos deixa o slot 1 livre
 
 ---
 

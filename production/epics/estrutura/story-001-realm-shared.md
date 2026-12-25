@@ -6,7 +6,7 @@
 > **Type**: Logic
 > **Estimate**: M
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: 2026-12-25 (lote do TD)
+> **Last Updated**: 2026-12-25 (QL-STORY-READY sprint 1)
 
 ## Context
 
@@ -32,7 +32,7 @@
 
 *Do ADR-007 §2, escopo desta story:*
 
-- [ ] `Realm.Shared.asmdef` em `Assets/Game/Shared/` com `noEngineReferences: true`, `autoReferenced: false` e sem referências, contendo só structs, enums e classes `static` de matemática própria, com os tipos `ActorId(Slot, Generation)`, `DefHandle`, `ActionId`, `FrameEvent`, `SpeedSourceId`, `SourceId`, `AttributeKey`, `ResourceKey`, `Float2`, `Float3`, `QuatF`, `PoseF`, `CapsuleShape`, `PhysicsLayers`, `PlayResult`, `ElementKey`, `PrimaryStats`, `EventId`, `ActionFinished` e `FactionId`; `ActorId` com igualdade e hash por (Slot, Generation) e a constante `ActorId.None` com slot −1 (ADR-009), diferente de qualquer ator válido
+- [ ] `Realm.Shared.asmdef` em `Assets/Game/Shared/` com `noEngineReferences: true`, `autoReferenced: false` e sem referências, contendo só structs, enums e classes `static` de matemática própria, com os tipos `ActorId(Slot, Generation)`, `DefHandle`, `ActionId`, `FrameEvent`, `SpeedSourceId`, `SourceId`, `AttributeKey`, `ResourceKey`, `Float2`, `Float3`, `QuatF`, `PoseF`, `CapsuleShape`, `PhysicsLayers`, `PlayResult`, `ElementKey`, `PrimaryStats`, `EventId`, `ActionFinished` e `FactionId`; `ActorId` com igualdade e hash por (Slot, Generation) e a constante `ActorId.None` com slot −1 (ADR-009), diferente de qualquer ator válido; os membros `ActionId.None`, `FactionId.Neutral` e `SourceId.Debug` existem; `ActionFinished` tem exatamente os campos `ActorId` e `ActionId`, e `PrimaryStats` os 4 campos dos primários (decisões 3 e 7 do lote do TD)
 
 ---
 
@@ -46,6 +46,7 @@
 - `Slot` é `int` (o ADR-009 fixa `ActorId.None` com slot −1). `default(ActorId)` = (0, 0) não é ator válido porque o ambiente (slot 0) nasce com geração ≥ 1 (story 001 do épico `atores`).
 - *Lote do TD (2026-12-25):* entram também em Shared `ElementKey` (decisão 2, ao lado de `AttributeKey` e `ResourceKey`: chave de valor lida por 58, 15, 12, pacote e itens), `PrimaryStats` (decisão 3: struct de 4 valores, sem comportamento; os campos vêm do ADR-008 §3; a F2 fica em `Realm.Core.Attributes`, e `Realm.Core.Attributes.Writing` não declara o tipo), `EventId` (decisão 6), `ActionFinished { ActorId, ActionId }` (decisão 7) e `FactionId` (decisão 22, com o membro `Neutral`, que é o do slot 0; demais valores do ADR-010 §5). `ActionId.None` já está na lista (decisão 9). Todos são structs ou enums sem engine; a story 002 depende deles (`IFrameEventSink`, `IActionFinishedSink`, `IFactionQuery`).
 - `SourceId` inclui o valor `Debug` (ADR-008 §8 usa `SourceId.Debug`).
+- *Membros conferidos pelo teste (decidido pelo Igris 2026-12-25):* `ActionId.None`, `FactionId.Neutral` e `SourceId.Debug`; `ActionFinished { ActorId ActorId; ActionId ActionId }`; `PrimaryStats` com os 4 primários do ADR-008 §2 (Força, Vitalidade, Destreza, Intelecto), campos `int` (GDD 58 regra 3: inteiros a partir de 1) nomeados `Strength`, `Vitality`, `Dexterity` e `Intellect` (nomes C# decididos pelo Igris 2026-12-25; o ADR fixa só os primários). `default(ActorId)` = (0, 0) também difere de (0, 1), o primeiro ID do ambiente.
 - Os campos exatos de `FrameEvent`, `PlayResult`, `CapsuleShape` e `PhysicsLayers` vêm dos ADRs que os introduzem (002, 010). Onde o ADR não fixa um campo, crie o mínimo e deixe a story do módulo dono acrescentar.
 - `[assembly: InternalsVisibleTo("Realm.Tests.EditMode.Foundation")]` só se o teste precisar de algo `internal`.
 
@@ -77,11 +78,13 @@
   - Given: o assembly carregado
   - When: os tipos públicos são listados
   - Then: os 20 tipos nomeados existem; cada tipo é struct, enum ou classe `static`; nenhuma classe instanciável
+  - Then: `ActionId.None`, `FactionId.Neutral` e `SourceId.Debug` existem (por reflexão: membro de enum ou campo/propriedade `static`)
+  - Then: por reflexão, os campos públicos de instância de `ActionFinished` são exatamente `ActorId` (tipo `ActorId`) e `ActionId` (tipo `ActionId`), e os de `PrimaryStats` exatamente `Strength`, `Vitality`, `Dexterity` e `Intellect`, todos `int` (decidido pelo Igris 2026-12-25)
   - When: `GetReferencedAssemblies()` é chamado
   - Then: nenhum nome começa com `UnityEngine` ou `UnityEditor`
   - Given: `ActorId(3,1)` e `ActorId(3,1)`
   - Then: `Equals`, `==` e `GetHashCode` coincidem
-  - Edge cases: `ActorId.None.Slot == -1` e `None` ≠ `default(ActorId)`; `(3,1)` ≠ `(3,2)` (geração velha); `(3,1)` ≠ `(4,1)`; `default(ActorId)` ≠ qualquer ator válido; comparar não aloca
+  - Edge cases: `ActorId.None.Slot == -1`; `(3,1)` ≠ `(3,2)` (geração velha); `(3,1)` ≠ `(4,1)`; `default(ActorId)` ≠ `ActorId.None` e ≠ `(0,1)`; comparar não aloca
 
 ---
 

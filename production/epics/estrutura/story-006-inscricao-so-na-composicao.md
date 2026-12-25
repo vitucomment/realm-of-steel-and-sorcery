@@ -6,7 +6,7 @@
 > **Type**: Logic
 > **Estimate**: S
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: —
+> **Last Updated**: 2026-12-25 (QL-STORY-READY sprint 1)
 
 ## Context
 
@@ -71,7 +71,7 @@
   - Then: só A e C recebem
   - Given: A, B e C, com A descartando o token de C dentro de `OnEvents`
   - Then: B recebe e C não recebe naquele lote
-  - Edge cases: descarte duplo e descarte de `default` não fazem nada e não geram diagnóstico; descartar o token de um assinante que já recebeu não altera o lote corrente
+  - Edge cases: descarte duplo e descarte de `default` não fazem nada e não geram diagnóstico; descartar o token de um assinante que já recebeu não altera o lote corrente; inscrever A, descartar, inscrever B no mesmo índice e descartar de novo o token de A → B continua inscrito e recebe (geração do token; decidido pelo Igris 2026-12-25)
 
 ---
 

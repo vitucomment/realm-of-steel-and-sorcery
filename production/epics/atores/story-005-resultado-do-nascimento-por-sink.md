@@ -6,7 +6,7 @@
 > **Type**: Logic
 > **Estimate**: S
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: —
+> **Last Updated**: 2026-12-25 (QL-STORY-READY sprint 1)
 
 ## Context
 
@@ -69,7 +69,7 @@
   - Then: anotações na ordem P1, P2, P3; cada ticket igual ao devolvido por `RequestSpawn`; cada sink só recebe os seus; `IsAlive` era `true` dentro da chamada
   - When: um segundo `ApplyPending()` sem pedidos
   - Then: nenhum sink é chamado de novo
-  - Edge cases: sink nulo no pedido → diagnóstico e recusa, sem exceção; `OnSpawnResolved` chega depois do `OnSpawned` dos participantes (checado com um participante falso no mesmo log)
+  - Edge cases: sink nulo no pedido → diagnóstico e recusa, sem exceção; `OnSpawnResolved` chega depois do `OnSpawned` dos participantes → **DEFERRED** para a atores/story-007: os participantes de ciclo de vida só existem a partir dela, e a ordem é verificada lá com um participante falso no mesmo log (decidido pelo Igris 2026-12-25)
 
 ---
 

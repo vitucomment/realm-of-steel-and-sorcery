@@ -6,7 +6,7 @@
 > **Type**: Logic
 > **Estimate**: L
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: 2026-12-25 (lote do TD)
+> **Last Updated**: 2026-12-25 (QL-STORY-READY sprint 1)
 
 ## Context
 
@@ -32,7 +32,7 @@
 
 *Do ADR-007 §2, escopo desta story:*
 
-- [ ] `Realm.Foundation.Abstractions.asmdef` em `Assets/Game/Foundation/Abstractions/` com `noEngineReferences: true` e `references` exatamente `["Realm.Shared"]`, contendo todos os contratos listados no ADR-007 §2 (inclusive a emenda de 2026-12-25), cada um num arquivo sob uma das pastas por domínio `Composition/`, `Simulation/`, `Actors/`, `Combat/`, `Locomotion/`, `Camera/`, `Presentation/`, `Ui/`, `Diagnostics/` e `DevTools/`, todos com o namespace `Realm.Foundation.Abstractions`; todo tipo público é interface, struct, enum ou atributo, e nenhum referencia assembly `UnityEngine*` (conferido por reflexão)
+- [ ] `Realm.Foundation.Abstractions.asmdef` em `Assets/Game/Foundation/Abstractions/` com `noEngineReferences: true`, `autoReferenced: false` e `references` exatamente `["Realm.Shared"]`, contendo todos os contratos listados no ADR-007 §2 (inclusive a emenda de 2026-12-25), com os membros fixados pelo lote do TD (decisões 5, 7, 13, 15, 20, 23, 27), cada um num arquivo sob uma das pastas por domínio `Composition/`, `Simulation/`, `Actors/`, `Combat/`, `Locomotion/`, `Camera/`, `Presentation/`, `Ui/`, `Diagnostics/` e `DevTools/`, todos com o namespace `Realm.Foundation.Abstractions`; todo tipo público é interface, struct, enum ou atributo, e nenhum referencia assembly `UnityEngine*` (conferido por reflexão)
 
 ---
 
@@ -40,10 +40,11 @@
 
 *Do ADR-007 §2 e das Key Interfaces dos ADRs citados:*
 
-- Lista do ADR-007 §2 (fonte da constante do teste): `IServiceInstaller`, `IServiceRegistry`, `IServiceResolver`, `ISimulationStep`, `IStepEventSink<T>`, `IStepEventSource<T>`, `IGameOutcomeSink`, `IActionClock`, a fonte de soltura de guarda, `IDataCatalog<T>`, `IDiagnosticSink`, `SubscriptionToken`, `IDevInstaller`, `DevInstallerAttribute`, `IActorRegistry`, `IActorLifecycleParticipant`, `ISpawnResultSink`, `SpawnRequest`, `SpawnTicket`, `ActorKind`, `IActionArbiter`, `IPresentationQueue`, `IActionCommandSink`, `ICameraInputSource`, `ICameraState`, `LockTarget`, `Anchor`, `SignalType`, `ContinuousId`, `CombatState`, `WindowKind`, `ActionRequest`, `ActionCategory`, `RequestSource`, `IUiCommandSource`, `UiGesture`, `InputSchemeKind`, `IRumbleOutput` e `RumbleRequest` (ADR-015).
+- Lista do ADR-007 §2 (fonte da constante do teste): `IServiceInstaller`, `IServiceRegistry`, `IServiceResolver`, `ISimulationStep`, `IStepEventSink<T>`, `IStepEventSource<T>`, `IGameOutcomeSink`, `IActionClock`, `IGuardReleaseSource` (a fonte de soltura de guarda), `IDataCatalog<T>`, `IDiagnosticSink`, `SubscriptionToken`, `IDevInstaller`, `DevInstallerAttribute`, `IActorRegistry`, `IActorLifecycleParticipant`, `ISpawnResultSink`, `SpawnRequest`, `SpawnTicket`, `ActorKind`, `IActionArbiter`, `IPresentationQueue`, `IActionCommandSink`, `ICameraInputSource`, `ICameraState`, `LockTarget`, `Anchor`, `SignalType`, `ContinuousId`, `CombatState`, `WindowKind`, `ActionRequest`, `ActionCategory`, `RequestSource`, `IUiCommandSource`, `UiGesture`, `InputSchemeKind`, `IRumbleOutput` e `RumbleRequest` (ADR-015).
 - **Acrescentados pelo lote do TD (2026-12-25; ADR-007 §2, emenda):** `IActionClockProvider` (decisão 5: `IActionClock Get(ActorId actor)`), `IFrameEventSink` (6; usa `FrameEvent` e `EventId` de Shared), `IActionFinishedSink` (7: `OnActionsFinished(ReadOnlySpan<ActionFinished> orderedBatch)`), `IDiagnosticTap` (13a: `Attach`/`Detach` de `IDiagnosticSink`), `IDevScope : IServiceResolver` (13b: `Publish<T>(T) where T : class`; `IDevInstaller.Install` passa a receber `IDevScope`), `IArenaLimits` (15: `MaxActors`, `MaxActiveHitWindows`, `MaxTargets`), `ILateFrameParticipant` com `LateStage` (18), `MoveIntent` e `IMoveIntentSink` (19), `InputStepSnapshot` e `IInputSnapshotReader` (29), `IFactionQuery` (22; usa `FactionId` de Shared), `ActionPhase` (23: `None`, `Preparacao`, `Ativa`, `Recuperacao`, usado por `IActionArbiter.GetPhase`), `IEngagementSource` (26a: `EngagedWithPlayerCount`) e `CameraOrbitInput` (27). Não vão para Abstractions: `ISimulationDebugControl` (Bootstrap), `ICameraFadeTarget` (`Realm.Core.Camera`, decisão 26b), `ArenaData`/`ArenaDefinition` (Bootstrap), `LocomotionAnimState` (Foundation.Animation).
 - **Mudanças de assinatura dos contratos que já constavam:** `IActionClock` perde o `event Action ActionFinished` (decisão 7); `IActionArbiter` ganha `float GetMobilitySpeed(ActorId)` (20) e `ActionPhase GetPhase(ActorId)` (23), com `HasMobility` mantido; `ICameraInputSource` passa a `ConsumeOrbit()` (`CameraOrbitInput` com `Float2 PointerDelta` e `Float2 StickValue`), `ConsumeLockPressed()`, `ConsumeLockReleased()` e `IsLockHeld`, sem `ConsumeSwitchGesture` (27); `IDevInstaller.Install(IDevScope)` (13). `FactionId`, `ActionFinished`, `EventId`, `ElementKey` e `PrimaryStats` são de `Realm.Shared` (story 001).
-- **Pastas por domínio (decisão 1).** Distribuição sugerida (as decisões fixam só os nomes das pastas): `Composition/` serviços, instaladores, `ISimulationStep`, `ILateFrameParticipant`/`LateStage`, `IGameOutcomeSink`, `IDataCatalog<T>`, `SubscriptionToken`; `Simulation/` canais de passo, relógios de ação, sinks de lote (`IFrameEventSink`, `IActionFinishedSink`), soltura de guarda, `InputStepSnapshot`/`IInputSnapshotReader`; `Actors/` registro, ciclo de vida, `SpawnRequest`/`SpawnTicket`/`ActorKind`, `IFactionQuery`, `IArenaLimits`; `Combat/` `IActionArbiter`, `IActionCommandSink`, `CombatState`, `WindowKind`, `ActionRequest`, `ActionCategory`, `RequestSource`, `ActionPhase`, `IEngagementSource`; `Locomotion/` `MoveIntent`, `IMoveIntentSink`; `Camera/` `ICameraInputSource`, `CameraOrbitInput`, `ICameraState`, `LockTarget`; `Presentation/` `IPresentationQueue`, `Anchor`, `SignalType`, `ContinuousId`, `IRumbleOutput`, `RumbleRequest`; `Ui/` `IUiCommandSource`, `UiGesture`, `InputSchemeKind`; `Diagnostics/` `IDiagnosticSink`, `IDiagnosticTap`; `DevTools/` `IDevInstaller`, `IDevScope`, `DevInstallerAttribute`. O namespace é um só em todas: dividir no futuro é mover pasta para asmdef, sem mudar código de consumidor.
+- **`IGuardReleaseSource` (decidido pelo Igris 2026-12-25):** é o nome do contrato da fonte de soltura de guarda, na pasta `Simulation/`. A assinatura é definida pela input/story-011, que hoje não fixa membros: aqui nasce só a interface, sem membros, com o comentário `// assinatura: input/story-011`; a 011 acrescenta os membros, e a classe concreta `GuardReleaseSource` (Input) implementa a interface.
+- **Pastas por domínio (decisão 1).** Distribuição sugerida (as decisões fixam só os nomes das pastas): `Composition/` serviços, instaladores, `ISimulationStep`, `ILateFrameParticipant`/`LateStage`, `IGameOutcomeSink`, `IDataCatalog<T>`, `SubscriptionToken`; `Simulation/` canais de passo, relógios de ação, sinks de lote (`IFrameEventSink`, `IActionFinishedSink`), `IGuardReleaseSource`, `InputStepSnapshot`/`IInputSnapshotReader`; `Actors/` registro, ciclo de vida, `SpawnRequest`/`SpawnTicket`/`ActorKind`, `IFactionQuery`, `IArenaLimits`; `Combat/` `IActionArbiter`, `IActionCommandSink`, `CombatState`, `WindowKind`, `ActionRequest`, `ActionCategory`, `RequestSource`, `ActionPhase`, `IEngagementSource`; `Locomotion/` `MoveIntent`, `IMoveIntentSink`; `Camera/` `ICameraInputSource`, `CameraOrbitInput`, `ICameraState`, `LockTarget`; `Presentation/` `IPresentationQueue`, `Anchor`, `SignalType`, `ContinuousId`, `IRumbleOutput`, `RumbleRequest`; `Ui/` `IUiCommandSource`, `UiGesture`, `InputSchemeKind`; `Diagnostics/` `IDiagnosticSink`, `IDiagnosticTap`; `DevTools/` `IDevInstaller`, `IDevScope`, `DevInstallerAttribute`. O namespace é um só em todas: dividir no futuro é mover pasta para asmdef, sem mudar código de consumidor.
 - Copie as assinaturas das seções Key Interfaces dos ADRs donos (ADR-008 para `IStepEventSink<T>`/`IStepEventSource<T>`/`IDiagnosticSink`; ADR-009 para registro e arbitragem; ADR-002 emenda C2 para `IActionCommandSink`, ADR-005 emenda C3 para câmera; ADR-013 e ADR-015 para UI e vibração). Não invente membros: onde o ADR não dá a assinatura, crie a interface vazia com um comentário `// assinatura: story do épico <dono>`.
 - `IStepEventSink<T>`/`IStepEventSource<T>` têm `where T : unmanaged`.
 - O §2 atualizado (emenda de 2026-12-25) aceita enums explicitamente.
@@ -73,13 +74,23 @@
 
 - **AC-1**: asmdef e conteúdo de Abstractions
   - Given: o asmdef
-  - Then: `noEngineReferences: true` e `references` é exatamente `["Realm.Shared"]`
+  - Then: `noEngineReferences: true`, `autoReferenced: false` e `references` é exatamente `["Realm.Shared"]`
   - Given: o assembly carregado
   - Then: cada tipo público é interface, struct, enum ou derivado de `System.Attribute`
   - Then: `GetReferencedAssemblies()` não contém `UnityEngine*`
   - Then: todo contrato listado no §2, inclusive os da emenda de 2026-12-25, existe pelo nome (lista numa constante do teste)
   - Then: todo tipo público tem o namespace `Realm.Foundation.Abstractions` e o seu arquivo-fonte fica sob uma das 10 pastas de domínio (varredura dos `.cs` da pasta do asmdef)
-  - Edge cases: tipos aninhados públicos entram na varredura; um `delegate` público reprova (é classe); um `.cs` direto na raiz de Abstractions ou numa pasta fora das 10 reprova; um tipo com sufixo de namespace (`...Abstractions.Combat`) reprova; `IActionClock` não tem `event`; `IDevInstaller.Install` recebe `IDevScope`
+  - Edge cases: tipos aninhados públicos entram na varredura; um `delegate` público reprova (é classe); um `.cs` direto na raiz de Abstractions ou numa pasta fora das 10 reprova; um tipo com sufixo de namespace (`...Abstractions.Combat`) reprova; `IActionClock` não tem `event`; `IDevInstaller.Install` recebe `IDevScope`; `IGuardReleaseSource` existe na pasta `Simulation/`
+  - Edge cases, membros do lote do TD (uma verificação por reflexão para cada; decidido pelo Igris 2026-12-25):
+    - `IActionArbiter.GetMobilitySpeed(ActorId)` devolve `float` (decisão 20)
+    - `IActionArbiter.GetPhase(ActorId)` devolve `ActionPhase` (decisão 23)
+    - `ICameraInputSource` tem `ConsumeOrbit()` → `CameraOrbitInput`, `ConsumeLockPressed()` → `bool`, `ConsumeLockReleased()` → `bool` e a propriedade `IsLockHeld` (`bool`), e **não** tem `ConsumeSwitchGesture` (decisão 27)
+    - `IActionFinishedSink.OnActionsFinished(ReadOnlySpan<ActionFinished>)` devolve `void` (decisão 7)
+    - `IActionClockProvider.Get(ActorId)` devolve `IActionClock` (decisão 5)
+    - `IArenaLimits` tem as propriedades `int` `MaxActors`, `MaxActiveHitWindows` e `MaxTargets` (decisão 15)
+    - `ActionPhase` tem exatamente os valores `None`, `Preparacao`, `Ativa` e `Recuperacao`, nessa ordem (decisão 23)
+    - `IDiagnosticTap` tem `void Attach(IDiagnosticSink)` e `void Detach(IDiagnosticSink)` (decisão 13a)
+    - `IDevScope` herda de `IServiceResolver` e tem `void Publish<T>(T) where T : class` (decisão 13b)
 
 ---
 

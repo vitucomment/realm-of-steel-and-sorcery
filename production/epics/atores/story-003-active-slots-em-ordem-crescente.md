@@ -6,7 +6,7 @@
 > **Type**: Logic
 > **Estimate**: S
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: —
+> **Last Updated**: 2026-12-25 (QL-STORY-READY sprint 1)
 
 ## Context
 
@@ -66,9 +66,9 @@
 *Do qa-lead (QL-STORY-READY ADEQUATE, 2026-12-25):*
 
 - **AC-1**: ordem crescente e estabilidade entre aplicações
-  - Given: nascimentos aplicados em lotes que ocupam os slots fora de ordem (ex.: liberar 2 e 4 e reocupar só o 4 por ordem de pedidos)
+  - Given: jogador no 1 e inimigos ocupando 2, 3 e 4; liberar o 2 e aplicar; depois um nascimento de inimigo e aplicar (decidido pelo Igris 2026-12-25)
   - When: lê `ActiveSlots` depois de cada `ApplyPending()`
-  - Then: o span tem o 0 e os vivos em ordem estritamente crescente, sem repetição, e `Length` = número de vivos
+  - Then: depois da liberação, `[0,1,3,4]`; o nascimento recebe o slot 2 e `ActiveSlots` = `[0,1,2,3,4]`; em toda leitura o span tem o 0 e os vivos em ordem estritamente crescente, sem repetição, e `Length` = número de vivos
   - Given: span lido e copiado para um array do teste
   - When: novos `RequestSpawn`/`RequestRelease` sem aplicar
   - Then: uma nova leitura de `ActiveSlots` é igual à cópia (conteúdo e tamanho)

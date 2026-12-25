@@ -6,7 +6,7 @@
 > **Type**: Logic
 > **Estimate**: M
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: —
+> **Last Updated**: 2026-12-25 (QL-STORY-READY sprint 1)
 
 ## Context
 
@@ -39,7 +39,7 @@
 
 *Do ADR-009 §1 e ADR-003 §4:*
 
-- Duas filas pré-alocadas (`SpawnRequest[]` e `ActorId[]`), capacidade derivada de `max_atores`; sem `List<T>` crescendo. Transbordo da fila de nascimentos é recusa com diagnóstico (mesmo caminho da story 006).
+- Duas filas pré-alocadas (`SpawnRequest[]` e `ActorId[]`), a de nascimentos com capacidade = `max_atores` (decidido pelo Igris 2026-12-25), a de liberações derivada de `max_atores`; sem `List<T>` crescendo. Transbordo da fila de nascimentos é recusa com diagnóstico (mesmo caminho da story 006).
 - `RequestSpawn` devolve um `SpawnTicket` sequencial; o `ActorId` só existe depois da aplicação.
 - `ApplyPending()` é o único ponto de mutação. Quem o chama (etapa 0 do `Tick`, `LateUpdate` sem passo) é a story 012; aqui é só o método.
 - Liberação de um `ActorId` já morto ou de geração velha é ignorada com diagnóstico, sem tocar o slot (o slot pode já ser de outro ator).
@@ -74,7 +74,7 @@
   - Then: `IsAlive(a) == false`; o 1º nascimento (menor ticket) recebe o slot 2 (liberado na mesma aplicação, geração + 1) e o 2º o slot 4
   - When: um segundo `ApplyPending()` sem pedidos
   - Then: nada muda (fila vazia)
-  - Edge cases: nascimento pedido antes da liberação na mesma aplicação ainda recebe o slot liberado; liberação de ID velho ou já liberado → diagnóstico, slot do novo ocupante intocado; `RequestRelease` do slot 0 → diagnóstico; transbordo da fila de nascimentos → recusa com diagnóstico; `SpawnTicket` sequencial
+  - Edge cases: nascimento pedido antes da liberação na mesma aplicação ainda recebe o slot liberado; liberação de ID velho ou já liberado → diagnóstico, slot do novo ocupante intocado; `RequestRelease` do slot 0 → diagnóstico; fila de nascimentos cheia: com `max_atores` pedidos já na fila (sem aplicar), o pedido extra é recusado **no `RequestSpawn`** com o código `ActorDiagnostics.SpawnQueueFull` (comparado por igualdade) e resolvido com `ActorId.None` no próximo `ApplyPending`, antes e independente da recusa por falta de slot da story 006 (capacidade da fila = `max_atores`; decidido pelo Igris 2026-12-25); `SpawnTicket` sequencial
 
 ---
 

@@ -95,4 +95,4 @@
 
 ## Notas do lead (decidido pelo Igris 2026-12-25)
 - Em `Reagindo` e `PosturaQuebrada`, `GetPhase` segue a ficha da ação de reação corrente (reações são ações com ficha), sem regra especial.
-- Ação sem fase ativa (ex.: esquiva): a ficha tem janela ativa vazia; `GetPhase` passa de `Antecipacao` direto para `Recuperacao` e nunca devolve `Ativa`. Caso coberto como borda na implementação.
+- Ação sem fase ativa (ex.: esquiva): a ficha tem janela ativa vazia; `GetPhase` passa de `Preparacao` direto para `Recuperacao` e nunca devolve `Ativa`. Caso coberto como borda na implementação.
