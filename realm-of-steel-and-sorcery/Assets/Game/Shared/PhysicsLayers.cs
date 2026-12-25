@@ -1,7 +1,8 @@
 namespace Realm.Shared
 {
     /// <summary>
-    /// Índices das camadas de física, espelho do TagManager conferido no Editor (ADR-010 §1). As máscaras
+    /// Índices das camadas de física (ADR-010 §1). O TagManager passa a espelhá-los, com validador no Editor,
+    /// na story locomocao/002; até lá as camadas 6–10 não têm nome no projeto. As máscaras
     /// (<c>LayerMask</c>) são montadas do lado com engine.
     /// </summary>
     /// <example>

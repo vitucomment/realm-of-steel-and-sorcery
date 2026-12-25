@@ -21,11 +21,11 @@ stories:
     name: "Assembly Realm.Shared com os tipos de valor comuns"
     file: "production/epics/estrutura/story-001-realm-shared.md"
     priority: must-have
-    status: in-progress
-    owner: ""
+    status: done
+    owner: "engine-programmer"
     estimate_days: 1
     blocker: ""
-    completed: ""
+    completed: "2026-12-25"
   - id: "estrutura-002"
     name: "Assembly Realm.Foundation.Abstractions com os contratos comuns"
     file: "production/epics/estrutura/story-002-realm-foundation-abstractions.md"

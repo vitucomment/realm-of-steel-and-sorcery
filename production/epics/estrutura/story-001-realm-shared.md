@@ -1,7 +1,7 @@
 # Story 001: Assembly Realm.Shared com os tipos de valor comuns
 
 > **Epic**: Estrutura de código, contratos e testes
-> **Status**: In Progress
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: M
@@ -113,7 +113,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Shared/SharedAssemblyTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] Exists — 13/13 desta story passam (EditMode batchmode 2026-12-25; 14/14 no assembly com o teste de infraestrutura)
 
 ---
 
@@ -121,3 +121,21 @@
 
 - Depends on: None
 - Unlocks: `production/epics/estrutura/story-002-realm-foundation-abstractions.md`
+
+## Completion Notes
+**Completed**: 2026-12-25
+**Criteria**: 1/1 passing (AC-1 coberto pelos 13 testes de `SharedAssemblyTests.cs`)
+**Deviations**: ADVISORY — `Float2`, `Float3`, `QuatF`, `PoseF` e demais structs compostos sem `IEquatable<T>`; comparar ou usar como chave cai em `ValueType.Equals` (boxing). Resolver antes de o determinismo do combate (ADR-003) compará-los. ADVISORY — `ModifierOp` está em Shared na tabela do ADR-008 e não na lista desta story; a story de `Realm.Core.Attributes.Writing` o cria, ou o ADR-007 §2 o acrescenta.
+**Test Evidence**: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Shared/SharedAssemblyTests.cs`
+**Reviewed by**: lead-programmer (LP-CODE-REVIEW APPROVE); QL-TEST-COVERAGE ADEQUATE; /code-review APPROVED WITH SUGGESTIONS
+
+## Calls beyond the design
+Mantidas pelo Igris por delegação de Victor (modo automático, 2026-12-25); Victor pode mudar qualquer uma:
+- `SourceKind` em Shared, valores do ADR-008 (`SourceKind.cs`) · kept 2026-12-25
+- `ActionId.None` = índice −1; `default(ActionId)` é a ação 0 (`ActionId.cs`) · kept 2026-12-25
+- `ActorId.None` = (−1, 0) como `static readonly` (`ActorId.cs`) · kept 2026-12-25
+- `FactionId : byte` com `Neutral = 0`, `Player = 1`, `Enemy = 2` (`FactionId.cs`) · kept 2026-12-25
+- `FrameEvent.BonePose` (`PoseF`), nome do campo da emenda C4 (`FrameEvent.cs`) · kept 2026-12-25
+- Todos os IDs e chaves com `IEquatable`, `==`, `!=` (arquivos de ID) · kept 2026-12-25
+- `Float2`/`Float3` com `Zero`, `Dot`, `+`, `-`, `*` (e `Cross`, `SqrMagnitude` no `Float3`); `QuatF` só `Identity` · kept 2026-12-25
+- `DefHandle.IsValid => Value > 0` (ADR-004) · kept 2026-12-25
