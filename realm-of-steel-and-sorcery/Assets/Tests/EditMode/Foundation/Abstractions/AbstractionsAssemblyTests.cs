@@ -374,6 +374,44 @@ namespace Realm.Tests.EditMode.Foundation.Abstractions
             Assert.That(publish.ReturnType, Is.EqualTo(typeof(void)));
         }
 
+        [TestCase(typeof(IStepEventSink<>))]
+        [TestCase(typeof(IStepEventSource<>))]
+        public void StepEventChannel_GenericArgument_IsConstrainedToUnmanaged(Type openGeneric)
+        {
+            // Arrange: o compilador emite where T : unmanaged como restrição de tipo-valor não anulável
+            // mais o modificador IsUnmanagedAttribute no parâmetro genérico.
+            Type arg = openGeneric.GetGenericArguments().Single();
+
+            // Act
+            bool valueType = (arg.GenericParameterAttributes
+                & GenericParameterAttributes.NotNullableValueTypeConstraint) != 0;
+            bool unmanaged = arg.CustomAttributes.Any(a => a.AttributeType.Name == "IsUnmanagedAttribute");
+
+            // Assert
+            Assert.That(valueType, Is.True, "where T : struct");
+            Assert.That(unmanaged, Is.True, "where T : unmanaged");
+        }
+
+        [Test]
+        public void IActionArbiterHasMobility_ActorId_IsKeptAndReturnsBool()
+        {
+            AssertMethod(typeof(IActionArbiter), "HasMobility", typeof(bool), typeof(ActorId));
+        }
+
+        [Test]
+        public void ISimulationStepStep_InSimTick_ReturnsVoid()
+        {
+            // Act
+            MethodInfo step = typeof(ISimulationStep).GetMethod("Step");
+            ParameterInfo param = step?.GetParameters().Single();
+
+            // Assert
+            Assert.That(step, Is.Not.Null);
+            Assert.That(step.ReturnType, Is.EqualTo(typeof(void)));
+            Assert.That(param.ParameterType, Is.EqualTo(typeof(SimTick).MakeByRefType()));
+            Assert.That(param.IsIn, Is.True, "Step(in SimTick)");
+        }
+
         private static void AssertMethod(Type owner, string name, Type returnType, params Type[] parameters)
         {
             MethodInfo method = owner.GetMethod(name, parameters);

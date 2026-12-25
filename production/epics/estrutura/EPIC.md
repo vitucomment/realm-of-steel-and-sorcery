@@ -44,7 +44,7 @@
 | # | Story | Type | Status | ADR |
 |---|-------|------|--------|-----|
 | 001 | Assembly Realm.Shared com os tipos de valor comuns | Logic | Complete | ADR-007 |
-| 002 | Assembly Realm.Foundation.Abstractions com os contratos comuns | Logic | Ready | ADR-007 |
+| 002 | Assembly Realm.Foundation.Abstractions com os contratos comuns | Logic | Complete | ADR-007 |
 | 003 | StepEventChannel com buffer duplo e flush sem alocação | Logic | Ready | ADR-008 |
 | 004 | Canal de eventos fundido por chave | Logic | Ready | ADR-008 |
 | 005 | Canal sem fusão com Sequence, capacidade e política de transbordo | Logic | Ready | ADR-008 |

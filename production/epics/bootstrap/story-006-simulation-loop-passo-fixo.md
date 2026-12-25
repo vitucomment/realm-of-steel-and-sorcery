@@ -40,6 +40,8 @@
 
 ## Implementation Notes
 
+- *Da estrutura-002 (LP-CODE-REVIEW, 2026-12-25):* `SimStage` nasceu em `Abstractions/Composition/SimStage.cs` sem valores. Esta story fixa os valores **explícitos** (1–6, mais `PhysicsSync` para 3b e `EventFlush` para 6b), porque a ordem do passo depende deles; não confiar na numeração implícita.
+
 *Do ADR-003 §4 e Implementation Guidelines; ADR-007 §4 (ordem dos `ISimulationStep`):*
 
 - `SimStage` (enum em Abstractions; a numeração 1–6 é a da regra 15 do GDD 5; 3b = `PhysicsSync`, 6b = `EventFlush`). Etapa 0 = pré-passo do registro de atores (ADR-009).

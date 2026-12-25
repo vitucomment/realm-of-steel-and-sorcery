@@ -38,6 +38,8 @@
 
 ## Implementation Notes
 
+- *Da estrutura-002 (LP-CODE-REVIEW, 2026-12-25):* o campo `InputStepSnapshot.LockTarget` (`ActorId`) tem o mesmo nome do tipo `LockTarget` do mesmo namespace; dentro do struct o nome é o campo, e quem precisar do tipo o qualifica. As três structs mutáveis (`InputStepSnapshot`, `MoveIntent`, `CameraOrbitInput`) são só campos: um método ou propriedade não-`readonly` nelas causaria cópia defensiva a cada `in`/`ref readonly`.
+
 *Do ADR-005 (C12), ADR-003 §4 e GDD 1 regras 4–5:*
 
 - Contrato decidido pelo TD (lote 2026-12-25, #19 e #29), em `Realm.Foundation.Abstractions`: `InputStepSnapshot { long StepIndex; float CameraYawDeg; ActorId LockTarget; MoveIntent PlayerIntent; }` e `IInputSnapshotReader { ref readonly InputStepSnapshot Current { get; } }` (pasta `Simulation/`), implementado pelo Input e montado na etapa 1; `MoveIntent { Float2 DirectionWorldXZ; float Intensity; bool Running; ActorId FacingTarget }` na pasta `Locomotion/`. Mapeamento: `Yaw` = `CameraYawDeg`; alvo travado = `LockTarget` (`ActorId.None` sem alvo); `correndo` = `PlayerIntent.Running`. Na mesma etapa 1 o Input chama `IMoveIntentSink.SetIntent(jogador, in PlayerIntent)` (a intenção vale só no passo; sem chamada, zero). Sem aresta Input → Locomoção.

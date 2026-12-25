@@ -30,11 +30,11 @@ stories:
     name: "Assembly Realm.Foundation.Abstractions com os contratos comuns"
     file: "production/epics/estrutura/story-002-realm-foundation-abstractions.md"
     priority: must-have
-    status: in-progress
-    owner: ""
+    status: done
+    owner: "engine-programmer"
     estimate_days: 2.5
     blocker: ""
-    completed: ""
+    completed: "2026-12-25"
   - id: "estrutura-008"
     name: "Asmdefs de teste conformes e execução por linha de comando"
     file: "production/epics/estrutura/story-008-asmdefs-de-teste-e-execucao-cli.md"
