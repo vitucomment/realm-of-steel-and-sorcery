@@ -1,0 +1,355 @@
+ASM: UnityEngine.LocalizationRuntimeModule,UnityEngine.LocalizationModule,UnityEditor.LocalizationRuntimeModule
+== Unity.Localization.LocalizationSettings : ScriptableObject
+  M priv static Void ResetStaticsForPlayMode()
+  M priv static Void RefreshSubscribers(String previousCode)
+  M priv static Boolean TryGetDatabaseForResolve(Boolean isEmpty, ResourceDatabase& database)
+  M pub SmartFormatter GetSmartFormatter()
+  M pub Void AddLocale(Locale locale)
+  M pub Void RemoveLocale(Locale locale)
+  M priv Void CompactLocales()
+  M pub Locale GetLocale(LocaleIdentifier identifier)
+  M pub Locale EvaluateStartupLocale(Func`2 filter)
+  M priv Void SetSelectedLocale(Locale locale)
+  M priv Void RunPreloadAsync()
+  M priv Awaitable PreloadPassAsync()
+  M priv Awaitable PreloadFlaggedTablesAsync(CancellationToken cancellationToken)
+  M priv Void AddWithFallbacks(Locale locale, List`1 locales)
+  M pub static Awaitable InitializeAsync()
+  M priv static Awaitable EnsureInitializedForUse(CancellationToken cancellationToken)
+  M priv static Void RequestInitialization()
+  M priv static Boolean InitializationSettledFor(Locale locale)
+  M priv Awaitable EnsureInitialized(Boolean mayStart, CancellationToken cancellationToken)
+  M priv Void WatchForInitializationStall()
+  M priv Void WarnIfInitializationStallsAsync()
+  M priv Void CancelInitWaiterOnMainThread(InitWaiter waiter)
+  M priv Void CancelInitWaiter(InitWaiter waiter)
+  M priv Void StartInitialization()
+  M priv Void RunInitializeAsync()
+  M priv Awaitable PrepareSelectorsAsync(CancellationToken cancellationToken)
+  M priv Locale SelectStartupLocale(Func`2 filter, IStartupLocaleSelector& selectedBy)
+  M priv Awaitable DiscoverProviderLocalesAsync(CancellationToken cancellationToken)
+  M priv Void CompleteInitWaiters()
+  M priv Void OnEnable()
+  M priv static Void __AutoStaticsCleanup_UnityEngine_PlayModeScope_Both()
+  M pub .ctor()
+  M priv static .cctor()
+  P LocalizationSettings Instance
+  P Boolean HasSettings
+  P ResourceDatabase ResourceDatabase
+  P LoadingPreference PreferredLoading
+  P PreloadBehavior PreloadBehavior
+  P PreloadBehavior PreloadBehaviorSetting
+  P List`1 PreloadTables
+  P IReadOnlyList`1 AvailableLocales
+  P List`1 StartupSelectors
+  P Boolean DeferInitialization
+  P IStartupLocaleSelector StartupSelector
+  P Boolean IsInitialized
+  P Locale ProjectLocale
+  P ResourceDatabase Database
+  P IAssetProvider SelectedProvider
+  P SmartStringsSettings SmartStringsSettings
+  P Locale SelectedLocale
+  P Boolean Deferred
+  P Boolean InitializationSettled
+  P Boolean PreferSyncResolve
+  P Single StallWarningSeconds
+  F priv LocalizationSettings s_Instance
+  F priv Boolean s_WarnedNoSettings
+  F pub String ConfigName
+  F priv List`1 m_AvailableLocales
+  F priv String m_ProjectLocaleCode
+  F priv ResourceDatabase m_ResourceDatabase
+  F priv List`1 m_StartupSelectors
+  F priv LoadingPreference m_PreferredLoading
+  F priv SmartStringsSettings m_SmartStringsSettings
+  F priv PreloadBehavior m_PreloadBehavior
+  F priv List`1 m_PreloadTables
+  F priv Boolean m_DeferInitialization
+  F priv Single k_StallWarningSeconds
+  F priv String m_SelectedLocaleCode
+  F priv Boolean m_Initialized
+  F priv Boolean m_Initializing
+  F priv Boolean m_Preparing
+  F priv Boolean m_InitializationRequested
+  F priv Boolean m_SelectedBeforeInitialization
+  F priv Boolean m_StallWarned
+  F priv Single m_StallWarningSeconds
+  F priv Int32 m_InitGeneration
+  F priv CancellationTokenSource m_InitCts
+  F priv CancellationTokenSource m_PreloadCts
+  F priv List`1 m_InitWaiters
+  F priv Action`1 SelectedLocaleChanged
+  F priv Action InitializationCompleted
+  F priv IStartupLocaleSelector <StartupSelector>k__BackingField
+  F priv DelegateAutoCleanup __autoCleanup_UnityEngine_PlayModeScope_Both
+== Unity.Localization.Locale : Object
+  M priv static CultureInfo ResolveCulture(String code)
+  M pub .ctor()
+  M pub .ctor(String code, String localeName)
+  P LocaleIdentifier Identifier
+  P String Code
+  P String LocaleName
+  P Boolean Enabled
+  P String FallbackCode
+  P CultureInfo CultureInfo
+  F priv String m_Code
+  F priv String m_LocaleName
+  F priv String m_FallbackCode
+  F priv Boolean m_Enabled
+  F priv CultureInfo m_CultureInfo
+  F priv String m_CultureInfoCode
+== Unity.Localization.LocaleIdentifier : ValueType
+  M pub Boolean Equals(LocaleIdentifier other)
+  M pub Boolean Equals(Object obj)
+  M pub Int32 GetHashCode()
+  M pub String ToString()
+  M pub .ctor(String code)
+  P String Code
+  F priv String m_Code
+== Unity.Localization.Editor.LocalizationEditorSettings : Object
+  M priv static Void RaiseCollectionsChanged()
+  M priv static Void RaiseLocalesChanged()
+  M pub static ResourceTableCollection CreateCollection(String parentFolder, String collectionName)
+  M pub static ResourceTable AddTable(ResourceTableCollection collection, Locale locale)
+  M pub static Int64 CreateStringEntry(ResourceTableCollection collection, String key)
+  M pub static IReadOnlyList`1 GetCollections()
+  M pub static ResourceTableCollection GetCollection(TableReference tableReference)
+  M priv static Void Initialize()
+  M priv static Void OnCollectionsChanged()
+  M priv static Void QueueEditModeTableRefresh()
+  M priv static Void RefreshEditModeTables()
+  M priv static Void OnPlayModeStateChanged(PlayModeStateChange state)
+  M priv static Void RegisterActiveSettings()
+  M priv static Void __AutoStaticsCleanup_UnityEngine_PlayModeScope_Both()
+  M priv static Void __AutoStaticsCleanup_Unity_Scripting_LifecycleManagement_CodeLoadedScope_Exiting()
+  M priv static .cctor()
+  P Boolean IsEditModeRefreshQueued
+  P LocalizationSettings ActiveSettings
+  F priv Action CollectionsChanged
+  F priv Action LocalesChanged
+  F priv Boolean s_EditModeRefreshQueued
+  F priv String s_LocaleCodeBeforePlayMode
+  F priv DelegateAutoCleanup __autoCleanup_UnityEngine_PlayModeScope_Both
+  F priv DelegateAutoCleanup __autoCleanup_Unity_Scripting_LifecycleManagement_CodeLoadedScope_Exiting
+== Unity.Localization.Editor.ResourceTableCollection : ScriptableObject
+  M pub Void AddExtension(IResourceCollectionExtension extension)
+  M pub Boolean RemoveExtension(IResourceCollectionExtension extension)
+  M pub T GetExtension()
+  M pub Void AddTable(ResourceTable table)
+  M priv Boolean OwnedByAnotherCollection(SharedTableData shared)
+  M priv Boolean OwnedByAnotherCollection(ResourceTable table)
+  M pub ResourceTable GetTable(LocaleIdentifier locale)
+  M pub .ctor()
+  P SharedTableData SharedData
+  P String ProviderId
+  P String TableCollectionName
+  P IReadOnlyList`1 Tables
+  P IReadOnlyList`1 Extensions
+  F priv SharedTableData m_SharedData
+  F priv List`1 m_Tables
+  F priv String m_ProviderId
+  F priv List`1 m_Extensions
+== Unity.Localization.ResourceTable : ScriptableObject
+  M priv Void RebuildCache()
+  M pub IResourceEntry GetEntry(Int64 keyId)
+  M pub T GetEntry(Int64 keyId)
+  M pub IResourceEntry GetEntry(String key)
+  M pub T GetEntry(String key)
+  M pub Void AddEntry(IResourceEntry entry)
+  M pub StringEntry AddStringEntry(String key, String value, Nullable`1 isSmart)
+  M pub StringEntry AddStringVariant(String key, String variantKey, String value)
+  M pub Boolean RemoveVariant(String key, String variantKey)
+  M pub Void RemoveEntry(Int64 keyId)
+  M pub Void RemoveAllEntries()
+  M priv Void InvalidateCache()
+  M priv Void UnityEngine.ISerializationCallbackReceiver.OnBeforeSerialize()
+  M priv Void UnityEngine.ISerializationCallbackReceiver.OnAfterDeserialize()
+  M pub .ctor()
+  P LocaleIdentifier LocaleIdentifier
+  P CultureInfo CultureInfo
+  P SharedTableData SharedData
+  P String TableCollectionName
+  P MetadataCollection Metadata
+  P IReadOnlyList`1 Entries
+  P Dictionary`2 Cache
+  F priv String m_LocaleCode
+  F priv SharedTableData m_SharedData
+  F priv MetadataCollection m_Metadata
+  F priv List`1 m_Entries
+  F priv Dictionary`2 m_EntryCache
+  F priv CultureInfo m_CultureInfo
+  F priv String m_CultureInfoCode
+== Unity.Localization.ResourceDatabase : Object
+  M pub Awaitable`1 GetTableAsync(TableReference tableRef, Locale locale, CancellationToken cancellationToken)
+  M pub Awaitable`1 GetEntryAsync(TableReference tableRef, TableEntryReference entryRef, Locale locale, CancellationToken cancellationToken, Boolean enableFallback)
+  M priv Awaitable`1 ResolveEntryAsync(TableReference tableRef, TableEntryReference entryRef, Locale locale, CancellationToken cancellationToken, Boolean enableFallback)
+  M pub Awaitable`1 GetLocalizedStringAsync(TableReference tableRef, TableEntryReference entryRef, Locale locale, Object[] args, CancellationToken cancellationToken, Boolean enableFallback, IVariableGroup localVariables)
+  M pub String GetLocalizedString(TableReference tableRef, TableEntryReference entryRef, Locale locale, Object[] args, Boolean enableFallback, IVariableGroup localVariables)
+  M priv String FormatEntry(IStringEntry entry, Locale locale, Object[] args, IVariableGroup localVariables)
+  M priv static String FormatString(IStringEntry stringEntry, ResourceTable table, Object[] args, IVariableGroup localVariables)
+  M priv static String Format(SmartFormatter formatter, IFormatProvider provider, String value, Object[] args, IVariableGroup localVariables)
+  M pub Awaitable`1 GetLocalizedAssetAsync(TableReference tableRef, TableEntryReference entryRef, Locale locale, CancellationToken cancellationToken)
+  M priv Awaitable`1 LoadLocalizedAssetAsync(IAssetEntry entry, Locale locale, CancellationToken cancellationToken)
+  M priv static Func`2 EntryLoader(IAssetEntry entry)
+  M priv static Func`2 VariantEntryLoader(IResourceEntry entry, String variantKey)
+  M priv static Awaitable`1 LoadFromProviderAsync(IAssetProvider provider, AssetKey key, CancellationToken cancellationToken)
+  M pub TObject GetLocalizedAsset(TableReference tableRef, TableEntryReference entryRef, Locale locale)
+  M priv TObject LoadLocalizedAsset(IAssetEntry entry, Locale locale)
+  M priv static String AssetCacheId(ResourceTable table, Int64 keyId, String variantKey)
+  M pub Void ReleaseAssets(Locale locale)
+  M pub Void ReleaseAllAssets()
+  M priv Void OnLocaleChanged(LocaleIdentifier previous)
+  M priv Void ReleaseLocaleAssetsNextFrame(LocaleIdentifier identifier)
+  M pub ResourceTable GetTable(TableReference tableRef, Locale locale)
+  M priv ResourceTable LoadTableSync(LocaleIdentifier locale, String cacheId, AssetKey key)
+  M pub IResourceEntry GetEntry(TableReference tableRef, TableEntryReference entryRef, Locale locale, Boolean enableFallback)
+  M priv IResourceEntry ResolveEntry(TableReference tableRef, TableEntryReference entryRef, Locale locale, Boolean enableFallback)
+  M priv static Locale Resolve(Locale locale)
+  M priv static String TableCacheId(String address, Locale locale)
+  M priv static String TableAddress(TableReference tableRef)
+  M priv static String TableAddress(ResourceTable table)
+  M priv static Locale ResolveFallback(Locale locale)
+  M priv static Boolean IsUsable(IResourceEntry entry, String variantKey)
+  M priv static IResourceEntry ResolveFromReference(ResourceTable table, TableEntryReference entryRef)
+  M priv static String CurrentVariantKey(ResourceTable table, Int64 keyId)
+  M priv static Boolean IsSmart(ResourceTable table, Int64 keyId)
+  M priv static String EntryValue(IStringEntry entry, String variantKey)
+  M priv static Boolean EntryHasAsset(IAssetEntry entry, String variantKey)
+  M priv static String PostProcess(Locale locale, String value)
+  M pub .ctor()
+  P AssetProvider AssetProvider
+  P Int32 ContentVersion
+  P LocaleAssetCache Cache
+  F priv AssetProvider m_AssetProvider
+  F priv LocaleAssetCache m_Cache
+  F priv Int32 m_ContentVersion
+== Unity.Localization.TableReference : ValueType
+  M pub static TableReference FromGuid(String tableCollectionNameGuid)
+  M pub static TableReference FromGuid(GUID tableCollectionNameGuid)
+  M priv static GUID ParseGuid(String guid)
+  M pub Boolean Equals(TableReference other)
+  M pub Boolean Equals(Object obj)
+  M pub Int32 GetHashCode()
+  M pub String ToString()
+  P Type ReferenceType
+  P String TableCollectionName
+  P GUID TableCollectionNameGuid
+  P Boolean IsEmpty
+  F priv String m_TableCollectionName
+  F priv GUID m_TableCollectionNameGuid
+== Unity.Localization.TableEntryReference : ValueType
+  M pub Int64 ResolveKeyId(SharedTableData sharedData)
+  M pub String ResolveKeyName(SharedTableData sharedData)
+  M pub Boolean Equals(TableEntryReference other)
+  M pub Boolean Equals(Object obj)
+  M pub Int32 GetHashCode()
+  M pub String ToString()
+  P Type ReferenceType
+  P Int64 KeyId
+  P String Key
+  P Boolean IsEmpty
+  F priv Int64 m_KeyId
+  F priv String m_Key
+== Unity.Localization.LocalizedString : LocalizedEntry`1
+  M priv Void StartBinding()
+  M priv Void StopBinding()
+  M priv BindingResult WriteBoundValue(BindingContext& context)
+  M priv Void OnBoundValueChanged(String value)
+  M pub Awaitable`1 GetLocalizedStringAsync(Object[] args)
+  M priv Awaitable`1 FormatAsync(ResourceDatabase database, Object[] args)
+  M pub String GetLocalizedString(Object[] args)
+  M pub Object GetSourceValue(ISelectorInfo selector)
+  M priv String ResolveWithScope(IVariableGroup parentScope, Object[] args)
+  M priv IVariableGroup Scope(IVariableGroup parentScope)
+  M pub Void RefreshString()
+  M priv Void RefreshStringAsync(Int32 version)
+  M priv Void PushTo(ChangeHandler handler)
+  M priv Void PushToAsync(ChangeHandler handler)
+  M priv Void ForceUpdate()
+  M priv Boolean IsSubscribed(ChangeHandler handler)
+  M priv Void RegisterLocaleChanged()
+  M priv Void UnregisterLocaleChanged()
+  M priv Void <RegisterLocaleChanged>b__33_0(Locale _)
+  M pub .ctor()
+  P List`1 Variables
+  P LocalVariablesGroup LocalVariables
+  F priv String m_BoundValue
+  F priv LocalVariablesGroup m_LocalVariables
+  F priv ChangeHandler m_Changed
+  F priv Action`1 m_LocaleChanged
+  F priv Int32 s_ResolveDepth
+  F priv Int32 s_ResolveBudget
+  F priv Int32 k_MaxResolveDepth
+  F priv Int32 k_MaxNestedResolves
+== Unity.Localization.Providers.ReferencedAssetProvider : Object
+  M pub Void Add(String address, Object asset)
+  M pub Boolean Remove(String address)
+  M priv Boolean SetOwnedAddresses(Object asset, String address, String guidAddress)
+  M priv Boolean AddOwned(String address, Object asset)
+  M priv Void ClearOwned()
+  M priv Void SortByAddress()
+  M pub Boolean Contains(String address)
+  M pub Boolean TryLoadAsset(AssetKey key, T& asset)
+  M pub Void Release(Object asset)
+  M priv Object Resolve(AssetKey key)
+  M pub .ctor()
+  F priv Dictionary`2 m_ByAddress
+  F priv List`1 m_OwnedAddresses
+NOTYPE Unity.Localization.Editor.ResourceTableCollectionExtensions
+== PanelSettings props
+  m_Script ObjectReference
+  themeUss ObjectReference
+  m_DisableNoThemeWarning Boolean
+  m_TargetTexture ObjectReference
+  m_RenderMode Enum
+  m_ColliderUpdateMode Enum
+  m_ColliderIsTrigger Boolean
+  m_ScaleMode Enum
+  m_ReferenceSpritePixelsPerUnit Float
+  m_PixelsPerUnit Float
+  m_Scale Float
+  m_ReferenceDpi Float
+  m_FallbackDpi Float
+  m_ReferenceResolution Vector2Int
+  m_ReferenceResolution.x Integer
+  m_ReferenceResolution.y Integer
+  m_ScreenMatchMode Enum
+  m_Match Float
+  m_SortingOrder Float
+  m_TargetDisplay Integer
+  m_BindingLogLevel Enum
+  m_ClearDepthStencil Boolean
+  m_ClearColor Boolean
+  m_ColorClearValue Color
+  m_VertexBudget Integer
+  m_ExtraVertexChannels Enum
+  m_FilterTextureBudget Enum
+  m_TextureSlotCount Enum
+  forceGammaRendering Boolean
+  textSettings ObjectReference
+  PP ThemeStyleSheet themeStyleSheet
+  PP RenderTexture targetTexture
+  PP PanelRenderMode renderMode
+  PP PanelScaleMode scaleMode
+  PP Single referenceSpritePixelsPerUnit
+  PP Single scale
+  PP Single referenceDpi
+  PP Single fallbackDpi
+  PP Vector2Int referenceResolution
+  PP PanelScreenMatchMode screenMatchMode
+  PP Single match
+  PP Single sortingOrder
+  PP Int32 targetDisplay
+  PP BindingLogLevel bindingLogLevel
+  PP Boolean clearDepthStencil
+  PP Single depthClearValue
+  PP Boolean clearColor
+  PP Color colorClearValue
+  PP UInt32 vertexBudget
+  PP ExtraVertexChannels extraVertexChannels
+  PP FilterTextureBudget filterTextureBudget
+  PP TextureSlotCount textureSlotCount
+  PP DynamicAtlasSettings dynamicAtlasSettings
+  PP String name
+  PP HideFlags hideFlags

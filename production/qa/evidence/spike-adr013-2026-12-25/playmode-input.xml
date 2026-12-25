@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="6" result="Failed(Child)" total="6" passed="0" failed="4" inconclusive="2" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-25 04:39:34Z" end-time="2026-12-25 04:39:35Z" duration="0,8712274">
+  <test-suite type="TestSuite" id="1037" name="spike-adrs" fullname="spike-adrs" runstate="Runnable" testcasecount="26" result="Failed" site="Child" start-time="2026-12-25 04:39:34Z" end-time="2026-12-25 04:39:35Z" duration="0.871227" total="6" passed="0" failed="4" inconclusive="2" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1045" name="Spike.Tests.Adr013.dll" fullname="C:/Igris/projetos/rpg-3d/prototypes/spike-adrs/Library/ScriptAssemblies/Spike.Tests.Adr013.dll" runstate="Runnable" testcasecount="6" result="Failed" site="Child" start-time="2026-12-25 04:39:34Z" end-time="2026-12-25 04:39:35Z" duration="0.865097" total="6" passed="0" failed="4" inconclusive="2" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="73248" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1046" name="Spike" fullname="Spike" runstate="Runnable" testcasecount="6" result="Failed" site="Child" start-time="2026-12-25 04:39:34Z" end-time="2026-12-25 04:39:35Z" duration="0.864624" total="6" passed="0" failed="4" inconclusive="2" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1047" name="Tests" fullname="Spike.Tests" runstate="Runnable" testcasecount="6" result="Failed" site="Child" start-time="2026-12-25 04:39:34Z" end-time="2026-12-25 04:39:35Z" duration="0.864380" total="6" passed="0" failed="4" inconclusive="2" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="1048" name="Adr013" fullname="Spike.Tests.Adr013" runstate="Runnable" testcasecount="6" result="Failed" site="Child" start-time="2026-12-25 04:39:34Z" end-time="2026-12-25 04:39:35Z" duration="0.864142" total="6" passed="0" failed="4" inconclusive="2" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="1038" name="Adr013InputTests" fullname="Spike.Tests.Adr013.Adr013InputTests" classname="Spike.Tests.Adr013.Adr013InputTests" runstate="Runnable" testcasecount="6" result="Failed" site="Child" start-time="2026-12-25 04:39:34Z" end-time="2026-12-25 04:39:35Z" duration="0.863098" total="6" passed="0" failed="4" inconclusive="2" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1044" name="AutoSwitch_Com_EventSystem_Muda_A_Rota_Controle" fullname="Spike.Tests.Adr013.Adr013InputTests.AutoSwitch_Com_EventSystem_Muda_A_Rota_Controle" methodname="AutoSwitch_Com_EventSystem_Muda_A_Rota_Controle" classname="Spike.Tests.Adr013.Adr013InputTests" runstate="Runnable" seed="1033075081" result="Inconclusive" start-time="2026-12-25 04:39:34Z" end-time="2026-12-25 04:39:34Z" duration="0.109139" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <reason>
+                  <message><![CDATA[EventSystem indisponivel (sem com.unity.ugui)]]></message>
+                </reason>
+                <output><![CDATA[ADR13T InputSystem.actions=ProjectActions
+]]></output>
+              </test-case>
+              <test-case id="1040" name="Gamepad_Dpad_E_BotaoSul" fullname="Spike.Tests.Adr013.Adr013InputTests.Gamepad_Dpad_E_BotaoSul" methodname="Gamepad_Dpad_E_BotaoSul" classname="Spike.Tests.Adr013.Adr013InputTests" runstate="Runnable" seed="277299824" result="Failed" start-time="2026-12-25 04:39:34Z" end-time="2026-12-25 04:39:34Z" duration="0.559671" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  String lengths are both 2. Strings differ at index 1.
+  Expected: "b2"
+  But was:  "b1"
+  ------------^
+]]></message>
+                  <stack-trace><![CDATA[at Spike.Tests.Adr013.Adr013InputTests+<Gamepad_Dpad_E_BotaoSul>d__17.MoveNext () [0x0008d] in C:\Igris\projetos\rpg-3d\prototypes\spike-adrs\Assets\Tests\PlayMode013\Adr013InputTests.cs:35
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__8.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@952f6b43970a\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:52
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[ADR13T InputSystem.actions=ProjectActions
+InputAction with path 'UI/MiddleClick' in asset "Assets/Spike/Adr013/ProjectActions.inputactions" could not be found. The Input System's runtime UI integration relies on certain required input action definitions, some of which are missing. This means some runtime UI input may not work correctly. See <a href="https://docs.unity3d.com/Packages/com.unity.inputsystem@latest/index.html?subfolder=/manual/UISupport.html#required-actions-for-ui">Input System Manual - UI Support</a> for guidance on required actions for UI integration or see <a href="https://docs.unity3d.com/Packages/com.unity.inputsystem@latest/index.html?subfolder=/manual/ProjectWideActions.html#the-default-actions">how to revert to defaults</a>.
+InputAction with path 'UI/RightClick' in asset "Assets/Spike/Adr013/ProjectActions.inputactions" could not be found. The Input System's runtime UI integration relies on certain required input action definitions, some of which are missing. This means some runtime UI input may not work correctly. See <a href="https://docs.unity3d.com/Packages/com.unity.inputsystem@latest/index.html?subfolder=/manual/UISupport.html#required-actions-for-ui">Input System Manual - UI Support</a> for guidance on required actions for UI integration or see <a href="https://docs.unity3d.com/Packages/com.unity.inputsystem@latest/index.html?subfolder=/manual/ProjectWideActions.html#the-default-actions">how to revert to defaults</a>.
+ADR13T tap /Gamepad/dpad/down focused=False uiEnabled=True
+ADR13T Dpad baixo: foco=b1
+]]></output>
+              </test-case>
+              <test-case id="1042" name="MapaUI_Desligado_NaoNavega" fullname="Spike.Tests.Adr013.Adr013InputTests.MapaUI_Desligado_NaoNavega" methodname="MapaUI_Desligado_NaoNavega" classname="Spike.Tests.Adr013.Adr013InputTests" runstate="Runnable" seed="1775367899" result="Failed" start-time="2026-12-25 04:39:34Z" end-time="2026-12-25 04:39:35Z" duration="0.136013" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Expected: 1
+  But was:  0
+]]></message>
+                  <stack-trace><![CDATA[at Spike.Tests.Adr013.Adr013InputTests+<MapaUI_Desligado_NaoNavega>d__19.MoveNext () [0x00162] in C:\Igris\projetos\rpg-3d\prototypes\spike-adrs\Assets\Tests\PlayMode013\Adr013InputTests.cs:49
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__8.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@952f6b43970a\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:52
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[ADR13T InputSystem.actions=ProjectActions
+InputAction with path 'UI/MiddleClick' in asset "Assets/Spike/Adr013/ProjectActions.inputactions" could not be found. The Input System's runtime UI integration relies on certain required input action definitions, some of which are missing. This means some runtime UI input may not work correctly. See <a href="https://docs.unity3d.com/Packages/com.unity.inputsystem@latest/index.html?subfolder=/manual/UISupport.html#required-actions-for-ui">Input System Manual - UI Support</a> for guidance on required actions for UI integration or see <a href="https://docs.unity3d.com/Packages/com.unity.inputsystem@latest/index.html?subfolder=/manual/ProjectWideActions.html#the-default-actions">how to revert to defaults</a>.
+InputAction with path 'UI/RightClick' in asset "Assets/Spike/Adr013/ProjectActions.inputactions" could not be found. The Input System's runtime UI integration relies on certain required input action definitions, some of which are missing. This means some runtime UI input may not work correctly. See <a href="https://docs.unity3d.com/Packages/com.unity.inputsystem@latest/index.html?subfolder=/manual/UISupport.html#required-actions-for-ui">Input System Manual - UI Support</a> for guidance on required actions for UI integration or see <a href="https://docs.unity3d.com/Packages/com.unity.inputsystem@latest/index.html?subfolder=/manual/ProjectWideActions.html#the-default-actions">how to revert to defaults</a>.
+ADR13T tap /Keyboard/downArrow focused=False uiEnabled=True
+ADR13T mapa desligado: submit=0 foco=b1
+ADR13T tap /Keyboard/enter focused=False uiEnabled=True
+ADR13T mapa religado: submit=0
+]]></output>
+              </test-case>
+              <test-case id="1043" name="Never_Com_EventSystem_Ativo_Segue_Navegando" fullname="Spike.Tests.Adr013.Adr013InputTests.Never_Com_EventSystem_Ativo_Segue_Navegando" methodname="Never_Com_EventSystem_Ativo_Segue_Navegando" classname="Spike.Tests.Adr013.Adr013InputTests" runstate="Runnable" seed="1260033297" result="Inconclusive" start-time="2026-12-25 04:39:35Z" end-time="2026-12-25 04:39:35Z" duration="0.005111" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <reason>
+                  <message><![CDATA[EventSystem indisponivel (sem com.unity.ugui)]]></message>
+                </reason>
+                <output><![CDATA[ADR13T InputSystem.actions=ProjectActions
+]]></output>
+              </test-case>
+              <test-case id="1041" name="Remapeamento_No_Mapa_UI_Vale" fullname="Spike.Tests.Adr013.Adr013InputTests.Remapeamento_No_Mapa_UI_Vale" methodname="Remapeamento_No_Mapa_UI_Vale" classname="Spike.Tests.Adr013.Adr013InputTests" runstate="Runnable" seed="1820462990" result="Failed" start-time="2026-12-25 04:39:35Z" end-time="2026-12-25 04:39:35Z" duration="0.013829" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  J remapeado vale
+  Expected: 1
+  But was:  0
+]]></message>
+                  <stack-trace><![CDATA[at Spike.Tests.Adr013.Adr013InputTests+<Remapeamento_No_Mapa_UI_Vale>d__18.MoveNext () [0x0012d] in C:\Igris\projetos\rpg-3d\prototypes\spike-adrs\Assets\Tests\PlayMode013\Adr013InputTests.cs:43
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__8.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@952f6b43970a\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:52
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[ADR13T InputSystem.actions=ProjectActions
+InputAction with path 'UI/MiddleClick' in asset "Assets/Spike/Adr013/ProjectActions.inputactions" could not be found. The Input System's runtime UI integration relies on certain required input action definitions, some of which are missing. This means some runtime UI input may not work correctly. See <a href="https://docs.unity3d.com/Packages/com.unity.inputsystem@latest/index.html?subfolder=/manual/UISupport.html#required-actions-for-ui">Input System Manual - UI Support</a> for guidance on required actions for UI integration or see <a href="https://docs.unity3d.com/Packages/com.unity.inputsystem@latest/index.html?subfolder=/manual/ProjectWideActions.html#the-default-actions">how to revert to defaults</a>.
+InputAction with path 'UI/RightClick' in asset "Assets/Spike/Adr013/ProjectActions.inputactions" could not be found. The Input System's runtime UI integration relies on certain required input action definitions, some of which are missing. This means some runtime UI input may not work correctly. See <a href="https://docs.unity3d.com/Packages/com.unity.inputsystem@latest/index.html?subfolder=/manual/UISupport.html#required-actions-for-ui">Input System Manual - UI Support</a> for guidance on required actions for UI integration or see <a href="https://docs.unity3d.com/Packages/com.unity.inputsystem@latest/index.html?subfolder=/manual/ProjectWideActions.html#the-default-actions">how to revert to defaults</a>.
+ADR13T tap /Keyboard/enter focused=False uiEnabled=True
+ADR13T tap /Keyboard/j focused=False uiEnabled=True
+ADR13T remap: Enter apos remap submit=0; J submit=0
+]]></output>
+              </test-case>
+              <test-case id="1039" name="Teclado_Enter_Setas_WASD_SemEventSystem" fullname="Spike.Tests.Adr013.Adr013InputTests.Teclado_Enter_Setas_WASD_SemEventSystem" methodname="Teclado_Enter_Setas_WASD_SemEventSystem" classname="Spike.Tests.Adr013.Adr013InputTests" runstate="Runnable" seed="1346197556" result="Failed" start-time="2026-12-25 04:39:35Z" end-time="2026-12-25 04:39:35Z" duration="0.026611" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Enter confirma
+  Expected: 1
+  But was:  0
+]]></message>
+                  <stack-trace><![CDATA[at Spike.Tests.Adr013.Adr013InputTests+<Teclado_Enter_Setas_WASD_SemEventSystem>d__16.MoveNext () [0x000b3] in C:\Igris\projetos\rpg-3d\prototypes\spike-adrs\Assets\Tests\PlayMode013\Adr013InputTests.cs:27
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__8.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@952f6b43970a\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:52
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[ADR13T InputSystem.actions=ProjectActions
+InputAction with path 'UI/MiddleClick' in asset "Assets/Spike/Adr013/ProjectActions.inputactions" could not be found. The Input System's runtime UI integration relies on certain required input action definitions, some of which are missing. This means some runtime UI input may not work correctly. See <a href="https://docs.unity3d.com/Packages/com.unity.inputsystem@latest/index.html?subfolder=/manual/UISupport.html#required-actions-for-ui">Input System Manual - UI Support</a> for guidance on required actions for UI integration or see <a href="https://docs.unity3d.com/Packages/com.unity.inputsystem@latest/index.html?subfolder=/manual/ProjectWideActions.html#the-default-actions">how to revert to defaults</a>.
+InputAction with path 'UI/RightClick' in asset "Assets/Spike/Adr013/ProjectActions.inputactions" could not be found. The Input System's runtime UI integration relies on certain required input action definitions, some of which are missing. This means some runtime UI input may not work correctly. See <a href="https://docs.unity3d.com/Packages/com.unity.inputsystem@latest/index.html?subfolder=/manual/UISupport.html#required-actions-for-ui">Input System Manual - UI Support</a> for guidance on required actions for UI integration or see <a href="https://docs.unity3d.com/Packages/com.unity.inputsystem@latest/index.html?subfolder=/manual/ProjectWideActions.html#the-default-actions">how to revert to defaults</a>.
+ADR13T tap /Keyboard/enter focused=False uiEnabled=True
+ADR13T Enter: submit=0
+Saving results to: C:/Users/victo/AppData/LocalLow/DefaultCompany/spike-adrs\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

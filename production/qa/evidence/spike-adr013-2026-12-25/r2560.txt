@@ -1,0 +1,20 @@
+unity=6000.7.1f1 dev=True screen=1920x1080 colorSpace=Linear pipeline=URP_2_SemAPV renderScale=1 dpi=120
+ITEM2 hud.panelSettings=PS_Hud toggle.panelSettings=PS_Hud scaleMode=ConstantPixelSize theme=UnityDefaultRuntimeTheme root=True panel=True sourceAsset=Hud bar=True
+panel layout=1920x1080 razaoPainel/pixel=1,0000 glifo(tela)=[810,444,1110,744]
+ITEM8 alvo panel=(1474,4,540,0) esperado=(1474,4,540,0) | atras panel=(894,5,540,0) screen=(894,5,540,0,z=-10,00) oculta=True
+ITEM1 render hud.png t=5,1s A(barra+glifo)=(40,80,220) B(so glifo)=(241,24,24) C(so barra)=(40,80,220) E(glifo acima da barra)=(241,24,24) fundo=(0,0,0) barraAutorada=(40,80,220) marcadorAutorado=(255,0,255) caixaAutorada=(255,140,0)
+ITEM8 centroide marcador=(1474,0,539,5) n=240 centroide alvo(cinza)=(1474,0,540,0) n=19609 erro=(0,0,-0,5) px; projecao Camera.WorldToScreenPoint=(1474,4,540,0)
+ITEM8 atras: pixels amarelos com marcador oculto=0
+ITEM8 atras: pixels amarelos SEM o teste de profundidade=240 (marcador forcado em (895,540))
+ITEM9 mesmo quadro (pixel dentro da caixa laranja 255,140,0 apos set no mesmo quadro): [rep0: elemento none=(0,0,0) flex(mesmo quadro)=(255,140,0) | documento none=(0,0,0) flex(mesmo quadro)=(255,140,0)] [rep1: elemento none=(0,0,0) flex(mesmo quadro)=(255,140,0) | documento none=(0,0,0) flex(mesmo quadro)=(255,140,0)] [rep2: elemento none=(0,0,0) flex(mesmo quadro)=(255,140,0) | documento none=(0,0,0) flex(mesmo quadro)=(255,140,0)]
+ITEM9 recorder valid=True
+ITEM9 GC Allocated In Frame em 120 quadros (apos 40 de aquecimento): sem alternar max=6173 soma=740760 B | alternando elemento max=6173 soma=740760 B | alternando documento max=6173 soma=740760 B
+ITEM7 HasSettings=True instance=True preloadBehavior=PreloadSelectedLocaleAndFallbacks provider=ReferencedAssetProvider locales=2
+ITEM7 antes de InitializeAsync: init=False Conteudo/k_comum(pt)='Texto pt Conteudo'
+ITEM7 InitializeAsync: init=True em 0,00s selected=pt-BR
+ITEM7 selected=en fallback=pt-BR
+ITEM7/15 Conteudo: en k_comum='Text en Conteudo' | en k_so_ptbr (fallback)='Só em pt Conteudo' | en k_so_ptbr sem fallback=null | pt k_comum='Texto pt Conteudo' | chave inexistente=null
+ITEM7/15 UI: en k_comum='Text en UI' | en k_so_ptbr (fallback)='Só em pt UI' | en k_so_ptbr sem fallback=null | pt k_comum='Texto pt UI' | chave inexistente=null
+ITEM7/15 Sistema: en k_comum='Text en Sistema' | en k_so_ptbr (fallback)='Só em pt Sistema' | en k_so_ptbr sem fallback=null | pt k_comum='Texto pt Sistema' | chave inexistente=null
+ITEM7/15 Controle: en k_comum='Text en Controle' | en k_so_ptbr (fallback)='Só em pt Controle' | en k_so_ptbr sem fallback=null | pt k_comum='Texto pt Controle' | chave inexistente=null
+DONE

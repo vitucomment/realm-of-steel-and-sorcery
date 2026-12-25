@@ -1,0 +1,29 @@
+unity=6000.7.1f1 dev=True screen=1280x720 colorSpace=Linear pipeline=URP_2_SemAPV renderScale=1 dpi=120
+ITEM2 hud.panelSettings=PS_Hud toggle.panelSettings=PS_Hud scaleMode=ConstantPixelSize theme=UnityDefaultRuntimeTheme root=True panel=True sourceAsset=Hud bar=True
+panel layout=1280x720 razaoPainel/pixel=1,0000 glifo(tela)=[540,296,740,496]
+ITEM8 alvo panel=(982,9,360,0) esperado=(982,9,360,0) | atras panel=(596,4,360,0) screen=(596,4,360,0,z=-10,00) oculta=True
+ITEM1 render hud.png t=5,0s A(barra+glifo)=(40,80,220) B(so glifo)=(241,24,24) C(so barra)=(40,80,220) E(glifo acima da barra)=(241,24,24) fundo=(0,0,0) barraAutorada=(40,80,220) marcadorAutorado=(255,0,255) caixaAutorada=(255,140,0)
+ITEM8 centroide marcador=(982,5,359,5) n=256 centroide alvo(cinza)=(983,3,359,5) n=14624 erro=(-0,8,0,0) px; projecao Camera.WorldToScreenPoint=(982,9,360,0)
+ITEM8 atras: pixels amarelos com marcador oculto=0
+ITEM8 atras: pixels amarelos SEM o teste de profundidade=251 (marcador forcado em (596,360))
+ITEM9 mesmo quadro (pixel dentro da caixa laranja 255,140,0 apos set no mesmo quadro): [rep0: elemento none=(0,0,0) flex(mesmo quadro)=(255,140,0) | documento none=(0,0,0) flex(mesmo quadro)=(255,140,0)] [rep1: elemento none=(0,0,0) flex(mesmo quadro)=(255,140,0) | documento none=(0,0,0) flex(mesmo quadro)=(255,140,0)] [rep2: elemento none=(0,0,0) flex(mesmo quadro)=(255,140,0) | documento none=(0,0,0) flex(mesmo quadro)=(255,140,0)]
+ITEM9 recorder valid=True
+ITEM9 GC Allocated In Frame em 120 quadros (apos 40 de aquecimento): sem alternar max=6153 soma=738360 B | alternando elemento max=6153 soma=738360 B | alternando documento max=6153 soma=738360 B
+ITEM6 InputSystem.actions=ProjectActions ui.enabled=True focused=True eventSystem=False
+ITEM6 foco inicial=b1
+ITEM6 Enter: submit=1
+ITEM6 seta baixo: foco=b2 moves=1
+ITEM6 W: foco=b1 moves=2
+ITEM6 S: foco=b2 moves=3
+ITEM6 mapa UI desligado: submit +0 moves +0 foco=b1
+ITEM6 mapa UI religado: submit +1
+ITEM6 remap Submit->J: Enter +0, J +1
+ITEM7 HasSettings=True instance=True preloadBehavior=PreloadSelectedLocaleAndFallbacks provider=ReferencedAssetProvider locales=2
+ITEM7 antes de InitializeAsync: init=False Conteudo/k_comum(pt)='Texto pt Conteudo'
+ITEM7 InitializeAsync: init=True em 0,00s selected=pt-BR
+ITEM7 selected=en fallback=pt-BR
+ITEM7/15 Conteudo: en k_comum='Text en Conteudo' | en k_so_ptbr (fallback)='Só em pt Conteudo' | en k_so_ptbr sem fallback=null | pt k_comum='Texto pt Conteudo' | chave inexistente=null
+ITEM7/15 UI: en k_comum='Text en UI' | en k_so_ptbr (fallback)='Só em pt UI' | en k_so_ptbr sem fallback=null | pt k_comum='Texto pt UI' | chave inexistente=null
+ITEM7/15 Sistema: en k_comum='Text en Sistema' | en k_so_ptbr (fallback)='Só em pt Sistema' | en k_so_ptbr sem fallback=null | pt k_comum='Texto pt Sistema' | chave inexistente=null
+ITEM7/15 Controle: en k_comum='Text en Controle' | en k_so_ptbr (fallback)='Só em pt Controle' | en k_so_ptbr sem fallback=null | pt k_comum='Texto pt Controle' | chave inexistente=null
+DONE

@@ -1,0 +1,1 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements"><ui:VisualElement name="root2" picking-mode="Ignore" style="position:absolute;left:0;right:0;top:0;bottom:0;"><ui:VisualElement name="box" style="position:absolute;right:20px;top:20px;width:80px;height:80px;background-color:rgb(255,140,0);"/></ui:VisualElement></ui:UXML>

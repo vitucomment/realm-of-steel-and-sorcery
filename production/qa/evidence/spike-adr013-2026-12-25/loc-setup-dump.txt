@@ -1,0 +1,116 @@
+== settings(com locales)
+  m_Script ObjectReference LocalizationSettings
+  m_AvailableLocales Generic 
+  m_AvailableLocales.Array.size ArraySize 
+  m_AvailableLocales.Array.data[0] ManagedReference 
+  m_AvailableLocales.Array.data[0].m_Code String pt-BR
+  m_AvailableLocales.Array.data[0].m_LocaleName String Português (Brasil)
+  m_AvailableLocales.Array.data[0].m_FallbackCode String 
+  m_AvailableLocales.Array.data[0].m_Enabled Boolean 
+  m_AvailableLocales.Array.data[1] ManagedReference 
+  m_AvailableLocales.Array.data[1].m_Code String en
+  m_AvailableLocales.Array.data[1].m_LocaleName String English
+  m_AvailableLocales.Array.data[1].m_FallbackCode String 
+  m_AvailableLocales.Array.data[1].m_Enabled Boolean 
+  m_ProjectLocaleCode String 
+  m_ResourceDatabase ManagedReference 
+  m_ResourceDatabase.m_AssetProvider Generic 
+  m_ResourceDatabase.m_AssetProvider.m_Providers Generic 
+  m_ResourceDatabase.m_AssetProvider.m_Providers.Array.size ArraySize 
+  m_ResourceDatabase.m_AssetProvider.m_Selected ManagedReference 
+  m_StartupSelectors Generic 
+  m_StartupSelectors.Array.size ArraySize 
+  m_StartupSelectors.Array.data[0] ManagedReference 
+  m_StartupSelectors.Array.data[0].m_CommandLineArgument String -language=
+  m_StartupSelectors.Array.data[1] ManagedReference 
+  m_PreferredLoading Enum 
+  m_SmartStringsSettings ObjectReference null
+  m_PreloadBehavior Enum 
+  m_PreloadTables Generic 
+  m_PreloadTables.Array.size ArraySize 
+  m_DeferInitialization Boolean 
+loc[0] code=pt-BR fbprop=True
+loc[1] code=en fbprop=True
+avail=2 projectLocale=null
+== settings(antes)
+  m_Script ObjectReference LocalizationSettings
+  m_AvailableLocales Generic 
+  m_AvailableLocales.Array.size ArraySize 
+  m_AvailableLocales.Array.data[0] ManagedReference 
+  m_AvailableLocales.Array.data[0].m_Code String pt-BR
+  m_AvailableLocales.Array.data[0].m_LocaleName String Português (Brasil)
+  m_AvailableLocales.Array.data[0].m_FallbackCode String 
+  m_AvailableLocales.Array.data[0].m_Enabled Boolean 
+  m_AvailableLocales.Array.data[1] ManagedReference 
+  m_AvailableLocales.Array.data[1].m_Code String en
+  m_AvailableLocales.Array.data[1].m_LocaleName String English
+  m_AvailableLocales.Array.data[1].m_FallbackCode String pt-BR
+  m_AvailableLocales.Array.data[1].m_Enabled Boolean 
+  m_ProjectLocaleCode String 
+  m_ResourceDatabase ManagedReference 
+  m_ResourceDatabase.m_AssetProvider Generic 
+  m_ResourceDatabase.m_AssetProvider.m_Providers Generic 
+  m_ResourceDatabase.m_AssetProvider.m_Providers.Array.size ArraySize 
+  m_ResourceDatabase.m_AssetProvider.m_Providers.Array.data[0] ManagedReference 
+  m_ResourceDatabase.m_AssetProvider.m_Selected ManagedReference 
+  m_StartupSelectors Generic 
+  m_StartupSelectors.Array.size ArraySize 
+  m_StartupSelectors.Array.data[0] ManagedReference 
+  m_StartupSelectors.Array.data[0].m_CommandLineArgument String -language=
+  m_StartupSelectors.Array.data[1] ManagedReference 
+  m_PreferredLoading Enum 
+  m_SmartStringsSettings ObjectReference null
+  m_PreloadBehavior Enum 
+  m_PreloadTables Generic 
+  m_PreloadTables.Array.size ArraySize 
+  m_DeferInitialization Boolean 
+Conteudo provider='Unity.Localization.Providers.ReferencedAssetProvider' tables=2 path=Assets/Spike/Adr013/Loc/Conteudo/Conteudo.asset
+== collection Conteudo
+  m_Script ObjectReference ResourceTableCollection
+  m_SharedData ObjectReference Conteudo Shared Data
+  m_Tables Generic 
+  m_Tables.Array.size ArraySize 
+  m_Tables.Array.data[0] ObjectReference Conteudo_pt-BR
+  m_Tables.Array.data[1] ObjectReference Conteudo_en
+  m_ProviderId String Unity.Localization.Providers.ReferencedAssetProvider
+  m_Extensions Generic 
+  m_Extensions.Array.size ArraySize 
+UI provider='Unity.Localization.Providers.ReferencedAssetProvider' tables=2 path=Assets/Spike/Adr013/Loc/UI/UI.asset
+Sistema provider='Unity.Localization.Providers.ReferencedAssetProvider' tables=2 path=Assets/Spike/Adr013/Loc/Sistema/Sistema.asset
+Controle provider='Unity.Localization.Providers.ReferencedAssetProvider' tables=2 path=Assets/Spike/Adr013/Loc/Controle/Controle.asset
+preload elem type=Generic path=m_PreloadTables.Array.data[0]
+   child m_PreloadTables.Array.data[0].m_TableCollectionName String 
+   child m_PreloadTables.Array.data[0].m_TableCollectionNameGuid GUID 
+== settings(depois)
+  m_Script ObjectReference LocalizationSettings
+  m_AvailableLocales Generic 
+  m_AvailableLocales.Array.size ArraySize 
+  m_AvailableLocales.Array.data[0] ManagedReference 
+  m_AvailableLocales.Array.data[0].m_Code String pt-BR
+  m_AvailableLocales.Array.data[0].m_LocaleName String Português (Brasil)
+  m_AvailableLocales.Array.data[0].m_FallbackCode String 
+  m_AvailableLocales.Array.data[0].m_Enabled Boolean 
+  m_AvailableLocales.Array.data[1] ManagedReference 
+  m_AvailableLocales.Array.data[1].m_Code String en
+  m_AvailableLocales.Array.data[1].m_LocaleName String English
+  m_AvailableLocales.Array.data[1].m_FallbackCode String pt-BR
+  m_AvailableLocales.Array.data[1].m_Enabled Boolean 
+  m_ProjectLocaleCode String 
+  m_ResourceDatabase ManagedReference 
+  m_ResourceDatabase.m_AssetProvider Generic 
+  m_ResourceDatabase.m_AssetProvider.m_Providers Generic 
+  m_ResourceDatabase.m_AssetProvider.m_Providers.Array.size ArraySize 
+  m_ResourceDatabase.m_AssetProvider.m_Providers.Array.data[0] ManagedReference 
+  m_ResourceDatabase.m_AssetProvider.m_Selected ManagedReference 
+  m_StartupSelectors Generic 
+  m_StartupSelectors.Array.size ArraySize 
+  m_StartupSelectors.Array.data[0] ManagedReference 
+  m_StartupSelectors.Array.data[0].m_CommandLineArgument String -language=
+  m_StartupSelectors.Array.data[1] ManagedReference 
+  m_PreferredLoading Enum 
+  m_SmartStringsSettings ObjectReference null
+  m_PreloadBehavior Enum 
+  m_PreloadTables Generic 
+  m_PreloadTables.Array.size ArraySize 
+  m_DeferInitialization Boolean 
+providers: sel=Unity.Localization.Providers.ReferencedAssetProvider providerTypes=Unity.Localization.Providers.ReferencedAssetProvider,Unity.Localization.Providers.ResourceFolderProvider,Unity.Localization.Providers.FileTables.JsonResourceProvider

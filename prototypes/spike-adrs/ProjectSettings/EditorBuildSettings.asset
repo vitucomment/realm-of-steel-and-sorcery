@@ -6,10 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/Adr016.unity
-    guid: 64924c49edfacf8418ecc2d1e780878f
-  - enabled: 1
-    path: Assets/Scenes/Adr016Apv.unity
-    guid: e222a9cad66ceb44eb166999bf983b78
+    path: Assets/Scenes/Adr013.unity
+    guid: bb11d56d55dbbce4c8efdd246c46a54d
   m_configObjects:
     com.unity.addressableassets: {fileID: 11400000, guid: 1f4b79530b861354f82d5ab962d6b192, type: 2}
+    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 401205c0a7cb5fb489db2be0688cf7a0, type: 3}
+    com.unity.localization.runtime.settings: {fileID: 11400000, guid: fdd4f2b2c6afab74abd433cb7d96da3e, type: 2}

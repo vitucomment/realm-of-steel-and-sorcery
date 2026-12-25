@@ -1,0 +1,119 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19400, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: LocalizationSettings
+  m_EditorClassIdentifier: UnityEngine.dll::Unity.Localization.LocalizationSettings
+  m_AvailableLocales:
+  - rid: 105698822440353795
+  - rid: 105698822440353796
+  m_ProjectLocaleCode: pt-BR
+  m_ResourceDatabase:
+    rid: 105698822440353792
+  m_StartupSelectors:
+  - rid: 105698822440353793
+  - rid: 105698822440353794
+  m_PreferredLoading: 0
+  m_SmartStringsSettings: {fileID: 0}
+  m_PreloadBehavior: 2
+  m_PreloadTables:
+  - m_TableCollectionName: Conteudo
+    m_TableCollectionNameGuid: 00000000000000000000000000000000
+  - m_TableCollectionName: UI
+    m_TableCollectionNameGuid: 00000000000000000000000000000000
+  - m_TableCollectionName: Sistema
+    m_TableCollectionNameGuid: 00000000000000000000000000000000
+  m_DeferInitialization: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: 105698822440353792
+      type: {class: ResourceDatabase, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_AssetProvider:
+          m_Providers:
+          - rid: 105698822440353797
+          m_Selected:
+            rid: 105698822440353797
+    - rid: 105698822440353793
+      type: {class: CommandLineLocaleSelector, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_CommandLineArgument: -language=
+    - rid: 105698822440353794
+      type: {class: SystemLocaleSelector, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data: 
+    - rid: 105698822440353795
+      type: {class: Locale, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_Code: pt-BR
+        m_LocaleName: "Portugu\xEAs (Brasil)"
+        m_FallbackCode: 
+        m_Enabled: 1
+    - rid: 105698822440353796
+      type: {class: Locale, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_Code: en
+        m_LocaleName: English
+        m_FallbackCode: pt-BR
+        m_Enabled: 1
+    - rid: 105698822440353797
+      type: {class: ReferencedAssetProvider, ns: Unity.Localization.Providers, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_ByAddress:
+        - key: 1cff2c2aadfcfbd45b36acedcd747df3_en
+          value: {fileID: 11400000, guid: b65e2e1861b3a4e48b75b78b65325bf0, type: 2}
+        - key: 1cff2c2aadfcfbd45b36acedcd747df3_pt-BR
+          value: {fileID: 11400000, guid: ab3b2a45731070a44ad1efc3182612cb, type: 2}
+        - key: 259876d2309355043903640796dc34f4_en
+          value: {fileID: 11400000, guid: c5770969d3d57294f8e63af7aa1d94e9, type: 2}
+        - key: 259876d2309355043903640796dc34f4_pt-BR
+          value: {fileID: 11400000, guid: 5ad61d682ddc73d4fb005d6269236dd9, type: 2}
+        - key: Conteudo_en
+          value: {fileID: 11400000, guid: c5770969d3d57294f8e63af7aa1d94e9, type: 2}
+        - key: Conteudo_pt-BR
+          value: {fileID: 11400000, guid: 5ad61d682ddc73d4fb005d6269236dd9, type: 2}
+        - key: Controle_en
+          value: {fileID: 11400000, guid: b2195eaff75f41f458d9c4839684bf15, type: 2}
+        - key: Controle_pt-BR
+          value: {fileID: 11400000, guid: a20671e700d0aab4093ab78740f86740, type: 2}
+        - key: Sistema_en
+          value: {fileID: 11400000, guid: bf9165c1a90713542b9a48b343534af5, type: 2}
+        - key: Sistema_pt-BR
+          value: {fileID: 11400000, guid: 7acaef44b4dc4a945a5b5066de688bc2, type: 2}
+        - key: UI_en
+          value: {fileID: 11400000, guid: b65e2e1861b3a4e48b75b78b65325bf0, type: 2}
+        - key: UI_pt-BR
+          value: {fileID: 11400000, guid: ab3b2a45731070a44ad1efc3182612cb, type: 2}
+        - key: c3056243e32992a41961933138b1840b_en
+          value: {fileID: 11400000, guid: bf9165c1a90713542b9a48b343534af5, type: 2}
+        - key: c3056243e32992a41961933138b1840b_pt-BR
+          value: {fileID: 11400000, guid: 7acaef44b4dc4a945a5b5066de688bc2, type: 2}
+        - key: fdab98265339765488ae5085d11328b3_en
+          value: {fileID: 11400000, guid: b2195eaff75f41f458d9c4839684bf15, type: 2}
+        - key: fdab98265339765488ae5085d11328b3_pt-BR
+          value: {fileID: 11400000, guid: a20671e700d0aab4093ab78740f86740, type: 2}
+        m_OwnedAddresses:
+        - 1cff2c2aadfcfbd45b36acedcd747df3_en
+        - 1cff2c2aadfcfbd45b36acedcd747df3_pt-BR
+        - 259876d2309355043903640796dc34f4_en
+        - 259876d2309355043903640796dc34f4_pt-BR
+        - Conteudo_en
+        - Conteudo_pt-BR
+        - Controle_en
+        - Controle_pt-BR
+        - Sistema_en
+        - Sistema_pt-BR
+        - UI_en
+        - UI_pt-BR
+        - c3056243e32992a41961933138b1840b_en
+        - c3056243e32992a41961933138b1840b_pt-BR
+        - fdab98265339765488ae5085d11328b3_en
+        - fdab98265339765488ae5085d11328b3_pt-BR

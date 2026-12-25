@@ -1,0 +1,1 @@
+{ "name": "Spike.Adr013.Editor", "references": ["Spike.Adr013", "Unity.InputSystem", "Unity.RenderPipelines.Universal.Runtime", "Unity.RenderPipelines.Core.Runtime"], "includePlatforms": ["Editor"], "autoReferenced": true }
