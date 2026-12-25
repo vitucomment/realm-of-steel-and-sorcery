@@ -5,8 +5,8 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -16,10 +16,10 @@
 
 **ADR Governing Implementation**: ADR-008: Atributos, recursos, eventos de passo e view models sem alocação (§2, F3)
 **ADR Decision Summary**: O 58 entrega `IAttributeReader.GetDamageTakenMultiplier(actor, elemento) = 1 − limitar(resist, −1,0, teto)`, com teto 0,75 para jogador e 1,0 para inimigo; quem aplica é o Dano (15).
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
-**Engine Notes**: C# puro. **`ElementKey` sem assembly definido:** o ADR-008 usa o tipo na assinatura mas não o põe na tabela do §3, e a story 001 do `estrutura` não o inclui em `Realm.Shared`. Ver nota abaixo.
+**Engine Notes**: C# puro. `ElementKey` mora em `Realm.Shared`, ao lado de `AttributeKey` e `ResourceKey` (lote do TD, decisão 2; ADR-008 §3), declarado pela story 001 do `estrutura`.
 
 **Control Manifest Rules (this layer)**:
 - Required: ler um atributo é O(1) numa chave limpa e não aloca
@@ -40,7 +40,7 @@
 *Do ADR-008 §2 e GDD F3:*
 
 - `ElementKey` mapeia cada elemento para o `AttributeKey` de `resist_<elemento>`, resolvido na composição (story 002), sem busca por texto no jogo.
-- **Decisão pendente do technical-director:** onde mora `ElementKey`. Proposta para não travar: declarar em `Realm.Core.Attributes` (o Dano, único consumidor no MVP, já referencia o módulo). Se o TD preferir `Realm.Shared`, a mudança é só de pasta.
+- `ElementKey` é chave de valor lida por 58, 15, 12 (pacote) e 36/37 (itens); o ADR-001 exige que pacotes montados usem só tipos de `Realm.Shared`. Esta story usa o tipo e não o declara.
 - O teto vem do limite por tipo de ator da chave (regra 2), não de constante no código.
 - As chaves finais de elemento dependem da Magia (22, VS); o MVP usa as cinco da regra 2.
 
@@ -55,7 +55,7 @@
 
 ## Files
 
-- `realm-of-steel-and-sorcery/Assets/Game/Core/Attributes/ElementKey.cs`
+- `realm-of-steel-and-sorcery/Assets/Game/Shared/ElementKey.cs` (declarado pela story 001 do `estrutura`; aqui só é usado)
 - `realm-of-steel-and-sorcery/Assets/Game/Core/Attributes/AttributeService.cs`
 - `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Core/Attributes/ResistanceTests.cs`
 
@@ -90,5 +90,5 @@
 
 ## Dependencies
 
-- Depends on: `production/epics/atributos/story-007-limite-e-marca-no-limite.md`
+- Depends on: `production/epics/atributos/story-007-limite-e-marca-no-limite.md`, `production/epics/estrutura/story-001-realm-shared.md` (declara `ElementKey`)
 - Unlocks: None

@@ -5,7 +5,7 @@
 > **Layer**: Foundation
 > **Type**: Integration
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-003: Bootstrap, passo fixo de simulação e estados de jogo (§5)
 **ADR Decision Summary**: Com pausa ativa o mapa de gameplay fica desligado e as teclas vão para os mapas `sistema`/`ui`, nunca para o buffer; o buffer de pedidos (Frame data 5) congela porque a validade conta em tempo da ação, que para com o tempo de jogo.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: HIGH
 **Engine Notes**: `InputTestFixture` no Editor com a janela de Game em foco, nunca em `-batchmode` (spike do ADR-013, item 6). Desativar um mapa dispara `canceled`, que o Input (1) descarta (ADR-003, Verification Required 4).

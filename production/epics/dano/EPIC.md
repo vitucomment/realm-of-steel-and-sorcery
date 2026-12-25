@@ -5,7 +5,7 @@
 > **Architecture Module**: 15 Dano (`Realm.Core.Damage`, `noEngineReferences`)
 > **Status**: Ready
 > **Stories**: 25 stories (ver tabela)
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 
 ## Overview
 

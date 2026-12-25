@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-010: Física: camadas, cápsulas de atores, empurrões e detecção de golpes (yaw da raiz, emenda C10)
 **ADR Decision Summary**: A Locomoção é dona do yaw da raiz e o escreve na etapa 3, por ator, antes do `Move`; em Livre e Guarda o giro é o da F3 do GDD 3 (ADR-002, emenda C10).
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: MEDIUM
 **Engine Notes**: A escrita `transform.rotation = Quaternion.Euler(0, yaw, 0)` na raiz antes do `Move` foi confirmada no spike (ADR-010, diretriz 10). O cálculo do giro é puro e testado em EditMode.

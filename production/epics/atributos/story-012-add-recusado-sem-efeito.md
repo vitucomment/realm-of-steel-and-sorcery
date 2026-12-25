@@ -5,8 +5,8 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-008: Atributos, recursos, eventos de passo e view models sem alocação (§1 Modificador; §3 Diagnóstico)
 **ADR Decision Summary**: Com a lista cheia, `Add` recusa de forma determinística: devolve `false`, não muda nada e grava um diagnóstico pelo `IDiagnosticSink` injetado; `AddRange` aplica tudo ou nada.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: C# puro. `IDiagnosticSink` é contrato de `Realm.Foundation.Abstractions`.
@@ -40,7 +40,7 @@
 *Do ADR-008 §1 e §3:*
 
 - **Agrupamento declarado:** chave inexistente e lista cheia são o mesmo guarda de entrada de `Add` (devolve `false` + diagnóstico), testados no mesmo arquivo; por isso entram juntos.
-- Substituição de tupla existente (story 006) não conta como vaga nova: com a lista cheia, `Add` de uma tupla já presente substitui e devolve `true`.
+- Substituição de tupla existente (story 006) não conta como vaga nova: com a lista cheia, `Add` de uma tupla já presente substitui e devolve `true` (lote do TD, decisão 16); `AddRange` conta contra a capacidade só as tuplas novas, tudo ou nada.
 - `DiagnosticCode` novo (ex.: `ModifierCapacityFull`, `UnknownAttributeKey`) no enum de Abstractions.
 - Em build de desenvolvimento, o `Realm.Foundation.DevTools` mostra o diagnóstico; no build final vai para o log.
 - A validação de dados que prova a capacidade por arquétipo é de build (story 020).

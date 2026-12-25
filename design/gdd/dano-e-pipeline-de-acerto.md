@@ -9,7 +9,7 @@
 
 ## Summary
 
-Dono do **pipeline de acerto**: todo acerto, de qualquer origem, passa por estágios em ordem fixa (invencibilidade → defesa → dano → postura → efeitos de estado → impacto), cada um podendo encerrar ou modificar o acerto. Calcula o dano de forma determinística (dano do golpe, multiplicadores, defesa plana com piso, resistência, ponto fraco e contra-ataque), tira a vida pelos Atributos (58), decide a **morte** e publica o resultado para HUD, VFX, áudio e IA. Genérico por ator; sem crítico aleatório.
+Dono do **pipeline de acerto**: todo acerto, de qualquer origem, passa por estágios em ordem fixa (invencibilidade → defesa → dano → postura → efeitos de estado → impacto), cada um podendo encerrar ou modificar o acerto. Calcula o dano de forma determinística (dano do golpe, multiplicadores, defesa plana com piso, resistência, ponto fraco e contra-ataque), tira a vida pelos Atributos (58), decide a **morte** e publica o resultado para HUD, IA e Debug (VFX e áudio do impacto saem do Impacto 18) *(alinhado em 2026-12-25 às decisões do lote pós-stories)*. Genérico por ator; sem crítico aleatório.
 
 > **Quick reference** — Layer: `Core` · Priority: `MVP` · Key deps: `Frame data (5); Atributos (58)` · ⚠ pede ADR crítico do pipeline
 
@@ -24,7 +24,7 @@ O Dano e pipeline de acerto é o tribunal que recebe cada golpe que encostou em 
 5. **Efeitos de estado** — a partir do VS, os Efeitos de estado (17) aplicam o que o golpe carrega.
 6. **Impacto** — o Impacto (18) decide hit-stop, reação e empurrão, e pede efeitos visuais e sonoros.
 
-Depois do sexto estágio, este sistema verifica a **morte**: se a vida do alvo chegou a zero, publica a morte e manda ao Frame data (5) o pedido forçado de maior prioridade. O resultado completo (o "acerto resolvido") é publicado para quem precisa reagir: HUD (50), VFX (10), Áudio (52), IA (20), e no futuro bestiário e Nêmesis.
+Depois do sexto estágio, este sistema verifica a **morte**: se a vida do alvo chegou a zero, publica a morte e manda ao Frame data (5) o pedido forçado de maior prioridade. O resultado completo (o "acerto resolvido") é publicado para quem precisa reagir: HUD (50), IA (20), Debug (56), e no futuro bestiário e Nêmesis; VFX (10) e Áudio (52) do impacto saem do Impacto (18) *(alinhado em 2026-12-25 às decisões do lote pós-stories)*.
 
 O dano é **determinístico**: o mesmo golpe no mesmo alvo sob as mesmas condições tira sempre o mesmo valor. Não há crítico por sorte. O multiplicador extra vem de leitura: acertar o **ponto fraco** do chefe (amarelo-quente, art bible) ou acertar o inimigo **durante a preparação ou o golpe dele** (contra-ataque). É a regra que coloca maestria acima de build.
 
@@ -49,7 +49,7 @@ Serve o **Pilar 2 (Golpe com peso)**: "Cada ataque e cada feitiço tem animaçã
 1. **Pacote de acerto.** Todo acerto é um pacote com: `atacante` (ator ou nenhum, para ambiente), `alvo`, `origem` (ID da ação e da janela de golpe), `golpe_id` (único por ativação da janela), `tipo_dano` (físico ou elemento), `mult_golpe` (da ficha da ação, ex.: fraco 1,0, forte 1,8), `dano_postura_golpe` (da ficha), `nivel_impacto` (0–3, da ficha), `flags` (`imbloqueavel`, `parryavel`, `sem_defesa`), `ponto_contato` e `normal`, `material_atingido`, `parte_atingida` (normal ou `ponto_fraco`), `quadro`. Com atacante ausente, exigir `dano_base` não negativo no pacote e usar `mult_tipo_atk = 1`.
 2. **Quem emite.** Só sistemas de golpe emitem pacotes (12, 22, e futuros 24, 25, 57) e efeitos contínuos e ambiente (17, cenário). Nenhum emissor aplica dano por fora do pipeline.
 3. **Um golpe, um acerto por alvo.** O mesmo `golpe_id` só resolve um acerto por alvo. Duplicatas no mesmo ou em passos seguintes são descartadas aqui (defesa em profundidade; o 12 também evita).
-4. **Facções.** Cada ator tem uma facção (dados). Acertos entre atores da mesma facção são descartados no MVP. Exceção futura: magias com flag `fogo_amigo` (22).
+4. **Facções.** Cada ator tem uma facção (dados), consultada por `IFactionQuery` (registro de atores; slot 0, ambiente, é `Neutral` e acerta todos). O **filtro principal é do Ataque (12)**, que não gera pacote entre atores da mesma facção. O 15 mantém o descarte de acertos entre a mesma facção como defesa em profundidade, com diagnóstico (indica defeito no 12). Exceção futura: magias com flag `fogo_amigo` (22). *(alinhado em 2026-12-25 às decisões do lote pós-stories)*
 5. **Ordem dos estágios.** Fixa e não configurável em jogo:
    1. **Invencibilidade (5):** se o alvo está invencível no intervalo avaliado (regra 15 do 5), resultado `invencivel`, fim.
    2. **Defesa (13/23):** o estágio devolve `nenhuma`, `bloqueio(fator)`, `parry` ou `contramagica` (VS). `parry` e `contramagica` encerram o dano ao alvo (mas seguem para os estágios 4 e 6, para a postura do atacante e o impacto do parry). `imbloqueavel` pula este estágio. `sem_defesa` pula os estágios 1 e 2.
@@ -59,7 +59,7 @@ Serve o **Pilar 2 (Golpe com peso)**: "Cada ataque e cada feitiço tem animaçã
    6. **Impacto (18):** hit-stop, pedido de reação ao Frame data (5), empurrão à Locomoção (3), pedidos de VFX (10) e Áudio (52).
 6. **Contrato dos estágios.** Cada estágio recebe o pacote e o resultado acumulado e devolve "seguir" (podendo anotar no resultado) ou "encerrar". Um estágio não altera o que um estágio anterior anotou. Os estágios rodam no mesmo passo, sem espera.
 7. **Morte.** Depois do estágio 6, se o alvo publicou "vida zerou" (Atributos 58) neste acerto, o 15 marca o alvo como **morto**, envia ao Frame data (5) o pedido forçado **Morte** (prioridade máxima; substitui a reação pedida no estágio 6) e publica "ator morreu (alvo, atacante, origem)". Um ator morto não recebe mais acertos nem dano.
-8. **Acerto resolvido.** Ao fim, publica "acerto resolvido" com: pacote, resultado de cada estágio, dano final, se matou. É a única fonte para HUD, VFX, Áudio, IA e (futuro) bestiário e Nêmesis. (ADR-001, 2026-12-24: o VFX e o som **do impacto** saem do Impacto 18 no estágio 6; quem assina "acerto resolvido" não pede efeito de impacto, para não duplicá-lo.)
+8. **Acerto resolvido.** Ao fim, publica "acerto resolvido" com: pacote, resultado de cada estágio, dano final, se matou. É a única fonte para HUD, IA, Debug e (futuro) bestiário e Nêmesis; VFX e Áudio do impacto saem do Impacto (18) pela fila de apresentação *(alinhado em 2026-12-25 às decisões do lote pós-stories)*. (ADR-001, 2026-12-24: o VFX e o som **do impacto** saem do Impacto 18 no estágio 6; quem assina "acerto resolvido" não pede efeito de impacto, para não duplicá-lo.)
 9. **Ordem entre acertos no mesmo passo.** Acertos do mesmo passo são resolvidos em ordem determinística: por `quadro`, depois por ID do atacante, depois por ID do alvo e por `golpe_id`. Usar IDs estáveis de simulação, reservar 0 para o ambiente e atribuir `golpe_id` em ordem de ativação das janelas, antes das consultas físicas. Ver [ADR 001](../../docs/architecture/adr-001-resolucao-de-acertos.md). Um alvo que morre num acerto descarta os acertos seguintes contra ele naquele passo. O atacante que morre no mesmo passo ainda tem os seus acertos já emitidos resolvidos (troca).
 10. **Morte do jogador.** "Ator morreu" com o jogador como alvo é o gatilho da Derrota (Bootstrap 59, regra 14), entregue ao 59 por `IGameOutcomeSink.ReportDefeat` ao fechar o lote (ADR-001). Se o jogador e o chefe morrem no mesmo passo, vale a Derrota (tensão 2).
 11. **Dano sem atacante.** Pacotes de ambiente ou de efeito contínuo têm `atacante = nenhum` e `sem_defesa`: usam F1 sem os multiplicadores do atacante, com a resistência do alvo.
@@ -85,7 +85,7 @@ O pipeline não tem estado entre acertos. Cada ator tem dois estados que o 15 co
 | Impacto (18) | — (estágio 6) | Pacote + resultado | 15 (contrato); 18 (decisão) |
 | Bootstrap (59) | — | "Ator morreu" (jogador → Derrota) | 15 chama `IGameOutcomeSink.ReportDefeat` ao fechar o lote (ADR-001, 2026-12-24; o 59 não pode ler tipos do 15) |
 | Câmera (2) | — | "Ator morreu" (sai da trava) | 15 |
-| HUD (50), VFX (10), Áudio (52), IA (20) | — | "Acerto resolvido" | 15 |
+| HUD (50), IA (20), Debug (56) | — | "Acerto resolvido" (VFX 10 e Áudio 52 recebem do Impacto 18) *(alinhado em 2026-12-25 às decisões do lote pós-stories)* | 15 |
 | Chefes (21) | Próximo limiar e trava da fase ativa | "Limiar de fase" | 21 |
 | Loot (37) | — | "Ator morreu" (dispara o drop) | 15 |
 | Debug (56) | Imortalidade; acerto de teste | Log de acertos | 56 |
@@ -102,6 +102,7 @@ apos_def   = max( bruto × piso_defesa , bruto − defesa_fisica_alvo )      (s�
 apos_res   = apos_def × (1 − resist_alvo(tipo))                           (F3 dos Atributos 58)
 apos_bloq  = apos_res × fator_bloqueio                                    (1 sem bloqueio; 0 em parry)
 dano_final = (apos_bloq > 0 e mult de resistência > 0) ? max(1, arred(apos_bloq)) : 0
+arred      = arredondamento ao inteiro mais próximo, meio para longe do zero (MidpointRounding.AwayFromZero, igual ao ADR-008)
 mult_situacao = (ponto_fraco ? mult_ponto_fraco : 1) × (contra ? mult_contra : 1) × (alvo_quebrado ? mult_quebra : 1)
 ```
 
@@ -119,7 +120,7 @@ mult_situacao = (ponto_fraco ? mult_ponto_fraco : 1) × (contra ? mult_contra : 
 | resist_alvo | — | fração | −1 a 1 | Já limitada pelo 58 |
 | fator_bloqueio | — | fração | 0–1 | Do estágio 2 (Defesa 13). Padrão do bloqueio: 0,2 |
 
-**Output Range:** 0 a sem teto (Pilar 3). Mínimo 1 se o golpe passou pela defesa e o alvo não é imune. **Example (MVP):** guerreiro com espada inicial (`dano_fisico` 20, +12% de Força → mult 1,12) dá um forte (1,8) no inimigo comum (defesa 4, resistência 0): bruto = 20 × 1,8 × 1,12 = 40,32; após defesa = 36,32; dano **36**. O mesmo forte no ponto fraco do chefe durante a preparação dele (× 1,5 × 1,25): bruto 75,6; chefe com defesa 8 → 67,6 → **68**.
+*(Linha `arred` alinhada em 2026-12-25 às decisões do lote pós-stories.)* **Output Range:** 0 a sem teto (Pilar 3). Mínimo 1 se o golpe passou pela defesa e o alvo não é imune. **Example (MVP):** guerreiro com espada inicial (`dano_fisico` 20, +12% de Força → mult 1,12) dá um forte (1,8) no inimigo comum (defesa 4, resistência 0): bruto = 20 × 1,8 × 1,12 = 40,32; após defesa = 36,32; dano **36**. O mesmo forte no ponto fraco do chefe durante a preparação dele (× 1,5 × 1,25): bruto 75,6; chefe com defesa 8 → 67,6 → **68**.
 
 ### F2. Golpes para derrubar (ferramenta de balanceamento)
 
@@ -224,7 +225,7 @@ Sem interface própria. Fornece ao HUD (50) pelo "acerto resolvido": dano, se fo
 | Derrota pela morte do jogador | Bootstrap (59) | Regra 10 | Designed (2026-12-24); contrato provisório do 59 confirmado |
 | Saída da trava ao morrer | Câmera (2) | Interações | Designed (2026-12-24) |
 | Efeitos de acerto por material | VFX (10) | Pacote (material_atingido, normal) | Designed (2026-12-24); o 18 faz o pedido |
-| Ordem do pipeline | Índice de sistemas (nota TD A3) | Regra 5 | Aprovado; ADR crítico pendente |
+| Ordem do pipeline | Índice de sistemas (nota TD A3) | Regra 5 | Aprovado; ADR-001 Accepted *(alinhado em 2026-12-25 às decisões do lote pós-stories)* |
 | Estágios 2, 4, 5, 6 | Defesa (13), Postura (16), Efeitos (17), Impacto (18) | Contrato | 13, 16 e 18 Designed (2026-12-24); 17 é do VS |
 | Ponto fraco, fases | Chefes (21) | F1; regra 13 | Designed (2026-12-24) |
 
@@ -258,4 +259,4 @@ Lente qa-lead aplicada. **[Auto]** = EditMode com estágios falsos injetados e f
 | Números de dano flutuantes como opção. | GDD das Configurações (53) / HUD (50) | VS |
 | Fogo amigo de magia em área (inimigos e jogador). | GDD da Magia (22) | VS |
 | Partes do corpo além de ponto fraco (cabeça, membros) em inimigos comuns? Recomendação: não no MVP. | GDD da IA (20) | Ao escrever o 20 |
-| ADR crítico do pipeline: eventos síncronos vs fila por passo. | technical-director | Após os GDDs de Núcleo |
+| ~~ADR crítico do pipeline: eventos síncronos vs fila por passo.~~ Resolvida pelo ADR-001 (Accepted). *(alinhado em 2026-12-25 às decisões do lote pós-stories)* | technical-director | Fechada |

@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-010: Física: camadas, cápsulas de atores, empurrões e detecção de golpes
 **ADR Decision Summary**: Matriz mínima: camadas 6 `Environment`, 7 `EnvironmentNoCamera`, 8 `ActorBody`, 9 `Interactable`, 10 `Hazard`; matriz zerada com só 6↔8 e 7↔8 ligados; opções globais gravadas no `DynamicsManager`; validador de Editor bloqueia o build.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: MEDIUM
 **Engine Notes**: Matriz ajustada pela janela Project Settings > Physics ou por script de Editor (`Physics.IgnoreLayerCollision` + gravação dos assets), nunca editando o YAML do `DynamicsManager` à mão. Confirmar no 6.7 que a janela mostra o backend PhysX (verificação 6 do ADR-010).

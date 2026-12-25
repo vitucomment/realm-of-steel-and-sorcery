@@ -5,7 +5,7 @@
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-007: Estrutura de código: assemblies por módulo, debug condicional e testes (§5, Custo)
 **ADR Decision Summary**: Com todos os painéis fechados, o único custo do debug é a leitura do mapa de teclas de debug; os painéis só leem enquanto estão abertos.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: MEDIUM
 **Engine Notes**: O mapa `debug` é do Input System (pacote do núcleo no 6.7, ADR-003 §5). A matriz da story 007 do épico `estrutura` só permite `Unity.InputSystem` a `Realm.Core.Input` e aos seus Authoring/DevTools; por isso o núcleo lê os atalhos por uma abstração (`IDevHotkeySource`) e os testes usam uma fonte falsa.

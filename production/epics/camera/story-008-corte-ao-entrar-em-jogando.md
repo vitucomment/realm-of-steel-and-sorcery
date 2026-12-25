@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Integration
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-005: Câmera própria de terceira pessoa com lock-on por candidatos (item 11), com os estados do ADR-003 §2
 **ADR Decision Summary**: Em Carregando o rig não roda; ao entrar em Jogando ele se posiciona direto atrás do jogador com corte, zerando suavizações, mistura e trava.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: MEDIUM
 **Engine Notes**: PlayMode com a máquina de estados do bootstrap (ou um `IGameState` de teste que publica `StateChanged`). A colisão (story 009), se já existir, também corta no mesmo quadro (caso de borda "posição desejada dentro de geometria").

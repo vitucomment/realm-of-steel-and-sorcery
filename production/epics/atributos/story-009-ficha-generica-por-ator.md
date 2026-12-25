@@ -5,8 +5,8 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-008: Atributos, recursos, eventos de passo e view models sem alocação (§1, §2)
 **ADR Decision Summary**: Jogador e inimigos usam a mesma `AttributeSheet` e a mesma API; a diferença é só a origem de `base[]` (F2 dos primários ou arquétipo direto).
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: C# puro.
@@ -39,7 +39,7 @@
 
 *Do ADR-008 §2 e GDD regra 11:*
 
-- Um único caminho de `CreateSheet`: o arquétipo diz se há `PrimaryStats` (jogador) ou bases diretas (inimigo).
+- Um único caminho de `CreateSheet`: o arquétipo diz se há `PrimaryStats` (jogador; struct de `Realm.Shared`, decisão 3 do lote do TD) ou bases diretas (inimigo).
 - Para comparar só a base de vida, os modificadores do teste não tocam chaves afetadas pela fonte `Primaries`.
 - Limites por tipo de ator diferem (ex.: teto de resistência); o teste usa uma chave com o mesmo limite nos dois tipos.
 

@@ -5,7 +5,7 @@
 > **Layer**: Foundation
 > **Type**: Integration
 > **Estimate**: L
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-002: Execução de ações e animação por PlayableGraph manual
 **ADR Decision Summary**: Um `PlayableGraph` por ator em `DirectorUpdateMode.Manual`, ligado ao `Animator` sem controller; a pose recebe o tempo do núcleo por `SetTime` e chama `Evaluate(0)`. A mistura usa três slots em rodízio: uma ordem nova durante a mistura congela os dois slots atuais num sub-mixer no tempo e peso correntes e mistura dele para a ação nova.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: HIGH
 **Engine Notes**: 6.7 é pós-corte; referência de animação escrita para 6.3. `SetApplyFootIK(false)` em todo `AnimationClipPlayable` (emenda do spike de 2026-12-25: o padrão do 6.7 é ligado e dois grafos idênticos divergiram 108,9 mm). Verification Required (1) e (2) do ADR-002: Humanoid com mistura de 2 entradas após `SetTime` + `Evaluate(0)`, e troca de pesos no mesmo quadro sem estalo. Evidência local do grafo manual: `tools/animation/ComboCheck.cs`, `StepCheck.cs`.

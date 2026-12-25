@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Integration
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-008: Atributos, recursos, eventos de passo e view models sem alocação (§7; Engine Compatibility, verificação 3)
 **ADR Decision Summary**: O estado por ator vive num serviço do `SceneContext` da arena, nunca em campo estático; recarregar recria tudo. A verificação é automatizada com `[UnityTest]` e `EnterPlayMode`/`ExitPlayMode`.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: MEDIUM
 **Engine Notes**: Desde o 6.6, projetos novos entram em Play Mode sem domain reload por padrão (`VERSION.md`); o teste precisa rodar com essa configuração. `EnterPlayMode`/`ExitPlayMode` são instruções de `[UnityTest]` em teste de Editor; confirmar a disponibilidade no Test Framework 1.9.0 antes de começar (ADR-008, Verification Required 3).

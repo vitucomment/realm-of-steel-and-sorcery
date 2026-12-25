@@ -5,7 +5,7 @@
 > **Layer**: Foundation
 > **Type**: Integration
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-002: Execução de ações e animação por PlayableGraph manual
 **ADR Decision Summary**: Pose (`Evaluate`) por ator visível ≤ 0,15 ms com IK de pés; fatia de 2,0 ms por quadro (~0,9 ms com 6 atores); atores fora da tela só pagam tempo, eventos e root motion.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: HIGH
 **Engine Notes**: Verification Required (3) do ADR-002: custo de `Evaluate` por ator ≤ 0,15 ms com IK de pés, no Profiler da RTX 4050 Laptop. Medir em player de desenvolvimento (não no Editor), com `ProfilerMarker` próprios em `Tick` e `Pose`.

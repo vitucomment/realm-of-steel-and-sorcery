@@ -5,8 +5,8 @@
 > **Layer**: Core
 > **Type**: UI
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -15,8 +15,8 @@
 *(Requirement text lives in `docs/architecture/tr-registry.yaml` — read fresh at review time)*
 
 **ADR Governing Implementation**: ADR-007: Estrutura de código, assemblies, debug e testes (§5, `*.DevTools`)
-**ADR Decision Summary**: A extensão `*.DevTools` lê o módulo só por uma `internal interface I<Módulo>DevView` e se registra no núcleo `Realm.Foundation.DevTools` por `[assembly: DevInstaller(..., Order ≥ 100)]`.
-**ADR Version**: 2026-12-24
+**ADR Decision Summary**: A extensão `*.DevTools` lê o módulo só por uma `internal interface I<Módulo>DevView` e se registra no núcleo `Realm.Foundation.DevTools` por `[assembly: DevInstaller(..., Order ≥ 100)]`; o `Install` recebe `IDevScope` e resolve o `IDevRegistry` publicado pelo núcleo (Order 0), emenda do lote 2026-12-25 (#13).
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: MEDIUM
 **Engine Notes**: Painel em UI Toolkit de runtime, no host de painéis do núcleo do 56; `defineConstraints: ["UNITY_EDITOR || DEVELOPMENT_BUILD"]`.
@@ -41,6 +41,7 @@
 *Do ADR-007 §5 e GDD 56:*
 
 - `internal interface IInputDevView` no módulo, com `[assembly: InternalsVisibleTo("Realm.Core.Input.DevTools")]`; anel de 8 pedidos e último gesto mantidos pelo módulo só quando a view está ativa (ou sempre, se o custo for desprezível; medir).
+- `InputDevInstaller.Install(IDevScope scope)`: resolve o `IDevRegistry` do escopo de dev (não do resolvedor do jogo) para registrar o painel; se precisar de diagnósticos, o núcleo já escuta o `IDiagnosticTap`.
 - Leitura por quadro sem alocar string por linha (buffers reutilizados).
 - Mostrar o tempo entre o aperto da Defesa e o pedido `bloqueio` ajuda o playtest (story 024).
 - A injeção de input gravado (GDD 1 Interactions) não entra: o GDD 56 decidiu "sem gravação e repetição de input no MVP".

@@ -5,8 +5,8 @@
 > **Layer**: Foundation
 > **Type**: Visual/Feel
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-002: Execução de ações e animação por PlayableGraph manual
 **ADR Decision Summary**: Todos os humanoides compartilham um esqueleto Humanoid, onde o equipamento modular se prende; o IK de pés fica num `AnimationScriptPlayable` desligável por peso e é desligado em ações de combate, para não mexer no que o pipeline assou.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: HIGH
 **Engine Notes**: Humanoid pós-corte. `SetApplyFootIK(false)` em todos os clipes (emenda do spike). A cena `AnimationReview.unity` do spike ainda espera o julgamento visual de Victor: o resultado dela é entrada desta story.
@@ -40,7 +40,7 @@
 
 *Do ADR-002 (Implementation Guidelines) e de `.claude/docs/run-and-observe.md`:*
 
-- Golpe forte do guerreiro: clipe do pipeline (`tools/animation/step.py` ou `twohand.py`, conforme a ficha aprovada) importado com a regra do ADR-002 e definição `acao` com evento `impacto` no quadro de contato.
+- Golpe forte do guerreiro: clipe do pipeline (`tools/animation/step.py` ou `twohand.py`, conforme a ficha aprovada) importado com a regra do ADR-002 e definição `acao` (`ActionDefinition`, declarada pelo épico frame-data em `Realm.Core.FrameData.Authoring`, que compõe `ActionAnimationData`) com evento `impacto` no quadro de contato.
 - `FootIkJob : IAnimationJob` no `AnimationScriptPlayable`: ligado em Neutro/locomoção, peso 0 em ações de combate, pelos dados do job. `ik_pes_ativo` do `AnimationConfig` desliga globalmente.
 - Captura: cena de revisão com o ator no chão plano, câmeras frontal e lateral, núcleo pausado (velocidade local 0) no quadro do evento `impacto`; `ScreenCapture.CaptureScreenshot` para `production/qa/evidence/animacao-golpe-forte-impacto-frontal-[data].png` e `-lateral-[data].png`.
 - "Equipamento": o Equipamento modular (36, Feature) ainda não existe; as capturas usam as peças rígidas do manequim do pipeline presas ao esqueleto Humanoid. Ver relatório.
@@ -91,5 +91,5 @@
 
 ## Dependencies
 
-- Depends on: `production/epics/animacao/story-009-ordem-no-meio-da-mistura-sem-salto.md`, `production/epics/animacao/story-010-root-motion-do-clipe-step.md`; julgamento de Victor na cena `AnimationReview.unity` do spike
+- Depends on: `production/epics/animacao/story-009-ordem-no-meio-da-mistura-sem-salto.md`, `production/epics/animacao/story-010-root-motion-do-clipe-step.md`; `production/epics/frame-data/story-001-ficha-de-runtime-imutavel.md` (declaração de `ActionDefinition`, para o asset `acao.guerreiro.forte_1.asset`); julgamento de Victor na cena `AnimationReview.unity` do spike
 - Unlocks: nenhuma story deste épico

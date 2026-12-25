@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-003: Bootstrap, passo fixo de simulação e estados de jogo (§5)
 **ADR Decision Summary**: Movimento é valor contínuo, lido no passo; a conversão é regra do Input, com parâmetros de dados.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: C# puro sobre o estado das quatro teclas e a marca de andar; o binding WASD do asset entrega as teclas cruas (sem composite normalizado do Input System, para a fórmula ficar no código testável).

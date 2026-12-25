@@ -5,7 +5,7 @@
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-003: Bootstrap, passo fixo de simulação e estados de jogo
 **ADR Decision Summary**: O `SceneTransitioner` aplica a F2 (fade, limiar da tela, tela mínima) e usa `UiTime`, o tempo real de interface, nunca o tempo de jogo.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: A lógica de tempo do `SceneTransitioner` é C# pura sobre um relógio `UiTime` injetado; o teste simula a carga e o instante do primeiro quadro visível da tela, sem cena.

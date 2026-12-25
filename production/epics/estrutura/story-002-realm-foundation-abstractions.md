@@ -4,9 +4,9 @@
 > **Status**: Ready
 > **Layer**: Foundation
 > **Type**: Logic
-> **Estimate**: M
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Estimate**: L
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-007: Estrutura de código: assemblies por módulo, debug condicional e testes (com ADR-008 §5, ADR-009, ADR-013 e ADR-015 para as assinaturas)
 **ADR Decision Summary**: Todo contrato que um módulo sem engine consome mora em `Realm.Foundation.Abstractions`, assembly sem engine que só contém interfaces, structs, enums e atributos.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: MEDIUM
 **Engine Notes**: Sem API da engine. Mesmo risco de asmdef/Test Framework da story 001.
@@ -24,7 +24,7 @@
 **Control Manifest Rules (this layer)**:
 - Required: Abstractions tem `noEngineReferences: true` e contém só interfaces, structs, enums e atributos, sem tipo da engine
 - Required: contrato consumido por módulo sem engine mora em Abstractions ou no próprio módulo
-- Forbidden: contratos em módulos `*.Contracts` separados no MVP (Abstractions único)
+- Forbidden: contratos em módulos `*.Contracts` separados no MVP (Abstractions único, em pastas por domínio com namespace único; ADR-007 §2, emenda 2026-12-25)
 
 ---
 
@@ -32,7 +32,7 @@
 
 *Do ADR-007 §2, escopo desta story:*
 
-- [ ] `Realm.Foundation.Abstractions.asmdef` em `Assets/Game/Foundation/Abstractions/` com `noEngineReferences: true` e `references` exatamente `["Realm.Shared"]`, contendo todos os contratos listados no ADR-007 §2; todo tipo público é interface, struct, enum ou atributo, e nenhum referencia assembly `UnityEngine*` (conferido por reflexão)
+- [ ] `Realm.Foundation.Abstractions.asmdef` em `Assets/Game/Foundation/Abstractions/` com `noEngineReferences: true` e `references` exatamente `["Realm.Shared"]`, contendo todos os contratos listados no ADR-007 §2 (inclusive a emenda de 2026-12-25), cada um num arquivo sob uma das pastas por domínio `Composition/`, `Simulation/`, `Actors/`, `Combat/`, `Locomotion/`, `Camera/`, `Presentation/`, `Ui/`, `Diagnostics/` e `DevTools/`, todos com o namespace `Realm.Foundation.Abstractions`; todo tipo público é interface, struct, enum ou atributo, e nenhum referencia assembly `UnityEngine*` (conferido por reflexão)
 
 ---
 
@@ -41,10 +41,14 @@
 *Do ADR-007 §2 e das Key Interfaces dos ADRs citados:*
 
 - Lista do ADR-007 §2 (fonte da constante do teste): `IServiceInstaller`, `IServiceRegistry`, `IServiceResolver`, `ISimulationStep`, `IStepEventSink<T>`, `IStepEventSource<T>`, `IGameOutcomeSink`, `IActionClock`, a fonte de soltura de guarda, `IDataCatalog<T>`, `IDiagnosticSink`, `SubscriptionToken`, `IDevInstaller`, `DevInstallerAttribute`, `IActorRegistry`, `IActorLifecycleParticipant`, `ISpawnResultSink`, `SpawnRequest`, `SpawnTicket`, `ActorKind`, `IActionArbiter`, `IPresentationQueue`, `IActionCommandSink`, `ICameraInputSource`, `ICameraState`, `LockTarget`, `Anchor`, `SignalType`, `ContinuousId`, `CombatState`, `WindowKind`, `ActionRequest`, `ActionCategory`, `RequestSource`, `IUiCommandSource`, `UiGesture`, `InputSchemeKind`, `IRumbleOutput` e `RumbleRequest` (ADR-015).
+- **Acrescentados pelo lote do TD (2026-12-25; ADR-007 §2, emenda):** `IActionClockProvider` (decisão 5: `IActionClock Get(ActorId actor)`), `IFrameEventSink` (6; usa `FrameEvent` e `EventId` de Shared), `IActionFinishedSink` (7: `OnActionsFinished(ReadOnlySpan<ActionFinished> orderedBatch)`), `IDiagnosticTap` (13a: `Attach`/`Detach` de `IDiagnosticSink`), `IDevScope : IServiceResolver` (13b: `Publish<T>(T) where T : class`; `IDevInstaller.Install` passa a receber `IDevScope`), `IArenaLimits` (15: `MaxActors`, `MaxActiveHitWindows`, `MaxTargets`), `ILateFrameParticipant` com `LateStage` (18), `MoveIntent` e `IMoveIntentSink` (19), `InputStepSnapshot` e `IInputSnapshotReader` (29), `IFactionQuery` (22; usa `FactionId` de Shared), `ActionPhase` (23: `None`, `Preparacao`, `Ativa`, `Recuperacao`, usado por `IActionArbiter.GetPhase`), `IEngagementSource` (26a: `EngagedWithPlayerCount`) e `CameraOrbitInput` (27). Não vão para Abstractions: `ISimulationDebugControl` (Bootstrap), `ICameraFadeTarget` (`Realm.Core.Camera`, decisão 26b), `ArenaData`/`ArenaDefinition` (Bootstrap), `LocomotionAnimState` (Foundation.Animation).
+- **Mudanças de assinatura dos contratos que já constavam:** `IActionClock` perde o `event Action ActionFinished` (decisão 7); `IActionArbiter` ganha `float GetMobilitySpeed(ActorId)` (20) e `ActionPhase GetPhase(ActorId)` (23), com `HasMobility` mantido; `ICameraInputSource` passa a `ConsumeOrbit()` (`CameraOrbitInput` com `Float2 PointerDelta` e `Float2 StickValue`), `ConsumeLockPressed()`, `ConsumeLockReleased()` e `IsLockHeld`, sem `ConsumeSwitchGesture` (27); `IDevInstaller.Install(IDevScope)` (13). `FactionId`, `ActionFinished`, `EventId`, `ElementKey` e `PrimaryStats` são de `Realm.Shared` (story 001).
+- **Pastas por domínio (decisão 1).** Distribuição sugerida (as decisões fixam só os nomes das pastas): `Composition/` serviços, instaladores, `ISimulationStep`, `ILateFrameParticipant`/`LateStage`, `IGameOutcomeSink`, `IDataCatalog<T>`, `SubscriptionToken`; `Simulation/` canais de passo, relógios de ação, sinks de lote (`IFrameEventSink`, `IActionFinishedSink`), soltura de guarda, `InputStepSnapshot`/`IInputSnapshotReader`; `Actors/` registro, ciclo de vida, `SpawnRequest`/`SpawnTicket`/`ActorKind`, `IFactionQuery`, `IArenaLimits`; `Combat/` `IActionArbiter`, `IActionCommandSink`, `CombatState`, `WindowKind`, `ActionRequest`, `ActionCategory`, `RequestSource`, `ActionPhase`, `IEngagementSource`; `Locomotion/` `MoveIntent`, `IMoveIntentSink`; `Camera/` `ICameraInputSource`, `CameraOrbitInput`, `ICameraState`, `LockTarget`; `Presentation/` `IPresentationQueue`, `Anchor`, `SignalType`, `ContinuousId`, `IRumbleOutput`, `RumbleRequest`; `Ui/` `IUiCommandSource`, `UiGesture`, `InputSchemeKind`; `Diagnostics/` `IDiagnosticSink`, `IDiagnosticTap`; `DevTools/` `IDevInstaller`, `IDevScope`, `DevInstallerAttribute`. O namespace é um só em todas: dividir no futuro é mover pasta para asmdef, sem mudar código de consumidor.
 - Copie as assinaturas das seções Key Interfaces dos ADRs donos (ADR-008 para `IStepEventSink<T>`/`IStepEventSource<T>`/`IDiagnosticSink`; ADR-009 para registro e arbitragem; ADR-002 emenda C2 para `IActionCommandSink`, ADR-005 emenda C3 para câmera; ADR-013 e ADR-015 para UI e vibração). Não invente membros: onde o ADR não dá a assinatura, crie a interface vazia com um comentário `// assinatura: story do épico <dono>`.
 - `IStepEventSink<T>`/`IStepEventSource<T>` têm `where T : unmanaged`.
 - O §2 atualizado (emenda de 2026-12-25) aceita enums explicitamente.
-- Abstractions já passou dos ~30 tipos em que o ADR-007 prevê dividir em `*.Contracts`. **Não divida nesta story** (risco registrado no épico; decisão antes de abrir `frame-data`).
+- **Não divida em `*.Contracts`** (decisão 1 do lote do TD, ADR-007 §2 e Alternative 4): um assembly só. O gatilho novo da divisão é medido, não contado a olho: recompilação incremental depois de mudar Abstractions > 15 s acima da linha de base, ou mais de 100 tipos. Anote o número de tipos e o tempo de compilação ao fechar a story, como linha de base.
+- Story grande (Estimate L): são cerca de 60 tipos num único critério verificado por reflexão e por uma constante de nomes; escreva-a em uma só passada por pasta de domínio e deixe o teste apontar o que falta.
 
 ---
 
@@ -58,7 +62,7 @@
 ## Files
 
 - `realm-of-steel-and-sorcery/Assets/Game/Foundation/Abstractions/Realm.Foundation.Abstractions.asmdef`
-- `realm-of-steel-and-sorcery/Assets/Game/Foundation/Abstractions/*.cs`
+- `realm-of-steel-and-sorcery/Assets/Game/Foundation/Abstractions/{Composition,Simulation,Actors,Combat,Locomotion,Camera,Presentation,Ui,Diagnostics,DevTools}/*.cs`
 - `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Abstractions/AbstractionsAssemblyTests.cs`
 
 ---
@@ -73,8 +77,9 @@
   - Given: o assembly carregado
   - Then: cada tipo público é interface, struct, enum ou derivado de `System.Attribute`
   - Then: `GetReferencedAssemblies()` não contém `UnityEngine*`
-  - Then: todo contrato listado no §2 existe pelo nome (lista numa constante do teste)
-  - Edge cases: tipos aninhados públicos entram na varredura; um `delegate` público reprova (é classe)
+  - Then: todo contrato listado no §2, inclusive os da emenda de 2026-12-25, existe pelo nome (lista numa constante do teste)
+  - Then: todo tipo público tem o namespace `Realm.Foundation.Abstractions` e o seu arquivo-fonte fica sob uma das 10 pastas de domínio (varredura dos `.cs` da pasta do asmdef)
+  - Edge cases: tipos aninhados públicos entram na varredura; um `delegate` público reprova (é classe); um `.cs` direto na raiz de Abstractions ou numa pasta fora das 10 reprova; um tipo com sufixo de namespace (`...Abstractions.Combat`) reprova; `IActionClock` não tem `event`; `IDevInstaller.Install` recebe `IDevScope`
 
 ---
 

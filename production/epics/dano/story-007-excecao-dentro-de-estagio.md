@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-001: Resolução de acertos em um passo de simulação ("Estágios", item Exceção dentro de um estágio)
 **ADR Decision Summary**: Em desenvolvimento, exceção de estágio é falha do passo (assert com o pacote no diagnóstico); em build final, o acerto corrente é descartado com diagnóstico e o lote segue; as partes já calculadas de um acerto descartado não são publicadas.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: C# puro. O módulo não tem engine, então não há `Debug.Assert` da Unity: a política (falhar ou descartar) é um valor injetado na construção, escolhido pelo instalador conforme o build. O teste cobre as duas políticas.

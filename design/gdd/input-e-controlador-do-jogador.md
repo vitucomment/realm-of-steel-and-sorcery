@@ -42,7 +42,7 @@ Serve o **Pilar 2 (Golpe com peso)**: "Cada ataque e cada feitiço tem animaçã
 ### Core Rules
 
 1. **Input System obrigatório.** Toda leitura passa por um asset de ações do Input System (core package no 6.7). A classe legada `Input.*` é proibida no código do jogo.
-2. **Mapas de ação.** Três mapas: **gameplay** (movimento, ações, câmera, pausa, abrir inventário), **interface** (navegar, confirmar, voltar, fechar) e **debug** (só em build de desenvolvimento, Debug 56). Quem liga e desliga mapas é o Bootstrap (59, regra 11), por estado de jogo e pausa. O Input nunca liga um mapa por conta própria.
+2. **Mapas de ação.** Quatro mapas: **gameplay** (movimento, ações, câmera), **ui** (navegar, confirmar, voltar, fechar, abas; ligado só com tela no topo da pilha), **sistema** (pausa e abrir inventário; ligado em Jogando, fora do buffer de gameplay) e **debug** (só em build de desenvolvimento, Debug 56). Pausa e inventário chegam à UI pelo `IUiCommandSource` (ADR-003 §5, ADR-013), não como pedido de ação. *(alinhado em 2026-12-25 às decisões do lote pós-stories)* Quem liga e desliga mapas é o Bootstrap (59, regra 11), por estado de jogo e pausa. O Input nunca liga um mapa por conta própria.
 3. **Esquemas e troca automática.** Dois esquemas: **Teclado+Mouse** e **Controle** (layout de Xbox como referência; outros controles pelo Input System). O **esquema ativo** é o do último dispositivo que passou de `limiar_atividade` (eixo) ou teve um botão apertado. O esquema ativo só muda ícones e textos (HUD 50) e a forma de leitura do movimento; os dois esquemas sempre funcionam ao mesmo tempo.
 4. **Intenção de movimento.** A cada quadro, o Input publica para o ator jogador uma intenção `(direção_mundo, intensidade)`:
    - analógico: zona morta radial e reescala (F1);
@@ -71,10 +71,10 @@ Serve o **Pilar 2 (Golpe com peso)**: "Cada ataque e cada feitiço tem animaçã
    | Interagir / pegar | E | A (sul) | toque → `interagir`; segurar → `pegar_e_equipar` | 27/37 |
    | Trava (lock-on) | Botão do meio | R3 | repassado cru à Câmera | 2 |
    | Órbita | Mouse | Analógico direito | repassado cru à Câmera | 2 |
-   | Inventário | Tab / I | View | pedido ao Bootstrap (pausa "menu de jogo") | 35/51 |
-   | Pausa | Esc | Menu | pedido ao Bootstrap (pausa "menu de pausa") | 59 |
+   | Inventário | Tab / I | View | mapa `sistema` → `IUiCommandSource` (abre a tela; pausa "menu de jogo") | 35/51 |
+   | Pausa | Esc | Menu | mapa `sistema` → `IUiCommandSource` (abre a tela; pausa "menu de pausa") | 59 |
 
-8. **Pedidos voluntários.** Um pedido carrega (ator jogador, ação ou categoria, origem `input`, quadro de criação, direção da intenção no momento). O Input entrega o pedido ao Frame data (5) **no mesmo passo** em que o gesto foi reconhecido, antes da arbitragem (ordem do passo, regra 14 do 5). O Input não espera resposta.
+8. **Pedidos voluntários.** Um pedido (`ActionRequest`, ADR-009) carrega `Category`, `Specific` (ação específica ou nenhuma) e `Source` (`input`); o ator vai como argumento de `Request`, e a direção da intenção é lida do instantâneo de entrada do passo. *(alinhado em 2026-12-25 às decisões do lote pós-stories)* O Input entrega o pedido ao Frame data (5) **no mesmo passo** em que o gesto foi reconhecido, antes da arbitragem (ordem do passo, regra 14 do 5). O Input não espera resposta.
 9. **Ordem no mesmo passo.** Se dois gestos são reconhecidos no mesmo passo, o Input entrega os pedidos na ordem do **carimbo de tempo do evento** do Input System. Empate exato: entregar da menor para a maior prioridade, segundo a hierarquia `esquiva > defesa > forte > fraco > slots > interagir`. Como o buffer do 5 guarda só o último pedido, o último entregue vence.
 10. **Aperto fresco.** Quando um mapa de gameplay é (re)ligado (fim da pausa, fim do carregamento, volta da Derrota), botões que já estavam apertados **não** geram gesto até serem soltos e apertados de novo. A intenção de movimento, que é contínua, vale na hora.
 11. **Sinais de câmera.** Eixos de órbita (mouse delta e analógico direito) e a tecla de trava vão crus à Câmera (2), por esquema. Sensibilidade, inversão, gesto de troca de alvo e modo da trava (segurar ou alternar) são da câmera.
@@ -85,15 +85,15 @@ Serve o **Pilar 2 (Golpe com peso)**: "Cada ataque e cada feitiço tem animaçã
 
 ### States and Transitions
 
-O Input não tem estados de jogo próprios: segue o mapa ativo escolhido pelo Bootstrap (59).
+O Input não tem estados de jogo próprios: segue o mapa ativo escolhido pelo Bootstrap (59). *(Tabela alinhada em 2026-12-25 às decisões do lote pós-stories: mapas gameplay, ui, sistema e debug.)*
 
 | Situação (Bootstrap) | Mapa ativo | Intenção de movimento | Pedidos de ação | Vibração |
 |---|---|---|---|---|
-| Jogando, sem pausa | gameplay | Publicada | Emitidos | Ativa |
-| Jogando, com pausa | interface | Zero | Nenhum | Parada e zerada |
+| Jogando, sem pausa | gameplay + sistema | Publicada | Emitidos | Ativa |
+| Jogando, com pausa | ui | Zero | Nenhum | Parada e zerada |
 | Carregando | nenhum | Zero | Nenhum | Parada |
-| Derrota | interface (continuar) | Zero | Nenhum | Parada |
-| Menu principal (VS) | interface | Zero | Nenhum | Parada |
+| Derrota | ui (continuar) | Zero | Nenhum | Parada |
+| Menu principal (VS) | ui | Zero | Nenhum | Parada |
 
 Por botão, o reconhecedor de gesto tem os estados **Solto → Apertado (aguardando t_segurar) → Segurando → Solto**. A transição de religar o mapa leva todo botão ainda apertado ao estado **Bloqueado até soltar** (regra 10).
 
@@ -192,7 +192,7 @@ The latencia_input formula is defined as:
 - **Se WASD e o analógico estão ativos no mesmo quadro**: vence a leitura de maior intensidade; empate, o teclado. Não há soma (evita andar mais rápido).
 - **Se o esquema muda no meio de um gesto `segurar`** (soltou Q e apertou RB): cada botão tem o seu reconhecedor; o `segurar` de Q termina com `soltar` normal, e RB começa um gesto novo.
 - **Se o botão de Defesa é apertado e a pausa entra antes de `t_segurar`**: o mapa de gameplay é desligado; o gesto é descartado sem pedido. Ao despausar, Defesa ainda apertada fica Bloqueada até soltar (regra 10).
-- **Se o bloqueio está segurado quando a pausa entra**: ao desligar o mapa, o Input entrega `fim_bloqueio` antes da pausa congelar o mundo (no mesmo passo). Ao despausar, o jogador precisa apertar de novo. Evita bloqueio "preso".
+- **Se o bloqueio está segurado quando a pausa entra**: o Input guarda que Defesa estava segurada. Na retomada, se ela não estiver mais segurada, emite uma borda de soltura com o tempo da retomada, consumida na etapa 6 do primeiro passo, fora do buffer da arbitragem (ADR-003 §5; GDD 5, regra 15.6). Se ainda estiver segurada, o bloqueio continua. Evita bloqueio "preso". *(alinhado em 2026-12-25 às decisões do lote pós-stories)*
 - **Se a câmera ainda não publicou o giro** (primeiro quadro de Jogando): o Input usa o giro do ponto de nascimento do jogador. A câmera começa posicionada atrás dele (regra 15 do GDD 2), então os dois coincidem.
 - **Se dois botões são apertados no mesmo passo** (fraco + esquiva): os dois pedidos são entregues na ordem dos carimbos; empate, a ordem fixa da regra 9. O buffer do 5 fica com o último.
 - **Se a janela perde o foco com um botão apertado**: o Bootstrap pausa (motivo "foco"); ao voltar, regra 10. O Windows pode não mandar o evento de soltura: o Input zera os botões ao perder o foco.
@@ -278,7 +278,7 @@ Lente qa-lead aplicada. **[Auto]** = teste de unidade com dispositivo virtual do
 5. **[Auto]** (F3) **GIVEN** Defesa com t_segurar 0.25 s, **WHEN** apertada e solta após 0.12 s, **THEN** sai um pedido `parry` no aperto e nada mais. **WHEN** segurada 0.3 s, **THEN** sai `parry` no aperto, `bloqueio` em 0.25 s e `fim_bloqueio` na soltura.
 6. **[Auto]** (regra 9) **GIVEN** fraco e esquiva com o mesmo carimbo, **THEN** os pedidos são entregues como fraco e depois esquiva, e o buffer fica com `esquiva`.
 7. **[Auto]** (regra 10) **GIVEN** fraco segurado durante a pausa, **WHEN** a pausa termina, **THEN** nenhum pedido sai até soltar e apertar de novo; a intenção de movimento de W segurado vale no primeiro quadro.
-8. **[Auto]** **GIVEN** o bloqueio segurado, **WHEN** a pausa entra, **THEN** `fim_bloqueio` é entregue no mesmo passo.
+8. **[Auto]** **GIVEN** o bloqueio segurado, **WHEN** a pausa entra e Defesa é solta durante a pausa, **THEN** nada é entregue na pausa e, na retomada, sai uma borda de soltura com o tempo da retomada, consumida na etapa 6 do primeiro passo, fora do buffer (ADR-003 §5; GDD 5, regra 15.6). **WHEN** Defesa continua segurada na retomada, **THEN** nenhuma soltura sai. *(alinhado em 2026-12-25 às decisões do lote pós-stories)*
 9. **[Auto]** (regra 2) **GIVEN** o Bootstrap em Carregando, **WHEN** qualquer tecla de gameplay é apertada, **THEN** nenhum pedido e intenção zero.
 10. **[Auto]** (regra 3) **GIVEN** esquema Teclado+Mouse, **WHEN** o analógico do controle passa de 0.3, **THEN** o esquema ativo vira Controle e o HUD recebe o aviso no mesmo quadro. **WHEN** passa só de 0.2, **THEN** nada muda.
 11. **[Auto]** (regra 12) **GIVEN** Jogando com esquema Controle, **WHEN** o controle desconecta, **THEN** o Bootstrap recebe pedido de pausa com motivo "controle". **WHEN** uma tecla é apertada, **THEN** o pedido é retirado.

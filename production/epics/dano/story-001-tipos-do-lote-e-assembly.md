@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-001: Resolução de acertos em um passo de simulação (seção "Tipos do lote"; com ADR-007 para a matriz e ADR-008 regra 8 para tipos de evento unmanaged)
 **ADR Decision Summary**: `HitPacket`, `HitResult` e as saídas de estágio ficam em `Realm.Core.Damage` (sem engine), como `readonly struct` unmanaged montados só com tipos de `Realm.Shared` (`ActorId`, `ActionId`, `DefHandle`, `Float3`, enums), para poderem viajar dentro do evento `HitResolved` sem alocação.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: C# puro, `noEngineReferences: true`. A restrição `unmanaged` é verificada pelo compilador (um método genérico `where T : unmanaged` no teste instanciado com cada tipo).

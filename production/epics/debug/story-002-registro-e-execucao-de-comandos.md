@@ -5,8 +5,8 @@
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-007: Estrutura de código: assemblies por módulo, debug condicional e testes (§5, Key Interfaces)
 **ADR Decision Summary**: O núcleo `Realm.Foundation.DevTools` mantém o registro de painéis e comandos (`IDevRegistry.AddPanel`, `AddCommand(name, help, handler)`); cada extensão registra os seus comandos, que escrevem só pelos canais públicos do dono.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: C# puro; nada pós-corte. O parser roda no `LateUpdate`, fora da simulação, e só quando há linha enviada.
@@ -42,6 +42,7 @@
 
 - `DevCommandHandler` recebe os argumentos já separados (espaços; aspas agrupam um argumento) e devolve um resultado com texto e severidade (ok, aviso, erro). O núcleo nunca interpreta os argumentos de uma extensão.
 - Nomes de comando em minúsculas, comparados sem diferença de caixa; o nome é a primeira palavra da linha.
+- As extensões obtêm o `IDevRegistry` pelo `IDevScope` em `Install` (publicado pelo núcleo, story 001; ADR-007 §5, emenda 2026-12-25).
 - O registro é por chamada (`AddCommand`), como no ADR-007. A lente do GDD fala em "registrados por atributo": não usar descoberta por atributo/reflexão (ver contradição no relatório do épico).
 - Uma exceção dentro do handler vira resposta de erro no histórico, com o nome do comando; o console continua vivo.
 - O histórico guarda as linhas e as respostas num buffer circular de tamanho de dados (padrão 200), alocado uma vez.

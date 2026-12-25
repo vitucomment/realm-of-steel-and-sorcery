@@ -5,8 +5,8 @@
 > **Layer**: Foundation
 > **Type**: Integration
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-003: Bootstrap, passo fixo de simulação e estados de jogo (§3 e §4)
 **ADR Decision Summary**: O `GameClock` é o dono único da escala de tempo, combinada por F1 do GDD 59 (`pausas > 0 → 0`; senão lentidão × `mult_debug`, limitada a `escala_max`); `Time.timeScale` fica sempre em 1.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: HIGH
 **Engine Notes**: Teste EditMode com o `GameClock` real do Bootstrap (C# puro) e relógio injetado; nada de `Time`.
@@ -40,7 +40,7 @@
 
 *Do GDD 59 F1 e Tuning Knobs, ADR-003 §4:*
 
-- O comando `tempo` é registrado pelo núcleo e chama o canal de multiplicador de debug do Bootstrap (GDD 59, Interactions: "pedido de lentidão (multiplicador)"). O ADR-003 Key Interfaces só mostra `RequestSlowdown(value, seconds)`; o canal exato do `mult_debug` é do épico `bootstrap` (ver relatório).
+- O comando `tempo` é registrado pelo núcleo e chama o canal de multiplicador de debug do Bootstrap (GDD 59, Interactions: "pedido de lentidão (multiplicador)"). o canal do `mult_debug` é `ISimulationDebugControl.SetDebugTimeScale(float)` (ADR-003 §4, emenda 2026-12-25), que limita a 0,1–4 e entra como fator da F1 no `GameClock`; `DebugTimeScale` lê o valor.
 - **Faixa de `tempo` = `mult_debug` 0.1–4** (GDD 59, decisão do Igris 2026-12-25; o GDD 56 foi alinhado). O teste lê a faixa dos dados do Bootstrap, não uma constante do núcleo.
 - `tempo` sem argumento mostra o multiplicador atual; `tempo 1` volta ao normal.
 - Comando marcado "depende de Jogando"? Não: o multiplicador é aceito em qualquer estado e só tem efeito em Jogando (F1 já zera fora dele).
@@ -66,7 +66,7 @@
 *Do qa-lead (QL-STORY-READY ADEQUATE, 2026-12-25):*
 
 - **AC-1**: `tempo` define o multiplicador de debug, a pausa vence, a faixa é 0,1–4
-  - Given: Bootstrap real (ou o canal de `mult_debug` do épico `bootstrap`) com faixa 0,1–4 lida dos dados, estado Jogando, sem pedidos de pausa nem de lentidão
+  - Given: Bootstrap real (ou um `ISimulationDebugControl` do `GameClock`) com faixa 0,1–4 lida dos dados, estado Jogando, sem pedidos de pausa nem de lentidão
   - When: `tempo 0.5`
   - Then: `IGameClock.GameScale == 0,5`
   - When: um pedido de pausa fica ativo
@@ -91,5 +91,5 @@
 
 ## Dependencies
 
-- Depends on: `production/epics/debug/story-002-registro-e-execucao-de-comandos.md`; épico `bootstrap` (`production/epics/bootstrap/EPIC.md`, stories a criar: `GameClock` com F1 e canal do `mult_debug`)
+- Depends on: `production/epics/debug/story-002-registro-e-execucao-de-comandos.md`; épico `bootstrap` (`production/epics/bootstrap/EPIC.md`, `GameClock` com F1 e `ISimulationDebugControl`: bootstrap/story-004 e 006)
 - Unlocks: None

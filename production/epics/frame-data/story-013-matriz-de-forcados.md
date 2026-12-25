@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-009: Runtime de arbitragem do Frame data e registro de atores (§3 itens 1–2; Implementation Guidelines 7 e 12)
 **ADR Decision Summary**: `RequestForced` grava em `forcedNext`; na etapa 2 do passo seguinte, `forcedNow ← forcedNext`; se a matriz permite, o 5 chama `PlayAction(forçada, isCancel: true)` e só então grava Morto, PosturaQuebrada ou Reagindo, limpa o buffer em PosturaQuebrada e Morto e pula o voluntário; forçado que não se aplica vai ao `IDiagnosticSink` em desenvolvimento.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: C# puro; dublês de `IActionCommandSink` (grava a ordem das chamadas) e `IDiagnosticSink`.

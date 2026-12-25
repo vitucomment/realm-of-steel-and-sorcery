@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-008: Atributos, recursos, eventos de passo e view models sem alocação (§1 Leitura; Validation Criteria)
 **ADR Decision Summary**: `Get` devolve `final[key]` numa chave limpa sem percorrer modificadores e nunca aloca; trocas de modificador escrevem na lista de capacidade fixa sem alocar.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: Verificação exigida pelo ADR-008: `Is.Not.AllocatingGCMemory()` (`UnityEngine.TestTools.Constraints`, Test Framework 1.9.0, a confirmar) com uma chamada de aquecimento antes; se não existir, `Measure.Method(...).GC()`. Nunca `GC.GetAllocatedBytesForCurrentThread()`.

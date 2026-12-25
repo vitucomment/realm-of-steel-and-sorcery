@@ -5,8 +5,8 @@
 > **Layer**: Foundation (código da tela em Presentation: `Realm.Presentation.SystemScreens`)
 > **Type**: UI
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -92,5 +92,5 @@
 
 ## Dependencies
 
-- Depends on: `production/epics/bootstrap/story-016-duracao-da-transicao-f2.md`, base de UI `Realm.Presentation.Ui` (épico Presentation a criar), UX das telas de sistema em `design/ux/` (a escrever com `/ux-design`)
+- Depends on: `production/epics/bootstrap/story-016-duracao-da-transicao-f2.md`, base de UI `Realm.Presentation.Ui` (épico `ui-base`: `/create-epics layer: presentation` e `/create-stories` dele antes desta story; ADR-003 §4, decisão de 2026-12-25), UX das telas de sistema em `design/ux/` (a escrever com `/ux-design`)
 - Unlocks: `production/epics/bootstrap/story-029-menu-de-pausa.md`

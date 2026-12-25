@@ -5,8 +5,8 @@
 > **Layer**: Foundation (código da tela em Presentation: `Realm.Presentation.SystemScreens`)
 > **Type**: UI
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -91,5 +91,5 @@
 
 ## Dependencies
 
-- Depends on: `production/epics/bootstrap/story-023-mapas-de-acao-por-estado.md`, `production/epics/bootstrap/story-021-encerrar-com-timeout-dos-ouvintes.md`, `production/epics/bootstrap/story-028-tela-de-carregamento-e-fade.md`, base de UI `Realm.Presentation.Ui` (épico Presentation a criar), épico `input` (stories a criar: `IUiCommandSource`)
+- Depends on: `production/epics/bootstrap/story-023-mapas-de-acao-por-estado.md`, `production/epics/bootstrap/story-021-encerrar-com-timeout-dos-ouvintes.md`, `production/epics/bootstrap/story-028-tela-de-carregamento-e-fade.md`, base de UI `Realm.Presentation.Ui` (épico `ui-base`, a criar e quebrar em stories antes desta), UX das telas de sistema em `design/ux/` (`/ux-design`, antes desta story), épico `input` (stories a criar: `IUiCommandSource`)
 - Unlocks: `production/epics/bootstrap/story-030-tela-de-derrota.md`

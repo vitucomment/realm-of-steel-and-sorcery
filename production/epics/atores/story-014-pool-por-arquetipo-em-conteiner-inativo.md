@@ -5,8 +5,8 @@
 > **Layer**: Foundation
 > **Type**: Integration
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-003: Bootstrap, passo fixo de simulação e estados de jogo (o `ArenaSpawner`, com engine, mora no Bootstrap) e ADR-009 §1
 **ADR Decision Summary**: O `ArenaSpawner` usa instâncias pré-aquecidas na carga da arena, sob um `Transform` contêiner inativo, para que `Awake` e `OnEnable` não rodem antes da hora e nascimentos em combate não chamem `Instantiate`.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: HIGH
 **Engine Notes**: Instanciar sob pai inativo adia `Awake`/`OnEnable` até a ativação; comportamento antigo da engine, mas **verificar no 6.7** neste teste PlayMode. Play Mode sem recarga de domínio (6.6+): o pool é zerado com a cena, nada estático.
@@ -39,7 +39,7 @@
 
 *Do ADR-009 §1 e ADR-004 (referências de prefab):*
 
-- Contagem por arquétipo vem de dados (lista da arena; padrão: o máximo simultâneo previsto). Prefabs via `AssetReferenceT<GameObject>` do catálogo; carga fora do passo.
+- Contagem por arquétipo vem de dados (`ArenaData.SpawnList` da arena, do Bootstrap; padrão: o máximo simultâneo previsto). Prefabs via `AssetReferenceT<GameObject>` do catálogo; carga fora do passo.
 - O spawner instancia com o contêiner como pai, já inativo; a instância nunca é ativada antes do `OnSpawnResolved` (story 015).
 - "Sem `Instantiate`" verificado por um contador no ponto único de criação do spawner (o teste falha se ele subir depois da carga) e por `Is.Not.AllocatingGCMemory()` no caminho de nascimento do pool, depois do aquecimento.
 - Pool esgotado num nascimento em combate: diagnóstico e recusa (pedido de liberação do `ActorId` recebido), nunca `Instantiate` de emergência.

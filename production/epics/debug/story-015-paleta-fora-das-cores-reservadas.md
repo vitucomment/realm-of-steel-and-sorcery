@@ -5,7 +5,7 @@
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-007: Estrutura de código: assemblies por módulo, debug condicional e testes (§5)
 **ADR Decision Summary**: Painéis, sobreposições e medição de custo ficam no núcleo `Realm.Foundation.DevTools`; o resto do comportamento segue o GDD 56.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: Conversão RGB → HSV com `Color.RGBToHSV` (existe antes do corte) ou função própria; a validação roda no Editor (`OnValidate`/validador do asset) e no carregamento do `DevToolsConfig`.

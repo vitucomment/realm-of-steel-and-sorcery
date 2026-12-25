@@ -5,8 +5,8 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-003: Bootstrap, passo fixo de simulação e estados de jogo (§5)
 **ADR Decision Summary**: O `GameStateMachine` ativa os mapas por estado a partir de dados; em Carregando nenhum mapa de gameplay está ligado, e o Input nunca liga um mapa por conta própria.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: MEDIUM
 **Engine Notes**: Com o mapa desligado, o Input System não chama os callbacks; mas `ReadValue` de uma ação desligada devolve o padrão, e o leitor do teclado cru não deve contornar isso. O núcleo recebe "mapa gameplay ligado?" e zera a intenção explicitamente, sem depender só do Input System.
@@ -32,7 +32,7 @@
 
 *Do GDD 1, critério 9 (regra 2), escopo desta story:*
 
-- [ ] **GIVEN** o Bootstrap em Carregando (mapa `gameplay` desligado), **WHEN** qualquer tecla de gameplay (WASD, botões de ação) é apertada, **THEN** nenhum pedido chega ao `IActionRequestSink`, nenhuma borda entra no buffer e o instantâneo publica intenção zero e `correndo` falso
+- [ ] **GIVEN** o Bootstrap em Carregando (mapa `gameplay` desligado), **WHEN** qualquer tecla de gameplay (WASD, botões de ação) é apertada, **THEN** nenhum pedido chega ao `IActionRequestSink`, nenhuma borda entra no buffer e o instantâneo publica `PlayerIntent` zero (`Intensity` 0, `Running` falso)
 
 ---
 
@@ -41,6 +41,7 @@
 *Do GDD 1 (tabela de situações) e ADR-003 §5:*
 
 - A tabela de situações do GDD 1 vale como fixture do teste: Jogando com pausa, Carregando, Derrota e Menu principal → intenção zero, nenhum pedido.
+- Intenção zero é o estado sem chamada: com o mapa desligado o Input não chama `IMoveIntentSink.SetIntent` (a intenção vale só no passo em que foi dada, TD 2026-12-25 #19), e o instantâneo traz `PlayerIntent` zerado.
 - Durante Carregando o `SimulationLoop` pode nem rodar passos; o teste cobre os dois casos (sem passo e com passo manual).
 - O estado do mapa vem do contrato de troca de mapas do Bootstrap (story 023 do épico `bootstrap`).
 
@@ -69,7 +70,7 @@
   - Núcleo (EditMode, CI): fixture da tabela de situações do GDD 1 (Jogando com pausa, Carregando, Derrota, Menu principal)
   - Given: estado do mapa `gameplay` = desligado (Carregando) e teclas de gameplay (WASD, Fraco, Forte, Esquiva, Defesa, Shift) apertadas nas fontes falsas
   - When: (a) nenhum passo roda; (b) um passo manual roda
-  - Then: o sink falso não recebe pedido; o buffer de bordas está vazio; o instantâneo publica intenção zero e `correndo` falso, mesmo com `ReadValue` falso devolvendo valor
+  - Then: o sink falso não recebe pedido; o buffer de bordas está vazio; o instantâneo publica `PlayerIntent` zero (`Intensity` 0, `Running` falso), mesmo com `ReadValue` falso devolvendo valor
   - Edge cases: a mesma asserção para cada linha da tabela de situações; ao religar o mapa vale a story 013
   - Adaptador (PlayMode, Editor com foco): `InputTestFixture` com o mapa desligado pelo contrato do Bootstrap; nenhum callback grava borda
 

@@ -5,7 +5,7 @@
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-009: Runtime de arbitragem do Frame data e registro de atores (com ADR-003 §4, etapa 0)
 **ADR Decision Summary**: `RequestSpawn` e `RequestRelease` entram numa fila; o registro aplica as liberações primeiro e os nascimentos depois, no início do passo (antes da etapa 1) ou no `LateUpdate` sem passo, para que nenhum ator apareça ou suma no meio de uma etapa.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: C# puro. `SpawnRequest`/`SpawnTicket` vêm de `Realm.Foundation.Abstractions`.

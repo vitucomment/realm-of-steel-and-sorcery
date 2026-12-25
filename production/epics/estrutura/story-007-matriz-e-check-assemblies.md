@@ -5,7 +5,7 @@
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: L
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-007: Estrutura de código: assemblies por módulo, debug condicional e testes
 **ADR Decision Summary**: `tools/ci/assembly-matrix.json` lista as referências permitidas de cada asmdef, a partir da coluna "Depende de" da arquitetura; `tools/ci/Check-Assemblies.ps1` falha em 7 regras e precisa ser visto falhando.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: MEDIUM
 **Engine Notes**: Verificação 6 do ADR-007: confirmar o nome exato do assembly do Input System no 6.7 (pacote do núcleo) para a lista de externos permitidos. Referências `GUID:` resolvidas pelo `.meta` do asmdef.

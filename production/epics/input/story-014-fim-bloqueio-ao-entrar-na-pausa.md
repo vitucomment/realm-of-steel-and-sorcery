@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: 2026-12-25 (desbloqueada: decisão do Igris de seguir o ADR-003 e a regra 15.6 do GDD 5; o critério 8 do GDD 1 fica desatualizado e deve ser alinhado)
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-003: Bootstrap, passo fixo de simulação e estados de jogo (§5, "Soltura de guarda na pausa")
 **ADR Decision Summary**: Ao entrar em pausa, o Input guarda se Defesa estava segurada. Ao sair, se não estiver mais, emite uma borda de soltura com o tempo da retomada, consumida na etapa 6 do primeiro `Tick`, fora do buffer da arbitragem. O relógio não avança na pausa.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: MEDIUM
 **Engine Notes**: C# puro sobre o estado do reconhecedor da Defesa e o aviso de pausa do `IGameClock`.

@@ -5,8 +5,8 @@
 > **Layer**: Foundation
 > **Type**: Integration
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-003: Bootstrap, passo fixo de simulação e estados de jogo (§4, passo manual de debug)
 **ADR Decision Summary**: Sob pausa exclusiva de debug, cada F5 aceito executa exatamente um `Tick(1/60)` sem tocar o acumulador e sem ativar o mapa de gameplay; depois dele, `alpha = 1`. Pedido incompatível com o estado ou com outros motivos de pausa é descartado no próprio quadro.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: HIGH
 **Engine Notes**: PlayMode (o laço roda no `Update` do `GameRoot`). `Application.runInBackground = true` e a perda de foco é tratada como pedido de pausa do Bootstrap (regra 16 do GDD 59), simulável no teste pelo serviço de foco do Bootstrap. Play Mode sem recarga de domínio (6.6+): o teste não depende de estado de execuções anteriores.
@@ -40,7 +40,7 @@
 
 *Do ADR-003 §4 e GDD 59 regra 9:*
 
-- O núcleo só **solicita** o passo ao Bootstrap, uma solicitação por borda F5. Quem aceita, recusa e executa o `Tick` é o Bootstrap; a API pública de solicitação é do épico `bootstrap` (o ADR-003 Key Interfaces não a nomeia: ver relatório do épico).
+- O núcleo só **solicita** o passo ao Bootstrap, uma solicitação por borda F5. Quem aceita, recusa e executa o `Tick` é o Bootstrap; a API pública de solicitação é `ISimulationDebugControl.RequestSingleStep()` (Realm.Foundation.Bootstrap; ADR-003 §4, emenda 2026-12-25), resolvida pelo `IDevScope`; devolve `bool` e o núcleo não guarda o recusado.
 - Recusa não acumula: o núcleo não guarda F5 recusado para depois.
 - O critério 7 do GDD também pede que "a ação chegue ao quadro 32" a partir do 29. Essa parte depende de Frame data (5) e fica na extensão `*.DevTools` do épico `frame-data` (ver relatório); aqui a prova é o índice do `SimTick` contado por um `ISimulationStep` de teste.
 - Depois do passo manual, `alpha = 1` (interpolação no fim): não é assertado aqui, é do épico `bootstrap`.
@@ -91,5 +91,5 @@
 
 ## Dependencies
 
-- Depends on: `production/epics/debug/story-006-f4-pausa-de-debug.md`; épico `bootstrap` (`production/epics/bootstrap/EPIC.md`, stories a criar: `SimulationLoop`, solicitação de passo manual, pausa por perda de foco)
+- Depends on: `production/epics/debug/story-006-f4-pausa-de-debug.md`; épico `bootstrap` (`production/epics/bootstrap/EPIC.md`, `SimulationLoop`, `ISimulationDebugControl.RequestSingleStep`, pausa por perda de foco: bootstrap/story-006 e 008)
 - Unlocks: extensão `*.DevTools` do épico `frame-data` (critério 7, quadro 29 → 32)

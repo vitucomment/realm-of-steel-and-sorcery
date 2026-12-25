@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-008: Atributos, recursos, eventos de passo e view models sem alocação (§1, Key Interfaces `IModifierWriter.RemoveSource`)
 **ADR Decision Summary**: Modificadores são adicionados e removidos por `SourceId`; `RemoveSource` tira todas as entradas daquela fonte da lista plana e suja as chaves afetadas; não há recálculo reentrante.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: C# puro, sem alocação na remoção (compactação in-place da lista).

@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Integration
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-001: Resolução de acertos em um passo de simulação (Engine Compatibility, "Medição própria"; Performance Implications)
 **ADR Decision Summary**: Lote com 20 acertos ≤ 0,3 ms por passo e zero alocação depois de aquecer, em player de desenvolvimento, Mono e IL2CPP; entra na fatia de Simulação do orçamento da arquitetura-mestre.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: `Is.Not.AllocatingGCMemory()` (Test Framework 1.9.0, verificação (1) do ADR-008). Tempo medido só no player, nunca no Editor.

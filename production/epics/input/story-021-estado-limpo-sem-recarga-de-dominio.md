@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Integration
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-003: Bootstrap, passo fixo de simulação e estados de jogo (Implementation Guidelines: sem estado estático; eventos estáticos desinscritos no `Dispose`), com ADR-007 §4 (`InputInstaller`)
 **ADR Decision Summary**: Serviços são C# puro injetados por construtor, sem campo `static` com estado de jogo; o inevitável é zerado em `SubsystemRegistration`; eventos estáticos da engine (`InputSystem.onDeviceChange`, `Application.focusChanged`) são desinscritos no `Dispose`.
-**ADR Version**: ADR-003 2026-12-24; ADR-007 2026-12-24
+**ADR Version**: ADR-003 2026-12-25; ADR-007 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: HIGH
 **Engine Notes**: Play Mode sem recarga de domínio desde o 6.6 (ADR-003, Verification 2). Callbacks de `InputAction` inscritos e não removidos sobrevivem entre sessões de Play e duplicam bordas; o asset de ações do projeto persiste entre sessões.

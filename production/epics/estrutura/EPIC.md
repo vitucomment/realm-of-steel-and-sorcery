@@ -13,7 +13,7 @@
 
 **Por que assim.** Sem um dono, cada épico inventaria o seu pedaço de Abstractions, e as fronteiras que a revisão de arquitetura levou três rodadas para fechar se perderiam na primeira semana de código. O épico é curto (2 a 4 stories) e vem antes de todos.
 
-**Riscos.** MEDIUM: nome exato do assembly do Input System no 6.7 (ADR-007, verificação 6) e pacotes de teste `builtin`. Abstractions já passou dos ~30 tipos em que o ADR-007 prevê a divisão em `*.Contracts`. A divisão fica para a próxima revisão de arquitetura, e este épico não a faz. **Risco registrado (PR-EPIC):** se a divisão acontecer no meio do Core, todo épico que referencia Abstractions é afetado. Decidir antes de abrir o épico `frame-data`.
+**Riscos.** MEDIUM: nome exato do assembly do Input System no 6.7 (ADR-007, verificação 6) e pacotes de teste `builtin`. Abstractions já passou dos ~30 tipos em que o ADR-007 previa a divisão em `*.Contracts`. **Decidido em 2026-12-25 (decisão 1 do lote do TD):** não dividir agora; Abstractions fica um assembly, em pastas por domínio com namespace único, e a divisão passa a depender de recompilação incremental > 15 s acima da linha de base ou de mais de 100 tipos (a story 002, Estimate L, recebe todos os contratos novos do lote).
 
 
 ## Governing ADRs

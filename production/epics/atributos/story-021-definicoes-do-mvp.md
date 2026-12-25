@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Config/Data
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-004: Catálogo de conteúdo com ScriptableObjects e referências Addressables (§1, §6), com ADR-008 §1
 **ADR Decision Summary**: Uma definição = um ScriptableObject em texto (Force Text) em `Assets/Content/Definitions/<tipo>/`, com ID estável e prefixo registrado; todo build passa pelo `ContentValidator`.
-**ADR Version**: ADR-004 2026-12-24; ADR-008 2026-12-24
+**ADR Version**: ADR-004 2026-12-24; ADR-008 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: HIGH (do catálogo, ADR-004)
 **Engine Notes**: Assets YAML criados pelo Editor (menu de criação do `Authoring`), nunca escritos à mão fora do Editor. Nenhum Addressable aqui.

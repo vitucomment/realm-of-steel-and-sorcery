@@ -5,8 +5,8 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-008: Atributos, recursos, eventos de passo e view models sem alocação (§1, Modificador)
 **ADR Decision Summary**: `Add` com uma tupla `(key, source, op)` que já existe na ficha substitui o valor em vez de criar outra entrada.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: C# puro.
@@ -41,6 +41,7 @@
 - A busca da tupla é linear na lista (capacidade ≤ 48); é aceitável e não aloca.
 - Substituir mantém a posição original na lista (ordem de inserção para a soma).
 - Fontes diferentes com a mesma chave e operação acumulam normalmente.
+- Substituir uma tupla existente não consome capacidade: com a lista cheia, `Add` devolve `true` (lote do TD, decisão 16). `AddRange` conta contra a capacidade só as tuplas novas, tudo ou nada (story 012).
 
 ---
 

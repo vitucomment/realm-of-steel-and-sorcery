@@ -5,8 +5,8 @@
 > **Layer**: Core
 > **Type**: UI
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -15,8 +15,8 @@
 *(Requirement text lives in `docs/architecture/tr-registry.yaml` — read fresh at review time)*
 
 **ADR Governing Implementation**: ADR-007: Estrutura de código: assemblies por módulo, debug condicional e testes (§5, `*.DevTools`), sobre o ADR-005
-**ADR Decision Summary**: Cada módulo pode ter uma extensão `*.DevTools`, restrita a Editor e build de desenvolvimento, que lê o módulo só por uma `internal interface I<Módulo>DevView` e se registra no núcleo `Realm.Foundation.DevTools` por `[assembly: DevInstaller(..., Order ≥ 100)]`.
-**ADR Version**: 2026-12-24
+**ADR Decision Summary**: Cada módulo pode ter uma extensão `*.DevTools`, restrita a Editor e build de desenvolvimento, que lê o módulo só por uma `internal interface I<Módulo>DevView` e se registra no núcleo `Realm.Foundation.DevTools` por `[assembly: DevInstaller(..., Order ≥ 100)]`; o `Install` recebe um `IDevScope` (emenda 2026-12-25 do ADR-007, decisão 13), do qual a extensão resolve o `IDevRegistry` publicado pelo núcleo (Order 0).
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: MEDIUM
 **Engine Notes**: `defineConstraints: ["UNITY_EDITOR || DEVELOPMENT_BUILD"]` e `[assembly: UnityEngine.Scripting.AlwaysLinkAssembly]` (ADR-007 §4–5); texto do painel em UI Toolkit de runtime, como o núcleo do 56; marcas em cena pelo desenho de sobreposição do núcleo do 56.
@@ -41,6 +41,7 @@
 *Do ADR-007 §5, GDD 56 e GDD 2, regra 1:*
 
 - Asmdef `Realm.Core.Camera.DevTools` em `Assets/Game/Core/Camera/DevTools/`, referências: `Realm.Core.Camera`, `Realm.Foundation.DevTools`, Shared, Abstractions; `[assembly: InternalsVisibleTo("Realm.Core.Camera.DevTools")]` no módulo para a `internal interface ICameraDevView` (candidatos com pontuação e visão do último cálculo, enquadramento, distâncias, contagem de perda de visão).
+- `CameraDevInstaller.Install(IDevScope scope)` resolve o `IDevRegistry` no escopo de dev (publicado pelo núcleo); a extensão não registra nada no resolvedor do jogo.
 - Escrita só pelo canal declarado do GDD 56: troca do alvo de seguimento (câmera livre). O rig expõe esse canal (ex.: `SetFollowTargetOverride`), usado só pelo DevTools; ele não pula a colisão nem escreve na simulação.
 - Um comando para forçar o enquadramento (Exploração/Combate livre) ajuda a story 024 sem a IA (20); é opcional e deve passar pelo mesmo tipo de canal.
 - Leitura por quadro sem alocação de string por linha (buffers reutilizados), dentro do `teto_debug` do GDD 56.

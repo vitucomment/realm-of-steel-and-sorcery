@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Integration
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-010: Física: camadas, cápsulas de atores, empurrões e detecção de golpes (§2, gravidade, chão e fora da área)
 **ADR Decision Summary**: A gravidade é aplicada pela Locomoção no `Move`; o chão vem de `CollisionFlags.Below` do `Move` principal e zera a velocidade vertical; a arena declara um polígono jogável e, se a raiz sai dele ou cai abaixo de `y_min`, a Locomoção devolve o ator ao último ponto com chão por `Teleport` e reporta pelo `IDiagnosticSink`.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: MEDIUM
 **Engine Notes**: PlayMode; o `Move` curto da separação nunca altera o estado de chão.

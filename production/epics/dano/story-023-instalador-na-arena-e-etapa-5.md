@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Integration
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-001: Resolução de acertos em um passo de simulação (Decisão; "Composição"), com ADR-003 (etapas 4–6 e 6b do `SimulationLoop`, raiz de composição) e ADR-008 (flush na 6b)
 **ADR Decision Summary**: O serviço do 15 é criado pelo instalador da arena com os estágios injetados por construtor e resolve o lote na etapa 5, depois da coleta de contatos da etapa 4; os canais esvaziam na 6b; o passo não roda em pausa.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: HIGH (vem do bootstrap e do passo próprio, ADR-003; o módulo em si é LOW)
 **Engine Notes**: Teste PlayMode com a arena mínima de teste do épico bootstrap; estágios 2, 4 e 6 ainda são falsos (os reais são de Feature). Play Mode sem domain reload: nenhum estado estático (épico bootstrap, zerar estado sem recarga).

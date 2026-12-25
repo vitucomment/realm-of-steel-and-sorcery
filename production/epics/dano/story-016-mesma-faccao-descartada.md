@@ -5,8 +5,8 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-001: Resolução de acertos em um passo de simulação (Decisão: só o resolvedor aplica o pipeline), com ADR-010 §5 ("Facção … são regras do Ataque")
 **ADR Decision Summary**: O ADR-010 põe o filtro de facção no Ataque, na geração dos pacotes; o GDD 15 regra 4 manda o 15 descartar acertos da mesma facção. Esta story implementa o descarte no 15 como defesa em profundidade, igual à regra 3.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: C# puro.
@@ -31,13 +31,13 @@
 
 *Do GDD 15, Acceptance Criteria 12:*
 
-- [ ] **GIVEN** dois inimigos da mesma facção, **WHEN** um pacote de um contra o outro chega ao lote, **THEN** o acerto é descartado antes do estágio 1: nenhum estágio é chamado, nenhum `HitResolved` sai, e um pacote do mesmo atacante contra o jogador (outra facção) resolve; pacotes de ambiente (slot 0) nunca são descartados por facção
+- [ ] **GIVEN** dois inimigos da mesma facção, **WHEN** um pacote de um contra o outro chega ao lote, **THEN** o acerto é descartado antes do estágio 1 com um diagnóstico (indica defeito no Ataque): nenhum estágio é chamado, nenhum `HitResolved` sai, e um pacote do mesmo atacante contra o jogador (outra facção) resolve; pacotes de ambiente (slot 0) nunca são descartados por facção
 
 ---
 
 ## Implementation Notes
 
-- **Lacuna de contrato (relatada):** nenhum ADR fixa de onde o 15 lê a facção. Proposta para o QL-STORY-READY e o technical-director: uma consulta injetada (`IFactionQuery.GetFaction(ActorId)`) cujo implementador lê o arquétipo do ator no catálogo; nos testes, um falso. Se o TD decidir que o filtro é só do Ataque (ADR-010), esta story vira um teste de que o 15 não recebe tais pacotes e muda de dono; não implementar antes dessa resposta.
+- Fonte única de facção (ADR-010 §5; ADR-001 Contratos; emenda 2026-12-25): `FactionId` (Shared) e `IFactionQuery { FactionId GetFaction(ActorId actor); }` (Abstractions), implementado pelo registro de atores (`Realm.Foundation.Actors`), que guarda a facção por slot a partir do `SpawnRequest`. Slot 0 (ambiente) é `Neutral` e acerta todos. O filtro principal é do Ataque (12), que não gera o pacote; o 15 mantém o descarte da regra 4 como defesa em profundidade, **com diagnóstico** (indica defeito no 12). Nos testes, uma `IFactionQuery` falsa.
 - A exceção futura `fogo_amigo` (Magia 22, VS) fica fora; deixar o ponto de extensão como flag de pacote não lida.
 
 ---
@@ -61,11 +61,11 @@
 *Do qa-lead (QL-STORY-READY ADEQUATE, 2026-12-25):*
 
 - **AC-1**: mesma facção descartada
-  - Given: dois inimigos (slots 2 e 3) da mesma facção e o jogador (slot 1) de outra, pela consulta de facção falsa
+  - Given: dois inimigos (slots 2 e 3) da mesma facção e o jogador (slot 1) de outra, pela `IFactionQuery` falsa
   - When: chegam ao lote um pacote 2 → 3 e um pacote 2 → 1
-  - Then: o 2 → 3 não chama estágio nenhum (nem o 1) e não publica `HitResolved`; o 2 → 1 resolve e publica
-  - Edge cases: pacote ambiental (slot 0) contra o slot 3 resolve, mesmo que a consulta de facção devolva a mesma facção para o slot 0; a flag futura `fogo_amigo` não é lida
-  - **Ponto dependente (lote do technical-director)**: de onde vem a facção (`IFactionQuery` injetada no 15 ou filtro só no Ataque, ADR-010). Se o filtro ficar no Ataque, este caso muda de dono e vira teste de integração de que o 15 não recebe tais pacotes; não implementar antes da resposta
+  - Then: o 2 → 3 não chama estágio nenhum (nem o 1), não publica `HitResolved` e gera um diagnóstico no `IDiagnosticSink` falso; o 2 → 1 resolve e publica
+  - Edge cases: pacote ambiental (slot 0) contra o slot 3 resolve (slot 0 é `Neutral` e acerta todos); a flag futura `fogo_amigo` não é lida
+  - Facção: `IFactionQuery` injetada (falsa nos testes); o filtro principal é do Ataque (ADR-010) e o descarte do 15 é defesa em profundidade, com diagnóstico
 
 ---
 
@@ -81,5 +81,5 @@
 
 ## Dependencies
 
-- Depends on: `production/epics/dano/story-002-ordem-deterministica-do-lote.md`, `production/epics/catalogo/` (dados do arquétipo)
+- Depends on: `production/epics/dano/story-002-ordem-deterministica-do-lote.md`, `production/epics/atores/story-013-populacao-inicial-na-ordem-da-lista.md` (o `SpawnRequest` leva a facção)
 - Unlocks: —

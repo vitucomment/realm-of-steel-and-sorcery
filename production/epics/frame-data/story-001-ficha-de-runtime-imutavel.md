@@ -5,8 +5,8 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-009: Runtime de arbitragem do Frame data e registro de atores (§2, "Fichas"; com ADR-007 padrão Authoring e ADR-004 para o catálogo)
 **ADR Decision Summary**: `ActionFrameData` é um DTO `[Serializable]` declarado no módulo; na montagem do catálogo ele é copiado para uma estrutura imutável de runtime com fases, janelas por tipo em arrays ordenados por início, categorias aceitas como bitmask, ligações de combo resolvidas para `ActionId` e atributos da ação.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: C# puro, .NET Standard 2.1. O módulo nunca vê `ScriptableObject`: lê o próprio DTO por `IDataCatalog<T>.TryGet(DefHandle, out T)` (ADR-007).
@@ -41,10 +41,11 @@
 *Do ADR-009 §2, ADR-007 (padrão Authoring) e regra 2 do GDD:*
 
 - Cria o asmdef `Realm.Core.FrameData` em `Assets/Game/Core/FrameData/` a partir do template da story 009 do épico `estrutura` (`noEngineReferences: true`, `autoReferenced: false`, referências `Realm.Shared` e `Realm.Foundation.Abstractions`). Acrescenta a referência ao asmdef de teste `Realm.Tests.EditMode.Core`.
-- `WindowKind` (Abstractions) cobre `golpe`, `cancelamento_combo`, `cancelamento_defesa`, `invencibilidade`, `super_armor`, `giro`, `mobilidade`, `sinal`. Cada janela guarda início e fim inclusivos e o dado do tipo: ID da forma de acerto (`golpe`), categorias e ligações (`cancelamento_combo`), categorias (`cancelamento_defesa`), nível (`super_armor`), `vel_giro` (`giro`), `SignalType` (`sinal`).
+- `WindowKind` (Abstractions) cobre `golpe`, `cancelamento_combo`, `cancelamento_defesa`, `invencibilidade`, `super_armor`, `giro`, `mobilidade`, `sinal`. Cada janela guarda início e fim inclusivos e o dado do tipo: ID da forma de acerto (`golpe`), categorias e ligações (`cancelamento_combo`), categorias (`cancelamento_defesa`), nível (`super_armor`), `vel_giro` (`giro`), `SignalType` (`sinal`), `velocidade` (`mobilidade`: 0–1, padrão 1; multiplicador da velocidade de locomoção, decidido pelo Igris 2026-12-25).
 - Ligação de combo: (categoria pedida → `ActionId` de destino), resolvida por ID textual para `ActionId` na montagem. Uma ligação que não resolve não é erro aqui (é da validação, story 026); a ficha a omite e registra pelo `IDiagnosticSink`.
 - Arrays dimensionados uma vez na montagem; nenhuma coleção cresce depois. A ficha expõe só leitura (`ReadOnlySpan<T>` ou indexadores).
-- O ScriptableObject que embrulha o DTO fica em `Realm.Core.FrameData.Authoring`. **Atenção:** a definição `acao` tem dono duplo (GDD 4/5, ADR-004) e o 4 é Foundation com engine; onde mora a classe hospedeira do DTO está em aberto (ver relatório do épico). Esta story entrega o DTO, o construtor da ficha e os testes; o adaptador do Authoring segue a decisão do technical-director.
+- O ScriptableObject `ActionDefinition` (prefixo `acao`) mora em `Realm.Core.FrameData.Authoring` e compõe dois DTOs simples: `ActionAnimationData` (declarado em `Realm.Foundation.Animation`, campos do 4) e `ActionFrameData` (declarado em `Realm.Core.FrameData`, campos do 5). O adaptador registra as duas projeções: `IDataCatalog<ActionAnimationData>` para o 4 e `IDataCatalog<ActionFrameData>` para o 5; cada módulo valida o próprio DTO (ADR-002 Key Interfaces; ADR-007 §2). Esta story entrega o DTO, o construtor da ficha, o asmdef do Authoring e os testes.
+- `Realm.Foundation.Abstractions` é um assembly só, organizado em pastas por domínio com o mesmo namespace (decisão de 2026-12-25): a referência acima não muda se o assembly for dividido depois; dependência satisfeita pela story 002 do épico `estrutura`.
 
 ---
 
@@ -77,7 +78,7 @@
   - Then: cada array de janelas por tipo está ordenado por início, com início/fim inclusivos e o dado do tipo preservados; a bitmask contém exatamente as categorias declaradas; a ligação aponta para o `ActionId` resolvido; os quatro atributos batem com o DTO
   - Then: alterar o DTO depois da montagem (janela, categoria, atributo) não muda nada na ficha (sem referência à origem)
   - Edge cases: ligação para ID inexistente é omitida da ficha e gera um relato no `IDiagnosticSink` falso, sem exceção; tipo de janela ausente devolve span vazio; duas janelas do mesmo tipo com o mesmo início mantêm ordem estável; a ficha não expõe setter nem array mutável (teste por reflexão ou só pela API de leitura)
-  - Ponto aberto (technical-director): o adaptador `Authoring` e a classe hospedeira da definição `acao` ficam fora do teste até a decisão; o teste cobre só DTO → ficha
+  - Escopo: o adaptador `Authoring` (`ActionDefinition`) fica fora do teste; o teste cobre só DTO → ficha
 
 ---
 

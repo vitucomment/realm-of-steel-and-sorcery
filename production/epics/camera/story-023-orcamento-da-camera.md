@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Integration
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-005: Câmera própria de terceira pessoa com lock-on por candidatos (Performance Implications; Validation Criteria, Profiler)
 **ADR Decision Summary**: Meta de ≤ 0,2 ms por quadro com 1 `SphereCast` + até N `Linecast` por candidato no raio, medida com 10 candidatos.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: MEDIUM
 **Engine Notes**: ADR-005, verificação 2. Medição em player de desenvolvimento, Mono e IL2CPP (manifest); alocação com `Is.Not.AllocatingGCMemory()` depois de aquecer. `Unity.PerformanceTesting` só no asmdef de teste.

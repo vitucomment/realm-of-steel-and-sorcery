@@ -5,8 +5,8 @@
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-002: Execução de ações e animação por PlayableGraph manual (com ADR-009 para o `ActorId`)
 **ADR Decision Summary**: Um ActionPlayer por ator, o mesmo componente para jogador, inimigos e chefes; o núcleo não sabe se o ator é o jogador.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: C# puro, EditMode.
@@ -39,7 +39,7 @@
 
 *Do GDD (regra 1) e do ADR-002:*
 
-- Teste com dois núcleos pelo `ActionPlayerService` (slots 1 e 2, `ActorId` diferentes), mesma `ActionPlayback`, mesmos deltas: listas de (quadro_ref, `EventId`) e quadro de `ActionFinished` idênticos; só `FrameEvent.Actor` difere.
+- Teste com dois núcleos pelo `ActionPlayerService` (slots 1 e 2, `ActorId` diferentes), mesma `ActionPlayback`, mesmos deltas: listas de (quadro_ref, `EventId`) e quadro de `ActionFinished` (no lote do `IActionFinishedSink`) idênticos; só `FrameEvent.Actor` e o `ActorId` do `ActionFinished` diferem.
 - Guarda estática no teste: o código de `Realm.Foundation.Animation` não referencia `ActorKind`, slot 1 nem nada de jogador (checagem por busca de texto no assembly, como o check de assemblies do épico estrutura).
 
 ---
@@ -61,7 +61,7 @@
 *Do qa-lead (QL-STORY-READY ADEQUATE, 2026-12-25):*
 
 - **AC-1**: mesma ação, mesmos quadros para jogador e inimigo
-  - Given: dois atores (ActorId do jogador e de um inimigo) com o mesmo componente e a mesma `ActionDefinition`
+  - Given: dois atores (ActorId do jogador e de um inimigo) com o mesmo componente e o mesmo `ActionAnimationData`
   - When: a mesma sequência de passos
   - Then: as listas de (quadro_ref, evento) são idênticas e `ActionFinished` sai no mesmo passo
   - Edge cases: o assembly `Realm.Foundation.Animation` não referencia tipos do jogador (teste de reflexão nas referências do assembly); a ordem do lote por ActorId não muda os quadros

@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-001: Resolução de acertos em um passo de simulação (estágio 3), com ADR-008 (`IDiagnosticSink`)
 **ADR Decision Summary**: A F1 do estágio 3 só aplica o mínimo de 1 quando há dano bruto; diagnósticos de dados saem pelo `IDiagnosticSink` injetado, sem debug no runtime.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: C# puro.

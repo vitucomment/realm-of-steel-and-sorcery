@@ -5,7 +5,7 @@
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-009: Runtime de arbitragem do Frame data e registro de atores
 **ADR Decision Summary**: Nascimento e liberação só entre passos; nenhum ator aparece ou some no meio de uma etapa, e um lote de eventos nunca cita um slot já reaproveitado no mesmo passo.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: C# puro; passo simulado por um laço de teste com etapas falsas, sem `SimulationLoop`.

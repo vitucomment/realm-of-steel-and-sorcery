@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Integration
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-009: Runtime de arbitragem do Frame data e registro de atores (Verification Required 1; Performance Implications)
 **ADR Decision Summary**: O custo da etapa 2 com 20 atores deve ser ≤ 0,15 ms em player de desenvolvimento, Mono e IL2CPP. O spike de 2026-12-25 deixou esta verificação **NÃO AVALIADA** ("fica para a primeira story do módulo", `production/qa/evidence/spike-adrs-2026-12-25.md`, bloco 6); por decisão do Igris (2026-12-25), ela pertence a este épico.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: MEDIUM (medição em player de desenvolvimento, dois backends)
 **Engine Notes**: Player de desenvolvimento `-batchmode -nographics`, Mono e IL2CPP, 600 passos com 60 de aquecimento descartados (mesmo método do spike). `Unity.PerformanceTesting` só nos testes.

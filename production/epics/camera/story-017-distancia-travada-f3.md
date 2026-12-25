@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-005: Câmera própria de terceira pessoa com lock-on por candidatos (módulo Framing; F3)
 **ADR Decision Summary**: No enquadramento travado, a distância cresce com o tamanho do alvo (`FrameSize`) e com a separação (F3); o giro horizontal segue o alvo e o pitch fica limitado.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: EditMode; convergência pela F4 com tau travado 0,06 s.
@@ -40,7 +40,7 @@
 *Do GDD 2, F3, regra 11 e States and Transitions:*
 
 - `dist_travada = clamp(dist_base + k_tamanho × altura_alvo + k_sep × separacao, dist_min, dist_max)`; padrões 4,5 / 0,6 / 0,3 / 3 / 12.
-- Travado: câmera atrás do jogador olhando para um ponto entre jogador e ponto de trava (`peso_alvo`); órbita horizontal desligada (o yaw segue o alvo); pitch limitado a −20° / 35°. `peso_alvo` aparece na regra 11 mas não na tabela Tuning Knobs: ponha no `CameraTuning` com um padrão e anote no relatório da story.
+- Travado: câmera atrás do jogador olhando para um ponto entre jogador e ponto de trava (`peso_alvo`); órbita horizontal desligada (o yaw segue o alvo); pitch limitado a −20° / 35°. `peso_alvo` aparece na regra 11 mas não na tabela Tuning Knobs: ponha no `CameraTuning` com padrão 0,4 (provisório, GDD Tuning Knobs, decidido em 2026-12-25).
 - Travado (chefe): alvo com `altura_alvo ≥ altura_chefe` (3 m) usa o enquadramento mais recuado e baixo, olhando para cima (art bible, Seção 2). O alvo de 4 m do critério cai nele; o valor da F3 vale para os dois enquadramentos.
 - A separação muda a cada quadro: o teste congela as posições para convergir.
 

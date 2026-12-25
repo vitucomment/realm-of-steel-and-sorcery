@@ -152,6 +152,7 @@ The direcao_reacao formula is defined as:
 - **Se a lentidão final se soma a outra lentidão**: o Bootstrap usa a menor (F1 do 59).
 - **Se `config_tremor` é 0**: sem tremor; o resto do impacto igual.
 - **Se o golpe tem `nivel_impacto` 0**: só tranco e efeitos; nunca reação.
+- **Se o alvo em hit-stop está Livre** (o super armor absorveu a reação e ele não está em ação): a Locomoção (3) escala a velocidade livre, o Δroot e o empurrão pela velocidade local do ator, como em ação *(alinhado em 2026-12-25 às decisões do lote pós-stories)*.
 - **Se o atacante está em super armor e é aparado** com nível efetivo ≤ super armor: tranco; continua o golpe, mas perde a postura do parry (16).
 
 ## Dependencies

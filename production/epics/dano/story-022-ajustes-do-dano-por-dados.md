@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Config/Data
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-001: Resolução de acertos em um passo de simulação (estágio 3), com a regra global de valores data-driven e o validador de conteúdo do catálogo (ADR-004)
 **ADR Decision Summary**: A F1 do estágio 3 usa `piso_defesa`, `mult_ponto_fraco`, `mult_contra` e `mult_quebra` injetados por `DamageTuning`; esses valores vêm de uma definição do catálogo, validada no build pelo `ContentValidator` com validadores registrados pelo dono do tipo.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: A regra de faixa é C# puro no módulo, chamável sem Editor; o adaptador `IDefinitionValidator<T>` e a definição (`ScriptableObject`) ficam em `Authoring` (com engine). O bloqueio do build em si é provado pelo épico catálogo; esta story testa a regra em EditMode, como permite o brief para [Build] testável pelo validador.

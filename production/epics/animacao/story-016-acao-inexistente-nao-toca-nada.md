@@ -5,8 +5,8 @@
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-002: Execução de ações e animação por PlayableGraph manual (com ADR-009 e ADR-004)
 **ADR Decision Summary**: `IActionCommandSink.PlayAction` não recusa ordens válidas; ID inexistente no catálogo → `PlayResult.UnknownAction`, não toca nada e registra erro. Sistemas resolvem IDs para `DefHandle` fora do laço e consultam por handle dentro dele.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: EditMode com catálogo falso (`IDataCatalog<T>` de Abstractions) e `IDiagnosticSink` falso, ambos injetados.
@@ -41,7 +41,7 @@
 
 - `ActionPlayerService.PlayAction` resolve o `ActionId` por consulta segura do catálogo; ausente → `UnknownAction`, log com o ID, estado e tempo inalterados.
 - Clipe referenciado que não carregou: mesmo caminho (edge case do GDD); no build de desenvolvimento o Debug mostra o ID (story 019).
-- `ActionFinished` **não** é emitido (ADR-002: só no fim natural). O GDD diz "para a lógica, a ação terminou na hora": divergência relatada na criação das stories; a story segue o ADR até a decisão.
+- `ActionFinished` **não** entra no lote do `IActionFinishedSink` (ADR-002: só no fim natural). GDD 4 e ADR-002 estão alinhados: ID inexistente devolve `UnknownAction`, o estado não muda e não sai `ActionFinished` (decidido pelo Igris 2026-12-25).
 - O mesmo caso vale se o ator estava executando outra ação? O critério fala do ator em Neutro; com ação em curso, a ordem inválida não interrompe a atual (mesmo código: nada muda). O qa-lead decide se vira caso de teste.
 
 ---

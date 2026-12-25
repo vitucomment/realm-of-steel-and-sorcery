@@ -5,7 +5,7 @@
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-008: Atributos, recursos, eventos de passo e view models sem alocação
 **ADR Decision Summary**: Os canais que não fundem entregam na ordem de inserção com um `int Sequence` preenchido pelo canal e capacidade dimensionada pelo pior caso. Se transbordarem: assert em desenvolvimento; no build final, diagnóstico e descarte dos eventos mais novos.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: C# puro. O módulo sem engine não usa `UnityEngine.Assertions`. O "assert" vira a política `Throw`, injetada.

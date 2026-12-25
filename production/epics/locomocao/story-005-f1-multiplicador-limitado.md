@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-003: Bootstrap, passo fixo de simulação e estados de jogo (leitura de atributo pelo ADR-008)
 **ADR Decision Summary**: Velocidade livre integrada na etapa 3; o multiplicador vem de `IAttributeReader` (chave `mult_vel_movimento`), lido no instante, O(1) e sem alocação.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: Fórmula pura em EditMode; o leitor de atributos é um dublê.

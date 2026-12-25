@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-008: Atributos, recursos, eventos de passo e view models sem alocação (§1)
 **ADR Decision Summary**: Ficha de capacidade fixa por `ActorId.Slot` com `base[N]`, `final[N]`, `flags[N]`, bitset de chaves sujas e lista plana de modificadores; só recálculo (sem soma incremental), na ordem da F1, percorrendo a lista inteira filtrada pela chave.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: C# puro, .NET Standard 2.1. Não é bit-determinístico entre Mono e IL2CPP: testes comparam com tolerância 1e-4.

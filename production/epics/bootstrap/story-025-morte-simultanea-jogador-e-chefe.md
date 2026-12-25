@@ -5,7 +5,7 @@
 > **Layer**: Foundation
 > **Type**: Integration
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-003: Bootstrap, passo fixo de simulação e estados de jogo
 **ADR Decision Summary**: O Bootstrap recebe Vitória/Derrota pela própria interface `IGameOutcomeSink`, que o Dano (15) chama ao fechar o lote; a Derrota tem prioridade e a recarga da arena é uma carga aditiva do zero.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: MEDIUM
 **Engine Notes**: PlayMode com a cena de arena de teste da story 014. Até o Dano (15) existir, um emissor falso chama `IGameOutcomeSink` com as duas mortes no mesmo lote; o chefe e o drop são marcadores de cena criados pelo `ArenaSpawner` (épico `atores`) ou por um falso equivalente.

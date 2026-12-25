@@ -5,7 +5,7 @@
 > **Layer**: Foundation
 > **Type**: UI
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-007: Estrutura de código: assemblies por módulo, debug condicional e testes (§5), com ADR-013 (UI de runtime) para a camada de painel
 **ADR Decision Summary**: O console é do núcleo `Realm.Foundation.DevTools`; se usar UI Toolkit, fica num `PanelSettings` `ScreenSpaceOverlay` próprio com `sortingOrder ≥ 1000`, acima de HUD, menus e telas de sistema, só em Editor e build de desenvolvimento.
-**ADR Version**: 2026-12-24 (ADR-007); 2026-12-25 (ADR-013)
+**ADR Version**: 2026-12-25 (ADR-007); 2026-12-25 (ADR-013)
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: MEDIUM
 **Engine Notes**: UI Toolkit de runtime no 6.7 verificado no spike do ADR-013 (`production/qa/evidence/spike-adr013-2026-12-25.md`). A matriz (story 007 do épico `estrutura`) permite UI Toolkit ao 56 "se usar UI Toolkit": registrar o uso na linha do 56. O `TextField` recebe teclado pelo mapa `ui` (ações de projeto), ligado pelo `GameStateMachine` com o console aberto.

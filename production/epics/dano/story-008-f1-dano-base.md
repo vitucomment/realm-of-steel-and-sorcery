@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-001: Resolução de acertos em um passo de simulação ("Estágios", estágio 3), com ADR-008 (`IAttributeReader`, `IResourceWriter.Alter`, `ResourceChange`)
 **ADR Decision Summary**: O estágio 3 é do 15: a F1 lê os atributos no momento da resolução por `IAttributeReader` e escreve a vida por `IResourceWriter.Alter(vida, −dano, …, ResourceWriteReason.Damage)`, síncrono, usando o `ResourceChange` devolvido.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: C# puro, `float`. O arredondamento final (`arred`) precisa de regra única documentada (`MathF.Round` com `MidpointRounding.AwayFromZero`, para 0,5 → 1); confirmar com o systems-designer se o GDD não especifica (ele não especifica).

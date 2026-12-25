@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-003: Bootstrap, passo fixo de simulação e estados de jogo (§5: valores contínuos lidos com `ReadValue` no próprio passo)
 **ADR Decision Summary**: Movimento é valor contínuo, lido no passo; a conversão é regra do Input, com parâmetros de dados.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: Fórmula em C# puro sobre `Float2` (`Realm.Shared`); não usar o processor `StickDeadzone` do Input System (ele é axial/por configuração do asset e escaparia dos dados do Catálogo) — o binding do analógico fica sem processor de zona morta.

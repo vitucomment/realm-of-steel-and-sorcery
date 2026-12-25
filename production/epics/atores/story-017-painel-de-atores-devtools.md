@@ -5,8 +5,8 @@
 > **Layer**: Foundation
 > **Type**: UI
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-007: Estrutura de código: assemblies por módulo, debug condicional e testes (§5, `*.DevTools`), sobre o registro do ADR-009
 **ADR Decision Summary**: Cada módulo pode ter uma extensão `*.DevTools`, restrita a Editor e build de desenvolvimento, que lê o módulo só por uma `internal interface I<Módulo>DevView` e se registra no núcleo `Realm.Foundation.DevTools` por `[assembly: DevInstaller(..., Order ≥ 100)]`.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: MEDIUM
 **Engine Notes**: `defineConstraints: ["UNITY_EDITOR || DEVELOPMENT_BUILD"]` e `[assembly: UnityEngine.Scripting.AlwaysLinkAssembly]` (ADR-007 §4–5); painel em UI Toolkit de runtime, como o núcleo do 56.
@@ -40,7 +40,8 @@
 
 *Do ADR-007 §5 e GDD 56:*
 
-- Asmdef `Realm.Foundation.Actors.DevTools` em `Assets/Game/Foundation/Actors/DevTools/`, referências: `Realm.Foundation.Actors`, `Realm.Foundation.DevTools`, Shared, Abstractions; `[assembly: InternalsVisibleTo("Realm.Foundation.Actors.DevTools")]` no módulo para a `internal interface IActorRegistryDevView` (contadores de fila, arquétipo por slot).
+- Asmdef `Realm.Foundation.Actors.DevTools` em `Assets/Game/Foundation/Actors/DevTools/`, referências: `Realm.Foundation.Actors`, `Realm.Foundation.DevTools`, Shared, Abstractions (`IDevInstaller`, `IDevScope`); `[assembly: InternalsVisibleTo("Realm.Foundation.Actors.DevTools")]` no módulo para a `internal interface IActorRegistryDevView` (contadores de fila, arquétipo por slot).
+- `ActorsDevInstaller` implementa `IDevInstaller.Install(IDevScope scope)` (decisão 13b do lote do TD): resolve o `IDevRegistry` que o núcleo (Order 0) publicou no escopo de dev e registra o painel; o `IActorRegistry`/`IActorRegistryDevView` vêm do runtime pelo mesmo escopo. O instalador não publica tipo que o runtime já registra (erro) e não guarda o escopo depois do `Install`.
 - Só leitura: o painel não pede nascimento nem liberação. Os comandos `criar`/`remover` do GDD 56 são da "Fábrica de atores (20/21)", não deste painel.
 - Leitura por quadro sem alocação de string por linha (buffers reutilizados), dentro do `teto_debug` do GDD 56.
 - O GDD 56 não lista um painel "Atores" entre os do MVP (regra 4); este painel cumpre o Definition of Done do épico (ver relatório).

@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Integration
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-010: Física: camadas, cápsulas de atores, empurrões e detecção de golpes (§3)
 **ADR Decision Summary**: Depois de todos os `Move`, os pares sobrepostos são afastados na linha entre centros, velocidade total limitada por `vel_separacao` e dividida pela razão de `massa_separacao`, aplicada por um segundo `Move` curto por ator, em ordem de slot.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: MEDIUM
 **Engine Notes**: PlayMode: o `Move` curto precisa impedir que o ator separado entre no cenário; o `Move` curto não altera o estado de chão (vem do `Move` principal).

@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-003: Bootstrap, passo fixo de simulação e estados de jogo (§5, troca automática de esquema), com ADR-013 §9 (`IUiCommandSource` expõe o esquema ativo)
 **ADR Decision Summary**: O esquema ativo é o do último dispositivo que passou de `limiar_atividade` (eixo) ou teve um botão apertado; os dois esquemas funcionam sempre. O esquema ativo chega à UI por `IUiCommandSource` como `InputSchemeKind`, com troca no mesmo quadro (GDD 50, CA 9).
-**ADR Version**: ADR-003 2026-12-24; ADR-013 2026-12-25
+**ADR Version**: ADR-003 2026-12-25; ADR-013 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: HIGH
 **Engine Notes**: Detecção por atividade de dispositivo: não usar `PlayerInput`/troca automática de control scheme do Input System (ela desliga o outro esquema, e a regra 3 quer os dois ativos). Ler a atividade das próprias ações (`activeControl.device`) ou de `InputSystem.onEvent` filtrado; o limiar vem de dados. O núcleo (`ActiveSchemeTracker`) é C# puro alimentado por (dispositivo, magnitude, botão?) e testável em EditMode.

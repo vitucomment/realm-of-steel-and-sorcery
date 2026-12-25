@@ -5,8 +5,8 @@
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-002: Execução de ações e animação por PlayableGraph manual
 **ADR Decision Summary**: `PlayAction(id, isCancel)` toca toda ordem válida e reinicia o cursor de eventos no quadro 0 da ação nova; `ActionFinished` é emitido só no fim natural da ação corrente, nunca para uma ação cancelada por outra.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: C# puro no núcleo.
@@ -39,7 +39,7 @@
 
 *Do ADR-002 e dos Edge Cases do GDD:*
 
-- `PlayAction` troca a ação corrente: novo `t_acao = 0`, `quadro_anterior = −1`, cursor de eventos da ação nova; o cursor da antiga é descartado. Nenhum `ActionFinished` para a antiga.
+- `PlayAction` troca a ação corrente: novo `t_acao = 0`, `quadro_anterior = −1`, cursor de eventos da ação nova; o cursor da antiga é descartado. Nenhum `ActionFinished` para a antiga (o lote do `IActionFinishedSink` só leva fim natural).
 - Mesma ação pedida de novo enquanto toca: recomeça no quadro 0 e os eventos já disparados disparam de novo (outra execução). Mesmo código; o qa-lead decide se vira caso de teste.
 - Duas ordens no mesmo passo para o mesmo ator: vale a última, a primeira nunca dispara eventos, e há aviso no log de desenvolvimento (`IDiagnosticSink`). Mesmo código da troca.
 - Ordem chega na etapa 2 (antes do `Tick` da etapa 3): os eventos da ação antiga até o quadro já alcançado saíram no passo anterior. Ver nota no relatório da criação de stories sobre o edge case "interrompida no mesmo passo em que cruzaria um evento".
@@ -67,7 +67,7 @@
 - **AC-1**: ação interrompida não dispara eventos futuros
   - Given: ação A com evento no quadro 40, avançada até o quadro 30
   - When: `PlayAction(B)` e `Tick` até que o tempo de A tivesse passado de 40, inclusive durante a mistura em que A sai
-  - Then: o evento 40 de A nunca dispara; os eventos de B disparam a partir do quadro 0 de B; nenhum `ActionFinished` de A
+  - Then: o evento 40 de A nunca dispara; os eventos de B disparam a partir do quadro 0 de B; nenhum `ActionFinished` de A no `IActionFinishedSink`
   - Edge cases: o mesmo com `isCancel: true`; slots saindo ou congelados nunca emitem eventos
 
 ---

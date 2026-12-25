@@ -5,8 +5,8 @@
 > **Layer**: Core
 > **Type**: Integration
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -15,11 +15,11 @@
 *(Requirement text lives in `docs/architecture/tr-registry.yaml` — read fresh at review time)*
 
 **ADR Governing Implementation**: ADR-010: Física: camadas, cápsulas de atores, empurrões e detecção de golpes (§4, com ADR-003 para a pausa)
-**ADR Decision Summary**: Com `dt_local = 0` (hit-stop pela velocidade local do `IActionClock`), o empurrão e o root motion ficam parados sem código especial; com pausa, o laço do ADR-003 não executa passos e nenhum `Move` acontece.
-**ADR Version**: 2026-12-24
+**ADR Decision Summary**: Com `dt_local = 0` (hit-stop pela velocidade local do `IActionClock`, obtido por `IActionClockProvider.Get(actor)`), o empurrão e o root motion ficam parados sem código especial; com pausa, o laço do ADR-003 não executa passos e nenhum `Move` acontece.
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: MEDIUM
-**Engine Notes**: PlayMode com o `SimulationLoop` e o `ActionPlayer` reais; hit-stop por pedido de velocidade local 0 (animacao story 003).
+**Engine Notes**: PlayMode com o `SimulationLoop` e o `ActionPlayer` reais (a velocidade local do ator vem de `IActionClockProvider.Get(actor)`, referência nunca guardada além da iteração); hit-stop por pedido de velocidade local 0 (animacao story 003).
 
 **Control Manifest Rules (this layer)**:
 - Required: empurrão pela integral analítica com o tempo local do ator

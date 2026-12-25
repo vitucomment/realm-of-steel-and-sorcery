@@ -5,8 +5,8 @@
 > **Layer**: Core
 > **Type**: Integration
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-003: Bootstrap, passo fixo de simulação e estados de jogo (com ADR-002 e ADR-009)
 **ADR Decision Summary**: O orquestrador roda o passo fixo de 1/60 s em ordem fixa: pré-passo do registro, 1 pedidos, 2 arbitragem, 3 `ActionPlayer.Tick` e lote, 4 varredura, 5 dano, 6 forçados e 6b flush.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: HIGH (PlayableGraph manual do ADR-002 e laço do ADR-003)
 **Engine Notes**: PlayMode com `ActionPlayer` real e passo manual do `SimulationLoop` (sem `Time`, sem `WaitForSeconds`); a 20 fps o laço roda 3 passos por quadro de render.
@@ -41,6 +41,7 @@
 *Do ADR-003 (`Tick(dt)`) e ADR-009 §3:*
 
 - O 5 entra com dois `ISimulationStep`: etapa 2 (arbitragem) e etapa 3 depois do `Tick` (lote: quadros, idade, `ActionFinished`, sinais). A posição dentro da etapa 3 vem dos dados da composição do `bootstrap`.
+- O relógio de cada ator vem de `IActionClockProvider` (serviço de ActionPlayers do 4) e o fim de ação chega por `IActionFinishedSink`, chamado logo depois do lote de `IFrameEventSink` (o 5 é o primeiro sink do lote de eventos de quadro, pela ordem dos dados da composição; ADR-002; ADR-007 §2).
 - Ações de teste com trilhas mínimas, sem clipe de produção.
 - Instalador do módulo (`FrameDataInstaller`) registra arbiter, sinks e passos na composição.
 
@@ -69,7 +70,7 @@
   - Then: nos dois casos, uma única `PlayAction(esquiva, isCancel: true)` na etapa 2 do passo em que `curFrame` = 16, com idade do pedido = 4, e o mesmo número de passo simulado desde o pedido
   - Edge cases: sem pedido, nenhuma ordem extra; o `ActionFinished` do fraco_2 cancelado não chega (fim natural só da ação corrente); a ordem das etapas (2 antes do `Tick` da 3, lote do 5 depois do `Tick`) é a da composição do `bootstrap`
   - Local: PlayMode (`Assets/Tests/PlayMode/`) se o `ActionPlayer` real exigir `PlayableGraph` em execução; EditMode se o épico `animacao` provar que o grafo avalia por `Evaluate` manual no Editor
-  - Ponto aberto (technical-director, relógio por ator e `ActionFinished` como event Action): mudam a montagem da composição, não as asserções
+  - Montagem: `IActionClockProvider`, `IFrameEventSink` e `IActionFinishedSink` são registrados pelo `FrameDataInstaller` e pela composição do `bootstrap`; as asserções não dependem disso
 
 ---
 

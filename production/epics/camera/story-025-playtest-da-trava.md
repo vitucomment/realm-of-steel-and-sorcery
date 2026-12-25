@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Visual/Feel
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-005: Câmera própria de terceira pessoa com lock-on por candidatos (item 5)
 **ADR Decision Summary**: A F1 pesa o centro da tela em 70%: a trava vai para onde o jogador aponta a câmera.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: Playtest no Editor ou build de desenvolvimento; a sobreposição de candidatos da story 026 ajuda a explicar erros, mas fica desligada durante as 10 travas.

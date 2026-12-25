@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-010: Física: camadas, cápsulas de atores, empurrões e detecção de golpes (§3)
 **ADR Decision Summary**: `ActorBody × ActorBody` desligado; antes do `Move`, o deslocamento horizontal de cada ator é recortado contra os círculos dos outros nas posições do início do passo, com divisão do vão `parte_a = g × avanço_a / (avanço_a + avanço_b)` e manutenção da componente tangencial.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: Matemática pura no plano XZ (`ActorSeparation`), testada em EditMode sem física.

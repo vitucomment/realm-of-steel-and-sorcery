@@ -5,8 +5,8 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-009: Runtime de arbitragem do Frame data e registro de atores (§5 "Giro e mobilidade", §7)
 **ADR Decision Summary**: `HasMobility(actor)` é consultado pela Locomoção (3) na etapa 3: verdadeiro em Livre ou dentro de uma janela `mobilidade`; fora disso, o input de movimento é ignorado e o corpo se move só pelo root motion.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: C# puro.
@@ -38,6 +38,7 @@
 
 *Do ADR-009 §5:*
 
+- `IActionArbiter.GetMobilitySpeed(ActorId actor)` é um multiplicador 0–1 da velocidade de locomoção (ADR-009 §5 e §7, emenda 2026-12-25; decidido pelo Igris 2026-12-25): em Livre devolve 1; dentro de uma ação devolve o campo `velocidade` da janela `mobilidade` ativa (story 001) e 0 fora dela. `HasMobility` = `GetMobilitySpeed > 0`, logo verdadeiro em Livre e o critério abaixo vale. O deslocamento da mobilidade usa tempo de ação, então o hit-stop o congela junto com a ação.
 - O 5 não lê input: o "input pressionado" só existe no teste da Locomoção. Aqui o teste prova que a resposta depende só do estado e da janela.
 - O critério inteiro do GDD (corpo movido só pelo root motion) fecha com um teste do épico `locomocao` que usa um dublê deste `IActionArbiter`.
 
@@ -67,6 +68,7 @@
   - Then: verdadeiro de 10 a 20, falso fora
   - Given: ator em Livre
   - Then: verdadeiro
+  - `GetMobilitySpeed`: 1 em Livre; o `velocidade` da janela ativa (ex.: 0,5 → 0,5; padrão 1); 0 fora de janela e em PosturaQuebrada, Reagindo e Morto sem janela
   - Edge cases: PosturaQuebrada, Reagindo e Morto sem janela → falso; o 5 não tem entrada de input (o teste confirma que nenhuma API de input existe no arranjo); "move só pelo root motion" fecha no épico `locomocao` com dublê deste `IActionArbiter`
 
 ---

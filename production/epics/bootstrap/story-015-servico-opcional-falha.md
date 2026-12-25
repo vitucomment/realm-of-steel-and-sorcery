@@ -5,7 +5,7 @@
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-003: Bootstrap, passo fixo de simulação e estados de jogo
 **ADR Decision Summary**: A composição marca cada serviço do `BootstrapConfig` como obrigatório ou opcional; a falha de um opcional só gera aviso e o jogo segue sem ele.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: EditMode pelo `CompositionRunner` (story 011) com `SceneTransitioner` falso que completa a carga na hora; sem cena.

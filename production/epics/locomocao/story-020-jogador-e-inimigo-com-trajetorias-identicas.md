@@ -5,8 +5,8 @@
 > **Layer**: Core
 > **Type**: Integration
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-010: Física: camadas, cápsulas de atores, empurrões e detecção de golpes (com ADR-003)
 **ADR Decision Summary**: Um componente de locomoção genérico por ator, movido no passo próprio; a fonte da intenção (Input ou IA) não muda o código.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: MEDIUM
 **Engine Notes**: PlayMode; os dois atores em pontos de partida distantes para que o recorte entre atores não interfira (ou em cenas separadas).
@@ -38,7 +38,7 @@
 
 *Do GDD, Core Rules 1, 2 e 16:*
 
-- A intenção do jogador entra pelo mesmo `ILocomotionIntentSink` (story 004) que a da IA; o teste injeta a mesma sequência nos slots 1 e N e compara posições relativas ao ponto de partida e yaws, passo a passo, com igualdade exata de float.
+- A intenção do jogador entra pelo mesmo `IMoveIntentSink.SetIntent` (story 004) que a da IA; o teste injeta a mesma sequência nos slots 1 e N e compara posições relativas ao ponto de partida e yaws, passo a passo, com igualdade exata de float.
 - Inclui uma ação com giro (story 012) e um empurrão (story 014) na sequência.
 - O teste roda duas vezes no mesmo Play Mode, sem recarga de domínio, e o resultado é igual (GDD regra 16).
 
@@ -60,11 +60,11 @@
 
 *Do qa-lead (QL-STORY-READY ADEQUATE, 2026-12-25):*
 
-*Depende do contrato de intenção (`ILocomotionIntentSink`) no lote do technical-director. Igualdade exata de float só vale com o mesmo ponto de partida: o teste roda o jogador e o inimigo a partir da mesma posição, em fases separadas (o outro inativo), e compara posições absolutas.*
+*Contrato de intenção decidido (`IMoveIntentSink`, Abstractions). Igualdade exata de float só vale com o mesmo ponto de partida: o teste roda o jogador e o inimigo a partir da mesma posição, em fases separadas (o outro inativo), e compara posições absolutas.*
 
 - **AC-1**: jogador e inimigo de teste com trajetórias idênticas
   - Given: jogador no slot 1 e inimigo de teste no slot N com a mesma `LocomotionDefinition`, mesma posição e yaw iniciais, e a mesma sequência de 300 intenções que inclui uma ação com giro (story 012) e um empurrão (story 014)
-  - When: cada um percorre a sequência pelo mesmo `ILocomotionIntentSink`
+  - When: cada um percorre a sequência pelo mesmo `IMoveIntentSink`
   - Then: posição e yaw de cada passo são iguais com igualdade exata de float
   - When: o teste roda duas vezes no mesmo Play Mode, sem recarga de domínio
   - Then: as duas execuções dão o mesmo resultado (nada estático vaza entre execuções)

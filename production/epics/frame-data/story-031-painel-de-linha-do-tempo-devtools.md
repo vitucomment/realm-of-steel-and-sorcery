@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: UI
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-007: Estrutura de código: assemblies por módulo, debug condicional e testes (com ADR-009 §7–8)
 **ADR Decision Summary**: Ferramentas de debug vão em `*.DevTools` com `defineConstraints UNITY_EDITOR || DEVELOPMENT_BUILD`, leem o módulo só por `I<Módulo>DevView` e escrevem só por canais públicos.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: MEDIUM (UI de runtime do núcleo do debug)
 **Engine Notes**: Usa a tecnologia de painel que o núcleo do épico `debug` escolher; nada de UI própria fora dele.

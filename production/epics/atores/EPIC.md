@@ -4,7 +4,7 @@
 > **GDD**: — (sem GDD próprio; fonte: ADR-009 e `docs/architecture/architecture.md`, Module Ownership)
 > **Architecture Module**: Registro de atores (`Realm.Foundation.Actors`, `noEngineReferences`) e `ArenaSpawner` (no Bootstrap)
 > **Status**: Ready
-> **Stories**: 17 stories (ver tabela)
+> **Stories**: 18 stories (ver tabela)
 > **Manifest Version**: 2026-12-25
 
 ## Overview
@@ -60,3 +60,4 @@ Separado do Bootstrap pela revisão PR-EPIC (2026-12-25). O registro de atores d
 | 015 | Bind do ActorId antes da ativação | Integration | Ready | ADR-009 |
 | 016 | Liberação devolve ao pool; recusa não ativa a instância | Integration | Ready | ADR-009 |
 | 017 | Painel Atores em Realm.Foundation.Actors.DevTools | UI | Ready | ADR-007 |
+| 018 | Facção por slot e IFactionQuery no registro | Logic | Ready | ADR-009 |

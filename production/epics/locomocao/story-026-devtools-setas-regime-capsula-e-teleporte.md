@@ -5,8 +5,8 @@
 > **Layer**: Core
 > **Type**: UI
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-010: Física: camadas, cápsulas de atores, empurrões e detecção de golpes (com ADR-007 para `*.DevTools`)
 **ADR Decision Summary**: `ILocomotionTeleport` é o caminho de teste para reposicionar atores; a extensão `Realm.Core.Locomotion.DevTools` só referencia o módulo pela `ILocomotionDevView` e o `Realm.Foundation.DevTools`, compilada só com `UNITY_EDITOR || DEVELOPMENT_BUILD`.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: Desenho pelas primitivas da camada de sobreposições (debug story 020) e painel pelo host (debug story 019), só no `LateUpdate`.
@@ -40,7 +40,7 @@
 *Do GDD (UI Requirements) e ADR-007 (`*.DevTools`):*
 
 - `ILocomotionDevView` no módulo (leitura: intenção, velocidade, regime, chão, flags do último `Move`, contagem de `Move` por passo).
-- Painel registrado por `IDevRegistry.AddPanel`; comando `teleporte <x> <z> [yaw]` por `IDevRegistry.AddCommand`, enfileirado e aplicado na etapa 3.
+- `Install(IDevScope scope)` do `LocomotionDevInstaller` (Order ≥ 100) resolve o `IDevRegistry` publicado pelo núcleo no escopo de dev (decisão #13 do TD); painel registrado por `IDevRegistry.AddPanel`; comando `teleporte <x> <z> [yaw]` por `IDevRegistry.AddCommand`, enfileirado e aplicado na etapa 3.
 - Cores do `DevToolsConfig` (fora das cores reservadas, debug story 015).
 - Requirement: nenhum TR do registro cobre o painel de Debug da Locomoção (`TR-locomocao-???`).
 

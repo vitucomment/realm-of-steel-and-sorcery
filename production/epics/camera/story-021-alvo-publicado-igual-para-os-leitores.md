@@ -5,8 +5,8 @@
 > **Layer**: Core
 > **Type**: Integration
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -14,9 +14,9 @@
 **Requirement**: `TR-camera-004` (publicação do alvo travado a HUD, Frame data e Locomoção)
 *(Requirement text lives in `docs/architecture/tr-registry.yaml` — read fresh at review time)*
 
-**ADR Governing Implementation**: ADR-005: Câmera própria de terceira pessoa com lock-on por candidatos (item 8, com as emendas C3 e C12)
-**ADR Decision Summary**: O rig publica `LockedTarget` (`ActorId` + índice do ponto, sem `Transform`), `LockedDistance` e `LockChanged` em `ICameraState`; HUD (50) e VFX (10) leem direto; Frame data (5), Locomoção (3) e IA (20) só pelo instantâneo de entrada que o Input copia na etapa 1. Um quadro de atraso é aceito.
-**ADR Version**: 2026-12-24
+**ADR Governing Implementation**: ADR-005: Câmera própria de terceira pessoa com lock-on por candidatos (item 8, com as emendas C3 e C12 e a emenda 2026-12-25, decisão 19+29)
+**ADR Decision Summary**: O rig publica `LockedTarget` (`ActorId` + índice do ponto, sem `Transform`), `LockedDistance` e `LockChanged` em `ICameraState`; HUD (50) e VFX (10) leem direto; Frame data (5), Locomoção (3) e IA (20) só pelo `InputStepSnapshot` (`LockTarget`, lido por `IInputSnapshotReader.Current`) que o Input monta na etapa 1. Um quadro de atraso é aceito.
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: EditMode com leitores falsos (HUD de teste lendo `ICameraState`; montador de instantâneo de teste ou o real do épico `input`).
@@ -32,7 +32,7 @@
 
 *Do GDD 2, critério 16, conforme o ADR-005 item 8 (emenda C12):*
 
-- [ ] **GIVEN** a trava criada no `Update` do rig do quadro N, **THEN** um leitor de `ICameraState` (HUD de teste) vê `LockedTarget` com o mesmo `ActorId` e índice de ponto ainda no quadro N, `LockChanged` dispara uma única vez com esse valor, e o instantâneo de entrada do primeiro passo depois do quadro N carrega o mesmo `ActorId` (que é o que o Frame data recebe); ao soltar, os três passam a "nenhum" pelo mesmo caminho
+- [ ] **GIVEN** a trava criada no `Update` do rig do quadro N, **THEN** um leitor de `ICameraState` (HUD de teste) vê `LockedTarget` com o mesmo `ActorId` e índice de ponto ainda no quadro N, `LockChanged` dispara uma única vez com esse valor, e o `InputStepSnapshot.LockTarget` do primeiro passo depois do quadro N carrega o mesmo `ActorId` (que é o que o Frame data recebe); ao soltar, os três passam a "nenhum" pelo mesmo caminho
 
 ---
 

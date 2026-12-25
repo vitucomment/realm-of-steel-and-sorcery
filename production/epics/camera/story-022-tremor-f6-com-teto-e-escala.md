@@ -5,8 +5,8 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -14,9 +14,9 @@
 **Requirement**: `TR-camera-004`
 *(Requirement text lives in `docs/architecture/tr-registry.yaml` — read fresh at review time)*
 
-**ADR Governing Implementation**: ADR-005: Câmera própria de terceira pessoa com lock-on por candidatos (item 7)
-**ADR Decision Summary**: `ICameraShake.RequestShake(intensidade, duração em tempo de jogo, fonte)` soma pedidos ativos limitados por `amp_max`, multiplicados por `config_tremor`; ruído determinístico por semente, aplicado só ao Transform da câmera.
-**ADR Version**: 2026-12-24
+**ADR Governing Implementation**: ADR-005: Câmera própria de terceira pessoa com lock-on por candidatos (item 7, com a emenda 2026-12-25, decisão 28)
+**ADR Decision Summary**: `ICameraShake.RequestShake(in ShakeRequest request)`, com `ShakeRequest { Intensity; GameSeconds; Source; WorldDirection }`, soma pedidos ativos limitados por `amp_max`, multiplicados por `config_tremor`; ruído determinístico por semente, aplicado só ao Transform da câmera.
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: EditMode; o ruído usa gerador próprio com semente (sem `UnityEngine.Random`, sem `System.Random` alocado por pedido).
@@ -41,7 +41,7 @@
 *Do GDD 2, F6, regra 13 e Visual/Audio Requirements e ADR-005 item 7:*
 
 - `amp_aplicada = min(intensidade_pedida, amp_max) × config_tremor`. "Soma pedidos ativos limitados por `amp_max`" (ADR): a soma dos ativos também passa pelo `min` com `amp_max` antes da escala; teste com dois pedidos de 0,45.
-- Duração em tempo de jogo (`gameDelta`): pausa congela o tremor. Tremor curto e direcional, nunca ondulante (Visual/Audio); a direção pode vir de um parâmetro opcional, mas o contrato do ADR não tem direção (ver relatório).
+- Duração em tempo de jogo (`gameDelta`): pausa congela o tremor. Tremor curto e direcional, nunca ondulante (Visual/Audio); a direção vem de `ShakeRequest.WorldDirection` (zero = sem direção; decisão 28); o documento de decisões não define como a direção entra no deslocamento nem como pedidos de direções diferentes se combinam (ver relatório), e a amplitude F6 não depende dela.
 - O deslocamento entra só na pose final entregue ao `CameraView`; o yaw publicado (`ICameraState.Yaw`) e o ponto de seguimento ficam sem tremor, para não vazar para a simulação.
 - `config_tremor` vem do `CameraConfig` no MVP e das Configurações (53) no Vertical Slice.
 - Pedidos em array fixo (capacidade declarada); excedente descarta o mais fraco, sem alocar.
@@ -74,7 +74,7 @@
   - Given: dois pedidos ativos de 0,45 → Then: amplitude = min(0,9; 0,6) × config = 0,6
   - Then (todos os casos): o ponto de seguimento e `ICameraState.Yaw` são iguais aos de uma execução sem tremor
   - Edge cases: `gameDelta` 0 congela a duração; pedido expirado zera a amplitude; pedidos além da capacidade descartam o mais fraco sem alocar
-  - Depende de contrato pendente: direção do tremor (`RequestShake` direcional) está no lote do technical-director; não é assertiva desta story
+  - Contrato: `RequestShake(in ShakeRequest)` (emenda 2026-12-25 do ADR-005); o teste monta `ShakeRequest` com `WorldDirection` zero; o efeito da direção não é assertiva desta story
 
 ---
 

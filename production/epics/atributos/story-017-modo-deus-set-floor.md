@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-008: Atributos, recursos, eventos de passo e view models sem alocação (§8 Modo deus)
 **ADR Decision Summary**: `IResourceWriter.SetFloor(actor, recurso, piso, fonte)` aceita só `SourceId.Debug`; as demais fontes são recusadas com diagnóstico. Com o piso ativo, `Alter` limita o atual ao piso e não publica "zerou". Fica no build final sem chamador (risco aceito no ADR-007).
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: C# puro, sem `#if` no módulo de runtime.

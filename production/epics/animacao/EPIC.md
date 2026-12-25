@@ -5,7 +5,7 @@
 > **Architecture Module**: 4 Animação (`Realm.Foundation.Animation`)
 > **Status**: Ready
 > **Stories**: 19 stories (ver tabela)
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 
 ## Overview
 

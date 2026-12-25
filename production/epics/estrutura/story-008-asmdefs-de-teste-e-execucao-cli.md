@@ -5,7 +5,7 @@
 > **Layer**: Foundation
 > **Type**: Integration
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-007: Estrutura de código: assemblies por módulo, debug condicional e testes
 **ADR Decision Summary**: Testes em assemblies por camada sob `Assets/Tests/`, com `overrideReferences` e nunit, `UNITY_INCLUDE_TESTS`, um `Realm.Tests.Support` comum e `Realm.Tests.PlayMode`; a execução em linha de comando tem de relatar `testcasecount > 0`.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: MEDIUM
 **Engine Notes**: `com.unity.test-framework` 1.9.0 e `com.unity.test-framework.performance` 6.7.0 são `builtin` no 6.7 (verificação 5 pendente). `optionalUnityReferences: ["TestAssemblies"]` é proibido. O batchmode falha por lock com o Editor aberto no projeto: rode com o projeto fechado.

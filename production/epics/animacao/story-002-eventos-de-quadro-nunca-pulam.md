@@ -5,8 +5,8 @@
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -16,10 +16,10 @@
 
 **ADR Governing Implementation**: ADR-002: Execução de ações e animação por PlayableGraph manual
 **ADR Decision Summary**: `eventos_quadro` da ação é a única fonte de eventos; o núcleo mantém um cursor de eventos com intervalo absoluto (anterior, atual], em ordem crescente de quadro e, no mesmo quadro, na ordem da lista, entregues em lote ordenado por (`ActorId`, quadro, índice) ao fim da etapa 3.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
-**Engine Notes**: C# puro no núcleo. O lote usa `FrameEvent` de `Realm.Shared` e `IFrameEventSink.OnFrameEvents(ReadOnlySpan<FrameEvent>)`; zero alocação por passo.
+**Engine Notes**: C# puro no núcleo. O lote usa `FrameEvent` e `EventId` de `Realm.Shared` e `IFrameEventSink.OnFrameEvents(ReadOnlySpan<FrameEvent>)` (contrato em `Realm.Foundation.Abstractions`; lote do TD, decisão 6); zero alocação por passo.
 
 **Control Manifest Rules (this layer)**:
 - Required: eventos saem em ordem crescente de quadro e, no mesmo quadro, na ordem da lista; loops usam o intervalo absoluto de F4
@@ -43,7 +43,8 @@
 - `FrameEventCursor`: `dispara(e) ⇔ quadro_anterior < quadro(e) ≤ quadro_atual`; `quadro_anterior = −1` no início da ação, para o evento do quadro 0 disparar no primeiro passo.
 - Loop de N quadros: eventos locais em [0, N); emitir cada ocorrência `k × N + e` dentro do intervalo absoluto (anterior, atual], k ≥ 0, em ordem, mesmo atravessando vários ciclos. No exemplo N = 48, de 46 a 50, os eventos locais 47, 0 e 2 ocorrem nos absolutos 47, 48 e 50. O `FrameEvent.ReferenceFrame` emitido é o quadro **local** (47, 0, 2), como o critério pede; diga isso no doc comment.
 - "Congelar" no teste = velocidade efetiva 0 (delta zero); não depende da F1 completa da story 003, só de o núcleo aceitar delta 0.
-- Buffer do lote pré-alocado (capacidade declarada); um evento no último quadro sai antes de `ActionFinished`, no mesmo passo (edge case do GDD).
+- Buffer do lote pré-alocado (capacidade declarada); um evento no último quadro sai antes de `ActionFinished`, no mesmo passo (edge case do GDD): o lote de eventos é entregue aos `IFrameEventSink` antes do lote de `IActionFinishedSink`.
+- Ordem entre sinks reais: a ordem fixada nos dados da composição, Frame data (5) primeiro e `FrameEventPresenter` (ADR-006) depois; esta story testa com sinks falsos, e a montagem da entrega é da story 004.
 - A posição de emissão (pose do osso, `PoseF` local à raiz) vem da trilha de combate: fora desta story; aqui o campo fica com o valor padrão até a story 010.
 
 ---

@@ -5,7 +5,7 @@
 > **Architecture Module**: 1 Input (`Realm.Core.Input`)
 > **Status**: Ready
 > **Stories**: 26 stories (ver tabela)
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 
 ## Overview
 
@@ -40,7 +40,7 @@ O Input é a ponte entre a mão de Victor e o guerreiro. Ele usa o Input System 
 - Logic and Integration stories have passing tests in the test root (`Assets/Tests/EditMode/`, `Assets/Tests/PlayMode/` do projeto Unity)
 - Visual/Feel and UI stories have retained screenshots in `production/qa/evidence/`
   (a lead sign-off too for Visual/Feel)
-- Regras do `docs/architecture/control-manifest.md` (versão 2026-12-25) respeitadas
+- Regras do `docs/architecture/control-manifest.md` (versão 2026-12-26) respeitadas
 - Extensão `*.DevTools` do módulo (painel ou sobreposição do GDD 56) entregue como última story deste épico, sobre o núcleo do épico `debug`
 
 ## Stories
@@ -63,7 +63,7 @@ O Input é a ponte entre a mão de Victor e o guerreiro. Ele usa o Input System 
 | 014 | Soltura de guarda emitida na retomada da pausa (etapa 6) | Logic | Ready | ADR-003 |
 | 015 | Carregando: nenhum pedido e intenção zero | Logic | Ready | ADR-003 |
 | 016 | Troca automática de esquema acima de limiar_atividade, aviso no mesmo quadro | Logic | Ready | ADR-003, ADR-013 |
-| 017 | ICameraInputSource: órbita acumulada e trava consumidas uma vez | Logic | Ready | ADR-005 |
+| 017 | ICameraInputSource: `ConsumeOrbit` (ponteiro acumulado + analógico atual) e bordas de trava (aperto e soltura) consumidas uma vez | Logic | Ready | ADR-005 |
 | 018 | IUiCommandSource: bordas de sistema e ui com consumo único e rótulo sem alocar | Logic | Ready | ADR-013, ADR-003 |
 | 019 | Vibração: escala, teto vibracao_max e 0 na pausa | Logic | Ready | ADR-015 |
 | 020 | Vibração: escrita só na mudança, troca de controle, construção e Dispose | Logic | Ready | ADR-015 |

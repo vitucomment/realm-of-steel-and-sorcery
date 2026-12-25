@@ -37,7 +37,7 @@ O que essa fantasia exige do resto do design: um enquadramento que cresce com o 
 
 ### Core Rules
 
-**Visão das lentes (aplicadas por Igris, sem agentes).** Linha Camera/input/controls da tabela de roteamento, mais a lente Foundation, porque o sistema está na camada de Fundação:
+**Visão das lentes (aplicadas por Igris, sem agentes).** Linha Camera/input/controls da tabela de roteamento, mais a lente Foundation, aplicada na época em que o sistema era classificado como Fundação; a camada do sistema é **Core** (`Realm.Core.Camera`) *(alinhado em 2026-12-25 às decisões do lote pós-stories)*:
 - *game-designer:* o lock-on é uma ferramenta de leitura, não de mira automática. Travar não pode fazer o golpe acertar sozinho; quem gira o golpe para o alvo é o Frame data (5), nas janelas dele. A câmera só mostra.
 - *ux-designer:* previsibilidade acima de tudo. A trava pula para onde o jogador espera, a câmera não briga com a mão dele e tudo é configurável: sensibilidade, inversão de eixos, campo de visão, tremor e trava por segurar ou alternar. O tremor de tela precisa de um controle de intensidade que vai a zero, por acessibilidade.
 - *gameplay-programmer:* a suavização precisa ser independente da taxa de quadros (F4). A rotação feita pelo jogador não pode ficar mais lenta durante um hit-stop global, senão a câmera "pesa" na mão. Colisão por esfera, não por raio, para não atravessar quinas.
@@ -279,12 +279,14 @@ Todos no asset de configuração da câmera. As preferências do jogador (marcad
 | sensibilidade X/Y ★, inverter X/Y ★ | 1.0, não | 0.1–5 | — | — | Regra 2 |
 | modo_trava ★ | alternar | alternar / segurar | — | — | Regra 7 |
 | dist_fade_jogador | 1.0 m | 0.5–1.5 | Jogador some à toa | Jogador tapa a tela | Regra 12 |
+| dist_colisao_min | 0.5 m | 0.3–1.0 | Câmera recua cedo e mostra parede | Câmera entra na cabeça do personagem | Regra 12, dist_fade_jogador *(alinhado em 2026-12-25 às decisões do lote pós-stories)* |
+| peso_alvo | 0,4 (provisório, decidido pelo Igris em 2026-12-25; ajustar em playtest) | 0–1 (0 = olha o jogador, 1 = olha o ponto de trava) | Jogador sai do quadro | Alvo sai do quadro | Regra 11, F3 *(alinhado em 2026-12-25 às decisões do lote pós-stories)* |
 | altura_chefe | 3 m | 2.5–5 | Chefes médios com câmera de comum | Inimigos altos com câmera de chefe | Enquadramento Travado (chefe) |
 
 ## Visual/Audio Requirements
 
 Categoria Core com retorno visual direto. Lente art-director aplicada (art bible 5.4 e 2).
-- **Enquadramento:** personagem com ~1/3 da altura da tela no combate e menos na exploração (F5, art bible 5.4). A composição do combate de chefe segue a linha "Combate de chefe" da art bible (Seção 2): "silhueta do chefe contra céu ou arena, enquadrada de baixo". O enquadramento Travado (chefe) baixa a câmera e inclina para cima, e o chefe ocupa a metade de cima do quadro.
+- **Enquadramento:** personagem com ~1/3 da altura da tela no combate e 20–30% na exploração (provisório) *(alinhado em 2026-12-25 às decisões do lote pós-stories)* (F5, art bible 5.4). A composição do combate de chefe segue a linha "Combate de chefe" da art bible (Seção 2): "silhueta do chefe contra céu ou arena, enquadrada de baixo". O enquadramento Travado (chefe) baixa a câmera e inclina para cima, e o chefe ocupa a metade de cima do quadro.
 - **Fade do jogador:** dither, não alfa, para não quebrar a ordenação de transparência e combinar com o estilo pintado.
 - **Indicador de trava:** é do HUD (50). A câmera só publica o ponto de trava.
 - **Tremor:** curto e direcional (no sentido do golpe), nunca ondulante. Não há som próprio da câmera; o tremor acompanha o som do impacto do 52.
@@ -344,10 +346,10 @@ Lente qa-lead aplicada. **[Auto]** = teste automatizado em PlayMode com cena de 
 
 **Publicação, tremor e estados (regras 3, 13–15; F5, F6)**
 15. **[Auto]** **GIVEN** a câmera com giro de 90°, **WHEN** o Input lê o giro publicado, **THEN** "para a frente" no analógico vira +X no mundo (entre sistemas, 2 → 1).
-16. **[Auto]** **GIVEN** um alvo travado, **THEN** o HUD (50) e o Frame data (5) recebem o mesmo ID de ator e ponto de trava no mesmo quadro (entre sistemas).
+16. **[Auto]** **GIVEN** um alvo travado, **THEN** o HUD (50) recebe o ID de ator e o ponto de trava no mesmo quadro, e o Frame data (5) lê o mesmo ID de ator pelo instantâneo de entrada do passo, com **1 quadro de atraso** aceito (ADR-005) (entre sistemas) *(alinhado em 2026-12-25 às decisões do lote pós-stories)*.
 17. **[Auto]** (F6) **GIVEN** um pedido de tremor 1.0, **THEN** a amplitude aplicada é 0.6. Com config_tremor 0, **THEN** 0, e o ponto de seguimento nunca se move.
 18. **[Auto]** **GIVEN** a transição de Carregando para Jogando, **THEN** o primeiro quadro jogável já tem a câmera atrás do jogador, sem mistura vinda da posição anterior.
-19. **[Tela]** (F5) Capturas na arena do MVP, retidas em `production/qa/evidence/`: combate livre com o personagem medindo ~1/3 da altura da tela (aceitável de 30 a 42%), travado no chefe com chefe e jogador inteiros no quadro e exploração com o personagem a ~25%.
+19. **[Tela]** (F5) Capturas na arena do MVP, retidas em `production/qa/evidence/`: combate livre com o personagem medindo ~1/3 da altura da tela (aceitável de 30 a 42%), travado no chefe com chefe e jogador inteiros no quadro e exploração com o personagem entre 20 e 30% da altura da tela (provisório) *(alinhado em 2026-12-25 às decisões do lote pós-stories)*.
 20. **[Play]** Playtest do Nível 0: em 10 travas seguidas num grupo de 3 inimigos, a trava vai para o inimigo que o jogador pretendia em pelo menos 9.
 
 *Lacunas apontadas pela lente QA:* o aviso "engajado" depende da IA (20); os pontos de trava extras, do 21. O critério 20 é de feel e fica como playtest.

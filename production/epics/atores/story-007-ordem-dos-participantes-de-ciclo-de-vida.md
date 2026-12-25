@@ -5,7 +5,7 @@
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-009: Runtime de arbitragem do Frame data e registro de atores (emenda ao ADR-008: o 58 cria e libera a ficha como participante)
 **ADR Decision Summary**: O registro chama `IActorLifecycleParticipant.OnSpawned(actor, kind, arquétipo)` e `OnReleased(actor)` em cada participante, na ordem fixada nos dados da composição (Atributos → Frame data → Postura → Animação → Locomoção → demais); a liberação segue a ordem inversa.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: C# puro. `IActorLifecycleParticipant` mora em Abstractions; os módulos de cima o implementam (inversão).

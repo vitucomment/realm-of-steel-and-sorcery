@@ -5,7 +5,7 @@
 > **Layer**: Foundation
 > **Type**: Visual/Feel
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-003: Bootstrap, passo fixo de simulação e estados de jogo
 **ADR Decision Summary**: A fila de transições é resolvida antes do laço no mesmo quadro e F1 zera a escala, então nenhum passo roda no quadro do Esc; a interpolação do filho visual usa o `alpha` congelado, e a despausa retoma do mesmo estado.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: MEDIUM
 **Engine Notes**: Verificação quadro a quadro por Profiler ou gravação a 60 fps no notebook de referência (RTX 4050 Laptop). O pedido de pausa chega pelo mapa `sistema` lido por callback; um atraso de 1 quadro do Input System no modo dinâmico entra no limite do Game Feel (≤ 16,7 ms).

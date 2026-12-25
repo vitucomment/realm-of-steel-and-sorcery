@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-005: Câmera própria de terceira pessoa com lock-on por candidatos (itens 2 e 11), sobre o `GameClock` do ADR-003 §3
 **ADR Decision Summary**: Com `gameDelta = 0` (pausa, Derrota) o seguimento, a mistura e o retorno da colisão congelam; a órbita fica bloqueada porque o mapa `gameplay` está desligado (ADR-003 §5).
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: Teste em EditMode com o rig, uma fonte falsa de entrada e um alvo de seguimento falso (posição injetada).

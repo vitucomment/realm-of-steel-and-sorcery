@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-003: Bootstrap, passo fixo de simulação e estados de jogo (§5), com ADR-009 (buffer de um pedido por ator)
 **ADR Decision Summary**: As bordas de um passo saem em ordem de carimbo; o buffer do Frame data guarda um pedido por ator e o mais recente substitui o anterior.
-**ADR Version**: ADR-003 2026-12-24; ADR-009 2026-12-24
+**ADR Version**: ADR-003 2026-12-25; ADR-009 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: C# puro; ordenação estável sem LINQ (inserção num span pequeno).

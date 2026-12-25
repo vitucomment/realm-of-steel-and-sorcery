@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-008: Atributos, recursos, eventos de passo e view models sem alocação (§1 Cálculo; Key Interfaces `GetFlags`)
 **ADR Decision Summary**: O último passo da F1 é o limite da chave para o tipo de ator; `flags[N]` guarda `AtLimit` (e `Excess`), lidos por `IAttributeReader.GetFlags`.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: C# puro. `MathF` do .NET Standard 2.1.

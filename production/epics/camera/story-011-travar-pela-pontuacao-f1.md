@@ -5,8 +5,8 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-005: Câmera própria de terceira pessoa com lock-on por candidatos (item 5)
 **ADR Decision Summary**: F1 roda no rig sobre os candidatos do registro; a linha de visão usa `Physics.Linecast` na máscara `CameraOccluder`.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: A seleção (`LockOnSelector`) recebe dados já medidos (ângulo ao centro da tela, distância, visão) e é testada em EditMode sem física; a projeção e o `Linecast` ficam num adaptador (`ILockOnGeometry`) usado na story 019 e na 023. ADR-005, verificação 3: projeção coerente em 16:9 e 21:9 (o ângulo é medido do eixo da câmera, não em pixels).
@@ -43,7 +43,7 @@
 - `pontuacao = w_ang × (1 − ang / ang_max_lockon) + w_dist × (1 − d / raio_lockon)`, só para `d ≤ raio_lockon`, `ang ≤ ang_max_lockon` e com visão; `d` é do jogador ao candidato; `ang` é do centro da tela ao ponto de trava.
 - Empate exato: menor `d`; depois menor `ActorId`. Nunca aleatório. O teste inclui um empate.
 - Fronteiras do GDD: `d = 0` e `ang = ang_max_lockon` são elegíveis.
-- A tecla vem de `ICameraInputSource.ConsumeLockPressed()`. Modo alternar (padrão) nesta story; o modo segurar exige saber a soltura, que o contrato atual não expõe (ver relatório): deixe o modo como parâmetro e cubra só alternar.
+- A tecla vem de `ICameraInputSource.ConsumeLockPressed()`. Modo alternar (padrão): a borda de aperto aciona a trava. Modo segurar (`modo_trava`): `ConsumeLockPressed()` trava e `ConsumeLockReleased()` solta e publica `LockChanged` "nenhum"; `IsLockHeld` é o estado contínuo da tecla (decisão 27, ADR-005). O modo é parâmetro do rig, vindo do `CameraConfig`.
 - Travar troca o enquadramento para Travado (mistura de 0,35 s, story 007/017) e publica `LockChanged` (story 021).
 
 ---
@@ -75,8 +75,9 @@
   - Then: pontuação A = 0,762 e B = 0,488 (± 0,001); a trava vai para A e `ICameraState.LockedTarget` é A
   - Given: A sem linha de visão → Then: a trava vai para B
   - Given: dois candidatos com a mesma pontuação → Then: vence o de menor `d`; com `d` também igual, o de menor `ActorId`
-  - Edge cases: `d` = 0 e `ang` = ang_max_lockon são elegíveis; `d` = 20,01 m ou `ang` = 60,01° não são; nenhum candidato não cria trava (story 012); o modo segurar não é testado nesta story (fica parametrizado até o technical-director decidir a soltura da tecla)
-  - Depende de contrato pendente: `ICameraInputSource` (lote do technical-director)
+  - Edge cases: `d` = 0 e `ang` = ang_max_lockon são elegíveis; `d` = 20,01 m ou `ang` = 60,01° não são; nenhum candidato não cria trava (story 012)
+  - Given: `modo_trava` = segurar e `ConsumeLockPressed()` verdadeiro → Then: trava em A (a mesma escolha da F1); num quadro seguinte com `ConsumeLockReleased()` verdadeiro → Then: a trava solta, e `LockChanged` dispara uma vez em cada borda
+  - Contrato: `ICameraInputSource.ConsumeLockPressed()`/`ConsumeLockReleased()`/`IsLockHeld` (emenda 2026-12-25 do ADR-005); o teste usa a fonte falsa
 
 ---
 

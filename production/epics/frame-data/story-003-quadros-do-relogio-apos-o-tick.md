@@ -5,8 +5,8 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-009: Runtime de arbitragem do Frame data e registro de atores (§2 e §5; com ADR-002 para `IActionClock`)
 **ADR Decision Summary**: `prevFrame` e `curFrame` são o `IActionClock.ReferenceFrame` antes e depois do último `Tick`; depois de um `PlayAction` na etapa 2, `prevFrame = −1` para os intervalos, para que uma janela no quadro 0 seja detectada.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: C# puro. O relógio é o contrato `IActionClock` de Abstractions; nos testes, um relógio falso com quadro controlado.
@@ -41,7 +41,7 @@
 *Do ADR-009 §2, §5 e do diagrama da etapa 3:*
 
 - O 5 roda um `ISimulationStep` na etapa 3, depois do `ActionPlayer.Tick` de todos os atores (ordem dentro da etapa pelos dados da composição, épico `bootstrap`).
-- **Lacuna dos ADRs:** `IActionClock` não recebe `ActorId` (é um relógio por ator) e o ADR-009 não diz como o 5, sem engine, obtém o relógio de cada ator. Use um provedor por `ActorId` injetado na composição, com a forma a confirmar pelo technical-director antes do `/dev-story` (ver relatório do épico). O teste usa um provedor falso.
+- O relógio de cada ator vem de `IActionClockProvider { IActionClock Get(ActorId actor); }` (Abstractions), implementado pelo serviço de ActionPlayers do 4 (ADR-002 Key Interfaces). Devolve o relógio pré-criado do slot, sem alocação; para ator não vivo, um relógio nulo (congelado, quadro 0) e diagnóstico. **A referência devolvida nunca é guardada além da iteração corrente.** O teste usa um `FakeActionClockProvider`.
 - Guardar, por slot, um bit "trocou de ação neste passo", ligado pela etapa 2 e consumido aqui.
 
 ---
@@ -58,6 +58,7 @@
 - `realm-of-steel-and-sorcery/Assets/Game/Core/FrameData/FrameDataPostTickStep.cs`
 - `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Core/FrameData/ReferenceFrameTrackingTests.cs`
 - `realm-of-steel-and-sorcery/Assets/Tests/Support/FakeActionClock.cs`
+- `realm-of-steel-and-sorcery/Assets/Tests/Support/FakeActionClockProvider.cs`
 
 ---
 
@@ -74,7 +75,7 @@
   - Given: relógio congelado em 10 (`IsFrozen`)
   - Then: `prevFrame` = `curFrame` = 10 em todos os passos congelados
   - Edge cases: dois atores com relógios diferentes não se misturam (provedor por `ActorId`); o bit "trocou de ação" é consumido e não vaza para o passo seguinte; troca de ação com o relógio já congelado no passo da troca
-  - Ponto aberto (technical-director, "relógio por ator"): a forma do provedor de `IActionClock` por `ActorId` decide a assinatura do dublê; o teste usa um provedor falso e é ajustado à decisão antes do `/dev-story`
+  - Provedor: o teste usa um `FakeActionClockProvider`; ator não vivo recebe o relógio nulo (congelado, quadro 0) com diagnóstico; nenhuma referência de relógio é guardada entre passos
 
 ---
 

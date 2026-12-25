@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-001: Resolução de acertos em um passo de simulação (seção "Estágios": estágio 1 e tabela de pulos)
 **ADR Decision Summary**: O estágio 1 é do próprio 15 e lê `IActionArbiter.IsInvulnerable` (intervalo `(prev, cur]`, ADR-009); se o alvo está invencível, o resolvedor encerra o acerto com resultado `invencivel`. O 15 é o dono da tabela de pulos.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: C# puro. O "estágio 1 falso" do AC é um `IActionArbiter` falso injetado (ADR-001).

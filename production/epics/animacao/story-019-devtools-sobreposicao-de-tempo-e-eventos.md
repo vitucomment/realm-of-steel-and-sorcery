@@ -5,8 +5,8 @@
 > **Layer**: Foundation
 > **Type**: UI
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-007: Estrutura de código: assemblies por módulo, debug condicional e testes
 **ADR Decision Summary**: Debug em assemblies `*.DevTools` com `defineConstraints UNITY_EDITOR || DEVELOPMENT_BUILD`, que leem o módulo só por `I<Módulo>DevView` e escrevem só por canais públicos; custo zero no build final.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: MEDIUM
 **Engine Notes**: A UI da sobreposição segue o que o núcleo do épico debug escolher (UI Toolkit, ADR-013). Conferir que o build final não contém o assembly.
@@ -41,7 +41,7 @@
 *Do ADR-007 (DevTools) e do GDD 56:*
 
 - `IAnimationDevView` em `Realm.Foundation.Animation`: leitura por ator de `CurrentAction`, `ReferenceFrame`, estado, `EffectiveSpeed`, últimos N eventos (anel pré-alocado) e o último ID ausente (story 016).
-- `Realm.Foundation.Animation.DevTools` (asmdef com `defineConstraints UNITY_EDITOR || DEVELOPMENT_BUILD`): registra a sobreposição no `IDevRegistry` do núcleo do debug via `IDevInstaller`/`DevInstallerAttribute`.
+- `Realm.Foundation.Animation.DevTools` (asmdef com `defineConstraints UNITY_EDITOR || DEVELOPMENT_BUILD`): o `AnimationDevInstaller` (extensão, Order ≥ 100) recebe o `IDevScope` em `IDevInstaller.Install`, resolve o `IDevRegistry` que o núcleo (Order 0) publicou nele e registra a sobreposição (`DevInstallerAttribute`); lote do TD, decisão 13.
 - Captura: `production/qa/evidence/animacao-devtools-sobreposicao-[data].png`, com uma ação em curso e eventos visíveis, mais uma segunda com o ID ausente.
 
 ---

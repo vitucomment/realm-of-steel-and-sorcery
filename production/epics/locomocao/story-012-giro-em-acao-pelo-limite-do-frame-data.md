@@ -5,8 +5,8 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -16,14 +16,14 @@
 
 **ADR Governing Implementation**: ADR-002: Execução de ações e animação por PlayableGraph manual (emendas C5 e C10)
 **ADR Decision Summary**: A Locomoção é dona do yaw da raiz: em ação aplica `yaw_total = YawDeg_clipe + clamp(yaw_intencao, ±GetTurnLimit × dt)`, com `dt` em tempo de ação, depois rotaciona o delta XZ pela frente nova.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: HIGH
-**Engine Notes**: Cálculo puro em EditMode com dublês de `IActionArbiter` (`GetTurnLimit`) e `IActionClock` (velocidade efetiva).
+**Engine Notes**: Cálculo puro em EditMode com dublês de `IActionArbiter` (`GetTurnLimit`) e `IActionClockProvider` (`Get(ActorId)` devolve o `IActionClock` do ator, com a velocidade efetiva).
 
 **Control Manifest Rules (this layer)**:
 - Required: ordem giro → rotação do delta → `Move` (ADR-010, emendas C10 e C14)
-- Required: Locomoção lê o yaw e o alvo pelo instantâneo de entrada, nunca direto da câmera
+- Required: Locomoção lê o yaw e o alvo pelo instantâneo de entrada (`IInputSnapshotReader.Current`; para inimigos, `MoveIntent.FacingTarget`), nunca direto da câmera
 
 ---
 
@@ -39,8 +39,8 @@
 
 *Do ADR-002 (Ordem dentro do passo b, c) e GDD Core Rules 9:*
 
-- `dt` do limite é o tempo de ação do passo (1/60 × velocidade efetiva do `IActionClock`): com hit-stop o giro também para.
-- `yaw_intencao`: ângulo até o alvo travado (instantâneo de entrada) ou, sem alvo, até a direção da intenção; para inimigos, alvo/intenção da IA.
+- `dt` do limite é o tempo de ação do passo (1/60 × velocidade efetiva do `IActionClock` obtido por `IActionClockProvider.Get(actor)`, sem guardar a referência além da iteração): com hit-stop o giro também para.
+- `yaw_intencao`: ângulo até o alvo travado (`InputStepSnapshot.LockTarget`) ou, sem alvo, até a direção da intenção (`MoveIntent.DirectionWorldXZ`); para inimigos, `FacingTarget`/intenção da IA entregues por `IMoveIntentSink`.
 - O limite e a semântica por fase são do Frame data (frame-data story 017); aqui só a aplicação.
 - Rotação do delta: `PlanarXZ` local à raiz → mundo pelo yaw novo (não pelo anterior).
 

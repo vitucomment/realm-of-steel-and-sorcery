@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Integration
 > **Estimate**: L
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-005: Câmera própria de terceira pessoa com lock-on por candidatos (item 10, com a emenda C6)
 **ADR Decision Summary**: Com trava ativa, além do `SphereCast` até a posição desejada, um `Linecast` do ponto de seguimento ao ponto de trava; se bloqueado, a câmera se aproxima ao longo dessa linha até liberar a visão.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: MEDIUM
 **Engine Notes**: PlayMode com cena de teste (parede na camada `Environment`, jogador e alvo de teste). `Physics.Linecast` não tem variante NonAlloc (não aloca); use `QueryTriggerInteraction.Ignore` e a máscara explícita. Verificação 1 do ADR-005 (cena sincronizada na 3b) vale aqui.

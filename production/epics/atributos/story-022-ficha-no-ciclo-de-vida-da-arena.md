@@ -5,8 +5,8 @@
 > **Layer**: Core
 > **Type**: Integration
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-008: Atributos, recursos, eventos de passo e view models sem alocação (§3 instalador, §5 ciclo de vida dos canais, §7)
 **ADR Decision Summary**: `AttributeService` e os canais do 58 vivem no `SceneContext` da arena e são recriados a cada recarga; o `AttributesInstaller` registra só as interfaces; a ficha nasce com `CreateSheet` e termina com `ReleaseSheet`, chamadas pelo fluxo de nascimento do ADR-009.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW (módulo); a composição depende do Bootstrap (ADR-003)
 **Engine Notes**: `AttributesInstaller` com construtor sem parâmetros, preservado (`[Preserve]` ou `link.xml` com o nome completo do assembly) e só registrando fábricas (ADR-007, emenda do spike). O teste de integração roda em EditMode com o contexto de composição de teste, sem cena.
@@ -44,6 +44,7 @@
 - O 58 implementa `IActorLifecycleParticipant` (contrato do registro de atores) para `CreateSheet`/`ReleaseSheet`; o arquétipo vem por `DefHandle` do catálogo.
 - Os canais (`MergingStepEventChannel<ResourceChanged>`, `MergingStepEventChannel<AttributeChanged>`) são criados pelo instalador com capacidade atores máximos × (recursos | chaves exibidas).
 - A ordem dos canais no flush da 6b vem do `BootstrapConfig` (épico `bootstrap`); aqui só se registra o canal para o flush.
+- `IPrimaryStatsWriter` fica em `Realm.Core.Attributes.Writing` e usa `PrimaryStats` de `Realm.Shared` (lote do TD, decisão 3): quem só lê primários (HUD, tela de personagem) não referencia `Writing`.
 - Recarga da arena recria serviço e canais (regra 10); a prova em Play Mode é a story 023.
 
 ---

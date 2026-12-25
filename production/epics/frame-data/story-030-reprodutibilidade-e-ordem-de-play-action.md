@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-009: Runtime de arbitragem do Frame data e registro de atores (Verification Required 3; Implementation Guideline 1)
 **ADR Decision Summary**: Reprodutibilidade: a mesma sequência gravada de pedidos produz as mesmas ordens de `PlayAction`, na mesma ordem de slot, em 100 execuções e com a ordem de criação dos pedidos permutada dentro do passo.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: C# puro; permutações geradas por tabela fixa (sem semente aleatória).

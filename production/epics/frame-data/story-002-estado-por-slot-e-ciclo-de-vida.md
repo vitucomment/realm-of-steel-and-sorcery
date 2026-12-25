@@ -5,8 +5,8 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-009: Runtime de arbitragem do Frame data e registro de atores (§1 e §2)
 **ADR Decision Summary**: O estado da arbitragem fica em arrays por slot alocados com `max_atores` (`combatState`, `currentAction`, `prevFrame`, `curFrame`, `buffer`, `forcedNext`, `forcedNow`); o 5 participa do ciclo de vida do registro por `IActorLifecycleParticipant`.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: C# puro. `Is.Not.AllocatingGCMemory()` vem de `UnityEngine.TestTools.Constraints`, disponível porque o asmdef de teste tem engine.
@@ -40,7 +40,7 @@
 
 *Do ADR-009 §1–2 e Implementation Guidelines 1, 5 e 11:*
 
-- `FrameDataArbiter` (interno) guarda os arrays por slot, dimensionados com `max_atores` no construtor. Os tipos `VoluntaryRequest { ActionOrCategory, RequestSource, int ageFrames, bool valid, bool bornThisStep }` e `ForcedRequest`/`ForcedKind` ficam no módulo; `CombatState` vem de Abstractions.
+- `FrameDataArbiter` (interno) guarda os arrays por slot, dimensionados no construtor com `IArenaLimits.MaxActors` (Abstractions; serviço do `SceneContext` da arena, ADR-009 §1). Os tipos `VoluntaryRequest { ActionOrCategory, RequestSource, int ageFrames, bool valid, bool bornThisStep }` e `ForcedRequest`/`ForcedKind` ficam no módulo; `CombatState` vem de Abstractions.
 - Implementa `IActorLifecycleParticipant` (Abstractions). O registro chama na ordem dos dados, só entre passos.
 - Todo acesso por `ActorId` confere a geração com `IActorRegistry.IsAlive`; ID velho é ignorado (consultas devolvem valor neutro).
 - Slot 0 (ambiente) também recebe estado: o ADR não o exclui, e nenhum sistema depende de outro número de slot.
@@ -68,7 +68,7 @@
 *Do qa-lead (QL-STORY-READY ADEQUATE, 2026-12-25):*
 
 - **AC-1**: ciclo de vida do slot
-  - Given: um `FrameDataArbiter` com `max_atores` de teste e um `IActorRegistry` falso
+  - Given: um `FrameDataArbiter` com um `IArenaLimits` falso (`MaxActors` de teste) e um `IActorRegistry` falso
   - When: `OnSpawned(ator)`
   - Then: `GetState` = Livre, `GetCurrentAction` nulo, buffer e `forcedNext`/`forcedNow` vazios
   - Given: o slot sujo (EmAcao, pedido no buffer, forçado gravado)

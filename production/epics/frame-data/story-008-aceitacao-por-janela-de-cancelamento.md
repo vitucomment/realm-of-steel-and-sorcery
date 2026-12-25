@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-009: Runtime de arbitragem do Frame data e registro de atores (§2 "Idade do buffer" e §3 item 3)
 **ADR Decision Summary**: A idade do buffer é inteira, em quadros de ação, e envelhece no lote do fim da etapa 3 pelo avanço do `Tick`; na etapa 2, o pedido válido (`ageFrames ≤ janela_buffer`) é aceito se o ator está em Livre ou se uma janela de cancelamento ativa contém a categoria na bitmask; expirado, é descartado sem efeito.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: C# puro; relógio falso avançando 1 quadro por passo.

@@ -5,7 +5,7 @@
 > **Layer**: Foundation
 > **Type**: Integration
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-003: Bootstrap, passo fixo de simulação e estados de jogo
 **ADR Decision Summary**: Nenhum `static` guarda estado de jogo; campos estáticos inevitáveis são zerados num método `[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]`, e eventos estáticos da engine são desinscritos no `Dispose` do serviço.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: HIGH
 **Engine Notes**: Desde o 6.6, projetos novos entram no Play Mode sem recarregar o domínio (ADR-003, Knowledge Risk). `RuntimeInitializeLoadType.SubsystemRegistration` não está na referência local: verificar no 6.7 (Verification Required 2). O teste precisa de duas entradas no Play Mode seguidas no mesmo domínio; fazer pelo Editor com Enter Play Mode Options sem domain reload, ou documentar a execução manual se o Test Runner não suportar reentrar.

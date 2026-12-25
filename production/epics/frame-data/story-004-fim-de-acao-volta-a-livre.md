@@ -5,8 +5,8 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-009: Runtime de arbitragem do Frame data e registro de atores (§3 item 3 e §4 "Fim de ação → Livre"; com ADR-002 emenda C2)
 **ADR Decision Summary**: Em Livre, o pedido válido do buffer é aceito: o 5 chama `IActionCommandSink.PlayAction(ação, isCancel: false)`, passa a EmAcao e limpa o buffer. `ActionFinished` do `currentAction` passa o ator a Livre (Morto é terminal); um `ActionFinished` de outra ação é ignorado.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: C# puro. `IActionCommandSink` e `IActionClock` são contratos de Abstractions; os testes usam dublês.
@@ -42,7 +42,7 @@
 
 - `IActionRequestSink.Request` (do módulo) grava o pedido na etapa 1; um pedido por ator, o mais recente substitui (detalhe na story 009).
 - Resolução da ação concreta: pedido por `ActionOrCategory`; em Livre, uma categoria resolve para a ação de entrada da categoria do arquétipo do ator. **De onde vem esse mapa categoria → ação inicial não está escrito no GDD 5 nem no ADR-009** (é conteúdo do Ataque 12/Defesa 13); os testes passam `ActionRequest.Specific` preenchido. Ver relatório do épico.
-- `ActionFinished` chega no lote ordenado do fim da etapa 3 (ADR-002), consumido pelo mesmo passo da story 003.
+- `ActionFinished { ActorId, ActionId }` (Shared) chega por `IActionFinishedSink.OnActionsFinished(ReadOnlySpan<ActionFinished> orderedBatch)` (Abstractions), implementado pelo 5 e chamado pelo 4 no fim da etapa 3, logo depois do lote de `IFrameEventSink`, ordenado por `ActorId` (ADR-002; ADR-009 §4; emenda 2026-12-25). Não é `event Action`; só o fim natural chega, nunca o de ação cancelada. Consumido pelo mesmo passo da story 003.
 - Edge Case: se a ação termina no passo em que o pedido chega, o ator já está Livre na etapa 2 seguinte e o pedido é aceito ali, sem perda.
 
 ---
@@ -79,7 +79,7 @@
   - When: chega `ActionFinished(ator, X)` com X ≠ A
   - Then: estado, ação atual e buffer não mudam
   - Edge cases: ação termina no mesmo passo em que o pedido chega → aceito na etapa 2 seguinte, sem perda; `ActionFinished` em Morto não tira do Morto; ator sem pedido volta a Livre e a etapa 2 seguinte não chama `PlayAction`
-  - Ponto aberto (technical-director, "ActionFinished como event Action"): o teste injeta o fim pelo método que consome o lote; se a decisão mudar o mecanismo de entrega, só o arranjo do teste muda, não as asserções
+  - Entrega: o teste injeta o fim chamando `OnActionsFinished` com um lote ordenado por `ActorId` (`IActionFinishedSink`)
 
 ---
 

@@ -5,8 +5,8 @@
 > **Layer**: Foundation
 > **Type**: UI
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-007: Estrutura de código: assemblies por módulo, debug condicional e testes (§5, Key Interfaces `IDevPanel`), com ADR-013 (UI de runtime) para a camada de painel
 **ADR Decision Summary**: Cada extensão registra um `IDevPanel` (`Id`, `Draw(in DevDrawContext)`) com `IDevRegistry.AddPanel`; o painel lê só enquanto aberto, no `LateUpdate`, fora da simulação, e lê o módulo só pela `I<Módulo>DevView`.
-**ADR Version**: 2026-12-24 (ADR-007); 2026-12-25 (ADR-013)
+**ADR Version**: 2026-12-25 (ADR-007); 2026-12-25 (ADR-013)
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: MEDIUM
 **Engine Notes**: UI Toolkit de runtime no mesmo `PanelSettings` de DevTools da story 018. Arrastar com `PointerManipulator` e navegação por teclado com `focusable`/`tabIndex`; verificar no 6.7 (nada disso está na referência local).
@@ -40,6 +40,7 @@
 
 *Do ADR-007 §5 e GDD 56 regra 4:*
 
+- Cada extensão registra o painel com `IDevRegistry.AddPanel`, obtendo o `IDevRegistry` pelo `IDevScope` (story 001; ADR-007 §5, emenda 2026-12-25).
 - `DevDrawContext` entrega ao painel o contêiner de UI Toolkit dele, o ator selecionado (story 011) e o tempo de interface; o painel não guarda referência ao host.
 - Painel de exemplo só para a evidência (lista dos comandos registrados ou o próprio `custo_debug`), no núcleo. Os painéis do MVP (Frame data, Atributos, Acertos, Input, Locomoção, Estado de jogo, VFX, Desempenho) são das extensões dos épicos donos.
 - Posição e transparência de cada janela ficam na sessão (não persistem entre execuções no MVP).

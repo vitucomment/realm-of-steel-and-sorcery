@@ -5,8 +5,8 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-005: Câmera própria de terceira pessoa com lock-on por candidatos (item 2), com os relógios do ADR-003 §3
 **ADR Decision Summary**: Órbita e gesto de troca usam `uiDelta` (tempo real); o seguimento usa `gameDelta`, que encolhe com a lentidão do `GameClock`.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: EditMode; o teste fornece `uiDelta` e `gameDelta = uiDelta × 0,1` direto ao rig, sem `GameClock` real.
@@ -39,8 +39,8 @@
 
 *Do ADR-005 item 2 e GDD 2, Game Feel:*
 
-- A órbita é um delta acumulado de entrada (não uma velocidade × tempo); a sensibilidade não multiplica `gameDelta`. Se alguma parte da órbita usar tempo (ex.: velocidade do analógico direito em graus por segundo), ela usa `uiDelta`.
-- O teste cobre os dois casos de entrada: delta de mouse (independente de tempo) e inclinação de analógico (graus/s × `uiDelta`). Se o `ICameraInputSource` já entregar o analógico convertido em delta de quadro, documente isso no teste.
+- A órbita do mouse é um delta acumulado de entrada (`CameraOrbitInput.PointerDelta`, não uma velocidade × tempo); a sensibilidade não multiplica `gameDelta`. O `StickValue` é integrado pelo rig com `uiDelta` (decisão 27, ADR-005): nunca com `gameDelta`.
+- O teste cobre os dois caminhos do `CameraOrbitInput`: `PointerDelta` (independente de tempo) e `StickValue` (integrado com `uiDelta`).
 - A segunda metade da assertiva (seguimento mais lento) confere que o rig não usou `uiDelta` no seguimento por engano.
 
 ---
@@ -68,7 +68,7 @@
   - When: os dois rigs rodam
   - Then: o yaw final é igual nas duas (± 0,001°), logo o yaw por segundo de tempo real é igual
   - Then: com o alvo de seguimento saltando 1 m no início, a fração percorrida em B após 1 s real é igual (± 0,01) à de A após 0,1 s (seguimento 10× mais lento, prova de que o seguimento usa `gameDelta`)
-  - Given: entrada de analógico como velocidade (graus/s × uiDelta) → Then: o mesmo resultado nas duas execuções; se `ICameraInputSource` já entregar delta de quadro, o teste documenta isso e cobre só o caminho do delta
+  - Given: `StickValue` constante, integrado pelo rig com `uiDelta` → Then: o mesmo yaw final nas duas execuções (o analógico nunca usa `gameDelta`)
   - Edge cases: hit-stop com `gameDelta` 0 (escala 0) ainda gira a câmera; a sensibilidade nunca multiplica `gameDelta`
 
 ---

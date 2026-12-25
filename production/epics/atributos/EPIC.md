@@ -5,7 +5,7 @@
 > **Architecture Module**: 58 Atributos (`Realm.Core.Attributes`, `noEngineReferences`)
 > **Status**: Ready
 > **Stories**: 25 stories (ver tabela)
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 
 ## Overview
 

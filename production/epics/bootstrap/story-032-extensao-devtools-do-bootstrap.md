@@ -5,8 +5,8 @@
 > **Layer**: Foundation
 > **Type**: Integration
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-007: Estrutura de código: assemblies por módulo, debug condicional e testes (§5)
 **ADR Decision Summary**: Cada módulo com painel tem uma extensão `Realm.<Camada>.<Módulo>.DevTools`, restrita a `UNITY_EDITOR || DEVELOPMENT_BUILD`, que lê o módulo só por uma `internal interface I<Módulo>DevView` e escreve só pelos canais públicos declarados (pausa "debug", multiplicador de tempo, recarga).
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: MEDIUM
 **Engine Notes**: `defineConstraints: ["UNITY_EDITOR || DEVELOPMENT_BUILD"]`; `[assembly: UnityEngine.Scripting.AlwaysLinkAssembly]` porque nada o referencia; `[assembly: DevInstaller(typeof(BootstrapDevInstaller), Order = 100)]`; o módulo concede `[assembly: InternalsVisibleTo("Realm.Foundation.Bootstrap.DevTools")]`.
@@ -33,7 +33,7 @@
 
 *Do EPIC.md (Definition of Done) e GDD 56, regras 3, 4 e 8, escopo do Bootstrap:*
 
-- [ ] Em Editor e build de desenvolvimento, o painel "Estado de jogo" mostra estado atual, pedidos de pausa com motivo, escala de tempo e aviso de passos cortados, lendo só por `IBootstrapDevView`; os comandos `tempo <0.05–4>` (recusa fora da faixa), `recarregar_arena`, sobrescrita de `cena_inicial` e o passo F5 chegam ao Bootstrap só pelos canais públicos; e o assembly não existe no build final
+- [ ] Em Editor e build de desenvolvimento, o painel "Estado de jogo" mostra estado atual, pedidos de pausa com motivo, escala de tempo e aviso de passos cortados, lendo só por `IBootstrapDevView`; os comandos `tempo <0.1–4>` (recusa fora da faixa), `recarregar_arena`, sobrescrita de `cena_inicial` e o passo F5 chegam ao Bootstrap só pelos canais públicos; e o assembly não existe no build final
 
 ---
 
@@ -42,8 +42,9 @@
 *Do ADR-007 §5 e GDD 56:*
 
 - `internal interface IBootstrapDevView` no módulo Bootstrap, implementada pelo próprio dono, com leituras sem alocação (cópia para `Span<T>` quando houver lista de pedidos).
-- Comandos registrados no `IDevRegistry` do núcleo do debug; `tempo` grava `mult_debug` pelo canal do Bootstrap (o `BootstrapConfig` continua imutável: o multiplicador é estado de runtime do `GameClock`); `recarregar_arena` = Carregar cena da arena atual; o passo usa `RequestManualStep()` (story 008).
-- Aviso de teto de passos (story 006) mostrado no painel.
+- Comandos registrados no `IDevRegistry` do núcleo do debug; `tempo` grava `mult_debug` por `ISimulationDebugControl.SetDebugTimeScale` (o `BootstrapConfig` continua imutável: o multiplicador é estado de runtime do `GameClock`); `recarregar_arena` = Carregar cena da arena atual; o passo usa `ISimulationDebugControl.RequestSingleStep()` (story 008).
+- Aviso de teto de passos (story 006) mostrado no painel, lido de `ISimulationDebugControl.StepsClippedLastFrame`.
+- O instalador (`IDevInstaller.Install(IDevScope)`) resolve o `IDevRegistry` publicado pelo núcleo (Order 0) e o `ISimulationDebugControl` do runtime pelo escopo de dev (story 010; ADR-007 §5, emenda 2026-12-25).
 - Prova do build final limpo: `Check-Assemblies.ps1` (épico estrutura, story 007) passa e um build Release não contém o assembly.
 
 ---
@@ -74,8 +75,8 @@
   - Given (EditMode): o painel ligado a um `IBootstrapDevView` falso com estado Jogando, pedidos [Menu, Foco], escala 0.5 e aviso de passos cortados
   - Then: o modelo do painel expõe exatamente esses valores; trocar o falso muda o que o painel mostra
   - Given: os comandos com fakes dos canais públicos
-  - When: `tempo 0.05`, `tempo 4`, `tempo 0.04`, `tempo 4.1`, `tempo abc`, `recarregar_arena`, sobrescrita de `cena_inicial`, passo
-  - Then: os dois primeiros chegam ao canal; os três seguintes são recusados com mensagem e o canal não recebe nada; os demais chegam cada um ao seu canal público (`RequestManualStep`, pedido de carga, provedor de cena inicial)
+  - When: `tempo 0.1`, `tempo 4`, `tempo 0.09`, `tempo 4.1`, `tempo abc`, `recarregar_arena`, sobrescrita de `cena_inicial`, passo
+  - Then: os dois primeiros chegam ao canal; os três seguintes são recusados com mensagem e o canal não recebe nada; os demais chegam cada um ao seu canal público (`RequestSingleStep`, pedido de carga, provedor de cena inicial)
   - Given: o asmdef `Realm.Foundation.Bootstrap.DevTools`
   - Then: a restrição de define exclui o build final (`UNITY_EDITOR || DEVELOPMENT_BUILD`); nenhum outro asmdef de jogo o referencia; ele só referencia a API pública do Bootstrap (sem `InternalsVisibleTo`)
   - Edge cases: painel sem `IBootstrapDevView` registrado não lança; comando com espaço extra ou vírgula decimal segue a regra do parser, registrada no teste
@@ -95,5 +96,5 @@
 
 ## Dependencies
 
-- Depends on: `production/epics/bootstrap/story-008-passo-manual-de-debug.md`, `production/epics/bootstrap/story-031-tela-de-erro.md`, núcleo do épico debug (stories a criar), `production/epics/estrutura/story-007-matriz-e-check-assemblies.md`
+- Depends on: `production/epics/bootstrap/story-008-passo-manual-de-debug.md`, `production/epics/bootstrap/story-031-tela-de-erro.md`, `production/epics/debug/story-001-assembly-nucleo-devtools.md`, `production/epics/debug/story-002-registro-e-execucao-de-comandos.md`, `production/epics/estrutura/story-007-matriz-e-check-assemblies.md`
 - Unlocks: fechamento do épico

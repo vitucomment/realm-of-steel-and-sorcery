@@ -5,7 +5,7 @@
 > **Layer**: Foundation
 > **Type**: Integration
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-007: Estrutura de código: assemblies por módulo, debug condicional e testes (§5 Custo, Validation Criteria)
 **ADR Decision Summary**: Com todos os painéis fechados, o único custo é a leitura do mapa de teclas de debug; o teste de desempenho do debug confirma ≤ 0,01 ms desligado.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: MEDIUM
 **Engine Notes**: `com.unity.test-framework.performance` 6.7.0 (`builtin`) só nos asmdefs de teste. Medir em player de desenvolvimento, Mono e IL2CPP (manifesto, Core Performance Guardrails: medição), não só no Editor.

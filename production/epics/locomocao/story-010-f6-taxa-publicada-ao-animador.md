@@ -5,8 +5,8 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -15,11 +15,11 @@
 *(Requirement text lives in `docs/architecture/tr-registry.yaml` — read fresh at review time)*
 
 **ADR Governing Implementation**: ADR-002: Execução de ações e animação por PlayableGraph manual
-**ADR Decision Summary**: Na pose neutra, a Locomoção chama `IActionPlayer.SetLocomotionIntent(Float2 localVelocity)`; o `LocomotionMixer` calcula os pesos em C# e aplica a taxa dos clipes em loop.
-**ADR Version**: 2026-12-24
+**ADR Decision Summary**: Na pose neutra, a Locomoção chama `IActionPlayer.SetLocomotionState(in LocomotionAnimState state)` na etapa 3, depois do `Move` (emenda do lote 2026-12-25, #21); o `LocomotionMixer` calcula os pesos em C# e aplica a taxa dos clipes em loop.
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: HIGH
-**Engine Notes**: Contrato congelado do ADR-002 com `Float2` (emenda C2). Teste EditMode com dublê de `IActionPlayer` que grava o que recebe.
+**Engine Notes**: `LocomotionAnimState { Float2 LocalVelocity; LocomotionRegime Regime (Livre, Guarda, EmAcao); bool Grounded; float PlaybackRate (F6) }` em `Realm.Foundation.Animation` (`Float2` da emenda C2). O 4 nunca lê `ILocomotionReader`. Teste EditMode com dublê de `IActionPlayer` que grava o que recebe.
 
 **Control Manifest Rules (this layer)**:
 - Required: velocidade vem do estado da Locomoção
@@ -37,12 +37,12 @@
 
 ## Implementation Notes
 
-*Do GDD, F6 e Core Rules 14; ADR-002 (`SetLocomotionIntent`):*
+*Do GDD, F6 e Core Rules 14; ADR-002 (`SetLocomotionState`, emenda 2026-12-25):*
 
-- Saída por passo da Locomoção ao Controlador (4): velocidade local (frente, lado) em m/s, regime (Livre/Guarda/Ação), "no chão" e a velocidade de referência normalizada; esta story monta essa saída (`LocomotionOutput`) e a entrega pelo `SetLocomotionIntent` e pelo `ILocomotionReader.GetLocalVelocity`. A taxa F6 é calculada da mesma saída e testada aqui (mesmo código: um único ponto de publicação).
+- Saída por passo da Locomoção ao Controlador (4): velocidade local (frente, lado) em m/s, regime (Livre/Guarda/Ação), "no chão" e a velocidade de referência normalizada; esta story monta essa saída (`LocomotionOutput`) e a entrega pelo `IActionPlayer.SetLocomotionState` (struct `LocomotionAnimState`) e pelo `ILocomotionReader.GetLocalVelocity`. A taxa F6 é calculada da mesma saída e testada aqui (mesmo código: um único ponto de publicação).
 - `taxa = clamp(|v_real| / vel_referencia_clipe, taxa_min, taxa_max)` com `v_real` = deslocamento horizontal efetivo depois do `Move` ÷ dt (não a velocidade pedida).
 - `vel_referencia_clipe` é dado do clipe medido no pipeline (épico animacao); fora de 0.7–1.3 quem troca de clipe é o mixer do 4, não a Locomoção.
-- O ADR-002 só expõe `SetLocomotionIntent(Float2)`: regime, "no chão" e taxa não têm método no `IActionPlayer`. Esta story publica a taxa e o regime pelo `ILocomotionReader` e deixa o canal ao 4 para confirmação (ver relatório do épico).
+- Regime, "no chão" e taxa (F6) viajam ao 4 no mesmo `LocomotionAnimState`: um único struct, uma chamada por passo, depois do `Move`. A taxa e o regime também ficam legíveis pelo `ILocomotionReader`.
 
 ---
 
@@ -56,6 +56,7 @@
 
 - `realm-of-steel-and-sorcery/Assets/Game/Core/Locomotion/LocomotionOutput.cs`
 - `realm-of-steel-and-sorcery/Assets/Game/Core/Locomotion/ILocomotionReader.cs`
+- Usa (criado em estrutura/story-002): `realm-of-steel-and-sorcery/Assets/Game/Foundation/Animation/LocomotionAnimState.cs`
 - `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Core/Locomotion/ClipRateTests.cs`
 
 ---
@@ -64,7 +65,7 @@
 
 *Do qa-lead (QL-STORY-READY ADEQUATE, 2026-12-25):*
 
-*O canal de regime, "no chão" e taxa ao animador está no lote do technical-director: o teste lê a taxa e o regime pelo `ILocomotionReader`/`LocomotionOutput`; só o ponto de leitura muda se o canal ao 4 for outro.*
+*Canal ao animador decidido (`SetLocomotionState`): o teste lê a taxa e o regime pelo `PlaybackRate` e `Regime` gravados pelo dublê de `IActionPlayer`, e confere que saem da mesma `LocomotionOutput` do `ILocomotionReader`.*
 
 - **AC-1**: F6, taxa publicada pela velocidade real
   - Given: clipe de trote de teste com `vel_referencia_clipe` 3,6 m/s, ator em Livre a 3,8 m/s estáveis em cena plana sem obstáculos
@@ -88,5 +89,5 @@
 
 ## Dependencies
 
-- Depends on: story 003, story 008, story 009; `production/epics/animacao/story-003-velocidade-da-acao-e-velocidade-local.md`
+- Depends on: story 003, story 008, story 009; `production/epics/animacao/story-003-velocidade-da-acao-e-velocidade-local.md`, `production/epics/estrutura/story-002-realm-foundation-abstractions.md` (`LocomotionAnimState`)
 - Unlocks: story 026

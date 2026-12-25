@@ -5,7 +5,7 @@
 > **Layer**: Foundation
 > **Type**: Integration
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-003: Bootstrap, passo fixo de simulação e estados de jogo (§4, "Adaptadores de tempo"; com ADR-006)
 **ADR Decision Summary**: Como `Time.timeScale` fica em 1, o que roda no relógio da engine não para sozinho; o `GameTimeBridge` aplica a cada quadro a escala de jogo a VFX Graph (`playRate`), `ParticleSystem` (`main.simulationSpeed`), `PlayableDirector` de cena e áudio de mundo (`AudioListener.pause`).
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: MEDIUM
 **Engine Notes**: `VisualEffect.playRate`, `ParticleSystem.MainModule.simulationSpeed`, `PlayableDirector`, `AudioListener.pause`, `AudioSource.ignoreListenerPause` e `AudioMixer.updateMode = UnscaledTime` são anteriores ao corte; conferir no 6.7. `Rigidbody` não é usado no MVP (ADR-010).

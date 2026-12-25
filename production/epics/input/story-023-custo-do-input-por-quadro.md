@@ -5,8 +5,8 @@
 > **Layer**: Core
 > **Type**: Integration
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -16,10 +16,10 @@
 
 **ADR Governing Implementation**: ADR-003: Bootstrap, passo fixo de simulação e estados de jogo (§4–5), com a regra de medição do manifesto (ADRs 008, 009, 001)
 **ADR Decision Summary**: O Input roda na etapa 1 de cada passo e nos callbacks do Input System; custos de simulação são medidos só em player de desenvolvimento (Mono e IL2CPP), e alocação com `Is.Not.AllocatingGCMemory()` depois de aquecer.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: MEDIUM
-**Engine Notes**: `Unity.PerformanceTesting` só em asmdef de teste (matriz). O custo inclui callbacks (adaptador), etapa 1 (reconhecedores, instantâneo, roteamento), `CameraInputSource`, `UiCommandSource` e `RumbleService`. Eventos injetados por `InputTestFixture` não chegam em batchmode: medir no player de desenvolvimento ou no Editor com foco, e a cifra que vale é a do player.
+**Engine Notes**: `Unity.PerformanceTesting` só em asmdef de teste (matriz). O custo inclui callbacks (adaptador), etapa 1 (reconhecedores, montagem do `InputStepSnapshot` e chamada a `IMoveIntentSink.SetIntent`, roteamento), `CameraInputSource`, `UiCommandSource` e `RumbleService`. Eventos injetados por `InputTestFixture` não chegam em batchmode: medir no player de desenvolvimento ou no Editor com foco, e a cifra que vale é a do player.
 
 **Control Manifest Rules (this layer)**:
 - Required: medição em player de desenvolvimento, Mono e IL2CPP; alocação depois de aquecer

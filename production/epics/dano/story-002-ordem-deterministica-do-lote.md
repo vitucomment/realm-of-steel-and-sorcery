@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-001: Resolução de acertos em um passo de simulação (Decisão, itens 1 e 3; Validation Criteria)
 **ADR Decision Summary**: O Dano resolve um lote síncrono por passo; os pacotes recebidos por `IHitPacketSink.Submit` são ordenados pela chave da regra 9 do GDD 15 antes de qualquer estágio, em arrays pré-alocados e reutilizados, com ambiente no atacante 0.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: C# puro. Ordenação por `Array.Sort(arr, 0, n, comparer)` com comparador em cache (sem `MemoryExtensions.Sort` sobre `Span`, que não existe no .NET Standard 2.1).

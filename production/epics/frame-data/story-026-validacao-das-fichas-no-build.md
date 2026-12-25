@@ -5,8 +5,8 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -41,7 +41,7 @@
 
 - Regras de erro: janela fora de [0, fim_acao]; fases que não cobrem a ação; `inicio_ativa > fim_ativa`; ligação de combo para ID inexistente; `imbloqueavel` sem sinal imbloqueável; janela `golpe` com menos de 2 quadros (ADR-009 §5); `janela_buffer` fora de 4–20 no asset global.
 - Regras de aviso: sinal começando depois do início da ativa; `cancelamento_defesa` antes da fase ativa (finta); sinal de parry que não termina no início da ativa.
-- `FrameSheetRules` (puro, no módulo ou no Editor) devolve a lista de achados; o `IDefinitionValidator<…>` só adapta. **O tipo genérico depende da classe hospedeira da definição `acao`** (lacuna da story 001).
+- `FrameSheetRules` (puro, no módulo ou no Editor) devolve a lista de achados; o `IDefinitionValidator<ActionFrameData>` só adapta (cada módulo valida o próprio DTO; ADR-002 Key Interfaces; ADR-007 §2). O asset `ActionDefinition` mora em `Realm.Core.FrameData.Authoring`; quem grava no asset a pré-assadura do 4 é `Realm.Core.FrameData.Editor`, que referencia o Editor do 4 (Editor → Editor, para baixo).
 - Evidência de build: log de um build de desenvolvimento com uma ficha inválida de teste, falhando, guardado em `production/qa/evidence/`.
 
 ---
@@ -78,7 +78,7 @@
   - Edge cases (um `[TestCase]` por regra das notas): janela [0, 35] na ação de 36 → sem erro (limite); janela golpe de 1 quadro → erro; fases que não cobrem a ação → erro; `inicio_ativa > fim_ativa` → erro; ligação de combo para ID inexistente → erro; `janela_buffer` 3 e 21 → erro, 4 e 20 → ok; `cancelamento_defesa` antes da ativa → aviso; sinal de parry que não termina no início da ativa → aviso
 - **AC-2**: build falha com ficha em erro — **DEFERRED** (exige build)
   - Manual check: Setup: catálogo com uma ficha de teste inválida (janela [30, 40] em ação de 36 quadros) incluída num build de desenvolvimento. Verify: o build para com `BuildFailedException` citando a ação e a regra; com a ficha corrigida, o build passa. Pass condition: log do build falho guardado em `production/qa/evidence/`
-  - Ponto aberto (technical-director, dono da definição `acao`): o tipo genérico do `IDefinitionValidator<…>` e, portanto, o arranjo do AC-2 dependem da classe hospedeira; o AC-1 não depende
+  - Validador: `IDefinitionValidator<ActionFrameData>`; o AC-1 não depende do adaptador
 
 ---
 

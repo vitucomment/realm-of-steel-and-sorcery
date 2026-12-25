@@ -5,8 +5,8 @@
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-009: Runtime de arbitragem do Frame data e registro de atores (com ADR-007 para o assembly)
 **ADR Decision Summary**: Um registro por arena atribui `ActorId (Slot, Generation)`; o slot 0 é o ambiente (atacante 0 do ADR-001), o slot 1 é sempre o jogador e inimigos e chefes ocupam os slots seguintes, até `max_atores` (padrão 32, incluindo o 0).
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: C# puro, .NET Standard 2.1. Nenhuma API pós-corte (ADR-009, Engine Compatibility). O assembly não referencia a engine.
@@ -41,7 +41,7 @@
 *Do ADR-009 §1 e Key Interfaces:*
 
 - Asmdef `Realm.Foundation.Actors` em `Assets/Game/Foundation/Actors/`, `noEngineReferences: true`, `autoReferenced: false`, referências `Realm.Shared` e `Realm.Foundation.Abstractions`, gerado pelo template de asmdef do épico `estrutura`.
-- `ActorRegistry : IActorRegistry`, C# puro, recebe `max_atores` por construtor (o valor vem dos dados da arena; aqui é só um parâmetro). Nada estático.
+- `ActorRegistry : IActorRegistry`, C# puro, recebe `max_atores` por construtor (decisão 15 do lote do TD: o valor é `ArenaData.MaxActors` da definição de arena do Bootstrap, lido pelos módulos sem engine por `IArenaLimits.MaxActors` de Abstractions; aqui é só um parâmetro inteiro, sem referência a `ArenaDefinition`). Nada estático.
 - O ambiente ocupa o slot 0 com geração ≥ 1, para que `default(ActorId)` (slot 0, geração 0) nunca seja confundido com ele (story-001 do `estrutura`: `default(ActorId)` nunca é um ator válido).
 - Slot 1 reservado ao jogador: o nascimento de `Player` vai para o 1; inimigos e chefes procuram a partir do 2. Um segundo `Player` com o slot 1 ocupado é recusado como na story 006 (interpretação desta story do "slot 1 é sempre o jogador"; registrar na revisão se o TD quiser outra regra).
 - `GetKind`/`FromSlot` entram aqui na forma mínima que o teste usa; o resto da fila vem nas stories 002–004.

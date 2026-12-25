@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-001: Resolução de acertos em um passo de simulação (Decisão; estágio 3)
 **ADR Decision Summary**: Um único resolvedor aplica o mesmo pipeline e as mesmas fórmulas a qualquer ator, endereçado por `ActorId`; nenhum ramo depende de o alvo ser o jogador, exceto o `ReportDefeat` ao fechar o lote.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: C# puro.

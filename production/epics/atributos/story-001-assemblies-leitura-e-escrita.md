@@ -5,8 +5,8 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-008: Atributos, recursos, eventos de passo e view models sem alocação (§3; com ADR-007 §7 para a matriz)
 **ADR Decision Summary**: A escrita fica num assembly só de interfaces, `Realm.Core.Attributes.Writing` (`autoReferenced: false`), que só os assemblies da matriz referenciam; a implementação `AttributeService` é `internal sealed` com implementação explícita, e o instalador registra só as interfaces.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: C# puro, .NET Standard 2.1, `noEngineReferences: true` nos três asmdefs de runtime. Nenhuma API pós-corte no runtime.
@@ -41,7 +41,7 @@
 
 *Do ADR-008 §3 e Key Interfaces:*
 
-- `Realm.Core.Attributes.Writing` (`Assets/Game/Core/Attributes/Writing/`): `IResourceWriter`, `IModifierWriter`, `IPrimaryStatsWriter`, `Modifier`, `ResourceChange`, `ResourceWriteReason`, `PrimaryStats` (o ADR põe `PrimaryStats` na assinatura de `IPrimaryStatsWriter` sem dizer o assembly; aqui ele fica junto da interface). Referências: `Realm.Shared` só.
+- `Realm.Core.Attributes.Writing` (`Assets/Game/Core/Attributes/Writing/`): `IResourceWriter`, `IModifierWriter`, `IPrimaryStatsWriter`, `Modifier`, `ResourceChange`, `ResourceWriteReason`. `PrimaryStats` **não** mora aqui: é um struct de 4 valores, sem comportamento, em `Realm.Shared` (lote do TD, decisão 3), para que a tela de personagem (51, VS) e o HUD leiam primários sem referenciar `Writing`; `IPrimaryStatsWriter` o usa na assinatura. Referências: `Realm.Shared` só.
 - `Realm.Core.Attributes` (`Assets/Game/Core/Attributes/`): `IAttributeReader`, `IResourceReader`, `ResourceValue`, `AttributeFlags`, `ModifierView`, `AttributeChanged`, `ResourceChanged` e o `AttributeService` `internal sealed` (aqui só o esqueleto com implementação explícita; o comportamento vem nas stories seguintes). Referências: `Realm.Shared`, `Realm.Foundation.Abstractions`, `Realm.Foundation.Events`, `Realm.Core.Attributes.Writing`, e o assembly do catálogo que expõe `IDataCatalog<T>` conforme a coluna "Depende de" da `architecture.md` (linha 58).
 - Linhas da matriz: `Writing` referenciável só por Dano (15), Postura (16), Equipamento (36), `Realm.Core.Attributes`, `Realm.Core.Attributes.DevTools`, as extensões `*.DevTools` que usam canais de debug, `Realm.Tests.EditMode.Core`, `Realm.Tests.EditMode.Feature` e `Realm.Tests.Support` (tabela do §3). As linhas do VS (17, 22, 28, 40) entram quando esses módulos existirem.
 - Use o template de asmdef da story 009 do épico `estrutura`.

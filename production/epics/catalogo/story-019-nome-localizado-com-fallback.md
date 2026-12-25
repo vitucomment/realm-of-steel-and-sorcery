@@ -5,8 +5,8 @@
 > **Layer**: Foundation
 > **Type**: Integration
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -49,7 +49,7 @@
 
 ## Out of Scope
 
-- Épico de UI de runtime / `Realm.Presentation.Ui` (ADR-013, ainda sem épico): `ITextLocalizer`, tabelas `Conteudo`/`UI`/`Sistema`, locale de teste `pt-BR-x-30`
+- Épico de UI de runtime `ui-base` / `Realm.Presentation.Ui` (ADR-013; decisão 18 do lote do TD: criar com `/create-epics layer: presentation` e `/create-stories` antes desta story): `ITextLocalizer`, tabelas `Conteudo`/`UI`/`Sistema`, locale de teste `pt-BR-x-30`
 - Troca de locale em jogo (VS)
 
 ---
@@ -88,5 +88,5 @@
 
 ## Dependencies
 
-- Depends on: `production/epics/catalogo/story-001-consulta-por-id-com-contrato-comum.md`, `production/epics/catalogo/story-008-validacao-id-duplicado.md`; `ITextLocalizer` e asmdefs `Realm.Presentation.Ui`/`.Editor` do épico de UI de runtime do ADR-013 (épico ainda não criado)
+- Depends on: `production/epics/catalogo/story-001-consulta-por-id-com-contrato-comum.md`, `production/epics/catalogo/story-008-validacao-id-duplicado.md`; `ITextLocalizer` e asmdefs `Realm.Presentation.Ui`/`.Editor` do épico `ui-base` (ADR-013; criado por `/create-epics layer: presentation`, com stories geradas antes desta, decisão 18 do lote do TD)
 - Unlocks: None

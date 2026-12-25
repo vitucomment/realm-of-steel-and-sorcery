@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Integration
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-010: Física: camadas, cápsulas de atores, empurrões e detecção de golpes (§5 e §6)
 **ADR Decision Summary**: A Locomoção guarda por slot a raiz pós-`Move` do passo anterior (posição e yaw), antes do giro do passo corrente, e a expõe em `GetPreviousSimulationPose`; o Ataque compõe a pose anterior com essa raiz.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: MEDIUM
 **Engine Notes**: PlayMode com `CharacterController` real; leitura depois da etapa 3.

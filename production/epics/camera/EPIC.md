@@ -5,7 +5,7 @@
 > **Architecture Module**: 2 Câmera (`Realm.Core.Camera`)
 > **Status**: Ready
 > **Stories**: 26 stories (ver tabela)
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 
 ## Overview
 
@@ -40,7 +40,7 @@ A câmera é o olho do jogador. Ela segue o filho visual interpolado do jogador,
 - Logic and Integration stories have passing tests in the test root (`Assets/Tests/EditMode/`, `Assets/Tests/PlayMode/` do projeto Unity)
 - Visual/Feel and UI stories have retained screenshots in `production/qa/evidence/`
   (a lead sign-off too for Visual/Feel)
-- Regras do `docs/architecture/control-manifest.md` (versão 2026-12-25) respeitadas
+- Regras do `docs/architecture/control-manifest.md` (versão 2026-12-26) respeitadas
 - Extensão `*.DevTools` do módulo (painel ou sobreposição do GDD 56) entregue como última story deste épico, sobre o núcleo do épico `debug`
 
 ## Stories

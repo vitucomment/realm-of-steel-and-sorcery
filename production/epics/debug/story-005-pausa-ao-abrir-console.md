@@ -5,7 +5,7 @@
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-003: Bootstrap, passo fixo de simulação e estados de jogo
 **ADR Decision Summary**: Pausa é um pedido com dono e motivo (`IGameClock.RequestPause(PauseReason)` devolve `IDisposable`; `Dispose` retira o pedido); o jogo pausa enquanto houver pelo menos um pedido, e a pausa só é aceita em Jogando.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: HIGH
 **Engine Notes**: Risco herdado do ADR-003 (Play Mode sem recarga de domínio no 6.6+): o `IDisposable` do pedido não pode sobreviver ao Play Mode; o serviço do núcleo o descarta no próprio `Dispose`.

@@ -5,7 +5,7 @@
 > **Layer**: Foundation
 > **Type**: Integration
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-003: Bootstrap, passo fixo de simulação e estados de jogo
 **ADR Decision Summary**: Cenas de conteúdo entram e saem com `SceneManager.LoadSceneAsync(..., LoadSceneMode.Additive)` por cima da cena persistente; objetos de cena recebem dependências por um `SceneContext` que pede os serviços ao `GameRoot`.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: HIGH
 **Engine Notes**: `SceneManager.LoadSceneAsync(..., LoadSceneMode.Additive)` e a descarga mantêm a cena persistente: verificar no 6.7 (ADR-003, Verification Required 3). `SceneManager.sceneLoaded`/`sceneUnloaded` são eventos estáticos: desinscrever no `Dispose`. Nada de `Application.LoadLevel`.

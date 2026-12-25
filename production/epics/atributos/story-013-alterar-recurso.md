@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-008: Atributos, recursos, eventos de passo e view models sem alocação (§4, §5)
 **ADR Decision Summary**: `IResourceWriter.Alter(actor, recurso, delta, fonte, motivo)` limita a 0..máximo, devolve na hora um `ResourceChange { IsValid, Before, After, Max, Zeroed, LeftZero }` e enfileira um `ResourceChanged` no canal fundido por (ator, recurso), entregue uma vez por lote na subetapa 6b.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: C# puro. O canal é o `MergingStepEventChannel<T>` de `Realm.Foundation.Events`; o teste chama `Flush()` direto, sem `SimulationLoop`.

@@ -5,7 +5,7 @@
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-007: Estrutura de código: assemblies por módulo, debug condicional e testes (§5, Leitura)
 **ADR Decision Summary**: O debug lê os sistemas só por interfaces públicas; `ICameraState` (alvo travado) e `IActorRegistry` (slot 1 = jogador) moram em `Realm.Foundation.Abstractions`, então o núcleo não precisa referenciar Câmera nem o registro de atores.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: C# puro; só contratos de Abstractions. Testes com falsos.

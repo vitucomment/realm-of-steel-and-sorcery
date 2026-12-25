@@ -5,8 +5,8 @@
 > **Layer**: Core
 > **Type**: Integration
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-002: Execução de ações e animação por PlayableGraph manual
 **ADR Decision Summary**: O `ActionPlayer.Tick` entrega o `RootMotionDelta` local à raiz (XZ e `YawDeg`, já com `escala_root`); a Locomoção gira, rotaciona o delta pela frente nova e chama `Move` com colisão.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: HIGH
 **Engine Notes**: Teste PlayMode com `CharacterController` real, `IActionArbiter` em dublê (estado `EmAcao`) e trilha de root motion sintética de 0.5 m (ou a ação STEP da animacao story 010).
@@ -40,7 +40,8 @@
 *Do GDD, Core Rules 8, States and Transitions; ADR-002 (Ordem dentro do passo):*
 
 - No passo em que `IActionArbiter.GetState` passa a `EmAcao`, a velocidade livre do slot vai a zero antes de compor o deslocamento; a intenção é ignorada (salvo mobilidade, story 013).
-- O mesmo código cobre "ao sair de Em ação, a velocidade livre começa em zero" (States and Transitions): não há caminho que restaure a velocidade anterior; o teste confere v = 0 no primeiro passo Livre depois de `ActionFinished` (segundo cenário do mesmo teste).
+- O mesmo código cobre "ao sair de Em ação, a velocidade livre começa em zero" (States and Transitions): não há caminho que restaure a velocidade anterior; o teste confere v = 0 no primeiro passo Livre depois do `ActionFinished` (segundo cenário do mesmo teste).
+- `ActionFinished` chega em lote ordenado por `ActorId` pelo `IActionFinishedSink.OnActionsFinished` no fim da etapa 3 (decisão #7 do TD; o evento sai do `IActionClock`); a Locomoção só precisa ver o `IActionArbiter.GetState` voltar a Livre no passo seguinte, e o teste detecta o fim pelo `ActionFinished` do lote.
 - Delta do passo: `RootMotionDelta.PlanarXZ` rotacionado pela frente já girada (story 012) e somado à gravidade e ao empurrão (story 014) antes do `Move`.
 
 ---
@@ -65,9 +66,9 @@
 
 - **AC-1**: ação a partir de 5,8 m/s desloca só o root motion
   - Given: ator em Livre a 5,8 m/s estáveis e uma ação de teste cujo root motion soma 0,5 m em linha reta, intenção mantida cheia durante a ação
-  - When: a ação começa (`IActionArbiter.GetState` passa a `EmAcao`) e roda até `ActionFinished`
-  - Then: o deslocamento da raiz entre o passo de início e o de `ActionFinished` é 0,5 m ± 0,01; no passo de início a velocidade livre é 0 antes de compor o deslocamento
-  - Then: no primeiro passo Livre depois de `ActionFinished` a velocidade livre é 0 e sobe pela F2
+  - When: a ação começa (`IActionArbiter.GetState` passa a `EmAcao`) e roda até o fim natural (`ActionFinished` entregue por `IActionFinishedSink`)
+  - Then: o deslocamento da raiz entre o passo de início e o do `ActionFinished` é 0,5 m ± 0,01; no passo de início a velocidade livre é 0 antes de compor o deslocamento
+  - Then: no primeiro passo Livre depois do `ActionFinished` a velocidade livre é 0 e sobe pela F2
   - Edge cases: ação sem root motion a partir de 5,8 m/s → deslocamento 0 ± 0,001; ação iniciada no meio de uma desaceleração não herda nada
 
 ---

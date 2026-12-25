@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-008: Atributos, recursos, eventos de passo e view models sem alocação (§5 "Atributo mudou", fusão; §6 View models)
 **ADR Decision Summary**: "Atributo mudou" só existe para chaves marcadas como exibidas; no flush, as chaves exibidas sujas são recalculadas e só as que mudaram publicam `AttributeChanged` (ator, chave, antes, depois), fundido por (ator, chave) e entregue por (`ActorId.Slot`, índice da chave).
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: C# puro. O view model do teste é um `IStepEventSink<AttributeChanged>` falso que copia o que recebe dentro de `OnEvents` (não guarda o span).

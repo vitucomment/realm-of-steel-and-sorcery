@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-005: Câmera própria de terceira pessoa com lock-on por candidatos (item 5)
 **ADR Decision Summary**: A perda de visão é medida por `Linecast` na máscara `CameraOccluder` e contada em tempo de jogo; passou de `t_perda_visao` seguido, a trava solta.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: EditMode com a visão vinda do adaptador falso (`ILockOnGeometry`), alternada por quadro.

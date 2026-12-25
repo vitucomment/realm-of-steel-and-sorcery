@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-008: Atributos, recursos, eventos de passo e view models sem alocação (§7)
 **ADR Decision Summary**: A ficha nasce com `CreateSheet` e termina com `ReleaseSheet`; com `ActorId` de geração velha ou slot liberado, há assert e diagnóstico em desenvolvimento; no build final, `Get` devolve o padrão da chave, `Alter` devolve `ResourceChange` com `IsValid = false` e sem efeito, e `Add` devolve `false`.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: C# puro. O assert de desenvolvimento não pode usar `UnityEngine.Debug` (módulo sem engine): vai pelo `IDiagnosticSink`, e o teste verifica o caminho de build final com um sink falso que não lança.

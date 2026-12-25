@@ -5,8 +5,8 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-008: Atributos, recursos, eventos de passo e view models sem alocação (§2)
 **ADR Decision Summary**: `PrimaryStats` por ficha de jogador, fora das N chaves; a F2 escreve em `base[]` as bases derivadas e substitui os percentuais da fonte `SourceId.Primaries` (`RemoveSource` + `AddRange`), na criação e sempre que um primário muda por `IPrimaryStatsWriter.SetPrimaries`.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: C# puro.
@@ -43,6 +43,7 @@
 - Percentuais (fonte `Primaries`): físico `0,03 × (F − 10)`, mágico `0,03 × (I − 10)`, postura `0,02 × (F − 10)`, vel. de ação `0,01 × (D − 10)`, regen de postura `0,02 × (D − 10)`. Podem ser negativos abaixo de 10. Coeficientes lidos da classe.
 - `SetPrimaries` faz `RemoveSource(Primaries)` + `AddRange` e reescreve as bases; no MVP só a criação chama (a Experiência, 28, é VS).
 - Inimigos não têm primários: o arquétipo escreve `base[]` direto (story 009).
+- `PrimaryStats` é o struct de `Realm.Shared` (lote do TD, decisão 3), lido e escrito por `IPrimaryStatsWriter.SetPrimaries`; a F2 (`PrimaryStatsFormula`) fica em `Realm.Core.Attributes`, **não** em `Realm.Core.Attributes.Writing`.
 
 ---
 

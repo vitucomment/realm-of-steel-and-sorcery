@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-001: Resolução de acertos em um passo de simulação (seção "Capacidade do lote"; Validation Criteria)
 **ADR Decision Summary**: A capacidade do lote é calculada na composição (janelas `golpe` ativas máximas × alvos máximos, dos dados da arena); transbordo é defeito de dados: assert em desenvolvimento e `DiagnosticCode.HitBatchFull` pelo `IDiagnosticSink`; o excedente nunca passa ao passo seguinte.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: C# puro. Como na story 007, o assert é uma política injetada (o módulo não tem engine).

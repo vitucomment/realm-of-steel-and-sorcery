@@ -5,7 +5,7 @@
 > **Layer**: Foundation
 > **Type**: Integration
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-009: Runtime de arbitragem do Frame data e registro de atores (com ADR-003 para a raiz de simulação)
 **ADR Decision Summary**: No `OnSpawnResolved`, o spawner liga a raiz de simulação ao `ActorId` por um componente de bind e ativa a instância; nenhum componente do ator lê o `ActorId` em `Awake`/`OnEnable`, e o mapeamento GameObject → ator nunca usa `GetInstanceID`/`EntityId`.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: HIGH
 **Engine Notes**: `GetInstanceID` foi substituído por `EntityId` desde o 6.4; nenhum dos dois é usado aqui. Risco HIGH herdado do ADR-003.

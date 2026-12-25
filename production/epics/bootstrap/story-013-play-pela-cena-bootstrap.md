@@ -5,7 +5,7 @@
 > **Layer**: Foundation
 > **Type**: Integration
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-003: Bootstrap, passo fixo de simulação e estados de jogo
 **ADR Decision Summary**: No Editor, apertar Play em qualquer cena inicia pela cena Bootstrap (`EditorSceneManager.playModeStartScene`), que depois carrega a cena aberta.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: MEDIUM
 **Engine Notes**: `EditorSceneManager.playModeStartScene` é API de Editor anterior ao corte; não está na referência local, confirmar no 6.7. Código em `Realm.Foundation.Bootstrap.Editor` (asmdef só Editor). A cena aberta é passada ao runtime sem estático vivo entre sessões (por exemplo, `SessionState` do Editor lido pelo adaptador).

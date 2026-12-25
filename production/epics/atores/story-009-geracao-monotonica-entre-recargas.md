@@ -5,7 +5,7 @@
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-009: Runtime de arbitragem do Frame data e registro de atores (com ADR-003 §1: contexto persistente e `SceneContext`)
 **ADR Decision Summary**: O registro é serviço do `SceneContext` da arena, mas o contador de geração por slot é monotônico no processo: vive no contexto persistente e não recomeça na recarga, para que um `ActorId` velho guardado fora da arena nunca coincida com um ator novo.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: C# puro. O contador é objeto injetado, nunca campo `static` (ADR-003: Play Mode sem recarga de domínio no 6.6+).

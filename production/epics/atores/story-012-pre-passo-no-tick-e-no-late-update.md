@@ -5,7 +5,7 @@
 > **Layer**: Foundation
 > **Type**: Integration
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-003: Bootstrap, passo fixo de simulação e estados de jogo (emenda do ADR-009: etapa 0) e ADR-009
 **ADR Decision Summary**: O `Tick` começa pelo pré-passo do registro (etapa 0) antes de Input e IA; se nenhum passo roda no quadro, o `LateUpdate` faz flush 6b → liberações → nascimentos, nessa ordem, antes do despachante de apresentação.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: HIGH
 **Engine Notes**: Risco HIGH herdado do ADR-003 (Play Mode sem recarga de domínio no 6.6+). O registro é C# puro; a ligação ao `SimulationLoop` e ao orquestrador do `LateUpdate` fica no assembly `Realm.Foundation.Bootstrap`.

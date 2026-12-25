@@ -5,8 +5,8 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-002: Execução de ações e animação por PlayableGraph manual (com ADR-009 §5)
 **ADR Decision Summary**: As janelas são avaliadas pelo quadro de referência do relógio de ação do ator; o relógio para no hit-stop e na pausa, e as janelas param junto.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW (no módulo; o relógio real é HIGH no épico `animacao`)
 **Engine Notes**: C# puro; relógio falso com `IsFrozen` e `ReferenceFrame` parado por 6 passos (0.1 s a 60 Hz).
@@ -40,7 +40,7 @@
 *Do ADR-002 e ADR-009 §5:*
 
 - Nada de contador próprio: congelado, `prevFrame = curFrame = 10`, e `IsWindowActive` por `curFrame` continua verdadeiro.
-- Atenção ao intervalo: congelado, `(10, 10]` é vazio. Para as janelas avaliadas por intervalo (invencibilidade, super armor), **uma janela que já estava ativa precisa continuar ativa no passo congelado**. O ADR-009 §5 não trata esse caso explicitamente; o predicado da story 006 deve incluir `curFrame` quando `prevFrame == curFrame` (ver relatório do épico). O teste cobre a janela `golpe` (por `curFrame`) e uma invencibilidade [8, 14] (por intervalo).
+- Regra da janela de estado com o relógio congelado (ADR-009 §5, emenda 2026-12-25): as janelas de **estado** (invencibilidade, super armor, defesa) usam o intervalo `(prevFrame, curFrame]` quando `curFrame > prevFrame` e o ponto `[curFrame, curFrame]` quando `prevFrame == curFrame`; congelado, `(10, 10]` é vazio e o ponto `[10, 10]` mantém ativa a janela que já estava ativa. As janelas de **início** (sinal) ficam só em `(prevFrame, curFrame]` e, com intervalo vazio, não disparam. O predicado da story 006 implementa essa regra. O teste cobre a janela `golpe` (por `curFrame`) e uma invencibilidade [8, 14] (por intervalo).
 
 ---
 
@@ -66,8 +66,8 @@
   - When: o ator atravessa os 6 passos congelados e segue até o quadro 15
   - Then: em cada passo congelado, `IsWindowActive(golpe)` e `IsInvulnerable` são verdadeiros (`prevFrame` = `curFrame` = 10)
   - Then: depois de descongelar, ambos continuam verdadeiros de 11 a 14 e ficam falsos no 15 (o fim é no quadro 14 do tempo da ação, não 6 passos antes)
-  - Edge cases: (a) janela que termina no próprio quadro congelado, invencibilidade [8, 10] com hit-stop no 10: deve continuar ativa em todos os passos congelados (com o predicado da story 006, `10 > 10` é falso e ela desligaria; este é o caso que exige a inclusão de `curFrame` quando `prevFrame == curFrame`, nota de implementação); (b) janela que começa no quadro congelado, [10, 14] com hit-stop no 10 → ativa; (c) janela que já terminou, [5, 9] com hit-stop no 10 → inativa durante todo o congelamento; (d) a regra de "congelado inclui `curFrame`" não se aplica à varredura de início de sinal (story 019): um sinal que começa no 10 não é republicado nos passos congelados
-  - Julgamento do critério: testável como escrito; o caso [8, 14] passa já com o predicado da story 006, então a story só prova a regra do congelamento com o caso de borda (a), que o ADR-009 §5 não cobre. O predicado ajustado é decisão de implementação registrada na nota da story; confirmar com o technical-director no lote, sem bloquear
+  - Edge cases: (a) janela que termina no próprio quadro congelado, invencibilidade [8, 10] com hit-stop no 10: deve continuar ativa em todos os passos congelados (sem a regra do ponto `[curFrame, curFrame]`, `(10, 10]` é vazio e ela desligaria; é o caso que prova a regra do ADR-009 §5); (b) janela que começa no quadro congelado, [10, 14] com hit-stop no 10 → ativa; (c) janela que já terminou, [5, 9] com hit-stop no 10 → inativa durante todo o congelamento; (d) a regra de "congelado inclui `curFrame`" não se aplica à varredura de início de sinal (story 019): um sinal que começa no 10 não é republicado nos passos congelados
+  - Julgamento do critério: testável como escrito; o caso [8, 14] passa já com o intervalo normal, então a story prova a regra do congelamento com o caso de borda (a), agora fixada no ADR-009 §5 (emenda 2026-12-25)
 
 ---
 

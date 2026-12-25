@@ -5,8 +5,8 @@
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-009: Runtime de arbitragem do Frame data e registro de atores
 **ADR Decision Summary**: A capacidade `max_atores` vem dos dados da arena (padrão 32, incluindo o 0); passar dela recusa o nascimento, que chega como `ActorId.None` (slot −1), com diagnóstico.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: C# puro. O diagnóstico vai pelo `IDiagnosticSink` de Abstractions, injetado no construtor.
@@ -39,6 +39,7 @@
 
 *Do ADR-009 §1:*
 
+- `max_atores` é `ArenaData.MaxActors` (Bootstrap), exposto como `IArenaLimits.MaxActors` de Abstractions; o registro o recebe por construção (decisão 15 do lote do TD).
 - `ActorId.None` (slot −1) é o valor de `Realm.Shared`; se a story-001 do `estrutura` não o expuser, ele entra lá, não aqui (ver relatório do épico).
 - O mesmo caminho serve para: segundo `Player` com o slot 1 ocupado (story 001), transbordo da fila (story 004) e sink nulo (story 005).
 - Diagnóstico com código fixo e argumentos inteiros (`max_atores`, ticket), sem `string.Format` no passo.

@@ -5,7 +5,7 @@
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-007: Estrutura de código: assemblies por módulo, debug condicional e testes
 **ADR Decision Summary**: API Compatibility .NET Standard 2.1 para todos os assemblies; os cerca de 40 asmdefs são gerados por um template do Editor que grava referências por nome, com `autoReferenced: false`.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: MEDIUM
 **Engine Notes**: Confirmar no 6.7 o nome do valor do enum `ApiCompatibilityLevel` para .NET Standard 2.1 (`NET_Standard` ou `NET_Standard_2_0`/`2_1`) e a API `PlayerSettings.GetApiCompatibilityLevel(NamedBuildTarget)` antes de escrever o teste; ver `docs/engine-reference/unity/`.

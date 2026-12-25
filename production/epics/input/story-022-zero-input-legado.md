@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Integration
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-003: Bootstrap, passo fixo de simulação e estados de jogo (§5; Verification 6)
 **ADR Decision Summary**: Leitura só pelo Input System; Active Input Handling = Input System; nunca `wasPressedThisFrame` em gameplay.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: MEDIUM
 **Engine Notes**: Com Active Input Handling só no Input System, a classe `Input` legada lança exceção em runtime; a busca estática pega o uso antes do runtime. `PlayerSettings` lido por teste de Editor.

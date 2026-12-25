@@ -5,7 +5,7 @@
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-003: Bootstrap, passo fixo de simulação e estados de jogo
 **ADR Decision Summary**: A raiz de composição cria e resolve os serviços na ordem do `BootstrapConfig`; cada serviço é marcado obrigatório ou opcional, e a falha de um obrigatório leva o jogo ao estado Erro.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: Testável em EditMode chamando a rotina de inicialização da composição (C# puro) com instaladores falsos; o `GameRoot` só a delega.

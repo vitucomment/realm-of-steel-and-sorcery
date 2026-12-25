@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-010: Física: camadas, cápsulas de atores, empurrões e detecção de golpes (§4)
 **ADR Decision Summary**: O Impacto chama `IPushSink.ApplyPush(actor, v0)`; um empurrão novo substitui o anterior; por passo, deslocamento `= v × tau × (1 − exp(−dt_local / tau))` e `v ← v × exp(−dt_local / tau)`, com `dt_local = (1/60) × EffectiveSpeed`; zerado abaixo de 0,01 m/s; somado em qualquer regime.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: MEDIUM
 **Engine Notes**: Integração pura em EditMode (`PushIntegrator`); sem física.

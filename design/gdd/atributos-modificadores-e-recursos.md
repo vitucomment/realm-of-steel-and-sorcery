@@ -67,7 +67,7 @@ Serve o **Pilar 3 (Poder conquistado não tem teto)** e protege o **Pilar 2 (Gol
 5. **Cálculo.** Valor final = F1, nesta ordem: base → + planos → × (1 + Σ percentuais) → × Π multiplicadores → limite da chave para o tipo de ator.
 6. **Cache e recálculo.** O valor final fica em cache. Adicionar ou remover um modificador marca só as chaves afetadas como sujas; elas são recalculadas na próxima leitura. Ler um atributo não aloca memória nem percorre modificadores.
 7. **Evento de mudança.** Quando o valor final de uma chave exibida muda, a ficha publica "atributo mudou (ator, chave, antes, depois)". O HUD (50) e o inventário (35/51) leem por view models que assinam esse evento.
-8. **Recursos.** Vida, mana e postura são recursos: `(atual, chave do máximo)`. A API é `alterar(recurso, delta, fonte, motivo)`. O atual fica limitado entre 0 e o máximo. Publica "recurso mudou" e, ao chegar a 0, "recurso zerou". Este sistema **não** decide morte, quebra de postura ou falta de mana: o Dano (15), a Postura (16) e a Magia (22) decidem pelo resultado que a própria alteração devolve (antes, depois, zerou), dentro do lote do passo; os demais sistemas (HUD, Loot, Chefes) observam pelos eventos, entregues uma vez por passo (ADR-008, 2026-12-24).
+8. **Recursos.** Vida, mana e postura são recursos: `(atual, chave do máximo)`. A API é `alterar(recurso, delta, fonte, motivo)`. O atual fica limitado entre 0 e o máximo. Publica **um único** evento `ResourceChanged` ("recurso mudou") por (ator, recurso) no lote, com o campo `Zeroed` verdadeiro só quando uma alteração fez a **transição** para zero; um recurso que já estava em 0 e recebe outra alteração negativa dá `Zeroed` falso. Não há evento separado de "zerou" nem de "saiu do zero": `LeftZero` existe só no resultado síncrono que `alterar` devolve *(alinhado em 2026-12-25 às decisões do lote pós-stories)*. Este sistema **não** decide morte, quebra de postura ou falta de mana: o Dano (15), a Postura (16) e a Magia (22) decidem pelo resultado que a própria alteração devolve (antes, depois, zerou), dentro do lote do passo; os demais sistemas (HUD, Loot, Chefes) observam pelos eventos, entregues uma vez por passo (ADR-008, 2026-12-24).
 9. **Máximo muda.** Quando o máximo de um recurso muda, o atual mantém a proporção (F4). Um atual acima de zero nunca vira zero se o novo máximo for positivo. Mana com máximo zero fica em zero e permanece vazia ao recuperar capacidade.
 10. **Nascimento e retorno.** Ao nascer, os recursos começam cheios (vida e postura no máximo; mana no máximo). Recarregar a arena (Bootstrap 59) recria as fichas.
 11. **Genérico por ator.** Jogador e inimigos usam a mesma ficha e a mesma API. A diferença é só a origem da base (primários ou arquétipo).
@@ -79,7 +79,7 @@ Serve o **Pilar 3 (Poder conquistado não tem teto)** e protege o **Pilar 2 (Gol
 
 A ficha não tem estados de jogo. Cada chave tem dois estados internos: **Limpa** (cache válido) e **Suja** (um modificador entrou ou saiu desde o último cálculo). Leitura de uma chave Suja recalcula e volta a Limpa.
 
-Cada recurso tem três faixas observáveis: **Cheio** (atual = máximo), **Parcial** e **Zerado** (atual = 0). Só as transições para Zerado e a saída de Zerado geram eventos especiais; o resto gera "recurso mudou".
+Cada recurso tem três faixas observáveis: **Cheio** (atual = máximo), **Parcial** e **Zerado** (atual = 0). Toda mudança gera o mesmo evento "recurso mudou" (`ResourceChanged`); a transição para Zerado aparece nele como `Zeroed` verdadeiro, e a saída de Zerado aparece só como `LeftZero` no resultado síncrono de `alterar`, sem evento próprio *(alinhado em 2026-12-25 às decisões do lote pós-stories)*.
 
 ### Interactions with Other Systems
 
@@ -264,7 +264,7 @@ Lente qa-lead aplicada. **[Auto]** = teste de unidade (EditMode) com catálogo d
 6. **[Auto]** (F4) **GIVEN** vida 150/200, **WHEN** `vida_max` vai a 250, **THEN** atual 188. **WHEN** volta a 200, **THEN** atual 150. Mana 10/20 → 0/0 → 0/20 ao retirar e devolver capacidade.
 7. **[Auto]** (regra 4) **GIVEN** uma fonte com 4 modificadores, **WHEN** `remover_fonte`, **THEN** os 4 saem e as chaves afetadas voltam ao valor sem a fonte.
 8. **[Auto]** **GIVEN** a mesma fonte adicionando o mesmo modificador duas vezes, **THEN** o valor conta uma vez.
-9. **[Auto]** (regra 8) **GIVEN** vida 10, **WHEN** `alterar(vida, −25)`, **THEN** atual 0 e um único evento "vida zerou". **WHEN** `alterar(vida, +500)` num ator vivo com máximo 200, **THEN** atual 200.
+9. **[Auto]** (regra 8) **GIVEN** vida 10, **WHEN** `alterar(vida, −25)`, **THEN** atual 0 e um único `ResourceChanged` com `Zeroed` verdadeiro; **WHEN** outro `alterar(vida, −5)` com a vida já em 0, **THEN** `Zeroed` falso *(alinhado em 2026-12-25 às decisões do lote pós-stories)*. **WHEN** `alterar(vida, +500)` num ator vivo com máximo 200, **THEN** atual 200.
 10. **[Auto]** (regra 6) **GIVEN** 1000 leituras seguidas de uma chave limpa, **THEN** zero alocações (verificado com o perfilador de memória do teste).
 11. **[Auto]** (regra 7) **GIVEN** um view model assinando `vida_max`, **WHEN** uma peça muda o valor, **THEN** exatamente um evento com antes e depois corretos.
 12. **[Auto]** (regra 11) **GIVEN** um inimigo e o jogador com o mesmo valor base de vida e os mesmos modificadores, **THEN** os valores finais são idênticos.

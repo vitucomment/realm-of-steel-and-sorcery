@@ -5,8 +5,8 @@
 > **Layer**: Foundation
 > **Type**: Integration
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-010: Física: camadas, cápsulas de atores, empurrões e detecção de golpes (com ADR-002, emenda C5)
 **ADR Decision Summary**: O ActionPlayer entrega o delta local à raiz; a Locomoção (3) é dona do yaw, rotaciona o delta pela frente nova e chama `CharacterController.Move` uma vez por ator na etapa 3. Se a parede bloqueia, o corpo para e a animação segue no tempo normal.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: MEDIUM
 **Engine Notes**: Física em `SimulationMode.Script`, `CharacterController` com `minMoveDistance = 0` (ADR-010). Teste PlayMode com a Locomoção real.
@@ -40,8 +40,8 @@
 
 *Do ADR-002 (Ordem dentro do passo) e do ADR-010 §2 e §6:*
 
-- O lado deste épico é a garantia de que o núcleo não lê o deslocamento aplicado: tempo, eventos e `ActionFinished` são idênticos com e sem parede. Não há nenhum caminho de retorno da Locomoção para o ActionPlayer.
-- Teste PlayMode: cena com parede na camada de cenário a 0,3 m, ator com a ação STEP (story 010) ou um golpe de 0,6 m; compara com a mesma ação sem parede: mesmo quadro de `ActionFinished`, mesma lista de eventos, posição final ≤ 0,3 m menos o raio da cápsula.
+- O lado deste épico é a garantia de que o núcleo não lê o deslocamento aplicado: tempo, eventos e `ActionFinished` (entregue ao `IActionFinishedSink`) são idênticos com e sem parede. O delta chega à Locomoção como `RootMotionDelta` com `PlanarXZ` em `Float2` (`Realm.Shared`, decisão 11 do lote do TD). Não há nenhum caminho de retorno da Locomoção para o ActionPlayer.
+- Teste PlayMode: cena com parede na camada de cenário a 0,3 m, ator com a ação STEP (story 010) ou um golpe de 0,6 m; compara com a mesma ação sem parede: mesmo quadro de `ActionFinished` no `IActionFinishedSink`, mesma lista de eventos, posição final ≤ 0,3 m menos o raio da cápsula.
 - Deslize lateral automático: fora (GDD, edge case; decisão do GDD 3 após o playtest).
 
 ---

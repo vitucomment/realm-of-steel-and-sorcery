@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Visual/Feel
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-003: Bootstrap, passo fixo de simulação e estados de jogo (§5), com ADR-015 (vibração em hardware)
 **ADR Decision Summary**: Gestos medidos em tempo real e entregues no mesmo passo; os dois esquemas funcionam ao mesmo tempo; a vibração só chega ao controle ativo.
-**ADR Version**: ADR-003 2026-12-24; ADR-015 2026-12-25
+**ADR Version**: ADR-003 2026-12-25; ADR-015 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: HIGH
 **Engine Notes**: Playtest em build de desenvolvimento (ou Editor) com controle Xbox real. Aproveitar para registrar as verificações de hardware abertas do ADR-015 (1, 2, 3 e 5): o controle vibra, para ao sair do Play/fechar o player, não volta a vibrar com valor antigo ao reconectar, e com Steam Input.

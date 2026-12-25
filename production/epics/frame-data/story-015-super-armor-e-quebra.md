@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-009: Runtime de arbitragem do Frame data e registro de atores (§4 "Super armor", §5; Implementation Guideline 10)
 **ADR Decision Summary**: A super armor é decidida pelo Impacto (18) na hora do pedido de reação, consultando `GetSuperArmorLevel(actor)` (intervalo `(prevFrame, curFrame]`, 0 se nenhuma); golpe absorvido não gera reação ao 5. A quebra ignora a super armor.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: C# puro.

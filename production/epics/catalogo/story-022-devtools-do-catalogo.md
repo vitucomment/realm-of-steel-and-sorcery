@@ -5,8 +5,8 @@
 > **Layer**: Foundation
 > **Type**: UI
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -40,7 +40,8 @@
 
 *Do ADR-007 §5 e ADR-004 §5/§5c:*
 
-- Asmdef `Realm.Foundation.Catalog.DevTools` em `Assets/Game/Foundation/Catalog/DevTools/`, com `defineConstraints: ["UNITY_EDITOR || DEVELOPMENT_BUILD"]`, referenciando `Realm.Foundation.Catalog` e `Realm.Foundation.DevTools`; linha na matriz de assemblies.
+- Asmdef `Realm.Foundation.Catalog.DevTools` em `Assets/Game/Foundation/Catalog/DevTools/`, com `defineConstraints: ["UNITY_EDITOR || DEVELOPMENT_BUILD"]`, referenciando `Realm.Foundation.Catalog`, `Realm.Foundation.DevTools` e Abstractions (`IDevInstaller`, `IDevScope`); linha na matriz de assemblies.
+- `CatalogDevInstaller` implementa `IDevInstaller.Install(IDevScope scope)` com `Order ≥ 100` (decisão 13b do lote do TD): resolve o `IDevRegistry` publicado pelo núcleo (Order 0) para registrar o painel e o comando `recarregar`, e o catálogo do runtime pelo mesmo escopo; não publica tipo já registrado no runtime.
 - O catálogo concede `[assembly: InternalsVisibleTo("Realm.Foundation.Catalog.DevTools")]` e declara `internal interface ICatalogDevView` (estado, `Version`, listas por tipo, últimos erros de ausente, erros da última recarga). A extensão lê só por ela.
 - `recarregar` chama `ContentCatalog.Reload` (story 021). Aviso de edição no Play Mode: no Editor, detectar alteração do asset original (o jogo usa a cópia) e manter o aviso até sair do Play Mode.
 - Verificação de integridade (story 007) a cada recarga e a cada `intervalo_hash` (padrão 2 s de tempo real, em lotes, ADR-004 §5c), com o valor vindo de dados.

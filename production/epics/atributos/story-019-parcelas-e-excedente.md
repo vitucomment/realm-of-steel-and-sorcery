@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-008: Atributos, recursos, eventos de passo e view models sem alocação (§6; Key Interfaces `GetBreakdown`, `GetFlags`)
 **ADR Decision Summary**: Consultas para a UI escrevem num `Span<T>` fornecido por quem chama e devolvem quantos itens escreveram (`GetBreakdown(actor, key, Span<ModifierView>)`); `AttributeFlags` traz `AtLimit` e `Excess`.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: C# puro, `Span<T>` do .NET Standard 2.1.

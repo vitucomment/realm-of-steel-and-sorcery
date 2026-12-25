@@ -5,8 +5,8 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-003: Bootstrap, passo fixo de simulação e estados de jogo (§5), com ADR-009 (`IActionRequestSink`)
 **ADR Decision Summary**: Gestos medidos em tempo real de interface pelos carimbos das bordas; a etapa 1 consome as bordas do passo e entrega os pedidos voluntários por `IActionRequestSink.Request(ActorId, in ActionRequest)` ao buffer do Frame data, no mesmo passo, antes da arbitragem (etapa 2).
-**ADR Version**: ADR-003 2026-12-24; ADR-009 2026-12-24
+**ADR Version**: ADR-003 2026-12-25; ADR-009 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: MEDIUM
 **Engine Notes**: Reconhecedor em C# puro por botão (estados Solto → Apertado → Segurando → Solto, GDD 1 States and Transitions), alimentado pelas bordas do buffer (story 003). Teste EditMode com `IActionRequestSink` falso que registra o índice do passo de cada pedido.
@@ -42,7 +42,7 @@
 
 - `GestureRecognizer` por ação de input, configurado pela tabela da story 002: botão sem `Hold` emite `Tap` no aperto (`instante_do_pedido = t_apertado`); botão com `Hold` emite `Tap` só na soltura antes de `t_segurar` (story 011 cobre o caso com `Press`).
 - `GestureRequestRouter` traduz gesto → `ActionRequest` (tabela) e chama `Request(playerId, in request)`.
-- **Contradição de formato a relatar:** o GDD 1 (regra 8) diz que o pedido carrega quadro de criação e direção da intenção; o `ActionRequest` do ADR-009 tem só `Category`, `Specific` e `Source`. Implementar pelo ADR-009 (a direção sai do instantâneo, story 009; a idade do buffer é do 5) e registrar.
+- **Contradição de formato a relatar:** o GDD 1 (regra 8) diz que o pedido carrega quadro de criação e direção da intenção; o `ActionRequest` do ADR-009 tem só `Category`, `Specific` e `Source`. Implementar pelo ADR-009 (a direção sai de `InputStepSnapshot.PlayerIntent.DirectionWorldXZ`, story 009; a idade do buffer é do 5) e registrar.
 - Slots: `slot_n` vazio é entregue igual; o 5 descarta (borda do GDD 1). No Controle, o acorde LB + botão frontal é tratado pelo binding do asset (story 001).
 - `t_segurar` em segundos de tempo real, de `InputTuningDef`.
 

@@ -5,7 +5,7 @@
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-003: Bootstrap, passo fixo de simulação e estados de jogo
 **ADR Decision Summary**: Derrota é estado do `GameStateMachine`; seus timers usam `UiTime`, e o `GameClock` zera a escala só depois de `t_congelar_derrota` (0,5 s reais), com o mundo correndo a 1× sem input de gameplay nesse intervalo.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: C# puro com relógio `UiTime` falso. O "continuar" chega como comando (do `IUiSystemRequests` da tela de derrota, story 030); aqui é um método do controlador da Derrota.

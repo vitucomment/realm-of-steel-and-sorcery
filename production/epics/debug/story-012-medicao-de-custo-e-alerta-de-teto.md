@@ -5,7 +5,7 @@
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-007: Estrutura de código: assemblies por módulo, debug condicional e testes (§5, núcleo com "medição de custo")
 **ADR Decision Summary**: O núcleo `Realm.Foundation.DevTools` reúne console, registro de painéis e comandos, sobreposições e medição de custo; ligado, o debug custa até `teto_debug` por quadro, fora do orçamento do jogo.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: O relógio de medição é injetado (`Stopwatch` no jogo, relógio falso no teste) para o teste ser determinístico.

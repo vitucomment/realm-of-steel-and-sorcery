@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Integration
 > **Estimate**: L
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-003: Bootstrap, passo fixo de simulação e estados de jogo (com ADR-010 §2 e §6)
 **ADR Decision Summary**: Laço próprio de passo fixo de 1/60 s de tempo de jogo; a Locomoção roda na etapa 3, depois do `ActionPlayer.Tick`, em ordem de `ActorId`; `Physics.SyncTransforms()` na 3b; interpolação só no filho visual.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: HIGH
 **Engine Notes**: Verificação 1 do ADR-003 e 1–2 do ADR-010: com `SimulationMode.Script`, `autoSyncTransforms = false` e sem `Physics.Simulate`, `CharacterController.Move` colide com parede da camada 6, dois controladores na camada 8 se atravessam e `minMoveDistance = 0` aplica 0,1 mm.

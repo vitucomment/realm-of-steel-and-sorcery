@@ -5,8 +5,8 @@
 > **Layer**: Core
 > **Type**: UI
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-008: Atributos, recursos, eventos de passo e view models sem alocação (§3, `IAttributesDevView` e buffer circular de escritas), com ADR-007 §5 (extensões `*.DevTools`)
 **ADR Decision Summary**: `Realm.Core.Attributes.DevTools` lê o módulo só pela `IAttributesDevView` interna e escreve só pelos canais públicos declarados (`IModifierWriter` com `SourceId.Debug`); o assembly tem `defineConstraints: ["UNITY_EDITOR || DEVELOPMENT_BUILD"]` e é descoberto por `IDevInstaller`.
-**ADR Version**: ADR-008 2026-12-24; ADR-007 2026-12-24
+**ADR Version**: ADR-008 2026-12-25; ADR-007 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: MEDIUM (a tecnologia de painel é a do núcleo do debug; o 58 continua LOW)
 **Engine Notes**: O painel desenha com o `DevDrawContext` do núcleo do `debug`, no `LateUpdate`, só enquanto aberto. `IAttributesDevView` é `internal` no 58: exige `InternalsVisibleTo("Realm.Core.Attributes.DevTools")`, que a regra 5 do `Check-Assemblies.ps1` confere.
@@ -44,6 +44,7 @@
 - Asmdef `Realm.Core.Attributes.DevTools` em `Assets/Game/Core/Attributes/DevTools/`, referências: `Realm.Core.Attributes`, `Realm.Core.Attributes.Writing`, `Realm.Foundation.DevTools`, `Realm.Shared`, `Realm.Foundation.Abstractions`; linha na matriz.
 - `IAttributesDevView` (no 58, `internal`): `CopySheet` escreve linhas (chave, base, final, flags) e parcelas; mais a leitura do buffer circular de escritas de `Alter` (§3, restrição por recurso). O buffer circular nasce nesta story se ainda não existir.
 - `mod <chave> <op> <valor>`: a chave é resolvida por nome **no comando** (fora do passo); `op` aceita `plano`, `percentual`, `multiplicador`. Uma segunda chamada com a mesma chave e operação substitui (story 006).
+- O `AttributesDevInstaller` é extensão (Order ≥ 100): recebe o `IDevScope` em `IDevInstaller.Install` e resolve o `IDevRegistry` que o núcleo (Order 0) publicou nele (lote do TD, decisão 13). Registrar a fábrica do painel no `IDevRegistry` é registro de fábrica, compatível com a regra "só registra fábricas" (decidido pelo Igris 2026-12-25).
 - O comando `deus`/imortalidade não entra aqui (épicos do Dano e da Postura, conforme EPIC do `debug`).
 - O painel só lê enquanto aberto; fechado, custo zero (TR-debug-004).
 

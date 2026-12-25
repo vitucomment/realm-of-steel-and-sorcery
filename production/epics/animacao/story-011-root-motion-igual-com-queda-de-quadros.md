@@ -5,8 +5,8 @@
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -16,10 +16,10 @@
 
 **ADR Governing Implementation**: ADR-002: Execução de ações e animação por PlayableGraph manual
 **ADR Decision Summary**: O delta de root motion é amostrado da trilha entre dois tempos da ação (`trilha(t1) − trilha(t0)`), nunca multiplicado pelo delta de tempo, então o total não depende do tamanho dos passos.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
-**Engine Notes**: C# puro no núcleo, EditMode. A trilha do teste vem da fábrica (ou da definição do STEP gerada na story 010, lida como dado).
+**Engine Notes**: C# puro no núcleo, EditMode. A trilha do teste vem da fábrica (ou do `ActionAnimationData` do STEP gerado na story 010, lido como dado).
 
 **Control Manifest Rules (this layer)**:
 - Required: o núcleo é C# puro, testável em EditMode com relógio injetado
@@ -41,6 +41,7 @@
 
 - "Queda para 20 fps" no núcleo = deltas de jogo maiores por chamada de `Tick` (o `SimulationLoop` passaria vários passos de 1/60 s; o teste cobre os dois: vários passos por quadro e um delta grande), sem mudar o tempo total.
 - Em loop, o delta acumula os trechos atravessados nas viradas de ciclo (F4/F5: "acumular o root motion dos trechos atravessados"); o caso com virada entra no mesmo teste.
+- `RootMotionDelta.PlanarXZ` é `Float2` (`Realm.Shared`, decisão 11 do lote do TD): o teste soma e compara em `Float2`, sem `Vector2`.
 - Interpolação linear entre amostras de 60 Hz; o fim travado em `duracao` não acrescenta deslocamento.
 
 ---

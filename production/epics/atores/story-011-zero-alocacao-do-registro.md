@@ -5,7 +5,7 @@
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-009: Runtime de arbitragem do Frame data e registro de atores (verificação no padrão do ADR-008)
 **ADR Decision Summary**: Zero alocação no combate: estado em arrays por slot, sem LINQ nem closures no passo; nascimentos em combate passam pelo registro a cada passo.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: `Is.Not.AllocatingGCMemory()` vem de `UnityEngine.TestTools.Constraints`; funciona porque o asmdef de teste tem engine, embora o módulo não tenha.

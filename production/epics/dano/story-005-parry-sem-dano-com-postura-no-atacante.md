@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-001: Resolução de acertos em um passo de simulação (tabela de pulos; Validation Criteria, "Parry")
 **ADR Decision Summary**: `DefenseOutcome` = Parry ou Contramagica faz o 15 pular os estágios 3 e 5 e rodar o 4 (postura no atacante) e o 6; o 13 nunca devolve `Stop` por parry, porque o parry é uma anotação e o pulo é do 15.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: C# puro.

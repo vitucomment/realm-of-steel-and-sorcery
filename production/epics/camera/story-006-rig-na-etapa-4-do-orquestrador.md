@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Integration
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-005: Câmera própria de terceira pessoa com lock-on por candidatos (itens 1 e 3), com ADR-003 §4 (etapa 4 do `LateUpdate`)
 **ADR Decision Summary**: O orquestrador do ADR-003 chama `CameraRig.Update(uiDelta, gameDelta)` depois da pose; o `CameraView` (MonoBehaviour fino) escreve no Transform da `Camera`; o ponto de câmera é filho do filho visual interpolado do jogador.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: MEDIUM
 **Engine Notes**: PlayMode com cena de teste mínima (GameRoot de teste, um ator com raiz de simulação + filho visual). O `CameraView` não pode ter `Update`/`LateUpdate`; a ordem vem só do orquestrador (`DefaultExecutionOrder` dele, ADR-003).

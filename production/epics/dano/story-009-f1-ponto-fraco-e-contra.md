@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-001: Resolução de acertos em um passo de simulação (estágio 3; Consequências, caso "Tronco e costas vulneráveis, mesmo golpe")
 **ADR Decision Summary**: A F1 do estágio 3 aplica `mult_situacao = (ponto_fraco ? mult_ponto_fraco : 1) × (contra ? mult_contra : 1) × (alvo_quebrado ? mult_quebra : 1)`; a parte `ponto_fraco` chega no pacote, já escolhida pelo Ataque.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: C# puro.

@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-003: Bootstrap, passo fixo de simulação e estados de jogo (§4 e §5)
 **ADR Decision Summary**: O Input System roda no modo dinâmico, por quadro; o Input grava bordas (`started`, `performed`, `canceled`) por callback num buffer próprio com `ctx.time`; a etapa 1 de cada `Tick` consome as bordas com tempo ≤ fim daquele passo (instante real interpolado pela fração do acumulador, inclusive sob lentidão), e cada borda é consumida uma vez só.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: HIGH
 **Engine Notes**: Verificação 5 do ADR-003: `ctx.time` atribui o aperto ao passo correto a 30, 60 e 144 fps. O buffer é C# puro (borda = ação, fase, carimbo `double`), testável em EditMode sem `InputTestFixture`; o adaptador fino dos callbacks é a única parte com Input System. `InputTestFixture` não entrega eventos em `-batchmode` (spike do ADR-013, item 6): o teste do adaptador roda no Editor com foco.

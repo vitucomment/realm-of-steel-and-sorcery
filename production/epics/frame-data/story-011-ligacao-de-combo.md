@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-009: Runtime de arbitragem do Frame data e registro de atores (§3 item 3; com ADR-002 emenda C2)
 **ADR Decision Summary**: Aceito o pedido, a ação concreta é resolvida pela ligação de combo já resolvida para `ActionId` na ficha, e a ordem vai por `IActionCommandSink.PlayAction(ator, ação, isCancel: estado ≠ Livre)`.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: C# puro; dublê de `IActionCommandSink` que grava as chamadas.

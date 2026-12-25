@@ -5,8 +5,8 @@
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-002: Execução de ações e animação por PlayableGraph manual
 **ADR Decision Summary**: Durante uma mistura a lógica usa a ação nova, cujo tempo já corre desde o quadro 0 da ordem; a mistura é só visual (três slots em rodízio no grafo).
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: C# puro no núcleo: estado de reprodução e progresso da mistura, sem grafo.
@@ -43,6 +43,7 @@
 - `Blending` entra com mistura > 0; `Executing` com mistura 0 ou no fim da mistura. O progresso da mistura avança com o **tempo da ação** (congela junto no hit-stop e na pausa, edge case do GDD).
 - O núcleo expõe o progresso e a duração da mistura para a pose (story 009); a duração vem da F3 (story 007), aqui é dada pelo teste.
 - Eventos disparam normalmente durante a mistura (já garantido pela story 002).
+- `IActionClock` reflete o tempo da ação nova desde o quadro 0 da ordem, também durante a mistura, para todo consumidor que o obtém por `IActionClockProvider.Get(ActorId)` (story 004).
 
 ---
 

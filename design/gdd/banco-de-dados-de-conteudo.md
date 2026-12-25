@@ -68,11 +68,12 @@ O que essa fantasia exige do resto do design: IDs que nunca mudam (Core Rules 2 
 
 | Estado | Entra quando | Sai para | Gatilho | O que responde |
 |---|---|---|---|---|
-| **Não inicializado** | Processo aberto | Carregando catálogo | Bootstrap inicia o serviço (primeiro da ordem) | Nada (consulta antes do boot = erro de programação, registrado) |
-| **Carregando catálogo** | Início do serviço | Pronto | Metadados carregados e índices montados | Nada |
-| | | Falhou | Erro de carga, catálogo corrompido ou vazio | — |
+| **Não iniciado** | Processo aberto | Pronto | Bootstrap inicia o serviço (primeiro da ordem) e o catálogo é montado | Nada (consulta antes do boot devolve inválido e registra "consulta antes do boot") |
+| | | Falhou | Erro de carga, manifesto ausente, catálogo corrompido ou vazio | — |
 | **Pronto** | Catálogo montado | (permanente até fechar o jogo) | — | Consultas por ID, tipo e tag |
 | **Falhou** | Erro na carga | — | — | Nada; o Bootstrap vai para o estado Erro ("Falha ao iniciar: Banco de dados") |
+
+São três estados (ADR-004 §5b); a montagem do catálogo acontece dentro da transição Não iniciado → Pronto, sem estado "Carregando" observável *(alinhado em 2026-12-25 às decisões do lote pós-stories)*.
 
 A validação (regra 7) não é um estado em tempo de jogo: roda no Editor e no build. Um build que passou pela validação nunca chega ao jogador com um ID duplicado.
 
@@ -218,7 +219,7 @@ O banco quase não tem knobs de jogo: os números do jogo moram nas definições
 | meta_t_catalogo | 1.0 s | 0.5–2.0 s | Boot lento sem aviso | Aviso de build falso | F2; tempo de Inicialização do Bootstrap (59) |
 | teto_consultas_quadro | 0.1 ms | 0.05–0.5 ms | Consultas a cada quadro passam despercebidas | Aviso falso em luta de grupo | F3 |
 | tamanho_max_id | 64 caracteres | 32–128 | IDs ilegíveis em logs | IDs truncados e pouco descritivos | Regra 2 |
-| idioma_base | pt-BR | id de idioma | — | — | Localização (53) |
+| idioma_base | pt-BR | id de idioma | — | — | Localização (53). **Só documental:** a fonte única do idioma base é o `FallbackCode` dos locales (ADR-013); este knob não é lido pelo código *(alinhado em 2026-12-25 às decisões do lote pós-stories)* |
 
 `max_cadeia_apelidos` (8) é constante, não knob: aumentá-lo só esconderia uma tabela de apelidos que precisa de limpeza.
 

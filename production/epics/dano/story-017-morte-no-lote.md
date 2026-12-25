@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-001: Resolução de acertos em um passo de simulação (item 4; "Vida e morte: três estados com nomes distintos"; "Canais de passo do 15"), com ADR-008 (`ResourceChange.Zeroed`) e ADR-009 (`IForcedRequestSink`)
 **ADR Decision Summary**: A morte vem de `ResourceChange.Zeroed` devolvido pelo `Alter`, nunca do evento; o 15 marca `LifeState.Dead` na hora, dentro do lote, envia o forçado Morte por `IForcedRequestSink.RequestForced` e publica `ActorDied` (sem fusão); um ator `Dead` não recebe mais pacotes no mesmo lote.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: C# puro.

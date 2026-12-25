@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Visual/Feel
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-005: Câmera própria de terceira pessoa com lock-on por candidatos (módulo Framing)
 **ADR Decision Summary**: Enquadramentos de dados (distância, altura, ombro, campo de visão) com mistura; o travado de chefe recua, desce e olha para cima.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: Run-and-observe por `.claude/docs/run-and-observe.md`; capturas na resolução de referência 1920×1080 (16:9) e uma em 21:9 (ADR-005, verificação 3).

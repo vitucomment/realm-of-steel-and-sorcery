@@ -5,8 +5,8 @@
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-003: Bootstrap, passo fixo de simulação e estados de jogo (emenda do aceite do ADR-013 na etapa 7)
 **ADR Decision Summary**: Depois do laço, o `LateUpdate` roda numa ordem fixa no orquestrador, não espalhada em scripts: interpolação do filho visual, pose, peças presas a ossos, câmera, flush sem passo, despachante de apresentação e UI.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: MEDIUM
 **Engine Notes**: O núcleo da ordem é C# puro com participantes registrados por etapa. Só o adaptador (`GameRoot.LateUpdate`, com `DefaultExecutionOrder`) toca a engine.
@@ -41,10 +41,11 @@
 *Do ADR-003 §4 e ADR-013 §3:*
 
 - Participantes registrados na composição por etapa (`LateStage`); a lista congela depois dela. Um participante por etapa em 4 e 7 (câmera e `IUiFrameDriver`); listas em 1, 2, 3 e 6.
+- O orquestrador (Foundation) não referencia `IUiFrameDriver` (Presentation): ele chama os participantes por `ILateFrameParticipant { LateStage Stage { get; } void LateTick(); }` (Abstractions; ADR-003 §4, emenda 2026-12-25), e `IUiFrameDriver` estende esse contrato (ADR-013). A etapa 7 é testada com um participante falso de `LateStage` da UI; o caminho crítico do M1 não espera o épico `ui-base`.
 - `alpha` vem do `SimulationLoop` (story 006). Depois de um passo manual de debug, `alpha = 1` (story 008).
 - `IInterpolated.Capture()` é chamado ao fim de cada `Tick` pelo laço; `Interpolate(alpha)` escreve só no filho visual, como deslocamento local à raiz.
 - Etapa 5: a ordem flush → liberações → nascimentos é do ADR-008 e do ADR-009; liberações e nascimentos são chamados pelo contrato do registro de atores (Abstractions), cuja implementação é do épico `atores`.
-- O `IUiFrameDriver` é o único consumidor de UI que recebe `IGameClock` e `IGameState` (ADR-013 §4); aqui só a chamada na etapa 7.
+- O `IUiFrameDriver` é o único consumidor de UI que recebe `IGameClock` e `IGameState` (ADR-013 §4); aqui só a chamada da etapa 7, pelo `ILateFrameParticipant`.
 - Teste com fakes que registram a etapa; dois cenários: quadro com 1 passo (etapa 5 não roda) e quadro com 0 passos (etapa 5 roda antes da 6).
 
 ---
@@ -69,9 +70,9 @@
 *Do qa-lead (QL-STORY-READY ADEQUATE, 2026-12-25):*
 
 - **AC-1**: ordem das etapas do `LateUpdate` (fakes de cada etapa gravando num registro comum)
-  - Given: um fake por etapa 1–7, com `alpha` conhecido vindo do laço
+  - Given: um `ILateFrameParticipant` falso por etapa 1–7 (o da 7 faz o papel do `IUiFrameDriver`), com `alpha` conhecido vindo do laço
   - When: o orquestrador roda um quadro em que nenhum passo rodou
-  - Then: o registro é exatamente 1 (`Interpolate(alpha)` com o alpha do laço), 2, 3, 4, 5a flush → 5b liberações → 5c nascimentos, 6, 7 (`LateTick`)
+  - Then: o registro é exatamente 1 (`Interpolate(alpha)` com o alpha do laço), 2, 3, 4, 5a flush → 5b liberações → 5c nascimentos, 6, 7 (`LateTick` do participante de UI)
   - Given: um quadro em que ao menos um passo rodou
   - Then: a etapa 5 inteira não é chamada; as demais sim, na mesma ordem
   - Given: orquestrador aquecido

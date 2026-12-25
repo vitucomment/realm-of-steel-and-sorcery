@@ -5,8 +5,8 @@
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-002: Execução de ações e animação por PlayableGraph manual
 **ADR Decision Summary**: O núcleo integra `dt × vel_local × vel_acao`; `RequestLocalSpeed` guarda pedidos com duração em tempo de jogo e aplica o menor; pedido feito durante o `Tick` vale no próximo passo.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: C# puro no núcleo. O asset de configuração (`ScriptableObject`) é lido por referência direta pelo instalador (ADR-004: configuração fora do catálogo) e convertido em struct para o núcleo.
@@ -44,7 +44,7 @@
 - `vel_acao = clamp(velocidade_base × mod_velocidade, vel_min_acao, vel_max_acao)`; `delta_t_acao = delta_t_jogo × vel_local × vel_acao`.
 - `mod_velocidade` chega por uma entrada injetada no núcleo (provedor por ator); o dono do valor é Atributos (58), fora deste épico. Sem provedor, vale 1.
 - `LocalSpeedRequests`: pedidos `(SpeedSourceId, speed, gameSeconds)`, capacidade fixa, sem alocação; vale o menor ativo; cada um expira pela própria duração contada em **tempo de jogo** (não em tempo de ação). Sem pedidos, `vel_local = 1`. Ao expirar o menor, vale o próximo (edge case do GDD).
-- `IsFrozen` = velocidade efetiva 0; `EffectiveSpeed` = `vel_local × vel_acao` do último passo.
+- `IsFrozen` = velocidade efetiva 0; `EffectiveSpeed` = `vel_local × vel_acao` do último passo. Os consumidores leem os dois pelo `IActionClockProvider.Get(ActorId)` (story 004); para ator não vivo o relógio nulo devolve congelado e quadro 0.
 - `AnimationConfig` (ScriptableObject): `vel_min_acao` 0.8, `vel_max_acao` 1.25, `mistura_cancelamento` 0.05, `teto_animacao` 2.0 ms, `ik_pes_ativo` ligado, com as faixas seguras do GDD validadas no `OnValidate` do Editor.
 - O "teto de velocidade da preparação" (campo da ficha do Frame data 5, Chefes 21) fica como ponto de extensão documentado: o critério pede "sem teto adicional".
 

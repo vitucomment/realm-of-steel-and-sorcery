@@ -5,8 +5,8 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-005: Câmera própria de terceira pessoa com lock-on por candidatos (item 2)
 **ADR Decision Summary**: A órbita do `CameraRig` usa o tempo de interface e o ângulo vertical fica entre `pitch_min` e `pitch_max` do asset de configuração.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: Matemática pura sobre o estado da órbita; sem API de engine.
@@ -41,7 +41,7 @@
 
 - `CameraOrbit` aplica `clamp(pitch, pitch_min, pitch_max)` depois de somar o delta, nunca antes; o excesso é descartado, não acumulado (voltar a descer responde no primeiro quadro).
 - Os limites do enquadramento travado (−20° / 35°, Tuning Knobs) entram junto com o enquadramento travado (story 017); aqui só os limites livres. Deixe a função receber os limites como parâmetro.
-- Teste com a fonte falsa de `ICameraInputSource` da story 001.
+- Teste com a fonte falsa de `ICameraInputSource` da story 001 (`ConsumeOrbit()` com `PointerDelta`).
 
 ---
 

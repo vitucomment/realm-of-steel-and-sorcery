@@ -5,8 +5,8 @@
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-002: Execução de ações e animação por PlayableGraph manual (emenda do ADR-009)
 **ADR Decision Summary**: O 4 marca o ator como Morto só depois de tocar uma ação de categoria `morte`; daí em diante devolve `IgnoredDead` para qualquer ordem. Ações de morte congelam no último quadro: o núcleo para em `duracao` e o grafo continua posando esse tempo.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: C# puro, EditMode; log por `IDiagnosticSink` (Abstractions) injetado.
@@ -39,10 +39,10 @@
 
 *Do ADR-002 (Morte e fim de ação) e do GDD (regra 14):*
 
-- `PlayAction` com ação de categoria `morte` (campo da `ActionDefinition`, story 007) entra normalmente (o 5 manda com `isCancel: true`, mistura de reação 0,03 s); os eventos restantes da ação interrompida não disparam (já garantido pela story 005).
+- `PlayAction` com ação de categoria `morte` (campo de `ActionAnimationData`, story 007) entra normalmente (o 5 manda com `isCancel: true`, mistura de reação 0,03 s); os eventos restantes da ação interrompida não disparam (já garantido pela story 005).
 - No fim da ação de morte: estado `Dead`, `t_acao` travado em `duracao`, sem volta ao Neutro. O tempo que o núcleo entrega à pose é `duracao` (a pose do grafo vem desse tempo; o teste confere o tempo entregue, a pose real fica coberta pela story 009).
 - Ordem em ator `Dead` → `PlayResult.IgnoredDead` + log com `ActorId` e `ActionId`; nada muda. Só a remoção (ou o ragdoll 19, VS) tira o ator de `Dead`.
-- `ActionFinished` da ação de morte: emitido uma vez no fim natural (regra do ADR-002), sem retorno ao Neutro.
+- `ActionFinished` da ação de morte: entregue uma vez ao `IActionFinishedSink` no fim natural (regra do ADR-002), sem retorno ao Neutro.
 
 ---
 

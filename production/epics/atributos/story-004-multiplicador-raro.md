@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-008: Atributos, recursos, eventos de passo e view models sem alocação (§1)
 **ADR Decision Summary**: A F1 multiplica o resultado pelo produto dos modificadores de operação `Multiplier`, depois dos planos e da soma dos percentuais; remover um modificador suja a chave e o próximo `Get` recalcula do zero.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: C# puro. Tolerância 1e-4 nas comparações.

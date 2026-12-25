@@ -5,7 +5,7 @@
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-003: Bootstrap, passo fixo de simulação e estados de jogo
 **ADR Decision Summary**: O `SceneTransitioner` só sai de Carregando quando todos os `IReadinessParticipant` (`Name`, `IsReady`) avisaram ou quando estoura `timeout_carregamento`, que leva a Erro.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: C# puro com relógio `UiTime` falso; o teste usa `timeout_carregamento` = 10 s num `BootstrapConfig` de teste (o mínimo da faixa segura).

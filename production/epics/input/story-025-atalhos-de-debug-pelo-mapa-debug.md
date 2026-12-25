@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Integration
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-007: Estrutura de código, assemblies, debug e testes (§5, `*.DevTools`; matriz de externos), com ADR-003 §5 (mapa `debug`)
 **ADR Decision Summary**: Cada módulo pode ter uma extensão `*.DevTools`, restrita a Editor e build de desenvolvimento, registrada no núcleo `Realm.Foundation.DevTools` por `DevInstaller`; `Unity.InputSystem` só é permitido a `Realm.Core.Input` e seus Authoring/DevTools, por isso o núcleo do debug lê os atalhos por `IDevHotkeySource` (decisão de 2026-12-25 na story 004 do épico `debug`) e a implementação real fica aqui.
-**ADR Version**: ADR-007 2026-12-24; ADR-003 2026-12-24
+**ADR Version**: ADR-007 2026-12-25; ADR-003 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: MEDIUM
 **Engine Notes**: `defineConstraints: ["UNITY_EDITOR || DEVELOPMENT_BUILD"]` e `[assembly: UnityEngine.Scripting.AlwaysLinkAssembly]` (ADR-007 §4–5). Teclas do mapa `debug` (story 001): ` ou F1 → Console, F2 → Panels, F3 → Overlays, F4 → DebugPause, F5 → Step. Quem liga o mapa `debug` é o Bootstrap (story 023 do épico `bootstrap`).

@@ -5,8 +5,8 @@
 > **Layer**: Foundation
 > **Type**: Integration
 > **Estimate**: L
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-003: Bootstrap, passo fixo de simulação e estados de jogo (§1, emendado pelo ADR-007 §4)
 **ADR Decision Summary**: A cena `Bootstrap` é a primeira do build e nunca descarrega; um único `GameRoot` cria os instaladores listados no `BootstrapConfig`, roda os `Install` nessa ordem (cada um registra fábricas preguiçosas) e resolve os serviços por construtor; só em Editor e build de desenvolvimento, depois, roda os `IDevInstaller` descobertos.
-**ADR Version**: 2026-12-24 (ADR-003 e ADR-007)
+**ADR Version**: 2026-12-25 (ADR-003 e ADR-007)
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: HIGH
 **Engine Notes**: `[UnityEngine.Scripting.Preserve]` em todo instalador com engine e `link.xml` com um `<assembly>` por nome completo (o curinga no nome do assembly não casa no linker do 6.7; emenda do spike no ADR-007). `DefaultExecutionOrder` no `GameRoot`. A descoberta de `IDevInstaller` por `AppDomain.CurrentDomain.GetAssemblies()` fica sob `#if UNITY_EDITOR || DEVELOPMENT_BUILD` (única exceção a `#if` em runtime).
@@ -44,8 +44,9 @@
 
 - `ServiceRegistry` implementa `IServiceRegistry` e `IServiceResolver` (Abstractions): fábricas preguiçosas, construção única por contexto na primeira resolução, ciclo é erro com a cadeia no diagnóstico.
 - `BootstrapConfig` (ScriptableObject, lido por referência direta, fora do catálogo) guarda os instaladores em ordem como `SerializableType`, cada um com a marca obrigatório/opcional, mais os knobs do GDD. Nunca alterado em runtime.
-- `GameRoot.Awake`: cria cada instalador pelo tipo, roda os `Install` na ordem, resolve os serviços, registra os `ISimulationStep` e os participantes do `LateUpdate`, e então (só Editor/dev) descobre e roda os `IDevInstaller` na ordem `(Order, nome do assembly)`. `Update`: `GameStateMachine.ResolvePending()` → `SimulationLoop`. `LateUpdate`: orquestrador (story 007).
+- `GameRoot.Awake`: cria cada instalador pelo tipo, roda os `Install` na ordem, resolve os serviços, registra os `ISimulationStep` e os participantes do `LateUpdate`, e então (só Editor/dev) cria o escopo de dev (`IDevScope : IServiceResolver` com `Publish<T>(T instance) where T : class`) sobre o resolvedor selado, descobre e roda os `IDevInstaller` na ordem `(Order, nome do assembly)`, cada `Install(IDevScope)`; o escopo fecha depois do último instalador de dev. `Resolve` procura primeiro no publicado e depois no runtime; publicar um tipo que o runtime já registra é erro (ADR-007 §5, emenda 2026-12-25). O núcleo DevTools (Order 0) publica o `IDevRegistry`; as extensões (Order ≥ 100) o resolvem. `Update`: `GameStateMachine.ResolvePending()` → `SimulationLoop`. `LateUpdate`: orquestrador (story 007).
 - **Ordem registrada no log.** Pelo ADR-007 §4, a ordem do `BootstrapConfig` decide a ordem dos `Install`, não a das construções (que seguem as dependências). O teste verifica a ordem dos `Install` (6 → 1 → 52) e a do `IDevInstaller` do Debug (56) por último, pois o 56 entra pela descoberta de DevTools e não pela lista (ADR-003 §1 emendado). Ver contradição registrada no relatório da criação das stories.
+- O `IDiagnosticSink` do Bootstrap é um distribuidor: guarda os últimos 64 diagnósticos num anel e expõe `IDiagnosticTap { void Attach(IDiagnosticSink listener); void Detach(IDiagnosticSink listener); }` (Abstractions); o anel é reenviado no `Attach`. O núcleo DevTools resolve o `IDiagnosticTap` e se anexa no próprio `Install` (ADR-007 §5, emenda 2026-12-25).
 - O teste PlayMode usa instaladores falsos em `Tests/Support` no lugar dos reais (catálogo, input e áudio ainda não existem), um `BootstrapConfig` de teste e verifica o `StateChanged(Inicialização → Carregando)`.
 - `link.xml` em `Assets/Game/` lista `Realm.Foundation.Bootstrap` pelo nome completo; a validação que compara essa lista com os asmdefs é do épico `catalogo` (`ContentValidator`).
 
@@ -88,6 +89,8 @@
   - Given (PlayMode, `Tests/PlayMode/Bootstrap/`): a cena Bootstrap com um `BootstrapConfig` de teste usando `FakeServiceInstallers`
   - When: o jogo inicia
   - Then: o log captado por `LogAssert`/listener tem a mesma ordem e o estado passa a Carregando
+  - Given: um `IDevInstaller` falso que publica um `IDevRegistry` falso e outro de Order maior que o resolve; um terceiro que publica um tipo já registrado pelo runtime
+  - Then: o segundo recebe o publicado; o terceiro falha com diagnóstico; depois do último instalador de dev, `Publish` falha
   - Edge cases: tipo de instalador inexistente no config falha com nome claro (não `NullReference`); instalador duplicado é recusado; em build sem dev, o 56 não aparece e a ordem dos outros se mantém
 
 ---

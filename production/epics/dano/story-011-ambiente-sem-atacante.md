@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-001: Resolução de acertos em um passo de simulação (item 1: ambiente usa atacante 0; estágio 3)
 **ADR Decision Summary**: Pacotes de ambiente têm atacante no slot 0 e `sem_defesa`; a F1 usa o `dano_base` do pacote no lugar do `dano_atk` e `mult_tipo_atk = 1`, com a resistência do alvo.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: C# puro.

@@ -5,7 +5,7 @@
 > **Layer**: Foundation
 > **Type**: Integration
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-007: Estrutura de código: assemblies por módulo, debug condicional e testes (§5 "Como o build final fica limpo", Validation Criteria)
 **ADR Decision Summary**: Duas barreiras: o `Check-Assemblies.ps1` reprova runtime que referencia `*.DevTools` (barreira principal, story 007 do épico `estrutura`), e o uso de tipo de `*.DevTools` em runtime não compila no Player. Esta story acrescenta a verificação do resultado: o build final não contém `Realm.Foundation.DevTools` nem os nomes dos comandos, em Mono e IL2CPP.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: MEDIUM
 **Engine Notes**: No spike, o DAG de desenvolvimento trouxe `Realm.Foundation.DevTools.dll` e o final não (`production/qa/evidence/spike-adrs-2026-12-25.md`). Em IL2CPP não há DLL no player: a busca é nos metadados (`global-metadata.dat`) e no binário (`GameAssembly.dll`) pelos nomes de tipo e de comando.

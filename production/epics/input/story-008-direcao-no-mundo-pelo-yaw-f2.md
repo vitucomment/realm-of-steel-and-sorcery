@@ -5,8 +5,8 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-005: Câmera própria de terceira pessoa com lock-on por candidatos (emendas C3 e C12)
 **ADR Decision Summary**: Na simulação, só o Input lê o `ICameraState` (o publicado no último `LateUpdate`), na etapa 1, ao montar o instantâneo; o yaw está em graus, no mundo. Input e Câmera não se referenciam: o contrato mora em Abstractions.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: MEDIUM
 **Engine Notes**: C# puro com `ICameraState` falso no teste; `Yaw` em graus com 0 = +Z do mundo (GDD 1 F2). Trigonometria em `float` (`MathF`), sem `UnityEngine.Mathf` no núcleo da fórmula.
@@ -43,7 +43,7 @@
 - `direção_mundo = (d.x·cos ψ + d.y·sin ψ, 0, −d.x·sin ψ + d.y·cos ψ)`, resultado unitário no plano XZ; direção nula continua nula.
 - Antes da primeira publicação da câmera (primeiro quadro de Jogando), usar o yaw do ponto de nascimento do jogador (borda do GDD 1; a câmera nasce atrás dele, regra 15 do GDD 2). Esse yaw chega ao Input na composição/nascimento; registrar de onde (registro de atores ou Locomoção) na implementação.
 - É o critério 15 do GDD da Câmera visto do lado do 1 (2 → 1).
-- `WorldDirectionMath.ToWorld(in Float2 d, float yawDeg)` pura.
+- `WorldDirectionMath.ToWorld(in Float2 d, float yawDeg)` pura. O resultado alimenta `MoveIntent.DirectionWorldXZ` (`Float2`, plano XZ, unitária ou zero; contrato de Abstractions, TD 2026-12-25 #19) montado na story 009. O resultado alimenta `MoveIntent.DirectionWorldXZ` (`Float2`, plano XZ, unitária ou zero; contrato de Abstractions, TD 2026-12-25 #19) montado na story 009.
 
 ---
 

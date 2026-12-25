@@ -5,7 +5,7 @@
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-003: Bootstrap, passo fixo de simulação e estados de jogo
 **ADR Decision Summary**: Pausa não é estado: é um pedido com dono e motivo, devolvido como `IDisposable` por `IGameClock.RequestPause(PauseReason)`; o jogo fica pausado enquanto houver pelo menos um pedido ativo.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: MEDIUM
 **Engine Notes**: O núcleo da contagem é C# puro. O adaptador de foco assina `Application.focusChanged` (evento estático da engine): desinscrever no `Dispose` e limpar em `RuntimeInitializeLoadType.SubsystemRegistration`, que não está na referência local (verificar no 6.7). `Application.runInBackground = true` é obrigatório para a perda de foco chegar como evento em vez de congelar a engine.

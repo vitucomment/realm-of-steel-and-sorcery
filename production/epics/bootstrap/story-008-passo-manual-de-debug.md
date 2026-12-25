@@ -5,8 +5,8 @@
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -16,10 +16,10 @@
 
 **ADR Governing Implementation**: ADR-003: Bootstrap, passo fixo de simulação e estados de jogo
 **ADR Decision Summary**: Sob pausa exclusiva de debug, cada F5 aceito executa exatamente um `Tick(1/60)` sem tocar o acumulador e sem ativar o mapa de gameplay; depois dele, `alpha = 1`.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
-**Engine Notes**: C# puro. A tecla F5 é do mapa `debug` e do épico debug; aqui só o canal `RequestManualStep()` do Bootstrap.
+**Engine Notes**: C# puro. A tecla F5 é do mapa `debug` e do épico debug; aqui só o canal `RequestSingleStep()` do Bootstrap, em `ISimulationDebugControl`.
 
 **Control Manifest Rules (this layer)**:
 - Required: o acumulador é `double`; o passo manual não o toca
@@ -39,9 +39,9 @@
 
 *Do ADR-003 §4 ("Passo manual de debug") e GDD regra 9:*
 
-- `RequestManualStep()` é aceito só se `Current == Jogando` e o único motivo de pausa ativo é `Debug`. Qualquer outro motivo ou estado descarta o pedido **no próprio quadro**, sem acumular passos para depois.
-- Aceito: o laço executa um `Tick(1/60)` no quadro seguinte, sem tocar o acumulador; `GameScale` continua 0; o mapa de gameplay continua desligado; `alpha = 1` depois do passo.
-- O canal fica na API pública do Bootstrap (o debug só escreve por canais declarados, ADR-007 §5) e existe no build final sem chamador (risco aceito no EPIC do debug).
+- O canal é `ISimulationDebugControl.RequestSingleStep()` (`bool`; contrato em `Realm.Foundation.Bootstrap`, ADR-003 §4, emenda 2026-12-25; registrado pelo instalador do Bootstrap, resolvido só por `*.DevTools`). É aceito só se `Current == Jogando` e o único pedido de pausa ativo tem `PauseReason.Debug`; devolve `false` nos demais casos. Qualquer outro motivo ou estado descarta o pedido **no próprio quadro**, sem acumular passos para depois.
+- Aceito: o laço executa um `Tick(1/60)` no próximo `Update`, depois da fila de transições, fora do acumulador; `GameScale` continua 0; o mapa de gameplay continua desligado; `alpha = 1` depois do passo.
+- O canal fica na API pública do Bootstrap (o debug só escreve por canais declarados, ADR-007 §5) e existe no build final sem chamador (risco aceito no EPIC do debug); só os assemblies `*.DevTools` o resolvem (conferido em revisão de código).
 
 ---
 
@@ -63,12 +63,12 @@
 
 *Do qa-lead (QL-STORY-READY ADEQUATE, 2026-12-25):*
 
-- **AC-1**: passo manual de 1/60 s (o "F5" do critério é exercitado por `RequestManualStep()`; a tecla é do épico `debug`)
+- **AC-1**: passo manual de 1/60 s (o "F5" do critério é exercitado por `RequestSingleStep()`; a tecla é do épico `debug`)
   - Given: Jogando com um único pedido de pausa de motivo Debug
-  - When: `RequestManualStep()` e o quadro seguinte rodam
+  - When: `RequestSingleStep()` e o quadro seguinte rodam
   - Then: exatamente 1 `Tick(1/60)`; acumulador inalterado; escala continua 0; mapa de gameplay continua desligado; `alpha == 1`
   - Given: pausa Debug e pausa Foco ativas ao mesmo tempo
-  - When: `RequestManualStep()`, e depois o foco volta
+  - When: `RequestSingleStep()`, e depois o foco volta
   - Then: nenhum tick no quadro seguinte nem depois da volta do foco (o pedido foi descartado no próprio quadro, com registro)
   - Edge cases: pedido fora de Jogando (Carregando, Derrota) descartado; pedido sem pausa nenhuma descartado; três pedidos no mesmo quadro dão 1 tick, não 3; pausa Menu + Debug também recusa
 

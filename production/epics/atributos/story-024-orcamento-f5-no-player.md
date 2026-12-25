@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Integration
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-008: Atributos, recursos, eventos de passo e view models sem alocação (§1 Cálculo; Performance Implications; Engine Compatibility, verificação 2)
 **ADR Decision Summary**: Recálculo O(capacidade ≤ 48) só nas chaves sujas; orçamento de 0,2 ms para 20 fichas com 10 trocas no mesmo passo, medido só num player de desenvolvimento, em Mono e em IL2CPP (a medida no Editor, em modo Debug, não vale).
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: MEDIUM
 **Engine Notes**: `Measure.Method(...)` de `Unity.PerformanceTesting` 6.7.0 (a confirmar), permitido só para asmdefs de teste (matriz). Rodar com `-testPlatform` de player standalone de desenvolvimento, uma vez com backend Mono e outra com IL2CPP.

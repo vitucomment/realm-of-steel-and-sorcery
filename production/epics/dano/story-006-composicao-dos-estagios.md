@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-001: Resolução de acertos em um passo de simulação ("Estágios", item Composição; Validation Criteria)
 **ADR Decision Summary**: Cada estágio é injetado pelo construtor do serviço do 15 no instalador da arena, um implementador por estágio; falta de estágio obrigatório (2, 4 ou 6) ou dois implementadores é erro de composição, nunca pulo silencioso; os registros congelam ao fim da composição.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: C# puro.

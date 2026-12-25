@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-001: Resolução de acertos em um passo de simulação (seção "Derrota"; caso "Troca letal na fase final"), com ADR-003 (`IGameOutcomeSink`, fila do `GameStateMachine`)
 **ADR Decision Summary**: O 15 chama `IGameOutcomeSink.ReportDefeat()` no máximo uma vez por passo, ao fechar o lote, se o slot 1 ficou `Dead`; na morte simultânea de jogador e chefe só `ReportDefeat` é chamado; a chamada só enfileira o pedido no `GameStateMachine`, idempotente.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: C# puro; `IGameOutcomeSink` está em `Realm.Foundation.Abstractions`.

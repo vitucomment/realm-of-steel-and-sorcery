@@ -5,8 +5,8 @@
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: L
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-003: Bootstrap, passo fixo de simulação e estados de jogo (com as emendas do ADR-008 e do ADR-009 na ordem do `Tick`)
 **ADR Decision Summary**: Um laço próprio em passo fixo de 1/60 s de tempo de jogo roda no `Update` do `GameRoot`, alimentado por `Time.unscaledDeltaTime × escala_tempo_jogo`, e executa os `ISimulationStep` registrados por etapa; a física fica em modo `Script` com `SyncTransforms` na etapa 3b.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: HIGH
 **Engine Notes**: O núcleo do laço é C# puro, testado com delta injetado. O adaptador usa `Time.unscaledDeltaTime`, `Physics.simulationMode = SimulationMode.Script`, `Physics.autoSyncTransforms = false` e `Physics.SyncTransforms()`; os três últimos **não estão na referência local** (ADR-003, Verification Required 1): verificar no 6.7 na primeira execução. `DefaultExecutionOrder` no `GameRoot` deixa o laço antes de qualquer script de jogo.
@@ -49,6 +49,7 @@
 - Etapa 3b: `Physics.SyncTransforms()` por um participante interno com engine; não há `Physics.Simulate` no MVP. A configuração `SimulationMode.Script` e `autoSyncTransforms = false` é aplicada na composição.
 - Etapa 6b: o laço esvazia os canais `StepEventChannel` (épico estrutura, story 003) na ordem fixada pela composição. O flush sem passo (no `LateUpdate`) é da story 007.
 - Para o Input (1), o laço calcula, por passo, o instante real do fim do passo (interpolação entre início e fim do quadro pela fração do acumulador consumida; ADR-003 §5) e o expõe para o consumo de bordas. O consumo é do épico input.
+- `ISimulationDebugControl` (ADR-003 §4, emenda 2026-12-25) é implementado junto do laço e do `GameClock`: o passo manual aceito roda no próximo `Update`, depois da fila de transições, fora do acumulador e com `alpha = 1` (regra da story 008); o laço conta os passos cortados do quadro e os expõe em `StepsClippedLastFrame` (leitura do aviso pelo painel da story 032).
 - Teste com fakes de `ISimulationStep` que registram a etapa num buffer pré-alocado; deltas de 1/30, 1/60, 1/144 e um salto de 1 s.
 
 ---

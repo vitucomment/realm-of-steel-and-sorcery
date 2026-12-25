@@ -4,8 +4,8 @@
 > **GDD**: design/gdd/frame-data-e-arbitragem.md
 > **Architecture Module**: 5 Frame data (`Realm.Core.FrameData`, `noEngineReferences`)
 > **Status**: Ready
-> **Stories**: 31 stories (ver tabela)
-> **Manifest Version**: 2026-12-25
+> **Stories**: 32 stories (ver tabela)
+> **Manifest Version**: 2026-12-26
 
 ## Overview
 
@@ -79,5 +79,6 @@ O Frame data é o juiz do combate. Toda ação jogável tem uma ficha de quadros
 | 029 | Mil passos de arbitragem com buffer, forçados e consultas não alocam memória gerenciada | Logic | Ready | ADR-009 |
 | 030 | A mesma sequência gravada de pedidos produz as mesmas ordens de PlayAction, na mesma ordem de slot, em 100 execuções e com a criação permutada | Logic | Ready | ADR-009 |
 | 031 | O painel do Frame data mostra, por ator, fases e janelas coloridas, o quadro atual, o pedido no buffer com idade e o último pedido aceito ou descartado | UI | Ready | ADR-007 |
+| 032 | `GetPhase` devolve a `ActionPhase` do ator (Preparação, Ativa, Recuperação ou None) calculada da ficha e de `curFrame`, sem mudar estado | Logic | Ready | ADR-009 |
 
 **Ordem de execução:** a numeração segue o brief (base, bordas, desempenho, UI), mas a story 028 (verificação 1 do ADR-009, custo ≤ 0,15 ms) roda **logo depois da 004**, a primeira em que a arbitragem roda, e é reexecutada quando 008 e 013 fecham.

@@ -5,8 +5,8 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -15,8 +15,8 @@
 *(Requirement text lives in `docs/architecture/tr-registry.yaml` — read fresh at review time)*
 
 **ADR Governing Implementation**: ADR-003: Bootstrap, passo fixo de simulação e estados de jogo
-**ADR Decision Summary**: A Locomoção integra a velocidade livre na etapa 3 a partir da intenção do passo; diagnósticos vão pelo `IDiagnosticSink` injetado.
-**ADR Version**: 2026-12-24
+**ADR Decision Summary**: A Locomoção integra a velocidade livre na etapa 3 a partir da intenção do passo (`IMoveIntentSink.SetIntent`, vale só no passo em que foi dada); diagnósticos vão pelo `IDiagnosticSink` injetado.
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: Teste EditMode com `IDiagnosticSink` em dublê.
@@ -38,7 +38,7 @@
 
 *Do GDD, Edge Cases:*
 
-- Saneamento no ponto de entrada (`ILocomotionIntentSink.SetIntent`, story 004): `|direção|² < ε` com `m > 0` → `m = 0` e diagnóstico; direção não unitária é normalizada.
+- Saneamento no ponto de entrada (`IMoveIntentSink.SetIntent`, story 004): `|DirectionWorldXZ|² < ε` com `Intensity > 0` → `Intensity = 0` e diagnóstico; direção não unitária é normalizada.
 - Um diagnóstico por ocorrência, mas no máximo um por ator por passo (sem inundar o log).
 
 ---
@@ -51,7 +51,7 @@
 
 ## Files
 
-- `realm-of-steel-and-sorcery/Assets/Game/Core/Locomotion/MoveIntent.cs`
+- Usa (criado em estrutura/story-002): `realm-of-steel-and-sorcery/Assets/Game/Foundation/Abstractions/Locomotion/MoveIntent.cs` (o saneamento fica na implementação do sink em `Realm.Core.Locomotion`)
 - `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Core/Locomotion/IntentSanitizeTests.cs`
 
 ---
@@ -60,7 +60,7 @@
 
 *Do qa-lead (QL-STORY-READY ADEQUATE, 2026-12-25):*
 
-*Depende do contrato de intenção (`ILocomotionIntentSink`) no lote do technical-director; o saneamento é testado no ponto de entrada que for confirmado.*
+*Contrato de intenção decidido (`IMoveIntentSink.SetIntent`): o saneamento é testado nesse ponto de entrada.*
 
 - **AC-1**: intenção com direção nula vira intensidade 0
   - Given: ator parado virado a norte e um dublê de `IDiagnosticSink`

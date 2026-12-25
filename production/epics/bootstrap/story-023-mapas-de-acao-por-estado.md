@@ -5,7 +5,7 @@
 > **Layer**: Foundation
 > **Type**: Integration
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-003: Bootstrap, passo fixo de simulação e estados de jogo (§5, emenda do aceite do ADR-013)
 **ADR Decision Summary**: O `InputActionAsset` de ações do projeto tem os mapas `gameplay`, `ui`, `sistema` e `debug`; o `GameStateMachine` os ativa por estado a partir de dados, já no Bootstrap; pausa e abrir inventário ficam no mapa `sistema`, e o mapa `ui` só liga com tela no topo da pilha.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: HIGH
 **Engine Notes**: Input System é pacote do núcleo no 6.7 (resumo do upgrade guide). `InputSystem.actions` só aceita atribuição em Edit Mode: o asset é atribuído como ações de projeto pelo Editor e versionado, nunca por runtime. No player todos os mapas vêm habilitados, então a ativação por estado roda já na composição. Active Input Handling = Input System (ADR-003, Verification Required 6). Testes de entrada com `InputTestFixture` não recebem eventos em `-batchmode` (spike do ADR-013, item 6): rodar no Editor com a janela de Game em foco ou no player.

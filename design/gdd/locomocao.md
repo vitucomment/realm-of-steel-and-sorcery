@@ -57,7 +57,7 @@ Serve o **Pilar 2 (Golpe com peso)**: "A animação manda: ninguém ataca andand
 12. **Colisão entre atores.** Cápsulas de atores se bloqueiam (nenhum empurra o outro). Se duas cápsulas ficam sobrepostas (nascimento, root motion de duas ações ao mesmo tempo), uma **separação suave** afasta as duas a até `vel_separacao`, dividida pela razão de `massa_separacao` (chefes quase não se movem).
 13. **Chão e gravidade.** O ator fica no chão por gravidade (`gravidade`). Sem pulo no MVP. Se o chão some (não deve acontecer na arena), o ator cai; ao sair da área jogável, o Debug (56) registra um erro e o ator volta ao último ponto no chão.
 14. **Saída para a animação.** A cada passo, a Locomoção publica ao Controlador (4): velocidade local (frente e lado, m/s), velocidade de referência normalizada para a taxa da mistura, regime (livre/guarda/ação) e "no chão". O 4 ajusta a taxa dos clipes em loop pela velocidade real (F6), para não deslizar o pé.
-15. **Ordem no passo.** A Locomoção roda no passo do Frame data (regra 14 do 5) depois do avanço da animação (que entrega o root motion) e antes dos testes de acerto (12/22). Usa o tempo de jogo do Bootstrap (59): pausa e Derrota congelam o movimento; hit-stop por ator congela o root motion pela velocidade local do 4.
+15. **Ordem no passo.** A Locomoção roda no passo do Frame data (regra 14 do 5) depois do avanço da animação (que entrega o root motion) e antes dos testes de acerto (12/22). Usa o tempo de jogo do Bootstrap (59): pausa e Derrota congelam o movimento; hit-stop por ator congela o root motion pela velocidade local do 4. Um ator **Livre** em hit-stop (o super armor absorveu a reação e ele não está em ação) também é escalado: velocidade livre, Δroot e empurrão são multiplicados pela velocidade local do ator *(alinhado em 2026-12-25 às decisões do lote pós-stories)*.
 16. **Sem estado estático.** Instâncias por ator; parâmetros por dados; nada estático (Play Mode sem domain reload).
 
 ### States and Transitions
@@ -200,7 +200,7 @@ The taxa_clipe formula is defined as:
 - **Se um empurrão chega durante uma esquiva com invencibilidade**: não chega, porque o 15 não passa o acerto adiante (invencibilidade é o 1º estágio). Empurrões de ambiente (futuro) seriam aplicados.
 - **Se uma queda de quadros entrega um Δroot grande num passo só**: a cápsula aplica o deslocamento com varredura de colisão (`Move` do CharacterController), sem atravessar paredes.
 - **Se o ator sai da área jogável**: erro registrado e volta ao último ponto no chão (regra 13). Não deve ocorrer na arena fechada.
-- **Se o hit-stop congela o ator** (velocidade local 0 no 4): Δroot = 0; o empurrão também pausa (o relógio do empurrão é o tempo local do ator) e continua depois.
+- **Se o hit-stop congela o ator** (velocidade local 0 no 4): Δroot = 0; o empurrão também pausa (o relógio do empurrão é o tempo local do ator) e continua depois. Vale também para o ator em regime Livre ou Guarda (super armor absorveu a reação): a velocidade livre, o Δroot e o empurrão são escalados pela velocidade local *(alinhado em 2026-12-25 às decisões do lote pós-stories)*.
 - **Se a IA manda intenção e alvo de guarda ao mesmo tempo que uma ação**: a ação vence (regime vem do 5).
 
 ## Dependencies

@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-003: Bootstrap, passo fixo de simulação e estados de jogo (§5)
 **ADR Decision Summary**: O Bootstrap liga e desliga os mapas por estado; o Input trata o que fica apertado através da troca (bordas da desativação descartadas, valores contínuos lidos no passo).
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: HIGH
 **Engine Notes**: Ao religar um mapa, o Input System pode reenviar `started`/`performed` para botões já apertados (verificação 4 do ADR-003, não confirmada no 6.7); o reconhecedor precisa ignorá-los. Perda de foco: `Application.runInBackground = true` e o Windows pode não mandar a soltura.

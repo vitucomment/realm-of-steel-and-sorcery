@@ -5,8 +5,8 @@
 > **Layer**: Foundation
 > **Type**: Integration
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-009: Runtime de arbitragem do Frame data e registro de atores (`ArenaSpawner` no Bootstrap, ADR-003)
 **ADR Decision Summary**: A liberação só acontece quando a arena a pede (corpo some), entra pela fila e é aplicada entre passos; o pool reaproveita a instância. Uma recusa por `max_atores` chega como `ActorId.None`.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: HIGH
 **Engine Notes**: `OnDisable` roda ao desativar; o reuso roda `OnEnable` de novo (sem `Awake`). Verificar no 6.7 junto da story 014. Risco HIGH herdado do ADR-003.
@@ -42,6 +42,7 @@
 - A instância só é desativada depois de todos os `OnReleased` dos sistemas. Dois caminhos aceitos, à escolha do programador: o spawner como **primeiro** participante na ordem dos dados (logo, o último a receber `OnReleased`, que vem em ordem inversa), ou uma leitura dos slots liberados ao fim do `ApplyPending`. O que não vale: desativar antes de algum sistema soltar o ator.
 - Quem pede a liberação (fim da animação de morte, corpo some) é a arena/IA, fora deste épico; o teste pede direto.
 - Nada de `Destroy` no combate.
+- A capacidade que causa a recusa é `ArenaData.MaxActors` (`IArenaLimits.MaxActors`; decisão 15 do lote do TD); o teste a fixa por construção do registro.
 
 ---
 

@@ -5,7 +5,7 @@
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-003: Bootstrap, passo fixo de simulação e estados de jogo
 **ADR Decision Summary**: O Bootstrap é dono do estado Encerrando e dos ganchos de encerramento (preparados para o save do VS), com espera limitada por `timeout_encerramento`.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: MEDIUM
 **Engine Notes**: A lógica é C# pura com relógio `UiTime` falso e um `IApplicationQuitter` falso. O adaptador real usa `Application.quitting`/`Application.wantsToQuit` e `Application.Quit()`; `wantsToQuit` não está na referência local, verificar no 6.7. `Application.quitting` é evento estático: desinscrever no `Dispose`.

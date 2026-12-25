@@ -5,8 +5,8 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-001: Resolução de acertos em um passo de simulação (estágio 3), com ADR-009 (`IActionArbiter` de leitura)
 **ADR Decision Summary**: A F1 lê o estado do alvo no momento da resolução; a fase e a ação corrente vêm do Frame data (5) por `IActionArbiter`, sem efeito colateral.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: C# puro.
@@ -39,8 +39,8 @@
 
 *Do GDD 15, F3, e GDD 5, regra das fases:*
 
-- `contra = (fase ∈ {preparacao, ativa}) e (categoria ∈ {ataque, magia})`, avaliado no quadro do acerto.
-- **Lacuna de contrato (relatada):** o `IActionArbiter` do ADR-009 não expõe a fase. A fase é derivada da ficha (`preparacao` = [0, inicio_ativa−1], `ativa` = [inicio_ativa, fim_ativa]) e de `GetReferenceFrame`. O 15 lê a ação corrente (`GetCurrentAction`) e a `ActionFrameSheet` dela (épico frame-data, ficha de runtime imutável) pelo catálogo. Antes de implementar, confirmar com o technical-director se o 15 lê a ficha direto ou se o `IActionArbiter` ganha uma consulta de fase (emenda ao ADR-009). Até lá, o teste injeta um avaliador de fase falso.
+- `contra = (fase ∈ {Preparacao, Ativa}) e (categoria ∈ {ataque, magia})`, avaliado no quadro do acerto.
+- A fase vem de `IActionArbiter.GetPhase(ActorId actor)` (Abstractions), com `ActionPhase { None, Preparacao, Ativa, Recuperacao }`, calculada pelo 5 a partir da ficha e de `curFrame` (ADR-009 §7, emenda 2026-12-25). O 15 **não** lê a ficha do Frame data nem o catálogo para isso; o teste injeta um `IActionArbiter` falso que devolve a fase. Livre ou ator sem ação devolve `ActionPhase.None` (contra falso).
 - Incluir as bordas: quadro `inicio_ativa` (ativa → verdadeiro), `fim_ativa + 1` (recuperação → falso), alvo em Livre (falso), ação de esquiva em preparação (categoria fora → falso).
 
 ---
@@ -68,7 +68,7 @@
   - Given: o mesmo alvo no quadro 20 (recuperação)
   - Then: `contra` falso
   - Edge cases: quadro 10 (`inicio_ativa`, ativa) → verdadeiro; quadro 15 (`fim_ativa` + 1) → falso; alvo em Livre (sem ação) → falso; ação de categoria `magia` em preparação → verdadeiro; ação de esquiva em preparação → falso
-  - **Ponto dependente (lote do technical-director)**: de onde vem a fase (o 15 lê a `ActionFrameSheet` direto ou o `IActionArbiter` ganha consulta de fase, emenda ao ADR-009). Até a decisão o teste injeta um avaliador de fase falso; as asserções acima não mudam com a resposta, só a montagem do teste
+  - Fase por `IActionArbiter.GetPhase` (falso nos testes): as bordas do quadro (`inicio_ativa`, `fim_ativa` + 1) são calculadas pelo 5 e entram aqui como o `ActionPhase` devolvido pelo falso
 
 ---
 
@@ -84,5 +84,5 @@
 
 ## Dependencies
 
-- Depends on: `production/epics/dano/story-001-tipos-do-lote-e-assembly.md`, `production/epics/frame-data/` (ficha de runtime imutável e fases), `production/epics/estrutura/story-002-realm-foundation-abstractions.md` (`IActionArbiter`, `ActionCategory`)
+- Depends on: `production/epics/dano/story-001-tipos-do-lote-e-assembly.md`, `production/epics/frame-data/story-032-getphase-e-actionphase.md` (`GetPhase` do 5), `production/epics/estrutura/story-002-realm-foundation-abstractions.md` (`IActionArbiter`, `ActionCategory`)
 - Unlocks: `production/epics/dano/story-009-f1-ponto-fraco-e-contra.md`

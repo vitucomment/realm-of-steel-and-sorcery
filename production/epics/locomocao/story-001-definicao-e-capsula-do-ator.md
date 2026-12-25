@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-010: Física: camadas, cápsulas de atores, empurrões e detecção de golpes
 **ADR Decision Summary**: `CharacterController` clássico por ator na raiz de simulação, camada `ActorBody`; raio, altura, `stepOffset` e `slopeLimit` vêm de `locomocao.<arquetipo>`; `skinWidth = 0,1 × raio`, `minMoveDistance = 0`, `enableOverlapRecovery = true`.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: MEDIUM
 **Engine Notes**: `CharacterController` de GameObjects (anterior ao corte); referência de física escrita para 6.3, não reverificada no 6.7. O Character Controller do Entities (core no 6.7) é proibido. Definição no padrão Authoring do ADR-004/ADR-007 (ScriptableObject que embrulha DTO `[Serializable]`).

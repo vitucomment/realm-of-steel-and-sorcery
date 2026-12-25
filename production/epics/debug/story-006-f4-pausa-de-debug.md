@@ -5,8 +5,8 @@
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-003: Bootstrap, passo fixo de simulação e estados de jogo (§4, passo manual de debug)
 **ADR Decision Summary**: Pausa, lentidão e passo de debug saem de um lugar só, o `GameClock`; o passo manual de 1/60 s só existe sob pausa exclusiva de debug.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: HIGH
 **Engine Notes**: Risco herdado do ADR-003. Nada de `Time.timeScale`.
@@ -38,7 +38,7 @@
 
 ## Implementation Notes
 
-- O pedido do F4 é um `IDisposable` próprio, separado do pedido do console (story 005). "Pausa exclusiva de debug" significa que os pedidos ativos são só de motivo debug; isso é calculado pelo Bootstrap, não pelo núcleo.
+- O pedido do F4 é um `IDisposable` próprio, separado do pedido do console (story 005). "Pausa exclusiva de debug" significa que os pedidos ativos são só de motivo debug; isso é calculado pelo Bootstrap, não pelo núcleo: `ISimulationDebugControl.RequestSingleStep` (story 007) só é aceito quando o único pedido de pausa ativo tem `PauseReason.Debug`.
 - Se o Bootstrap descarta o pedido (troca de estado), o núcleo sai de Passo a passo no quadro seguinte ao ver `IGameClock.IsPaused`/estado; não re-pede sozinho.
 - F4 funciona com o console fechado ou aberto.
 
@@ -87,5 +87,5 @@
 
 ## Dependencies
 
-- Depends on: `production/epics/debug/story-004-estados-e-atalhos-do-debug.md`; épico `bootstrap` (`production/epics/bootstrap/EPIC.md`, stories a criar: `IGameClock.RequestPause`, `PauseReason.Debug`)
+- Depends on: `production/epics/debug/story-004-estados-e-atalhos-do-debug.md`; épico `bootstrap` (`production/epics/bootstrap/EPIC.md`, `IGameClock.RequestPause`, `PauseReason.Debug`; `ISimulationDebugControl`, bootstrap/story-004, 006 e 008)
 - Unlocks: `production/epics/debug/story-007-f5-passo-unico.md`

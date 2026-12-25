@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Integration
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-003: Bootstrap, passo fixo de simulação e estados de jogo (§5, com a emenda do ADR-013), e ADR-007: Estrutura de código, assemblies, debug e testes (§2, código gerado, Verification 6)
 **ADR Decision Summary**: Um único `InputActionAsset`, atribuído como ações do projeto pelo Editor, com os mapas `gameplay`, `ui`, `sistema` e `debug`; o mapa `ui` usa os nomes que o UI Toolkit espera e pausa/inventário ficam no `sistema`. A classe gerada mora em `Assets/Game/Core/Input/` para cair em `Realm.Core.Input`, o único asmdef (com Authoring/DevTools) que pode referenciar o assembly do Input System.
-**ADR Version**: ADR-003 2026-12-24; ADR-007 2026-12-24
+**ADR Version**: ADR-003 2026-12-25; ADR-007 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: HIGH
 **Engine Notes**: Input System é pacote do núcleo no 6.7 (resumo do upgrade guide); o nome exato do assembly para a matriz não está verificado (ADR-007, Verification 6) e a versão resolvida do `com.unity.inputsystem` no `manifest.json` também não (ADR-015, Verification 4). `InputSystem.actions` só aceita atribuição em Edit Mode (spike do ADR-013): o asset é atribuído e versionado pelo Editor, nunca por runtime. Active Input Handling = Input System (ADR-003, Verification 6).

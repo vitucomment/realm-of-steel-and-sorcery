@@ -5,7 +5,7 @@
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-003: Bootstrap, passo fixo de simulação e estados de jogo
 **ADR Decision Summary**: `GameStateMachine` (C# puro) é o único que muda o estado; pedidos entram numa fila resolvida uma vez por quadro, antes do laço de simulação, pela prioridade Encerrar > Erro > Derrota > Carregar cena > pausa, e publica `StateChanged(anterior, novo, motivo)`.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: C# puro, sem API da engine. O assembly `Realm.Foundation.Bootstrap` tem engine (por causa do `GameRoot` e do `SceneTransitioner`), mas a máquina de estados não usa nenhum tipo dela e é testada em EditMode sem cena.

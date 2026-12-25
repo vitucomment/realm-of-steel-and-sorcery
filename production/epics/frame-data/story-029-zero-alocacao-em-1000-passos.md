@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-009: Runtime de arbitragem do Frame data e registro de atores (Verification Required 2; Implementation Guideline 11)
 **ADR Decision Summary**: Zero alocação em 1000 passos de arbitragem com buffer, forçados e consultas, medido com `Is.Not.AllocatingGCMemory()` depois de aquecer.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: `Is.Not.AllocatingGCMemory()` de `UnityEngine.TestTools.Constraints` (o asmdef de teste tem engine).

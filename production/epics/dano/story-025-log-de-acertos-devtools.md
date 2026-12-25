@@ -5,8 +5,8 @@
 > **Layer**: Core
 > **Type**: UI
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-001: Resolução de acertos em um passo de simulação ("Canais de passo do 15": `HitResolved` tem o Debug (56) como consumidor), com ADR-007 (assemblies `*.DevTools`, `IDevInstaller`) e ADR-008 (inscrição só na composição)
 **ADR Decision Summary**: O Debug lê o `HitResolved` na 6b como qualquer consumidor; a extensão `Realm.Core.Damage.DevTools` existe só em build de desenvolvimento, registrada por `IDevInstaller`, e não altera o lote.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: O painel usa o host de painéis do núcleo do épico debug; o assembly DevTools sai do build final pela constraint de define do ADR-007.
@@ -38,7 +38,7 @@
 
 ## Implementation Notes
 
-- `DamageDevInstaller` (`IDevInstaller`) inscreve um assinante de `HitResolved` na composição; o assinante copia os campos para um buffer circular próprio pré-alocado (N últimos acertos, N em dado de debug), sem guardar o span.
+- `DamageDevInstaller` (`IDevInstaller`) recebe no `Install` o `IDevScope : IServiceResolver` e resolve o `IDevRegistry` publicado pelo núcleo DevTools (Order 0); como extensão (Order ≥ 100), registra o painel nesse `IDevRegistry` (ADR-007 §5, emenda 2026-12-25). Inscreve um assinante de `HitResolved` na composição; o assinante copia os campos para um buffer circular próprio pré-alocado (N últimos acertos, N em dado de debug), sem guardar o span.
 - O painel lê o buffer só enquanto aberto (regra do host de painéis do épico debug).
 - O resultado "sem dano neste padrão" da F2 (story 011) pode aparecer como coluna "golpes para matar" do alvo; opcional, decidir no QL-STORY-READY.
 - Linha nova em `tools/ci/assembly-matrix.json` para `Realm.Core.Damage.DevTools`.

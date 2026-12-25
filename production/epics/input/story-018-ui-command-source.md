@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-013: UI de runtime, HUD, telas e inventário (§9), com ADR-003 §5 (emenda do ADR-013)
 **ADR Decision Summary**: Gestos que abrem telas a partir do jogo (`PauseMenu`, `ToggleInventory`) vêm do mapa `sistema`; gestos de dentro das telas (abas, secundária, fechar) vêm do mapa `ui`. O Input junta as bordas dos dois em `IUiCommandSource` (Abstractions), com consumo único no `LateTick` da UI, e dá o esquema ativo e o rótulo da tecla atual copiado em `Span<char>` sem alocar.
-**ADR Version**: ADR-013 2026-12-25; ADR-003 2026-12-24
+**ADR Version**: ADR-013 2026-12-25; ADR-003 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: MEDIUM
 **Engine Notes**: Rótulo da tecla: `InputAction.GetBindingDisplayString` aloca string; gerar a tabela de rótulos por ação e esquema na composição (e, no VS, ao remapear) e copiar para o `Span<char>` do chamador. Navegação (Navigate/Submit/Cancel) não passa por aqui: o UI Toolkit lê o mapa `ui` direto.

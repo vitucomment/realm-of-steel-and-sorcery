@@ -5,8 +5,8 @@
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-007: Estrutura de código: assemblies por módulo, debug condicional e testes (§4 e §5)
 **ADR Decision Summary**: As ferramentas de desenvolvimento vão para assemblies `*.DevTools` com `defineConstraints: ["UNITY_EDITOR || DEVELOPMENT_BUILD"]`; o núcleo `Realm.Foundation.DevTools` entra no jogo por `[assembly: DevInstaller(typeof(X), Order = 0)]`, descoberto pelo `GameRoot` depois da composição, sem estado estático nem objeto na cena.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: MEDIUM
 **Engine Notes**: O `||` dentro de uma entrada de `defineConstraints` já passou no spike (`production/qa/evidence/spike-adrs-2026-12-25.md`, item ADR-007 (1): a DLL aparece no DAG de desenvolvimento e não no final). `AlwaysLinkAssemblyAttribute` e `PreserveAttribute` são de `UnityEngine.Scripting`: o asmdef do núcleo tem engine (diferente de Shared/Abstractions).
@@ -33,7 +33,7 @@
 
 *Do GDD `design/gdd/debug-e-balanceamento.md` (regras 1 e 11) e ADR-007 §5, escopo desta story:*
 
-- [ ] O asmdef `Realm.Foundation.DevTools` existe em `Assets/Game/Foundation/DevTools/` com `defineConstraints: ["UNITY_EDITOR || DEVELOPMENT_BUILD"]`, `autoReferenced: false` e linha na matriz; o assembly declara `[assembly: AlwaysLinkAssembly]` e `[assembly: DevInstaller(typeof(DevToolsInstaller), Order = 0)]`; o `DevToolsInstaller` (construtor sem parâmetros, `[Preserve]`) registra o `IDevRegistry` ao receber um `IServiceResolver`
+- [ ] O asmdef `Realm.Foundation.DevTools` existe em `Assets/Game/Foundation/DevTools/` com `defineConstraints: ["UNITY_EDITOR || DEVELOPMENT_BUILD"]`, `autoReferenced: false` e linha na matriz; o assembly declara `[assembly: AlwaysLinkAssembly]` e `[assembly: DevInstaller(typeof(DevToolsInstaller), Order = 0)]`; o `DevToolsInstaller` (construtor sem parâmetros, `[Preserve]`) publica o `IDevRegistry` no `IDevScope` que recebe em `Install`
 
 ---
 
@@ -44,7 +44,8 @@
 - Asmdef gerado pelo template da story 009 do épico `estrutura`; referências por nome: `Realm.Shared`, `Realm.Foundation.Abstractions`, `Realm.Foundation.Bootstrap` e `Realm.Foundation.Catalog` (a linha 56 da `architecture.md` diz que o núcleo depende de `IGameClock` e `IContentCatalog`). As duas últimas entram na matriz agora e no asmdef quando os asmdefs existirem (épicos `bootstrap` e `catalogo`).
 - Namespace `Realm.Foundation.DevTools`. Nunca `Realm.Foundation.Debug`: sombrearia `UnityEngine.Debug`.
 - `IDevRegistry`, `IDevPanel` e `DevDrawContext` ficam neste assembly, com as assinaturas do ADR-007 Key Interfaces. `DevCommandHandler` é o delegado dos comandos (assinatura definida na story 002).
-- O `DevToolsInstaller.Install(IServiceResolver)` cria o serviço do núcleo (C# puro, dependências por construtor) e o deixa disponível para as extensões (`Order ≥ 100`), que o recebem pelo mesmo `IServiceResolver`. Como o resolvedor do runtime não aceita registro depois da composição, o núcleo expõe o `IDevRegistry` às extensões por um ponto de entrada próprio do contexto de desenvolvimento, sem `static`: a forma exata é decisão de implementação, revisada no `/code-review`.
+- `IDevInstaller.Install` recebe `IDevScope : IServiceResolver` com `void Publish<T>(T instance) where T : class` (Abstractions; ADR-007 §5, emenda 2026-12-25). O `GameRoot` cria o escopo de dev sobre o resolvedor selado: `Resolve` procura primeiro no que foi publicado, depois no runtime. O `DevToolsInstaller.Install(IDevScope)` cria o serviço do núcleo (C# puro, dependências por construtor) e o publica como `IDevRegistry`; as extensões (`Order ≥ 100`) o resolvem pelo mesmo escopo. Publicar um tipo que o runtime já registra é erro; o escopo fecha depois do último instalador de dev; sem `static`.
+- No próprio `Install`, o núcleo resolve o `IDiagnosticTap` e se anexa (story 010).
 - A descoberta dos `DevInstaller` no `GameRoot` (`AppDomain`, filtro por nome, ordem `(Order, nome)`) é do épico `bootstrap`; aqui o teste instancia o instalador direto.
 - Acrescentar a referência `Realm.Foundation.DevTools` ao `Realm.Tests.EditMode.Foundation.asmdef` (e ao `Realm.Tests.PlayMode.asmdef`, para as stories 007 e 016).
 
@@ -80,9 +81,9 @@
   - Given: o assembly `Realm.Foundation.DevTools` carregado no Editor (EditMode)
   - When: o teste lê os atributos do assembly por reflexão
   - Then: existe `AlwaysLinkAssemblyAttribute` e um `DevInstallerAttribute` com `typeof(DevToolsInstaller)` e `Order == 0`
-  - Given: `DevToolsInstaller` instanciado pelo construtor sem parâmetros e um `IServiceResolver` falso
-  - When: `Install(resolver)` é chamado
-  - Then: o `IDevRegistry` fica disponível pelo ponto de entrada do contexto de desenvolvimento, não nulo; o tipo tem `[Preserve]`; nenhum campo estático mutável no assembly (reflexão sobre os tipos)
+  - Given: `DevToolsInstaller` instanciado pelo construtor sem parâmetros e um `IDevScope` falso
+  - When: `Install(scope)` é chamado
+  - Then: o `IDevRegistry` foi publicado no escopo (resolvível por ele), não nulo; o tipo tem `[Preserve]`; nenhum campo estático mutável no assembly (reflexão sobre os tipos)
   - Given: o asmdef e `tools/ci/assembly-matrix.json`
   - Then: o check de assemblies do épico `estrutura` (story 007) passa com `defineConstraints == ["UNITY_EDITOR || DEVELOPMENT_BUILD"]`, `autoReferenced == false` e a linha do 56 presente; plantar `autoReferenced: true` faz o check falhar
   - Edge cases: `Install` chamado duas vezes não cria um segundo registro (ou falha com diagnóstico, nunca duplica); nenhum namespace termina em `.Debug`; a prova de ausência no build final é da story 017
@@ -101,5 +102,5 @@
 
 ## Dependencies
 
-- Depends on: `production/epics/estrutura/story-002-realm-foundation-abstractions.md` (`IDevInstaller`, `DevInstallerAttribute`, `IServiceResolver`), `production/epics/estrutura/story-007-matriz-e-check-assemblies.md`, `production/epics/estrutura/story-008-asmdefs-de-teste-e-execucao-cli.md`, `production/epics/estrutura/story-009-nivel-de-api-e-template-de-asmdef.md`
+- Depends on: `production/epics/estrutura/story-002-realm-foundation-abstractions.md` (`IDevInstaller`, `DevInstallerAttribute`, `IDevScope`, `IServiceResolver`), `production/epics/estrutura/story-007-matriz-e-check-assemblies.md`, `production/epics/estrutura/story-008-asmdefs-de-teste-e-execucao-cli.md`, `production/epics/estrutura/story-009-nivel-de-api-e-template-de-asmdef.md`
 - Unlocks: `production/epics/debug/story-002-registro-e-execucao-de-comandos.md`, `production/epics/debug/story-004-estados-e-atalhos-do-debug.md`, `production/epics/debug/story-015-paleta-fora-das-cores-reservadas.md`; as extensões `*.DevTools` dos outros épicos

@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-008: Atributos, recursos, eventos de passo e view models sem alocação (§5, fusão nos canais do 58; Validation Criteria)
 **ADR Decision Summary**: `ResourceChanged` é fundido por (ator, recurso) a cada lote: `Before` do primeiro `Alter`, `After` e `Max` do último, `Zeroed` verdadeiro se algum `Alter` do lote zerou, `LastSource` do último; entrega ordenada por (`ActorId.Slot`, índice).
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: C# puro. A função `merge` é passada ao `MergingStepEventChannel<T>` do `estrutura` na composição; sem closure alocando por passo (método estático ou delegate em cache).

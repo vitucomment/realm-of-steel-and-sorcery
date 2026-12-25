@@ -5,8 +5,8 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -15,8 +15,8 @@
 *(Requirement text lives in `docs/architecture/tr-registry.yaml` — read fresh at review time)*
 
 **ADR Governing Implementation**: ADR-005: Câmera própria de terceira pessoa com lock-on por candidatos (item 5)
-**ADR Decision Summary**: A regra 9 roda no rig: alvo morto ou não travável transfere ao candidato de maior pontuação a até `raio_troca_auto` e visível na tela, com precedência da troca de fase do chefe (story 018).
-**ADR Version**: 2026-12-24
+**ADR Decision Summary**: A regra 9 roda no rig: alvo morto ou `Unlockable` transfere ao candidato de maior pontuação a até `raio_troca_auto` e visível na tela, com precedência da troca de fase do chefe (story 018).
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: EditMode com registro e geometria falsos.
@@ -40,7 +40,7 @@
 *Do GDD 2, regra 9 e Edge Cases:*
 
 - A transferência escolhe pela F1 entre os candidatos a até `raio_troca_auto` **do jogador** e **na tela** (não basta a visão: o caso "um a 6 m visível e outro a 3 m atrás do jogador" fica com o de 6 m; inclua no teste).
-- Morte detectada pelo registro (`IsAlive` falso ou `IsLockable` falso; story 010) no começo do `Update`, antes do gesto. Se houver gesto no mesmo quadro, ele é descartado (Edge Cases: sem troca dupla).
+- Morte detectada pelo registro (`IsAlive` falso ou `Availability == Unlockable`; story 010) no começo do `Update`, antes do gesto. Se houver gesto no mesmo quadro, ele é descartado (Edge Cases: sem troca dupla).
 - `raio_troca_auto = 0` desliga a transferência (Tuning Knobs).
 - A precedência da troca de fase do chefe (soltar sem transferir) é a story 018.
 
@@ -70,7 +70,7 @@
   - Then: no mesmo `Update`, a trava vai para C (não para X) e `LockChanged` dispara uma vez com C
   - Given: só candidatos a 8,5 m ou fora da tela → Then: a trava solta e o enquadramento-alvo é Combate livre
   - Given: A morre no mesmo quadro de um gesto de troca → Then: vale a transferência e o gesto é descartado (uma única mudança de alvo)
-  - Edge cases: candidato a exatamente 8 m na tela é elegível; `raio_troca_auto` 0 desliga a transferência (solta); A com `IsLockable` falso por motivo comum também transfere; vários elegíveis → escolhe pela F1
+  - Edge cases: candidato a exatamente 8 m na tela é elegível; `raio_troca_auto` 0 desliga a transferência (solta); A com `Availability` `Unlockable` por motivo comum também transfere (`PhaseTransition` não transfere: story 018); vários elegíveis → escolhe pela F1
 
 ---
 

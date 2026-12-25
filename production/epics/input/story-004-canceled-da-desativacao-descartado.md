@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-003: Bootstrap, passo fixo de simulação e estados de jogo (§5)
 **ADR Decision Summary**: Bordas `canceled` geradas pela desativação de um mapa são descartadas; desativar um mapa dispara `canceled` sem gerar pedido.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: HIGH
 **Engine Notes**: Verificação 4 do ADR-003: a troca de mapas por estado dispara `canceled` nas ações em curso. Distinguir esse `canceled` de uma soltura real exige marcar a janela da desativação (o Input é avisado pelo `IInputMapSwitch` antes de desligar o mapa, ou observa `actionMap.enabled` no callback); confirmar qual sinal o Input System do 6.7 oferece.

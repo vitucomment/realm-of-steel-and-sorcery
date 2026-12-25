@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-004: Catálogo de conteúdo com ScriptableObjects e referências Addressables (padrão Authoring emendado pelo ADR-007), com ADR-008 §1
 **ADR Decision Summary**: Definições `atributo.<nome>`, `atributos.<arquetipo>` e `atributos.jogador.<classe>` são DTOs `[System.Serializable]` do módulo, embrulhados por ScriptableObjects em `Realm.Core.Attributes.Authoring`; na montagem o catálogo copia cada DTO para uma estrutura imutável lida por `IDataCatalog<T>`, e cada chave recebe um índice denso, resolvido por nome uma única vez na composição.
-**ADR Version**: ADR-004 2026-12-24; ADR-008 2026-12-24
+**ADR Version**: ADR-004 2026-12-24; ADR-008 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: HIGH (vem do catálogo, ADR-004: Addressables e 6.7 pós-corte); o módulo em si é LOW
 **Engine Notes**: Os DTOs ficam no módulo sem engine: campos públicos, sem `readonly`, propriedades, `Dictionary` ou nullable, nomes congelados (sem `[FormerlySerializedAs]`). Só o `Authoring` vê `ScriptableObject`. Nada aqui usa Addressables.

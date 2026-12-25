@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-004: Catálogo de conteúdo com ScriptableObjects e referências Addressables (§6 Validação), com ADR-008 §1 (capacidade validada nos dados)
 **ADR Decision Summary**: O `ContentValidator` do Editor roda os validadores próprios de cada tipo (`IDefinitionValidator<T>`, registrados pelo dono); um `IPreprocessBuildWithReport` lança `BuildFailedException` em qualquer erro, e avisos vão ao console e ao relatório.
-**ADR Version**: ADR-004 2026-12-24; ADR-008 2026-12-24
+**ADR Version**: ADR-004 2026-12-24; ADR-008 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: HIGH (do catálogo: `IPreprocessBuildWithReport`, `BuildFailedException`, `TypeCache` não verificados no 6.7, ADR-004 Verification Required)
 **Engine Notes**: A regra de validação dos modificadores é C# puro no módulo, chamável sem Editor; o adaptador `IDefinitionValidator<T>` fica no `Authoring`/Editor. O bloqueio do build em si é provado pelo épico `catalogo`; esta story testa a regra em EditMode, como permite o brief para [Build] testável pelo validador.

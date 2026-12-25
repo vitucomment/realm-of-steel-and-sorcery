@@ -5,8 +5,8 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-003: Bootstrap, passo fixo de simulação e estados de jogo
 **ADR Decision Summary**: A Locomoção integra a velocidade livre dos atores em Livre na etapa 3, com o passo fixo de 1/60 s de tempo de jogo.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: Fórmula pura, testada em EditMode sobre o `LocomotionSolver` (sem cena).
@@ -41,7 +41,7 @@
 *Do GDD, F1 e Core Rules 2 e 4:*
 
 - `LocomotionSolver.TargetSpeed(in MoveIntent, in LocomotionDefinition, float multVel)`: `correndo && m > 0` → `vel_corrida`; `m ≤ limiar_andar` → `vel_andar × m / limiar_andar`; senão interpolação andar→trote; depois `× clamp(mult_vel, …)` (story 005).
-- `MoveIntent` = (direção unitária no plano XZ, intensidade 0–1, `correndo`). O formato é do Input (GDD regra 2; dono do formato: épico `production/epics/input/`). Nenhum ADR fixa o tipo nem o canal pelo qual Input e IA entregam a intenção: esta story cria o struct em `Realm.Core.Locomotion` e o ponto de entrada `ILocomotionIntentSink.SetIntent(ActorId, in MoveIntent)`, sujeitos à confirmação do technical-director (ver relatório do épico).
+- Contrato decidido pelo TD (lote 2026-12-25, #19), em `Realm.Foundation.Abstractions` (pasta `Locomotion/`, mesmo namespace): `MoveIntent { Float2 DirectionWorldXZ (unitária ou zero); float Intensity (0–1); bool Running; ActorId FacingTarget (None = sem alvo) }` e `IMoveIntentSink { void SetIntent(ActorId actor, in MoveIntent intent); }`. A Locomoção (3) implementa o sink; Input (1) e IA (20) chamam na etapa 1. A intenção vale só no passo em que foi dada: sem chamada no passo, intenção zero. `Running` é o `correndo` do GDD. Não há aresta Input → Locomoção.
 - Testes com tolerância de 1e-4 m/s; valores da definição de teste vêm de uma fábrica com os padrões do GDD.
 
 ---
@@ -57,8 +57,7 @@
 ## Files
 
 - `realm-of-steel-and-sorcery/Assets/Game/Core/Locomotion/LocomotionSolver.cs`
-- `realm-of-steel-and-sorcery/Assets/Game/Core/Locomotion/MoveIntent.cs`
-- `realm-of-steel-and-sorcery/Assets/Game/Core/Locomotion/ILocomotionIntentSink.cs`
+- Usa (criados em estrutura/story-002): `realm-of-steel-and-sorcery/Assets/Game/Foundation/Abstractions/Locomotion/MoveIntent.cs`, `realm-of-steel-and-sorcery/Assets/Game/Foundation/Abstractions/Locomotion/IMoveIntentSink.cs`
 - `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Core/Locomotion/TargetSpeedTests.cs`
 
 ---
@@ -67,7 +66,7 @@
 
 *Do qa-lead (QL-STORY-READY ADEQUATE, 2026-12-25):*
 
-*Depende do contrato de intenção (`MoveIntent` / `ILocomotionIntentSink`) no lote do technical-director: o teste chama `LocomotionSolver.TargetSpeed` direto e não depende do canal; só a construção do `MoveIntent` muda se o formato mudar.*
+*Contrato de intenção decidido (`MoveIntent` / `IMoveIntentSink`, Abstractions): o teste chama `LocomotionSolver.TargetSpeed` direto e não depende do canal; `correndo` é `MoveIntent.Running`.*
 
 - **AC-1**: F1, velocidade alvo por faixa de intensidade
   - Given: definição da fábrica com os padrões do GDD e mult_vel 1
@@ -89,5 +88,5 @@
 
 ## Dependencies
 
-- Depends on: story 001
+- Depends on: story 001; `production/epics/estrutura/story-002-realm-foundation-abstractions.md` (`MoveIntent`, `IMoveIntentSink`)
 - Unlocks: story 005, story 006, story 008, story 009, story 024

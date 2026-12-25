@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-001: Resolução de acertos em um passo de simulação ("Canais de passo do 15"), com ADR-008 §5 (canais, 6b, buffer duplo) e ADR-006 (consumidores de apresentação)
 **ADR Decision Summary**: `HitResolved` é um canal sem fusão, um evento por acerto, com `Sequence` e capacidade igual à do lote, entregue na 6b a HUD (50), IA (20) e Debug (56). VFX e Áudio do impacto saem do 18 pela `IPresentationQueue` no estágio 6: quem assina `HitResolved` não pede efeito de impacto.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: C# puro; `HitResolved` é `unmanaged` porque leva `HitPacket` e as saídas de estágio (story 001).

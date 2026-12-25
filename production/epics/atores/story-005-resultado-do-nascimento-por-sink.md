@@ -5,7 +5,7 @@
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-009: Runtime de arbitragem do Frame data e registro de atores
 **ADR Decision Summary**: `RequestSpawn` devolve um `SpawnTicket`; quando a fila é aplicada, o registro chama `ISpawnResultSink.OnSpawnResolved(ticket, actorId)` numa interface pré-alocada indicada no `SpawnRequest`, nunca numa lambda com captura.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: C# puro. `ISpawnResultSink` mora em `Realm.Foundation.Abstractions`.

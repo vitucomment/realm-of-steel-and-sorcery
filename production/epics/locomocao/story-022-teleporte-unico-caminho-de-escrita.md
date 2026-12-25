@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Integration
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-010: Física: camadas, cápsulas de atores, empurrões e detecção de golpes (§2, escrita da raiz fora do `Move`)
 **ADR Decision Summary**: `ILocomotionTeleport.Teleport(actor, position, yaw)` é o único caminho de escrita da raiz fora do `Move`: desliga o CC, escreve, religa; zera empurrão e velocidade vertical; pula a separação no passo; grava a raiz anterior igual à nova.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: MEDIUM
 **Engine Notes**: Verificação 5 do ADR-010: `cc.enabled = false; SetPositionAndRotation; cc.enabled = true` sincroniza só aquele controlador, sem `Physics.SyncTransforms` global, e o `Move` seguinte parte da posição nova.

@@ -5,7 +5,7 @@
 > **Layer**: Foundation
 > **Type**: Integration
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-002: Execução de ações e animação por PlayableGraph manual
 **ADR Decision Summary**: `Tick` roda para todos os atores ativos na etapa 3, visíveis ou não; `Pose()` pode ser pulado fora da tela (`CullingGroup` ou `Renderer.isVisible`) e, ao voltar, a primeira pose usa o tempo atual sem recalcular o passado. O `Animator` fica em `AlwaysAnimate`; a visibilidade é decidida pelo nosso `CullingGroup`.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: HIGH
 **Engine Notes**: Verification Required (4) do ADR-002: pular `Evaluate` de atores fora da tela não quebra a pose ao voltar. `CullingGroup` não mudou na página de upgrade do 6.7, mas a referência é do 6.3; confirmar no 6000.7.1f1.

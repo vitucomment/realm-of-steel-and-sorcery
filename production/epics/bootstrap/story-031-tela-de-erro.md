@@ -5,8 +5,8 @@
 > **Layer**: Foundation (código da tela em Presentation: `Realm.Presentation.SystemScreens`)
 > **Type**: UI
 > **Estimate**: S
-> **Manifest Version**: 2026-12-25
-> **Last Updated**: —
+> **Manifest Version**: 2026-12-26
+> **Last Updated**: 2026-12-25 (lote do TD)
 
 ## Context
 
@@ -86,5 +86,5 @@
 
 ## Dependencies
 
-- Depends on: `production/epics/bootstrap/story-011-servico-obrigatorio-falha.md`, `production/epics/bootstrap/story-019-timeout-de-prontidao.md`, `production/epics/bootstrap/story-020-cena-inexistente.md`, `production/epics/bootstrap/story-021-encerrar-com-timeout-dos-ouvintes.md`, `production/epics/bootstrap/story-030-tela-de-derrota.md`, base de UI `Realm.Presentation.Ui` (épico Presentation a criar)
+- Depends on: `production/epics/bootstrap/story-011-servico-obrigatorio-falha.md`, `production/epics/bootstrap/story-019-timeout-de-prontidao.md`, `production/epics/bootstrap/story-020-cena-inexistente.md`, `production/epics/bootstrap/story-021-encerrar-com-timeout-dos-ouvintes.md`, `production/epics/bootstrap/story-030-tela-de-derrota.md`, base de UI `Realm.Presentation.Ui` (épico `ui-base`, a criar e quebrar em stories antes desta), UX das telas de sistema em `design/ux/` (`/ux-design`, antes desta story)
 - Unlocks: `production/epics/bootstrap/story-032-extensao-devtools-do-bootstrap.md`

@@ -5,7 +5,7 @@
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: M
-> **Manifest Version**: 2026-12-25
+> **Manifest Version**: 2026-12-26
 > **Last Updated**: —
 
 ## Context
@@ -16,7 +16,7 @@
 
 **ADR Governing Implementation**: ADR-001: Resolução de acertos em um passo de simulação (seção "Chefes"; estágio 3; caso "Capitão a 420, impactos de 60 e 900")
 **ADR Decision Summary**: O 21 chama `IPhaseGuard.Arm(chefe, limiar)` e `Disarm(chefe)`; o estado fica no 15, por slot. Quando um dano cruzaria o limiar, o 15 limita a perda a `max(0, vida − (L + 1))` antes do `Alter`, liga a trava e publica `PhaseThresholdReached` uma vez; durante a trava a perda é zero; um novo `Arm` destrava; `Disarm` na última fase permite a morte.
-**ADR Version**: 2026-12-24
+**ADR Version**: 2026-12-25
 
 **Engine**: Unity 6000.7.1f1 | **Risk**: LOW
 **Engine Notes**: C# puro.
