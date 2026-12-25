@@ -60,6 +60,8 @@
 
 ## QA Test Cases
 
+- GetKind de ID inválido retorna ActorKind.None = -1, preservando os quatro valores existentes. Substitui a exceção provisória testada em atores-001.
+
 *Do qa-lead (QL-STORY-READY ADEQUATE, 2026-12-25):*
 
 - **AC-1**: `IsAlive` só para o par corrente

@@ -62,6 +62,8 @@
 
 ## QA Test Cases
 
+- Conferir OnSpawned antes de OnSpawnResolved e nenhuma chamada de OnSpawned para recusa, inclusive por lotação (casos da 005 e 006).
+
 *Do qa-lead (QL-STORY-READY ADEQUATE, 2026-12-25):*
 
 - **AC-1**: ordem dos participantes no nascimento e na liberação
