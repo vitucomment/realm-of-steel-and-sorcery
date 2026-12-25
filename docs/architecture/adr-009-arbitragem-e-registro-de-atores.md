@@ -33,7 +33,7 @@ O Frame data (5) precisa de um runtime de arbitragem por ator. Esse runtime cuid
 
 | Field | Value |
 |-------|-------|
-| **Depends On** | ADR-002, ADR-003, ADR-004, ADR-007, ADR-008 (todos Proposed; aceitar juntos). O documento 001 consome `IsInvulnerable` e `IForcedRequestSink` deste ADR, então depende dele, e não o contrário (emenda C1, 2026-12-24). |
+| **Depends On** | ADR-002, ADR-003, ADR-004, ADR-007, ADR-008 (todos Accepted em 2026-12-25; aceitar juntos). O documento 001 consome `IsInvulnerable` e `IForcedRequestSink` deste ADR, então depende dele, e não o contrário (emenda C1, 2026-12-24). |
 | **Amends** | **ADR-008**: confirma a forma do `ActorId` (`Slot`, `Generation`) e fixa que quem chama `CreateSheet`/`ReleaseSheet` é o participante de ciclo de vida do 58. **ADR-007**: `IActorRegistry`, `IActorLifecycleParticipant`, `ISpawnResultSink`, `IPresentationQueue` e `IActionArbiter` (leitura) passam a `Realm.Foundation.Abstractions`; novo assembly `Realm.Foundation.Actors`. **ADR-003**: pré-passo do registro antes da etapa 1 e, sem passo, no `LateUpdate` depois do flush 6b. **ADR-006**: `IPresentationQueue` muda de assembly (contrato igual). **ADR-002**: o 4 marca o ator como morto só depois de tocar uma ação de categoria `morte`; `ActionFinished` só é emitido no fim natural da ação corrente, nunca para uma ação cancelada. **GDD 5, regra 8**: texto alinhado à regra 15.6 (forçados valem no passo seguinte). |
 | **Enables** | ADR-011 (a IA usa as consultas e o mesmo buffer), retrofit do ADR-001 (IDs estáveis do registro e consultas de invencibilidade e de super armor), ADR-010 (cápsulas por ator) |
 | **Blocks** | Épicos de Frame data (5), Input (1), IA (20), Ataque (12), Defesa (13), Impacto (18) e Dano (15) |

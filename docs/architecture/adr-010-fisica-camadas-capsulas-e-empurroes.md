@@ -38,7 +38,7 @@ A Locomoção (3), a Câmera (2), o Ataque (12) e a interação precisam de uma 
 
 | Field | Value |
 |-------|-------|
-| **Depends On** | ADR-002, ADR-003, ADR-005, ADR-007, ADR-009 (todos Proposed; aceitar juntos) |
+| **Depends On** | ADR-002, ADR-003, ADR-005, ADR-007, ADR-009 (todos Accepted em 2026-12-25; aceitar juntos) |
 | **Amends** | **Arquitetura-mestre**: a linha do Ataque (12) deixa de usar `Physics.OverlapCapsuleNonAlloc`/`CapsuleCast`, e a detecção passa a ser matemática. **GDD 3**: fecha a pergunta em aberto "Character Controller do Entities × clássico" em favor do clássico, e anota a leitura da regra 11 (item 2). **ADR-007**: `Float3` (struct de três floats com operações próprias) entra na lista de tipos de `Realm.Shared`, ao lado de `PhysicsLayers` e `CapsuleShape`. **ADR-003**: a regra "sincronização só na 3b" ganha uma exceção, o `Teleport` por controlador (item 2). |
 | **Enables** | Épico de Ataque (varredura matemática), ADR-011 (navegação e evitação da IA usam as mesmas cápsulas lógicas), ADR-014 (camada de interação) |
 | **Blocks** | Épicos de Locomoção (3), Ataque (12), Câmera (2, colisão) e Impacto (18, empurrões) |
