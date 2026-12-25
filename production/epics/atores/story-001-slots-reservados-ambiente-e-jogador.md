@@ -1,12 +1,12 @@
 # Story 001: Slot 0 é o ambiente desde a construção e o nascimento do jogador sempre recebe o slot 1
 
 > **Epic**: Registro de atores e spawner da arena
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: S
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: 2026-12-25 (QL-STORY-READY sprint 1)
+> **Last Updated**: 2026-12-25
 
 ## Context
 
@@ -32,7 +32,7 @@
 
 *Do ADR-009 §1 e Implementation Guideline 3, escopo desta story:*
 
-- [ ] Em `Realm.Foundation.Actors`, um `ActorRegistry` recém-construído já tem o slot 0 vivo com `ActorKind.Environment`, sem passar pela fila; o nascimento de `ActorKind.Player` sempre recebe o slot 1, e os de `Enemy` e `Boss` nunca recebem o 0 nem o 1
+- [x] Em `Realm.Foundation.Actors`, um `ActorRegistry` recém-construído já tem o slot 0 vivo com `ActorKind.Environment`, sem passar pela fila; o nascimento de `ActorKind.Player` sempre recebe o slot 1, e os de `Enemy` e `Boss` nunca recebem o 0 nem o 1
 
 ---
 
@@ -85,7 +85,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Actors/ActorRegistrySlotTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 167/167 ? production/qa/evidence/estrutura-006-atores-001-editmode.xml
 
 ---
 
@@ -93,3 +93,15 @@
 
 - Depends on: `production/epics/estrutura/story-001-realm-shared.md`, `production/epics/estrutura/story-002-realm-foundation-abstractions.md`, `production/epics/estrutura/story-008-asmdefs-de-teste-e-execucao-cli.md`, `production/epics/estrutura/story-009-nivel-de-api-e-template-de-asmdef.md`
 - Unlocks: `production/epics/atores/story-002-menor-slot-livre-e-geracao.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-25
+**Criteria**: 1/1 passing
+**Test Evidence**: `production/qa/evidence/estrutura-006-atores-001-editmode.xml`
+**Reviewed by**: lead-programmer CONCERNS, qa-lead GAPS (quatro grupos de casos acrescentados e aprovados), unity-specialist sem bloqueios.
+
+## Calls beyond the design
+
+- SpawnRequest e SpawnTicket ganharam os campos necess?rios. ApplyPending permanece na classe at? a integra??o do pr?-passo (004/012).
+- Reconstru??o a cada aplica??o at? 003. Recusas silenciosas at? 005/006.

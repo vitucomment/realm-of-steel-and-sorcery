@@ -1,0 +1,17 @@
+{
+    "name": "Realm.Foundation.Actors",
+    "rootNamespace": "Realm.Foundation.Actors",
+    "references": [
+        "Realm.Shared",
+        "Realm.Foundation.Abstractions"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": true
+}

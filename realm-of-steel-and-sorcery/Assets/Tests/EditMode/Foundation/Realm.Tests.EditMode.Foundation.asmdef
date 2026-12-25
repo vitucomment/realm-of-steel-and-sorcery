@@ -7,6 +7,7 @@
         "Realm.Shared",
         "Realm.Foundation.Abstractions",
         "Realm.Foundation.Events",
+        "Realm.Foundation.Actors",
         "Realm.Tests.Support",
         "Realm.Tooling.Editor"
     ],
