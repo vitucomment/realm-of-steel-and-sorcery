@@ -14,6 +14,8 @@ Igris (Claude Code), por delegação de Victor (modo autônomo, 2026-12-25). Sem
 
 Revisão: **revisão interna, não independente**, feita pelo autor nos papéis de unity-specialist e technical-director (TD-ADR). Nenhum agente revisor foi chamado nesta execução. As notas dessas revisões estão em "Revisão interna", no fim do documento, e já foram aplicadas. Antes da aceitação, recomenda-se uma revisão independente (`/architecture-review` em sessão nova, ou o unity-specialist e o technical-director chamados de fato).
 
+*(Revisão TD de 2026-12-25)* Revisão **independente** do technical-director (gate TD-ADR) feita em 2026-12-25: veredito CONCERNS, notas TD-1 a TD-9 aplicadas no texto e listadas em "Revisão TD independente", no fim do documento. O papel de unity-specialist continua só com revisão interna.
+
 ## Summary
 O jogo não tinha decisão sobre pipeline de renderização, GI, sombras, AO, pós-processamento, anti-aliasing, orçamento de quadro de GPU nem perfis de qualidade, e o protótipo visual do Nível 0 e a pintura de albedo e trim sheets dependem disso (gate-check de 2026-12-25, concern 3). A decisão: URP 17.7 em **Forward+** com Render Graph; luz direta em tempo real; luz indireta pré-calculada em **Adaptive Probe Volumes** (APV, sem lightmaps), com cenários de luz para ocupada/libertada; Surface Cache GI e Static Batching desligados; SRP Batcher com GPU Resident Drawer; SSAO baixa e de raio curto; pós por Volumes com tonemapping Neutral e grading em HDR; névoa própria em passe de profundidade; um **passe de cores protegidas** depois do pós, antes dos glifos do ADR-006; SMAA; e três perfis de PC (Alto, Médio, Baixo) com invariantes de legibilidade que nenhum perfil pode desligar.
 
@@ -27,7 +29,7 @@ O jogo não tinha decisão sobre pipeline de renderização, GI, sombras, AO, p�
 | **Knowledge Risk** | HIGH. O 6.7 é posterior ao corte do modelo (VERSION.md). O módulo local `modules/rendering.md` foi escrito para 6.3 e não foi reverificado no 6.7. O que o 6.7 muda em renderização vem de um resumo parcial do What's new (Surface Cache GI substitui Enlighten; Static Batching desligado por padrão e incompatível com Surface Cache GI; GTAO como AO padrão; oclusão pré-calculada depreciada). |
 | **References Consulted** | `docs/engine-reference/unity/VERSION.md`; `modules/rendering.md` (6.3); `breaking-changes.md` (Renderer Feature em Render Graph; § 6.6 → 6.7); `deprecated-apis.md` (Rendering; § 6.6 → 6.7: Enlighten → Surface Cache GI, oclusão pré-calculada depreciada, `gpuSkinning` → `meshDeformation`); `current-best-practices.md` (Render Graph; adições do 6.7: GTAO padrão); `production/qa/evidence/spike-adrs-2026-12-25.md` (URP 17.7.0, `RecordRenderGraph` + `AddRasterRenderPass` em `AfterRenderingPostProcessing`, `postProcessData` ausente em renderer criado por script, captura em projeto Gamma); assets serializados do projeto real (`Assets/Settings/PC_RPAsset.asset`, `PC_Renderer.asset`, `DefaultVolumeProfile.asset`, `UniversalRenderPipelineGlobalSettings.asset`, `ProjectSettings/ProjectSettings.asset`, `QualitySettings.asset`); `design/art/art-bible.md` §§ 2.1–2.3, 4.1–4.7, 8.B, 8.C; `design/accessibility-requirements.md` (brilho/gama, flashes, movimento reduzido); `design/gdd/vfx-e-particulas.md` (`teto_vfx`, critério 18); `design/gdd/systems-index.md` (sistema 11: primeira versão com luz fixa por zona; spike de GI antes do dia/noite dinâmico); `docs/architecture/architecture.md` v1.4 (orçamento de quadro); ADR-006 §3; ADR-010 §1; `project.yaml` (`performance.*`); `docs/registry/architecture.yaml` |
 | **Post-Cutoff APIs Used** | Render Graph do URP (`ScriptableRenderPass.RecordRenderGraph`, `AddRasterRenderPass`), **verificado no spike** com 17.7.0. GPU Resident Drawer, Forward+, APV e SMAA existem desde o 6.0 (antes do corte), mas o comportamento no 6.7 **não** está na referência local. Campos vistos nos assets serializados do projeto, sem documentação local: `m_RenderingMode: 2` (Forward+ no template), `m_GPUResidentDrawerMode`, `m_LightProbeSystem`, `m_SupportProbeVolumeScenarios`, `m_SupportProbeVolumeScenarioBlending`, `m_UpscalerPriority` (lista de upscalers, hoje só `unity.auto`), `SurfaceCacheGIVolumeOverride` (componente de Volume, ligado no `DefaultVolumeProfile` do template), `ScreenSpaceAmbientOcclusion.AOMethod`. Nenhuma API depreciada é usada. |
-| **Verification Required** | V1 a V15, na seção "Validation Criteria". Bloqueiam a aceitação: V1 (GPU Resident Drawer ativo com URP Lit), V2 (bake de APV no 6.7), V4 (Surface Cache GI realmente desligado), V6 (ordem dos passes depois do pós em relação ao SMAA), V8 (profundidade disponível no passe de cores protegidas), V9 (cores medidas no quadro final em espaço Linear) e V13 (orçamentos no Nível 0). As demais podem ficar para o sprint em que o recurso entra. |
+| **Verification Required** | V1 a V15, na seção "Validation Criteria". *(Revisão TD de 2026-12-25: a V13 saiu da lista, porque só pode ser medida com o Nível 0 pronto, e o Nível 0 depende deste ADR; a V12 entrou, porque decide o mecanismo do §7.)* **Bloqueiam a aceitação**, todas viáveis num projeto de spike com URP 17.7 em espaço Linear: V1 (GPU Resident Drawer ativo com URP Lit), V2s (bake de APV no 6.7 numa cena de teste), V4 (Surface Cache GI realmente desligado), V6 (ordem dos passes depois do pós em relação ao SMAA), V8 (profundidade disponível no passe de cores protegidas), V9 (cores medidas no quadro final em espaço Linear) e V12 (camada de renderização em `SkinnedMeshRenderer` e desenho filtrado por camada). As demais, inclusive a V13, são **critérios de validação depois da aceitação**, cada uma com o gatilho de revisão deste ADR escrito em "Validation Criteria". |
 
 ## ADR Dependencies
 
@@ -62,7 +64,7 @@ Além disso, o 6.7 trocou o Enlighten pelo Surface Cache GI e desligou o Static 
 - Dono solo, projeto hobby: bake e ajuste de luz precisam caber num fluxo de uma pessoa.
 
 ### Requirements
-- Os sinais de combate e o âmbar chegam à tela dentro das faixas da art bible 4.2, com qualquer grading, perfil de qualidade e ajuste de brilho (4.4; GDD 10, critério 18; acessibilidade, "Brilho / gama").
+- Os sinais de combate e o âmbar chegam à tela dentro das faixas da art bible 4.2, com qualquer grading, perfil de qualidade e ajuste de brilho (4.4; GDD 10, critério 18; acessibilidade, "Brilho / gama"). *(Revisão TD de 2026-12-25, TD-6: a garantia por construção vale para os **glifos** (`SignalRenderer`) e para as superfícies **âmbar protegidas** (§7). O flash vermelho no corpo do inimigo e o recorte passam pelo pós e são conferidos por medição (V10), não garantidos nos extremos do brilho de acessibilidade; o portador normativo do sinal é o glifo, com a forma, como pede o critério de acessibilidade.)*
 - Piso de contraste de silhueta 3:1 do inimigo engajado em qualquer espaço de luta (2.3), com névoa que recua e recorte nos engajados.
 - Estados de luz distintos por região (ocupada, libertada, noite, covil, vila) e a transição de libertação de 3–5 s (2.2, VS).
 - Morte: dessaturação até quase monocromático em ≈ 0,5 s, mantendo **um** ponto âmbar visível (2.2).
@@ -102,7 +104,7 @@ Volumes do URP, todos com o tonemapping e o modo de grading abaixo:
 - **Tonemapping Neutral**, não ACES. O ACES desloca matiz e saturação dos emissivos fortes, e isso empurra cores para as faixas reservadas da 4.2. O Neutral preserva o matiz.
 - **Grading em HDR** (`m_ColorGradingMode` em High Dynamic Range), LUT de 32.
 - **Bloom** ligado, com limiar alto (só emissivos acima de 1 em HDR), porque o flash do imbloqueável no corpo do inimigo pede bloom (GDD 10). O teto de intensidade fica com o technical-artist, medido pela V10 (pergunta aberta do GDD 10).
-- **Desligados no jogo:** desfoque de movimento, profundidade de campo, granulação, aberração cromática, lens flare de tela e projeção Panini. A vinheta só aparece no Volume de morte. Profundidade de campo pode existir em menus ou cenas sem controle, nunca em jogo.
+- **Desligados no jogo:** desfoque de movimento, profundidade de campo, granulação, aberração cromática, lens flare de tela e projeção Panini. A vinheta só aparece no Volume de morte. *(Revisão TD de 2026-12-25, TD-1: o texto anterior permitia profundidade de campo em menus, o que contradiz a art bible 2.2, "Menus / mapa: sem pós-processo de cena".)* Menus e mapa ficam sem pós de cena. Profundidade de campo só pode existir em cenas não interativas, se o jogo vier a tê-las, nunca em jogo nem em menu.
 - Pilha de Volumes, da menor para a maior prioridade:
   1. **Base global**: tonemapping, modo de grading e bloom do projeto. Nada de grading de cor aqui.
   2. **Região**: um perfil por estado de região (ocupada, libertada, noite, covil, vila), com *Color Adjustments*, *White Balance* e *Shadows Midtones Highlights* calibrados contra as médias HSV da 4.4. Volumes locais com distância de mistura nas fronteiras entre regiões.
@@ -110,7 +112,8 @@ Volumes do URP, todos com o tonemapping e o modo de grading abaixo:
   4. **Libertação** (VS): peso animado em 3–5 s, junto com a mistura de cenários do APV (§2).
   5. **Morte**: saturação até quase monocromático e vinheta, com peso de 0 a 1 em ≈ 0,5 s. Sem vermelho.
   6. **Brilho/gama de acessibilidade** (VS): *Lift Gamma Gain* global, de −50% a +50%.
-- Os pesos dos Volumes 3 a 6 são escritos **só** pelo `PostFxDirector` (Presentation), no `LateUpdate`, a partir de estado já publicado pela simulação; a simulação nunca lê nem escreve Volume (princípio 2 da arquitetura).
+  7. *(Revisão TD de 2026-12-25, TD-2)* **Reduzir flashes** (VS; acessibilidade, "Reduzir flashes", item 2): Volume global com peso 0 ou 1 que baixa a intensidade do *Bloom* (fator a calibrar pelo technical-artist). A queda de intensidade da emissão dos próprios sinais fica com o VFX (ADR-006); este Volume cobre só a parte do pós. Faltava no texto anterior: a opção pede que o bloom dos sinais caia, e nada no pipeline respondia a isso.
+- Os pesos dos Volumes 3 a 7 são escritos **só** pelo `PostFxDirector` (Presentation), no `LateUpdate`, a partir de estado já publicado pela simulação; a simulação nunca lê nem escreve Volume (princípio 2 da arquitetura).
 
 ### 6. Névoa própria
 - A névoa do URP por `RenderSettings.fog` fica desligada. A névoa do jogo é um **passe em tela cheia lendo a profundidade**, no evento `BeforeRenderingTransparents`, com altura (névoa baixa no chão, 2.2) e distância.
@@ -119,6 +122,12 @@ Volumes do URP, todos com o tonemapping e o modo de grading abaixo:
 
 ### 7. Cores protegidas, recorte e glifos depois do pós
 - **Passe de cores protegidas** (`ProtectedEmissivePass`), Renderer Feature no evento `AfterRenderingPostProcessing`, **antes** do `SignalRenderer` do ADR-006. Ele redesenha só os renderizadores marcados com a camada de renderização `ProtectedEmissive` (fontes de poder em âmbar; no VS, o santuário de retorno visto na morte), com shader unlit que escreve a cor emissiva validada (faixa da 4.2) e **`ZTest LEqual` contra a profundidade da cena**, para não aparecer através de paredes. A versão iluminada do mesmo objeto continua no passe de opacos, com forma, sombra e bloom normais. O que o passe garante é que a parte emissiva chega à tela sem grading, dessaturação de morte, brilho de acessibilidade ou tonemapping. Isso responde ao "ponto técnico" da art bible 4.4 e permite o único ponto âmbar na tela de morte (2.2).
+- *(Revisão TD de 2026-12-25, TD-3 a TD-5)* Regras do `ProtectedEmissivePass` que faltavam:
+  - **Só a máscara emissiva.** O shader do passe amostra o mapa de emissão do material e descarta (`clip`) os pixels fora dele; o objeto inteiro nunca é repintado.
+  - **Morte com um só ponto âmbar** (art bible 2.2). Enquanto o Volume de morte tem peso acima de 0, o passe desenha só a camada `ReturnShrine` (o santuário de retorno). As outras fontes `ProtectedEmissive` passam pelo pós e dessaturam com o resto da cena. Quem troca o filtro é o `PostFxDirector`, junto com o peso da morte. Sem essa regra, toda fonte de poder na tela sobreviveria à morte, e a art bible pede uma só.
+  - **Intensidade sem `MaterialPropertyBlock`.** A queda da geometria âmbar da arena para ≤ 40% nas janelas de ponto fraco (art bible 4.2) e o pulso lento usam uma propriedade global de shader (`Shader.SetGlobalFloat`, escrita pela apresentação) ou o material compartilhado da arena. Nunca MPB (regra 6).
+  - **Compatível com o GPU Resident Drawer.** As fontes âmbar são cenário estático, desenhado pelo GPU Resident Drawer, e os shaders de substituição do `ProtectedEmissivePass` e do `EngagedRimPass` precisam suportar instanciamento do BatchRendererGroup (variante `DOTS_INSTANCING_ON`, já presente em Shader Graph). Conferido na V8.
+  - **O passe ignora névoa e transparentes.** Transparentes (fumaça, poeira, VFX) não escrevem profundidade, então a fonte âmbar protegida aparece através da fumaça e sem névoa. Fica aceito como consequência (as fontes de poder são marcos de horizonte, art bible 1.2 A), registrado em Negative.
 - **Recorte (rim) nos inimigos engajados** (2.3): passe `EngagedRimPass` no evento `AfterRenderingOpaques`, que redesenha com um shader aditivo de Fresnel só os renderizadores na camada de renderização `Engaged`. O VFX ou a apresentação liga e desliga a camada em `Renderer.renderingLayerMask` dos inimigos engajados. Como roda antes do pós, o recorte passa pelo grading, e a intensidade é limitada para nunca passar do flash de parry (2.3). Nada de `MaterialPropertyBlock` nem de troca de material para isso.
 - **Ordem no `AfterRenderingPostProcessing`:** `ProtectedEmissivePass` → `SignalRenderer` (ADR-006) → (fora do URP) HUD em UI Toolkit.
 
@@ -131,7 +140,7 @@ Alvo: 1080p, RTX 4050 Laptop, perfil Alto, pior caso do Nível 0 (chefe, grupo e
 |---|---|---|
 | Opacos (Forward+, URP Lit, APV por pixel) | 5,5 ms | Provisório |
 | Sombras (luz principal e até 4 adicionais) | 2,5 ms | Provisório |
-| SSAO | 0,8 ms | Provisório |
+| SSAO, incluindo o pré-passe de profundidade e normais *(Revisão TD de 2026-12-25)* | 0,8 ms | Provisório |
 | Névoa (§6) | 0,3 ms | Provisório |
 | Transparentes e VFX Graph | 1,5 ms | `teto_vfx` do GDD 10 (lá, custo médio de CPU + GPU do efeito) |
 | Pós (bloom, grading, tonemapping, vinheta, SMAA) | 1,2 ms | Provisório |
@@ -142,6 +151,8 @@ Alvo: 1080p, RTX 4050 Laptop, perfil Alto, pior caso do Nível 0 (chefe, grupo e
 | **Total** | **16,6 ms** | |
 
 **CPU, thread principal**: os 8,0 ms da `architecture.md` ("Render: submissão URP, sombras, pós", estimativa) ficam, divididos assim, todos provisórios: culling e GPU Resident Drawer 2,0; culling dos projetores de sombra 1,5; montagem do Render Graph e setup do URP 1,5; preparação do skinning em lote 1,0; Volumes e `PostFxDirector` 0,5; folga interna 1,5. **Thread de renderização** ≤ 12 ms (provisório; ela roda em paralelo, mas precisa caber no quadro).
+
+*(Revisão TD de 2026-12-25, TD-7)* O GPU Resident Drawer cobre `MeshRenderer`; na documentação do 6.0 ele **não** cobre `SkinnedMeshRenderer`, e no 6.7 isso não foi verificado. Os ≈ 60 renderizadores com skinning da armadura modular contam, portanto, como desenhos do SRP Batcher, sem a economia do GPU Resident Drawer. A fatia "culling e GPU Resident Drawer 2,0" não pode ser lida como se os personagens estivessem dentro dela; o custo deles aparece na V13, e as alavancas continuam as da art bible 8.C-1 e do ADR-012.
 
 **Draw calls**: `draw_call_limit: 3000` continua provisório. Com SRP Batcher e GPU Resident Drawer, "draw call" deixa de ser uma métrica clara; a métrica adotada é **Batches ≤ 3000 e SetPass ≤ 300** (provisório) no painel de renderização do Profiler, no pior caso do Nível 0. O número é fixado depois da primeira medição.
 
@@ -201,7 +212,8 @@ Contratos novos, todos no assembly de Presentation (ADR-007), sem referência a 
 
 ```csharp
 /// Camadas de pós que a apresentação controla. As de região são Volumes de cena, sem código.
-public enum PostFxLayer : byte { CombatClarity, Liberation, Death, AccessibilityBrightness }
+/// (Revisão TD de 2026-12-25: ReducedFlashes entra para o Volume 7 do §5.)
+public enum PostFxLayer : byte { CombatClarity, Liberation, Death, AccessibilityBrightness, ReducedFlashes }
 
 /// Único escritor dos pesos dos Volumes de PostFxLayer e da mistura de cenários do APV.
 /// Chamado só no LateUpdate pela apresentação; a simulação nunca o conhece.
@@ -217,7 +229,8 @@ public interface IPostFxDirector
 public sealed class RealmFog : VolumeComponent { /* densidade, altura, cor, início, raio e teto de recuo */ }
 
 /// Nomes das camadas de renderização do projeto (em Realm.Shared, ao lado de PhysicsLayers, ADR-007).
-public static class RenderLayers { public const string Engaged = "Engaged"; public const string ProtectedEmissive = "ProtectedEmissive"; }
+/// (Revisão TD de 2026-12-25: ReturnShrine é o único protegido durante a morte, §7.)
+public static class RenderLayers { public const string Engaged = "Engaged"; public const string ProtectedEmissive = "ProtectedEmissive"; public const string ReturnShrine = "ReturnShrine"; }
 ```
 
 Renderer Features novas, todas com `RecordRenderGraph`: `EngagedRimFeature` (`AfterRenderingOpaques`), `RealmFogFeature` (`BeforeRenderingTransparents`), `ProtectedEmissiveFeature` (`AfterRenderingPostProcessing`, ordem anterior à `GlyphFeature`/`SignalRenderer` do ADR-006).
@@ -306,6 +319,9 @@ O perfil de qualidade é aplicado pelo `GameRoot` no boot (ADR-003) a partir do 
 - Transparentes não recebem a névoa do passe.
 - O Surface Cache GI fica para depois, e o dia/noite dinâmico vai exigir outro ADR.
 - Sem TAA, detalhes finos (cabelo, grama) podem cintilar mais.
+- *(Revisão TD de 2026-12-25)* As fontes âmbar protegidas aparecem através de fumaça e névoa (§7), e, se a V6 confirmar que o SMAA roda antes do `AfterRenderingPostProcessing`, suas bordas e as dos glifos ficam sem anti-aliasing.
+- *(Revisão TD de 2026-12-25)* O flash no corpo do inimigo e o recorte passam pelo grading e pelo brilho de acessibilidade; só o glifo e o âmbar protegido têm a faixa garantida por construção.
+- *(Revisão TD de 2026-12-25)* Os personagens com skinning ficam fora do GPU Resident Drawer (§8), então o ganho de CPU dele vale para o cenário, não para a armadura modular.
 
 ## Risks
 - **Vazamento de luz do APV em paredes finas** (covis, interiores). Mitigação: paredes com espessura mínima, ajustes de validade e dilatação do APV, e volumes de ajuste por cômodo; testar na primeira masmorra do VS.
@@ -338,26 +354,45 @@ No projeto `realm-of-steel-and-sorcery/`, no primeiro sprint de arte, antes do p
 1. Remover o nível de qualidade `Mobile`, `Mobile_RPAsset` e `Mobile_Renderer`. Criar `PC_Alto_RPAsset`, `PC_Medio_RPAsset` e `PC_Baixo_RPAsset` a partir do `PC_RPAsset`, com os valores do §9; renderer com SSAO (Alto, Médio) e sem SSAO (Baixo).
 2. Trocar o `DefaultVolumeProfile` do template por um perfil base limpo: tirar os componentes de teste (`CopyPasteTestComponent*`, `TestVolume`, `TestAnimationCurveVolumeComponent`, `OasisFogVolumeComponent`, `OutlineVolumeComponent`), o `SurfaceCacheGIVolumeOverride` e os efeitos desligados pelo §5.
 3. Grading em HDR, tonemapping Neutral, `m_LightProbeSystem` para Probe Volumes, cenários do APV habilitados, GPU Resident Drawer ligado, Static Batching desligado.
-4. Criar as camadas de renderização `Engaged` e `ProtectedEmissive` e as três Renderer Features (§7, §6).
+4. Criar as camadas de renderização `Engaged`, `ProtectedEmissive` e `ReturnShrine` e as três Renderer Features (§7, §6).
 5. Configurar a câmera do jogo com SMAA.
-6. Rodar as verificações bloqueantes (V1, V2, V4, V6, V8, V9) e registrar a evidência.
+6. *(Revisão TD de 2026-12-25)* As verificações bloqueantes já rodaram no spike antes da aceitação. Aqui, repetir V1, V4, V8 e V9 no projeto real (assets reais, espaço Linear) como confirmação, criar a validação de build da V4 e registrar a evidência. Se alguma falhar no projeto real e não tiver falhado no spike, a migração para e o ADR volta para revisão.
 
 ## Validation Criteria
 Cada item diz o que testar e como. Os que dependem de comportamento do 6.7 fora da referência local estão marcados **unverified**.
 
+*(Revisão TD de 2026-12-25, TD-8)* **Dois grupos.** O critério da divisão: bloqueia a aceitação o que (a) testa uma suposição de engine da qual a forma da decisão depende e (b) dá para medir num projeto de spike com URP 17.7, sem o Nível 0. O resto vira critério de validação depois da aceitação, com gatilho de revisão escrito. A V13 estava na lista de bloqueio, mas mede o pior caso do Nível 0, que só existe depois de este ADR ser aceito: o bloqueio era circular.
+
+**Bloqueiam a aceitação (spike, antes do aceite):** V1, V2s, V4, V6, V8, V9, V12. O spike precisa estar em espaço de cor **Linear** (o spike de 2026-12-25 rodou em Gamma); uma medição de cor feita em Gamma não conta para a V9.
+
+**Validação depois da aceitação, com gatilho de revisão:**
+
+| Item | Quando | Se falhar |
+|---|---|---|
+| V2 completa (APV na arena real do Nível 0, vazamento de luz) | Protótipo visual do Nível 0 | Ajustes do APV (validade, dilatação, volumes de ajuste); se o vazamento não sair, revisão do §2 com a Alternativa 3 como plano B |
+| V3 (cenários do APV e mistura) | Antes do épico da libertação (VS) | Revisão do §2: a libertação passa a usar só pesos de Volume e luz direta, e o ADR registra a troca |
+| V5 (método e custo da SSAO) | Nível 0 | Só ajuste de valores no §4; revisão do ADR só se a SSAO não couber em 0,8 ms em metade da resolução |
+| V7 (upscaler e resolução do passe pós-pós) | Antes de liberar o perfil Baixo | O Baixo fica com escala 1,0 até haver solução; revisão do §9 |
+| V10 (faixas no quadro final com bloom e grading) | Primeiro perfil de região calibrado | Buffer de 64 bits ou teto de bloom (§1, §5); se nenhum dos dois resolver, revisão do §5 |
+| V11 (custo e contraste da névoa) | Nível 0 | Ajuste do `RealmFog`; revisão do §6 se passar de 0,6 ms |
+| V13 (orçamentos no pior caso do Nível 0) | Fim do protótipo visual do Nível 0, **antes** de a arte de nível seguinte começar | Primeiro as alavancas da art bible 8.C-1 e do ADR-012. Se depois delas a GPU passar de 16,6 ms no Alto, a CPU de renderização de 8,0 ms ou a VRAM de 4,5 GB, **este ADR volta a Proposed para revisão** do §8 e do §9 (e do §10 se o GPU Resident Drawer for a causa). Os valores medidos substituem os provisórios aqui e na `architecture.md` de qualquer forma |
+| V14 (Static Batching e culling da GPU) | Nível 0 | Revisão do §10 se o Static Batching ou o culling da GPU ganharem mais de 1 ms de CPU sem estourar a VRAM |
+| V15 (troca de perfil em jogo) | Épico das Configurações (VS) | Troca de perfil só no menu, com recarga de cena; registro no ADR |
+
 - **V1** *(unverified)* GPU Resident Drawer ativo com URP Lit e Shader Graph em Forward+ no 6000.7.1f1. Teste: cena com 500 props repetidos; o Frame Debugger e o painel de renderização mostram desenho instanciado pelo BatchRendererGroup, e os batches caem em relação ao GPU Resident Drawer desligado. Conferir se as variantes de BatchRendererGroup precisam ficar mantidas nas configurações de gráficos para o build.
-- **V2** *(unverified)* Bake de APV no 6.7 na arena do Nível 0: personagens e cenário recebem luz indireta; tempo de bake, tamanho em disco e memória registrados; custo de GPU do APV por pixel a 1080p.
+- **V2s** *(Revisão TD de 2026-12-25; bloqueia)* Versão de spike da V2: numa cena de teste (caixa fechada com uma abertura, chão, duas paredes de espessuras diferentes, uma luz *Mixed* e uma *Baked*), o bake de APV conclui no 6000.7.1f1, uma cápsula com URP Lit e um `SkinnedMeshRenderer` recebem a luz indireta, e tempo de bake e tamanho em disco ficam registrados. Reprovação reabre a escolha de GI (Alternativas 2 e 3).
+- **V2** *(unverified; depois do aceite)* Bake de APV no 6.7 na arena do Nível 0: personagens e cenário recebem luz indireta; tempo de bake, tamanho em disco e memória registrados; custo de GPU do APV por pixel a 1080p.
 - **V3** *(unverified)* Cenários de luz do APV e mistura em tempo de jogo (VS): dois cenários na mesma cena, mistura de 0 a 1 em 4 s sem salto, com custo de CPU e GPU e memória dos dois cenários ≤ 256 MB.
 - **V4** *(unverified)* Surface Cache GI desligado: o Frame Debugger não mostra passes de Surface Cache em nenhum perfil, e a validação de build reprova Volume com o override ligado.
 - **V5** *(unverified)* Método padrão da SSAO no 6.7 (GTAO segundo o resumo) e custo em resolução cheia e metade; teste de iluminação dupla da art bible 2.2 nos valores iniciais.
 - **V6** *(unverified)* Ordem real, no URP 17.7, entre o SMAA, o passe final de pós e o evento `AfterRenderingPostProcessing`. Teste: glifo de borda dura sobre parede; ver no Frame Debugger se o `ProtectedEmissivePass` e o `SignalRenderer` rodam antes ou depois do SMAA, e se a cor do glifo continua a validada.
 - **V7** *(unverified)* Upscalers disponíveis no 6.7 (o asset mostra `m_UpscalerPriority` só com `unity.auto`, "Auto (Bilinear or Nearest-Neighbor)"); com escala 0,77, em que resolução roda o `AfterRenderingPostProcessing` e se o glifo mantém o tamanho mínimo da F4 do GDD 10 na resolução final.
-- **V8** *(unverified)* No `AfterRenderingPostProcessing` em Render Graph, a profundidade da câmera pode ser usada como attachment com `ZTest LEqual` (o spike só usou a cor). Teste: fonte âmbar atrás de uma parede não aparece; na frente, aparece com a cor validada.
+- **V8** *(unverified)* No `AfterRenderingPostProcessing` em Render Graph, a profundidade da câmera pode ser usada como attachment com `ZTest LEqual` (o spike só usou a cor). Teste: fonte âmbar atrás de uma parede não aparece; na frente, aparece com a cor validada. *(Revisão TD de 2026-12-25)* Conferir também: sem z-fighting entre o redesenho e a própria superfície iluminada (o redesenho usa outro shader, e a profundidade precisa bater); só a máscara emissiva é repintada; com o GPU Resident Drawer ligado, o objeto estático é desenhado pelo passe com o shader de substituição (variante `DOTS_INSTANCING_ON`); a troca do filtro para `ReturnShrine` deixa as outras fontes dessaturarem.
 - **V9** *(unverified)* No projeto Linear, as cores escritas pelo `SignalRenderer` e pelo `ProtectedEmissivePass` saem na captura dentro das faixas da art bible 4.2 (no spike, em Gamma, o vermelho 1,0 saiu como 0,43).
 - **V10** Tonemapping Neutral, grading em HDR e bloom: o flash vermelho no corpo do inimigo e o âmbar iluminado ficam nas faixas reservadas no quadro final, em cada perfil de região (GDD 10, critério 18). Se não ficarem, buffer de 64 bits ou teto de bloom.
 - **V11** `RealmFogPass` ≤ 0,3 ms de GPU a 1080p; o recuo em 25 m mantém o 3:1 da art bible 2.3 no teste em escala de cinza.
-- **V12** *(unverified)* Trocar `renderingLayerMask` de um `SkinnedMeshRenderer` mantém o renderizador no SRP Batcher e no GPU Resident Drawer (Frame Debugger), e um `MaterialPropertyBlock` o tira (para confirmar a proibição).
-- **V13** Orçamentos do §8 no pior caso do Nível 0, no Alto, a 1080p, na RTX 4050 Laptop: GPU ≤ 16,6 ms, CPU de renderização na thread principal ≤ 8,0 ms, thread de renderização ≤ 12 ms, Batches ≤ 3000, SetPass ≤ 300, VRAM ≤ 4,5 GB. Os valores medidos substituem os provisórios neste ADR e na `architecture.md`.
+- **V12** *(unverified; bloqueia desde a Revisão TD de 2026-12-25)* ~~Trocar `renderingLayerMask` de um `SkinnedMeshRenderer` mantém o renderizador no SRP Batcher e no GPU Resident Drawer~~ (o texto supunha o `SkinnedMeshRenderer` no GPU Resident Drawer, que na documentação do 6.0 não o cobre; TD-7). Teste corrigido: trocar `renderingLayerMask` de um `SkinnedMeshRenderer` em tempo de jogo o mantém compatível com o SRP Batcher (Frame Debugger), e uma lista de renderizadores filtrada por camada de renderização no Render Graph desenha só ele com o shader de recorte; um `MaterialPropertyBlock` o tira do SRP Batcher (confirma a regra 6). Reprovação muda o mecanismo do §7 (recorte por variante de material) e a regra 6.
+- **V13** Orçamentos do §8 no pior caso do Nível 0, no Alto, a 1080p, na RTX 4050 Laptop: GPU ≤ 16,6 ms, CPU de renderização na thread principal ≤ 8,0 ms, thread de renderização ≤ 12 ms, Batches ≤ 3000, SetPass ≤ 300, VRAM ≤ 4,5 GB. Os valores medidos substituem os provisórios neste ADR e na `architecture.md`. *(Revisão TD de 2026-12-25: depois do aceite; gatilho de revisão na tabela acima.)*
 - **V14** Static Batching ligado × desligado com o GPU Resident Drawer, e culling da GPU ligado × desligado: medir CPU, GPU e memória. Confirma ou revê o §10.
 - **V15** Troca de perfil em tempo de jogo (VS, Configurações): `QualitySettings.SetQualityLevel` com URP Assets diferentes troca sombras, SSAO e escala sem recarregar a cena; os invariantes continuam ativos nos três.
 
@@ -397,3 +432,23 @@ Feita pelo autor, nos dois papéis, porque nenhum agente revisor foi chamado nes
 - T6: o perfil Baixo depende de upscaler e de uma ordem de passes não verificados. Aplicado: o Baixo só é liberado depois da V6 e da V7.
 - T7: a simulação não pode tocar em Volume nem em luz. Aplicado no §5 e na regra 7 (princípio 2 da arquitetura).
 - Veredito no papel: CONCERNS, todos tratados no texto; nenhum REJECT. **Não substitui a revisão independente.**
+
+## Revisão TD independente (2026-12-25)
+
+*(Revisão TD de 2026-12-25)* Gate TD-ADR, feita pelo technical-director como agente próprio, **independente** do autor. Conferido contra `architecture.md` v1.4 (orçamento de quadro consolidado), ADR-006 §3 e Performance Implications, ADR-010 §1, art bible §§ 2.1–2.3, 4.2–4.4, 4.6, 8.B, 8.C, `design/accessibility-requirements.md` (brilho/gama, limite de flashes, reduzir flashes, movimento reduzido) e `docs/engine-reference/unity/` (VERSION.md, § 6.6 → 6.7 de breaking-changes, deprecated-apis e current-best-practices).
+
+**Veredito: CONCERNS.** O problema está bem formulado, as alternativas foram pesadas de verdade, o motor está carimbado e os riscos pós-corte estão marcados. A forma da decisão (Forward+, APV, pós por Volume, passes protegidos depois do pós) é sólida e coerente com os ADRs 003, 005, 006, 007 e 010 e com a `architecture.md`, cuja fatia "Render 8,0 ms" é de fato CPU da thread principal (a soma da tabela fecha em 16,6 ms só assim). As notas abaixo já estão aplicadas no texto, marcadas "(Revisão TD de 2026-12-25)".
+
+- **TD-1** (art bible 2.2) O §5 permitia profundidade de campo em menus; a art bible pede menus sem pós de cena. Corrigido.
+- **TD-2** (acessibilidade, "Reduzir flashes") Nada no pipeline baixava o bloom dos sinais. Entrou o Volume 7 e `PostFxLayer.ReducedFlashes`.
+- **TD-3** (art bible 2.2, morte) O `ProtectedEmissivePass` deixava toda fonte âmbar sobreviver à morte; a art bible pede um único ponto quente, o santuário de retorno. Entrou a camada `ReturnShrine` e a troca de filtro pelo `PostFxDirector`.
+- **TD-4** (art bible 4.2, chefe) A queda da arena âmbar para ≤ 40% não tinha mecanismo compatível com a proibição de MPB. Fixado: propriedade global de shader ou material compartilhado.
+- **TD-5** (engine) Os shaders de substituição dos passes desenham objetos do GPU Resident Drawer e precisam da variante de instanciamento do BatchRendererGroup; o redesenho precisa se limitar à máscara emissiva e não pode brigar em profundidade com a superfície. Entrou no §7 e na V8. O passe ignora fumaça e névoa: registrado como consequência.
+- **TD-6** (honestidade das garantias) O texto prometia faixas garantidas para todos os sinais com qualquer brilho; a garantia por construção vale só para glifos e âmbar protegido. O flash no corpo e o recorte são medidos (V10). Corrigido em Requirements e Negative.
+- **TD-7** (suposição de engine errada) A V12 supunha `SkinnedMeshRenderer` no GPU Resident Drawer; na documentação do 6.0 ele cobre só `MeshRenderer` (6.7 não verificado). Corrigida a V12, e o §8 avisa que a armadura modular não ganha com o GPU Resident Drawer.
+- **TD-8** (bloqueio circular) A V13 mede o pior caso do Nível 0, que depende deste ADR. Saiu do bloqueio e virou critério depois do aceite, com gatilho de volta a Proposed. A V2 foi dividida (V2s no spike, V2 completa no Nível 0). A V12 entrou no bloqueio porque decide o mecanismo do §7 e é barata no spike. O spike precisa estar em Linear para a V9 valer.
+- **TD-9** (Migration Plan) O passo 6 rodava as verificações bloqueantes depois da migração, que acontece depois do aceite. Agora elas rodam no spike antes do aceite, e a migração só repete V1, V4, V8 e V9 no projeto real como confirmação.
+
+**Verificações que bloqueiam a aceitação:** V1, V2s, V4, V6, V8, V9, V12, todas no spike com URP 17.7 em espaço Linear, com evidência em `production/qa/evidence/`.
+
+**O que ainda impede o aceite:** (1) as sete verificações acima, com evidência; (2) a revisão do unity-specialist continua só interna (recomendável, não exigida por este gate); (3) a confirmação explícita de Victor, já que só o technical-director move o status para Accepted e só com essa confirmação. As emendas ao ADR-006 §3, ao ADR-010 §1, à `architecture.md` e ao `project.yaml` continuam valendo só na aceitação.
