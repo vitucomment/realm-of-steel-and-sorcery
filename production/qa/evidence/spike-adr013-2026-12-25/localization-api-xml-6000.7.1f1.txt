@@ -1,0 +1,461 @@
+===== UnityEngine.LocalizationRuntimeModule.xml 390
+T:Unity.Localization.AssetEntry |  Represents a localized asset stored as a direct object reference that ships and loads with the table. 
+M:Unity.Localization.AssetEntry.#ctor |  Creates an empty entry. 
+M:Unity.Localization.AssetEntry.#ctor(System.Int64) |  Creates an entry for a key id. 
+P:Unity.Localization.AssetEntry.DirectAsset |  The directly referenced asset for this entry. 
+T:Unity.Localization.AssetEntryBase`1 |  Serves as the base class for asset entries that own a stored reference and load and release the asset themsel
+P:Unity.Localization.AssetEntryBase_1.Default |  The stored reference this entry loads its asset from. 
+M:Unity.Localization.AssetEntryBase_1.HasValue(TStore) |  Returns whether the given stored reference holds a value. 
+M:Unity.Localization.AssetEntryBase_1.Release(TStore,UnityEngine.Object) |  Releases an asset that was loaded from a stored reference. 
+M:Unity.Localization.AssetEntryBase_1.TryLoadSync(TStore,UnityEngine.Object&amp;) |  Resolves the asset from the given stored reference synchronously, when the kind supports it. 
+T:Unity.Localization.CommandLineLocaleSelector |  Selects the locale from a command line argument, such as -language=fr. 
+P:Unity.Localization.CommandLineLocaleSelector.CommandLineArgument |  The command line argument prefix used to assign the locale. 
+T:Unity.Localization.Comment |  Stores a free-text author comment that can be attached to any localization target. 
+P:Unity.Localization.Comment.CommentText |  The comment text. 
+T:Unity.Localization.Components.LocalizeAssetEvent`1 |  Serves as the base component that resolves a localized asset and forwards it through a UnityEvent whenever th
+P:Unity.Localization.Components.LocalizeAssetEvent_1.AssetReference |  The localized asset reference to resolve. 
+P:Unity.Localization.Components.LocalizeAssetEvent_1.OnUpdateAsset |  The event invoked with the localized asset each time it resolves. 
+T:Unity.Localization.Components.LocalizeAudioClipEvent |  Component that resolves a localized audio clip and forwards it through a UnityEvent whenever the value or the
+T:Unity.Localization.Components.LocalizeGameObjectEvent |  Component that resolves a localized prefab and forwards it through a UnityEvent whenever the value or the sel
+T:Unity.Localization.Components.LocalizeSpriteEvent |  Component that resolves a localized sprite and forwards it through a UnityEvent whenever the value or the sel
+T:Unity.Localization.Components.LocalizeStringEvent |  Component that resolves a localized string and forwards it through a UnityEvent whenever the value or the sel
+P:Unity.Localization.Components.LocalizeStringEvent.OnUpdateString |  The event invoked with the localized string each time it resolves. 
+P:Unity.Localization.Components.LocalizeStringEvent.StringReference |  The localized string reference to resolve. 
+T:Unity.Localization.Components.LocalizeStringListEvent |  Component that resolves a localized string list and forwards it through a UnityEvent whenever a value or the 
+P:Unity.Localization.Components.LocalizeStringListEvent.ListReference |  The localized string list reference to resolve. 
+P:Unity.Localization.Components.LocalizeStringListEvent.OnUpdateList |  The event invoked with the localized values each time the list resolves. 
+T:Unity.Localization.Components.LocalizeTextureEvent |  Component that resolves a localized texture and forwards it through a UnityEvent whenever the value or the se
+T:Unity.Localization.DistributedUIDGenerator |  The default key generator. It produces a distributed unique id, Snowflake-style, that combines a timestamp, a
+M:Unity.Localization.DistributedUIDGenerator.#ctor |  Creates a generator that measures timestamps from the current time. 
+M:Unity.Localization.DistributedUIDGenerator.#ctor(System.Int64) |  Creates a generator that measures timestamps from a specific epoch. 
+P:Unity.Localization.DistributedUIDGenerator.CustomEpoch |  The epoch, in Unix milliseconds, that timestamps are measured from. 
+M:Unity.Localization.DistributedUIDGenerator.GetNextKey |  Returns the next distributed unique id. 
+P:Unity.Localization.DistributedUIDGenerator.MachineId |  The machine id folded into each id. 
+T:Unity.Localization.ExcludeEntryFromEditorExport |  Marks a key or entry so that editor exporters skip it. 
+T:Unity.Localization.ExcludeEntryFromPlayerExport |  Marks a key or entry so that it is left out of the files generated for a built player. 
+?:Unity.Localization.IAssetEntry |  Represents a resource entry whose localized value is an asset that the entry loads and releases itself. 
+M:Unity.Localization.IAssetEntry.HasAsset |  Returns whether this entry has an asset assigned. 
+M:Unity.Localization.IAssetEntry.ReleaseAsset(UnityEngine.Object) |  Releases an asset previously returned by a load. 
+?:Unity.Localization.IAsyncAssetEntry |  An optional capability for an asset entry that loads its asset asynchronously. 
+M:Unity.Localization.IAsyncAssetEntry.LoadAssetAsync(System.Threading.CancellationToken) |  Loads the asset assigned to this entry. 
+?:Unity.Localization.IFileDataEntry |  Marks a resource entry whose stored value is plain data that round-trips through JSON, so a file-backed table
+?:Unity.Localization.IKeyGenerator |  Generates the unique ids assigned to table keys. 
+M:Unity.Localization.IKeyGenerator.GetNextKey |  Returns the next id to assign to a key. 
+?:Unity.Localization.ILocaleDiscovery |  Optional interface an asset provider implements to discover and register additional locales at runtime. 
+M:Unity.Localization.ILocaleDiscovery.DiscoverLocalesAsync(Unity.Localization.LocalizationSettings,System.Thre |  Registers any additional locales this provider can serve. 
+?:Unity.Localization.ILocalizedStringList |  Interface for resolving a localized list of strings. 
+M:Unity.Localization.ILocalizedStringList.GetLocalizedList |  Resolves the localized values without waiting. 
+M:Unity.Localization.ILocalizedStringList.GetLocalizedListAsync |  Resolves the localized values, loading tables as needed. 
+?:Unity.Localization.ILocalizedStringList.ListChanged(Unity.Localization.ListChangeHandler) |  Raised with the localized values when the list first resolves and again whenever a value changes. 
+?:Unity.Localization.IMetadata |  Marks a type as metadata that can be attached to a locale, a table, a shared key, or a per-locale entry. 
+?:Unity.Localization.IPostProcessValueLocale |  Transforms resolved localization values before they are handed back to the caller. 
+M:Unity.Localization.IPostProcessValueLocale.PostProcessValue(T) |  Returns the transformed value, or the value unchanged. 
+?:Unity.Localization.IResourceEntry |  Represents a single entry in a resource table, identified by a stable key id and carrying per-entry metadata.
+P:Unity.Localization.IResourceEntry.KeyId |  The stable key id this entry provides a value for. 
+P:Unity.Localization.IResourceEntry.Metadata |  The metadata attached to this entry, such as comments or custom properties. 
+P:Unity.Localization.IResourceEntry.SharedEntry |  The shared key data for this entry, common to the key across every locale. 
+P:Unity.Localization.IResourceEntry.Table |  The table this entry belongs to. 
+?:Unity.Localization.IStartupLocaleInitialize |  Optional hook a startup selector implements to run code once after initialization completes. 
+M:Unity.Localization.IStartupLocaleInitialize.PostInitialize(Unity.Localization.LocalizationSettings) |  Runs one-time setup once the startup locale has been selected. 
+?:Unity.Localization.IStartupLocalePrepare |  Optional hook a startup selector implements to load what it needs before the locale is chosen. 
+M:Unity.Localization.IStartupLocalePrepare.PrepareAsync(Unity.Localization.LocalizationSettings,System.Threadi |  Loads whatever the selector needs before it is asked for a locale. 
+?:Unity.Localization.IStartupLocaleSelector |  Selects the locale to activate when the localization system initializes at startup. 
+M:Unity.Localization.IStartupLocaleSelector.GetStartupLocale(Unity.Localization.LocalizationSettings) |  Returns the locale to select, or null to defer to the next selector. 
+?:Unity.Localization.IStringEntry |  Represents a resource entry whose localized value is a string. 
+P:Unity.Localization.IStringEntry.Value |  The localized text for this entry, before Smart String formatting. 
+?:Unity.Localization.ISynchronousAssetEntry |  An optional capability for an asset entry that can resolve its asset immediately, without an asynchronous loa
+M:Unity.Localization.ISynchronousAssetEntry.TryLoadAsset(UnityEngine.Object&amp;) |  Tries to resolve the entry's asset without loading asynchronously. 
+?:Unity.Localization.IVariantSelector |  Picks which variant key applies right now, for example the current platform, storefront, or gender. 
+P:Unity.Localization.IVariantSelector.AvailableKeys |  Every key this selector can report. 
+P:Unity.Localization.IVariantSelector.CurrentKey |  The variant key that applies to the current runtime context. 
+P:Unity.Localization.IVariantSelector.SelectorId |  Stable identifier for this selector kind. 
+T:Unity.Localization.ListChangeHandler |  Receives the localized values whenever a localized string list resolves or changes. 
+T:Unity.Localization.LoadingPreference |  Selects whether the localization system resolves values asynchronously or synchronously when it has the choic
+F:Unity.Localization.LoadingPreference.Asynchronous |  Resolves values through an asynchronous load, deferring the result until the content is available. 
+F:Unity.Localization.LoadingPreference.Synchronous |  Resolves values synchronously when possible, falling back to an asynchronous load when it is not. 
+T:Unity.Localization.Locale |  Represents a selectable language or region in a localized project. A locale carries a culture code, an option
+P:Unity.Localization.Locale.Code |  The culture code, for example "en" or "fr-CA". 
+M:Unity.Localization.Locale.#ctor |  Creates a locale with no culture code. 
+M:Unity.Localization.Locale.#ctor(System.String,System.String) |  Creates a locale for a culture code, with an optional display name. 
+P:Unity.Localization.Locale.CultureInfo |  The formatting culture for this locale, or the invariant culture when the code is not a known culture. 
+P:Unity.Localization.Locale.Enabled |  Whether the locale is active: a disabled locale is excluded from runtime selection and its tables are not shi
+P:Unity.Localization.Locale.FallbackCode |  The culture code of the fallback locale, resolved through the settings, or null when there is no fallback. 
+P:Unity.Localization.Locale.Identifier |  The identifier for this locale. 
+P:Unity.Localization.Locale.LocaleName |  The display name, for example "English". When not set, falls back to the culture's native name, then the code
+T:Unity.Localization.LocaleIdentifier |  Identifies a locale by its culture code, for example "en" or "fr-CA". 
+P:Unity.Localization.LocaleIdentifier.Code |  The culture code, or the empty string when the identifier is undefined. 
+M:Unity.Localization.LocaleIdentifier.#ctor(System.String) |  Creates an identifier from a culture code. 
+M:Unity.Localization.LocaleIdentifier.Equals(Unity.Localization.LocaleIdentifier) |  Checks whether this identifier has the same culture code as another. 
+M:Unity.Localization.LocaleIdentifier.Equals(System.Object) |  Checks whether this identifier equals another object. 
+M:Unity.Localization.LocaleIdentifier.GetHashCode |  Computes a hash code for this identifier. 
+?:Unity.Localization.LocaleIdentifier.implop_LocaleIdentifier(string)(System.String) |  Converts a culture code string into an identifier. 
+?:Unity.Localization.LocaleIdentifier.op_Equal(Unity.Localization.LocaleIdentifier,Unity.Localization.LocaleId |  Determines whether two identifiers have the same culture code. 
+?:Unity.Localization.LocaleIdentifier.op_NotEqual(Unity.Localization.LocaleIdentifier,Unity.Localization.Local |  Determines whether two identifiers have different culture codes. 
+M:Unity.Localization.LocaleIdentifier.ToString |  Returns the culture code for this identifier. 
+T:Unity.Localization.LocalizationSettings |  The runtime settings for localization: the available locales, the selected locale, and the resource database.
+M:Unity.Localization.LocalizationSettings.AddLocale(Unity.Localization.Locale) |  Registers a locale as available, deduplicated by locale code. 
+P:Unity.Localization.LocalizationSettings.AvailableLocales |  The locales registered on this settings instance. 
+F:Unity.Localization.LocalizationSettings.ConfigName |  The key under which the active settings are stored as an editor build config object. 
+P:Unity.Localization.LocalizationSettings.Database |  The resource database that resolves localized content for this instance. 
+P:Unity.Localization.LocalizationSettings.DeferInitialization |  Whether the system waits for an explicit call to Unity.Localization.LocalizationSettings.InitializeAsync befo
+M:Unity.Localization.LocalizationSettings.EvaluateStartupLocale(System.Func`2&lt;Unity.Localization.IStartupLo |  Runs the startup selector chain and returns the locale it produces, without selecting it. 
+M:Unity.Localization.LocalizationSettings.GetLocale(Unity.Localization.LocaleIdentifier) |  Returns the available locale with the given identifier, or null. 
+M:Unity.Localization.LocalizationSettings.GetSmartFormatter |  Returns the Smart formatter used to format Smart String entries. 
+P:Unity.Localization.LocalizationSettings.HasSettings |  Whether an active settings instance is registered. 
+?:Unity.Localization.LocalizationSettings.InitializationCompleted(System.Action) |  Raised once after initialization completes. 
+M:Unity.Localization.LocalizationSettings.InitializeAsync |  Loads the available locales and selects the startup locale, running once. 
+P:Unity.Localization.LocalizationSettings.Instance |  The active settings instance, or null when none is registered. 
+P:Unity.Localization.LocalizationSettings.IsInitialized |  Whether initialization has completed. 
+P:Unity.Localization.LocalizationSettings.PreferredLoading |  The default loading behaviour used by the reference accessors and their change events. 
+P:Unity.Localization.LocalizationSettings.PreloadBehavior |  The preload behavior the flagged table collections follow. 
+P:Unity.Localization.LocalizationSettings.ProjectLocale |  The default project locale used when no other locale is selected. 
+M:Unity.Localization.LocalizationSettings.RemoveLocale(Unity.Localization.Locale) |  Removes a locale from the available set. 
+P:Unity.Localization.LocalizationSettings.ResourceDatabase |  The active resource database, or null when no settings instance is registered. 
+P:Unity.Localization.LocalizationSettings.SelectedLocale |  The currently selected locale, or null when none is selected. 
+?:Unity.Localization.LocalizationSettings.SelectedLocaleChanged(System.Action`1&lt;Unity.Localization.Locale&g |  Raised after the selected locale changes. 
+P:Unity.Localization.LocalizationSettings.SelectedProvider |  The asset provider used as the default when creating new localized content. 
+P:Unity.Localization.LocalizationSettings.SmartStringsSettings |  The Smart Strings settings whose formatter resolves this project's Smart String entries. 
+P:Unity.Localization.LocalizationSettings.StartupSelector |  The selector that chose the startup locale, or null when the chain fell through to the project locale or Unit
+P:Unity.Localization.LocalizationSettings.StartupSelectors |  The startup locale selectors, evaluated in order to pick the selected locale on initialization. 
+T:Unity.Localization.LocalizedAsset`1 |  A serializable reference to a localized asset that updates as the selected locale changes. 
+?:Unity.Localization.LocalizedAsset_1.AssetChanged(Unity.Localization.LocalizedAsset`1/ChangeHandler&lt;TObjec |  Occurs when the resolved asset changes, and once immediately when a handler subscribes. 
+T:Unity.Localization.LocalizedAsset_1.ChangeHandler |  Represents a method that receives a resolved localized asset value. 
+M:Unity.Localization.LocalizedAsset_1.GetLocalizedAsset |  Resolves the localized asset synchronously when a synchronous provider and entry can supply it. 
+M:Unity.Localization.LocalizedAsset_1.GetLocalizedAssetAsync |  Loads the localized asset asynchronously through the resource database. 
+M:Unity.Localization.LocalizedAsset_1.RefreshAsset |  Re-resolves the asset and pushes the result to subscribers. 
+T:Unity.Localization.LocalizedAudioClip |  A serializable reference to a localized audio clip asset. 
+T:Unity.Localization.LocalizedEntry`1 |  A serializable reference to a single localization table entry that resolves to a typed entry value. 
+M:Unity.Localization.LocalizedEntry_1.GetEntry |  Resolves the entry synchronously from already-loaded tables without triggering a load. 
+M:Unity.Localization.LocalizedEntry_1.GetEntryAsync(System.Threading.CancellationToken) |  Resolves the entry asynchronously, loading the table if it is not already available. 
+P:Unity.Localization.LocalizedEntry_1.IsEmpty |  Whether this reference is unset and resolves to no value. 
+M:Unity.Localization.LocalizedEntry_1.SetReference(Unity.Localization.TableReference,Unity.Localization.TableE |  Sets the table and entry references together so the reference refreshes only once. 
+P:Unity.Localization.LocalizedEntry_1.TableEntryReference |  The entry within the table collection that this reference resolves. 
+T:Unity.Localization.LocalizedFont |  A serializable reference to a localized font asset. 
+T:Unity.Localization.LocalizedGameObject |  A serializable reference to a localized GameObject asset. 
+T:Unity.Localization.LocalizedMaterial |  A serializable reference to a localized material asset. 
+T:Unity.Localization.LocalizedObject |  A serializable reference to a localized asset of any Object-derived type. 
+T:Unity.Localization.LocalizedReference |  The serializable base for a reference into a localization table, pairing a table collection with an optional 
+P:Unity.Localization.LocalizedReference.EnableFallback |  Whether to walk the locale fallback chain when the resolving locale has no value for this reference. 
+M:Unity.Localization.LocalizedReference.ForceUpdate |  Called when the reference changes so subclasses can refresh any live listeners. 
+P:Unity.Localization.LocalizedReference.HasLocaleOverride |  Whether a locale override is set on this reference. 
+P:Unity.Localization.LocalizedReference.IsEmpty |  Whether this reference is unset and resolves to no value. 
+P:Unity.Localization.LocalizedReference.LocaleOverride |  The locale used to resolve this reference instead of the locale selected in the project settings. 
+M:Unity.Localization.LocalizedReference.OnActivated |  Starts resolving the reference when it becomes active on an element. 
+M:Unity.Localization.LocalizedReference.OnDeactivated |  Stops resolving the reference once it is no longer active on any element. 
+M:Unity.Localization.LocalizedReference.ResolveOverrideLocale |  Resolves the override locale from the project settings for subclasses to pass to the resource database. 
+P:Unity.Localization.LocalizedReference.TableReference |  The localization table collection that this reference resolves against. 
+M:Unity.Localization.LocalizedReference.Update |  Writes the resolved value to the bound field. 
+T:Unity.Localization.LocalizedSprite |  A serializable reference to a localized sprite asset. 
+T:Unity.Localization.LocalizedString |  A serializable reference that resolves and formats a localized text value. 
+T:Unity.Localization.LocalizedString.ChangeHandler |  Represents a method that receives a resolved localized string value. 
+M:Unity.Localization.LocalizedString.GetLocalizedString(System.Object[]) |  Resolves the localized string synchronously when the table is cached or a synchronous provider can supply it.
+M:Unity.Localization.LocalizedString.GetLocalizedStringAsync(System.Object[]) |  Resolves the localized string asynchronously, formatting it with the given arguments. 
+M:Unity.Localization.LocalizedString.GetSourceValue(Unity.SmartStrings.Core.Extensions.ISelectorInfo) |  Resolves this string so it can be read as a Smart String placeholder in another string. 
+P:Unity.Localization.LocalizedString.LocalVariables |  The local variables that Smart String placeholders resolve against when this string is formatted. 
+M:Unity.Localization.LocalizedString.RefreshString |  Re-resolves the value and pushes the result to subscribers. 
+?:Unity.Localization.LocalizedString.StringChanged(Unity.Localization.LocalizedString/ChangeHandler) |  Occurs when the resolved string value changes, and once immediately when a handler subscribes. 
+T:Unity.Localization.LocalizedStringGroup |  A localized string list that combines several localized string references. 
+P:Unity.Localization.LocalizedStringGroup.Strings |  The localized strings that make up the list, in list order. 
+T:Unity.Localization.LocalizedStringList |  A localized string list stored as one table entry whose value is split on a separator. 
+P:Unity.Localization.LocalizedStringList.Separator |  The text that separates the items inside the entry's value. 
+T:Unity.Localization.LocalizedTable |  A serializable reference to an entire localization table resolved for a locale. 
+M:Unity.Localization.LocalizedTable.GetTable |  Returns the table synchronously if it is already loaded. 
+M:Unity.Localization.LocalizedTable.GetTableAsync(System.Threading.CancellationToken) |  Resolves the table asynchronously for the reference's locale. 
+T:Unity.Localization.LocalizedTexture |  A serializable reference to a localized texture asset. 
+M:Unity.Localization.LocalizedTexture.#ctor |  Creates a localized texture reference. 
+T:Unity.Localization.LocalVariablesGroup |  A named collection of Smart String variables owned by a localized string. 
+M:Unity.Localization.LocalVariablesGroup.Add(Unity.SmartStrings.PersistentVariables.IVariable,System.String) |  Adds a variable under a unique, whitespace-normalized name and returns that name. 
+M:Unity.Localization.LocalVariablesGroup.Clear |  Removes every variable from the group. 
+M:Unity.Localization.LocalVariablesGroup.ContainsName(System.String) |  Determines whether a variable is stored under the given name. 
+P:Unity.Localization.LocalVariablesGroup.Count |  The number of variables in the group. 
+M:Unity.Localization.LocalVariablesGroup.Remove(System.String) |  Removes the variable stored under the given name. 
+T:Unity.Localization.MetadataAttribute |  Declares where a metadata kind may be attached and how it appears in the editor's "Add Metadata" menu. 
+P:Unity.Localization.MetadataAttribute.AllowedTypes |  Where this metadata may be attached. 
+P:Unity.Localization.MetadataAttribute.AllowMultiple |  Whether more than one of this metadata kind may be added to the same target. 
+P:Unity.Localization.MetadataAttribute.MenuItem |  The menu path shown in the "Add Metadata" menu. 
+T:Unity.Localization.MetadataCollection |  Holds the metadata items attached to a single localization target. 
+M:Unity.Localization.MetadataCollection.AddMetadata(Unity.Localization.IMetadata) |  Adds a metadata item to the collection. 
+M:Unity.Localization.MetadataCollection.Contains |  Checks whether a metadata item of the given type is present. 
+P:Unity.Localization.MetadataCollection.Entries |  The metadata items in this collection. 
+M:Unity.Localization.MetadataCollection.GetMetadata |  Returns the first metadata item of the given type. 
+M:Unity.Localization.MetadataCollection.GetMetadatas |  Enumerates every metadata item of the given type. 
+P:Unity.Localization.MetadataCollection.HasData |  Whether any metadata is present. 
+M:Unity.Localization.MetadataCollection.RemoveMetadata(Unity.Localization.IMetadata) |  Removes a specific metadata item from the collection. 
+T:Unity.Localization.MetadataType |  Identifies where a kind of metadata may be attached in a localized project. 
+F:Unity.Localization.MetadataType.All |  Attachable to every target. 
+F:Unity.Localization.MetadataType.None |  Not attachable anywhere. 
+F:Unity.Localization.MetadataType.ResourceEntry |  Attachable to a per-locale entry. 
+F:Unity.Localization.MetadataType.ResourceTable |  Attachable to a resource table, which holds the entries for one locale. 
+F:Unity.Localization.MetadataType.SharedTableData |  Attachable to the shared table data, which covers the whole collection. 
+F:Unity.Localization.MetadataType.SharedTableEntry |  Attachable to a shared key, which is common to all locales. 
+T:Unity.Localization.PlayerPrefLocaleSelector |  Stores the last selected locale in PlayerPrefs and restores it on startup. 
+P:Unity.Localization.PlayerPrefLocaleSelector.PlayerPreferenceKey |  The PlayerPrefs key used to store the selected locale code. 
+T:Unity.Localization.PreloadBehavior |  Options for preloading the table collections flagged in the Editor. 
+F:Unity.Localization.PreloadBehavior.NoPreloading |  Nothing preloads; every table loads on first use. 
+F:Unity.Localization.PreloadBehavior.PreloadAllLocales |  The flagged tables preload for every enabled locale. 
+F:Unity.Localization.PreloadBehavior.PreloadSelectedLocale |  The flagged tables preload for the selected locale. 
+F:Unity.Localization.PreloadBehavior.PreloadSelectedLocaleAndFallbacks |  The flagged tables preload for the selected locale and every locale in its fallback chain. 
+T:Unity.Localization.Providers.AssetKey |  Identifies a single asset to load through an asset provider. The key pairs a provider specific address with a
+P:Unity.Localization.Providers.AssetKey.Address |  The provider-specific address that identifies the asset. 
+M:Unity.Localization.Providers.AssetKey.#ctor(System.String,System.Type,System.String) |  Creates a key for the given address, interpreted by the active provider. 
+M:Unity.Localization.Providers.AssetKey.Equals(Unity.Localization.Providers.AssetKey) |  Checks whether this key identifies the same asset as another. 
+M:Unity.Localization.Providers.AssetKey.Equals(System.Object) |  Checks whether this key equals another object. 
+M:Unity.Localization.Providers.AssetKey.GetHashCode |  Computes a hash code for this key. 
+P:Unity.Localization.Providers.AssetKey.IsValid |  Whether this key carries an address. 
+?:Unity.Localization.Providers.AssetKey.op_Equal(Unity.Localization.Providers.AssetKey,Unity.Localization.Prov |  Compares two keys for equality. 
+?:Unity.Localization.Providers.AssetKey.op_NotEqual(Unity.Localization.Providers.AssetKey,Unity.Localization.P |  Compares two keys for inequality. 
+P:Unity.Localization.Providers.AssetKey.SubAssetName |  The name of the sub-asset at the address, or null when the key targets the whole asset. 
+M:Unity.Localization.Providers.AssetKey.ToString |  Returns a readable string describing this key. 
+P:Unity.Localization.Providers.AssetKey.Type |  The expected asset type. 
+T:Unity.Localization.Providers.AssetProvider |  An ordered chain of asset providers used to load localized assets. Providers are tried in order and the first
+M:Unity.Localization.Providers.AssetProvider.AddProvider(Unity.Localization.Providers.IAssetProvider) |  Adds a provider to the end of the chain. 
+M:Unity.Localization.Providers.AssetProvider.#ctor |  Creates an empty chain. 
+M:Unity.Localization.Providers.AssetProvider.GetProvider |  Returns the first provider of the given type in the chain, or null when there is none. 
+M:Unity.Localization.Providers.AssetProvider.InsertProvider(System.Int32,Unity.Localization.Providers.IAssetPr |  Inserts a provider at the given position in the chain. 
+P:Unity.Localization.Providers.AssetProvider.Providers |  The providers, in the order they are tried. 
+M:Unity.Localization.Providers.AssetProvider.RemoveProvider(Unity.Localization.Providers.IAssetProvider) |  Removes a provider from the chain. 
+P:Unity.Localization.Providers.AssetProvider.Selected |  The selected provider: the entry used as the default for new content, or null when none is chosen. 
+T:Unity.Localization.Providers.FileTables.EntryData |  One row of a snapshot: a key's shared data plus this locale's value, either a string or a serialized entry. 
+F:Unity.Localization.Providers.FileTables.EntryData.EntryJson |  A non-string entry's own fields as JSON. 
+F:Unity.Localization.Providers.FileTables.EntryData.Id |  The stable key id, preserved so references by id keep resolving. 
+F:Unity.Localization.Providers.FileTables.EntryData.IsSmart |  Whether the key's string values are Smart Strings. 
+F:Unity.Localization.Providers.FileTables.EntryData.Key |  The key text. 
+F:Unity.Localization.Providers.FileTables.EntryData.Selector |  The variant selector for this key, or a default when the key is plain. 
+F:Unity.Localization.Providers.FileTables.EntryData.TypeName |  The assembly-qualified type name of a non-string entry, or empty when the row is a string entry. 
+F:Unity.Localization.Providers.FileTables.EntryData.Value |  The default string value, used when the entry is a string entry and no variant matches. 
+F:Unity.Localization.Providers.FileTables.EntryData.VariantKeys |  The active variant keys for this key. 
+F:Unity.Localization.Providers.FileTables.EntryData.Variants |  The per-variant string values for a string entry. 
+T:Unity.Localization.Providers.FileTables.FileTableProvider |  An asset provider that serves a table by reading a data file and reconstructing the table in memory. 
+M:Unity.Localization.Providers.FileTables.FileTableProvider.AddCollection(System.String,System.String) |  Records a collection so its addresses resolve at runtime. 
+M:Unity.Localization.Providers.FileTables.FileTableProvider.ClearCollections |  Removes every collection this provider serves. 
+T:Unity.Localization.Providers.FileTables.FileTableProvider.CollectionRef |  A collection this provider serves, by guid and name so either address form resolves. 
+F:Unity.Localization.Providers.FileTables.FileTableProvider.CollectionRef.Guid |  The collection guid, which is also the file name stem. 
+F:Unity.Localization.Providers.FileTables.FileTableProvider.CollectionRef.Name |  The collection name, an alternate address form. 
+P:Unity.Localization.Providers.FileTables.FileTableProvider.Collections |  The collections this provider serves. 
+P:Unity.Localization.Providers.FileTables.FileTableProvider.FileExtension |  The file extension the format uses, without the leading dot. 
+M:Unity.Localization.Providers.FileTables.FileTableProvider.FileName(System.String,System.String,System.String |  The file name a table is stored under, with characters invalid in a file name replaced. 
+P:Unity.Localization.Providers.FileTables.FileTableProvider.PlayMode |  What this provider serves in the editor when entering Play Mode. 
+P:Unity.Localization.Providers.FileTables.FileTableProvider.Reader |  Reads a table snapshot from a file in this provider's format. 
+M:Unity.Localization.Providers.FileTables.FileTableProvider.RemoveCollection(System.String) |  Removes a collection so this provider no longer serves its addresses. 
+P:Unity.Localization.Providers.FileTables.FileTableProvider.SubPath |  The subfolder within StreamingAssets the files are placed in, customizable per provider. 
+?:Unity.Localization.Providers.FileTables.ITableFileReader |  Reads a table snapshot from a file at runtime, so a file-backed provider can rebuild a table without shipping
+P:Unity.Localization.Providers.FileTables.ITableFileReader.FileExtension |  The file extension the format uses, without the leading dot. 
+M:Unity.Localization.Providers.FileTables.ITableFileReader.Read(System.IO.Stream) |  Reads a table snapshot from a stream. 
+T:Unity.Localization.Providers.FileTables.JsonResourceProvider |  A file table provider that reads tables from JSON, the default player format. 
+T:Unity.Localization.Providers.FileTables.JsonTableReader |  The default table file reader, reading table snapshots from JSON. 
+F:Unity.Localization.Providers.FileTables.JsonTableReader.Instance |  The shared stateless reader instance. 
+T:Unity.Localization.Providers.FileTables.PlayModeSource |  Selects what a file table provider serves in the editor when entering Play Mode. 
+F:Unity.Localization.Providers.FileTables.PlayModeSource.GeneratedFiles |  Generate the data files and read them back, exercising the real file path. 
+F:Unity.Localization.Providers.FileTables.PlayModeSource.SourceAssets |  Serve the live authored table assets directly, without generating files. This is the fast default for enterin
+T:Unity.Localization.Providers.FileTables.ResourceTableData |  A flat, serializable snapshot of one per-locale table. 
+F:Unity.Localization.Providers.FileTables.ResourceTableData.CollectionGuid |  The stable collection guid, used as the address the runtime resolves the table under. 
+F:Unity.Localization.Providers.FileTables.ResourceTableData.CollectionName |  The collection name this table belongs to. 
+F:Unity.Localization.Providers.FileTables.ResourceTableData.Entries |  The entries in this table, one row per key, carrying both the shared key data and this locale's value. 
+F:Unity.Localization.Providers.FileTables.ResourceTableData.LocaleCode |  The locale code this table targets. 
+F:Unity.Localization.Providers.FileTables.ResourceTableData.SchemaVersion |  The format version, so a reader can reject or migrate older data. 
+T:Unity.Localization.Providers.FileTables.SelectorData |  A serialized variant selector: its type plus the selector's own serialized fields. 
+F:Unity.Localization.Providers.FileTables.SelectorData.Json |  The selector's fields as JSON. 
+F:Unity.Localization.Providers.FileTables.SelectorData.TypeName |  The selector's assembly-qualified type name, or empty when there is no selector. 
+T:Unity.Localization.Providers.FileTables.VariantData |  One variant value: the selector key it applies to and the string payload. 
+F:Unity.Localization.Providers.FileTables.VariantData.Key |  The selector key this value applies to. 
+F:Unity.Localization.Providers.FileTables.VariantData.Value |  The string payload. 
+?:Unity.Localization.Providers.IAssetProvider |  The base capability shared by asset providers in the localization system. 
+P:Unity.Localization.Providers.IAssetProvider.Id |  The identifier a table collection uses to name the provider that serves it. 
+M:Unity.Localization.Providers.IAssetProvider.Release(UnityEngine.Object) |  Releases an asset previously returned by this provider. 
+?:Unity.Localization.Providers.IAsyncAssetProvider |  An optional capability for an asset provider that loads assets asynchronously. 
+M:Unity.Localization.Providers.IAsyncAssetProvider.LoadAssetAsync(Unity.Localization.Providers.AssetKey,System |  Loads the asset identified by the key as the requested type. 
+?:Unity.Localization.Providers.ISynchronousAssetProvider |  An optional capability for an asset provider that can resolve an asset immediately, without an asynchronous l
+M:Unity.Localization.Providers.ISynchronousAssetProvider.TryLoadAsset(Unity.Localization.Providers.AssetKey,T& |  Tries to resolve the asset for a key without loading asynchronously. 
+T:Unity.Localization.Providers.ReferencedAssetProvider |  An asset provider that resolves an address to a directly referenced asset. Use it when assets are assigned by
+M:Unity.Localization.Providers.ReferencedAssetProvider.Add(System.String,UnityEngine.Object) |  Maps an address to a directly referenced asset, replacing any existing mapping for that address. 
+M:Unity.Localization.Providers.ReferencedAssetProvider.Contains(System.String) |  Checks whether an asset is registered under the given address. 
+M:Unity.Localization.Providers.ReferencedAssetProvider.Release(UnityEngine.Object) |  Does nothing, because this provider does not own the assets it returns. 
+M:Unity.Localization.Providers.ReferencedAssetProvider.Remove(System.String) |  Removes any entry registered under the given address. 
+M:Unity.Localization.Providers.ReferencedAssetProvider.TryLoadAsset(Unity.Localization.Providers.AssetKey,T&am |  Resolves the referenced asset for the key without an asynchronous load. 
+T:Unity.Localization.Providers.ResourceFolderProvider |  An asset provider that loads assets from Resources folders, treating the address as a Resources path. 
+M:Unity.Localization.Providers.ResourceFolderProvider.AddAlias(System.String,System.String) |  Maps an address to a Resources path, replacing any existing alias for that address. 
+M:Unity.Localization.Providers.ResourceFolderProvider.LoadAssetAsync(Unity.Localization.Providers.AssetKey,Sys |  Loads the asset for the key from a Resources folder as the requested type. 
+M:Unity.Localization.Providers.ResourceFolderProvider.Release(UnityEngine.Object) |  Unloads an asset previously loaded from a Resources folder. 
+M:Unity.Localization.Providers.ResourceFolderProvider.Remove(System.String) |  Removes any alias registered under the given address. 
+T:Unity.Localization.ResourceAssetEntry |  Represents a localized asset stored as a path into a Resources folder. 
+M:Unity.Localization.ResourceAssetEntry.#ctor |  Creates an empty entry. 
+M:Unity.Localization.ResourceAssetEntry.#ctor(System.Int64) |  Creates an entry for a key id. 
+T:Unity.Localization.ResourceDatabase |  Resolves localized strings and assets for the active localization settings. 
+P:Unity.Localization.ResourceDatabase.AssetProvider |  The provider chain used to load tables and localized assets. 
+M:Unity.Localization.ResourceDatabase.GetEntry(Unity.Localization.TableReference,Unity.Localization.TableEntry |  Resolves an entry synchronously, following the fallback chain, or null when an async load is required. 
+M:Unity.Localization.ResourceDatabase.GetEntryAsync(Unity.Localization.TableReference,Unity.Localization.Table |  Resolves an entry, following the locale fallback chain when the entry is missing or empty. 
+M:Unity.Localization.ResourceDatabase.GetLocalizedAsset(Unity.Localization.TableReference,Unity.Localization.T |  Resolves a localized asset synchronously from a synchronous provider and entry. 
+M:Unity.Localization.ResourceDatabase.GetLocalizedAssetAsync(Unity.Localization.TableReference,Unity.Localizat |  Resolves a localized asset: the direct reference when present, otherwise through the provider chain. 
+M:Unity.Localization.ResourceDatabase.GetLocalizedString(Unity.Localization.TableReference,Unity.Localization. |  Resolves a localized string synchronously, or null when it cannot be resolved without an asynchronous load. 
+M:Unity.Localization.ResourceDatabase.GetLocalizedStringAsync(Unity.Localization.TableReference,Unity.Localiza |  Resolves a localized string, applying Smart formatting and the locale post-processing hook. 
+M:Unity.Localization.ResourceDatabase.GetTable(Unity.Localization.TableReference,Unity.Localization.Locale) |  Returns the resource table for a reference if it is already loaded, or null otherwise. 
+M:Unity.Localization.ResourceDatabase.GetTableAsync(Unity.Localization.TableReference,Unity.Localization.Local |  Loads the resource table for a table reference in a locale through the provider chain. 
+M:Unity.Localization.ResourceDatabase.ReleaseAllAssets |  Releases every cached asset across all locales. 
+M:Unity.Localization.ResourceDatabase.ReleaseAssets(Unity.Localization.Locale) |  Releases every cached asset loaded for the given locale. 
+T:Unity.Localization.ResourceEntryBase |  Serves as the base class for the built-in resource entry kinds, holding the stable key id and per-entry metad
+T:Unity.Localization.ResourceTable |  A localization table that holds the translated values for one locale in a collection. 
+M:Unity.Localization.ResourceTable.AddEntry(Unity.Localization.IResourceEntry) |  Adds an entry, replacing any existing entry with the same key id. 
+M:Unity.Localization.ResourceTable.AddStringEntry |  Adds or updates a plain string entry for a key. 
+M:Unity.Localization.ResourceTable.AddStringVariant(System.String,System.String,System.String) |  Adds or updates a variant value for a string key in this table. 
+P:Unity.Localization.ResourceTable.Entries |  The entries this table holds for its locale. 
+M:Unity.Localization.ResourceTable.GetEntry(System.Int64) |  Returns the entry stored for a stable key id. 
+M:Unity.Localization.ResourceTable.GetEntry(System.Int64) |  Returns the entry stored for a stable key id as a specific entry kind. 
+M:Unity.Localization.ResourceTable.GetEntry(System.String) |  Returns the entry stored for a key. 
+M:Unity.Localization.ResourceTable.GetEntry(System.String) |  Returns the entry stored for a key as a specific entry kind. 
+P:Unity.Localization.ResourceTable.LocaleIdentifier |  The locale this table provides values for. 
+P:Unity.Localization.ResourceTable.Metadata |  The metadata attached to this table for its locale. 
+M:Unity.Localization.ResourceTable.RemoveAllEntries |  Removes every entry from this table. 
+M:Unity.Localization.ResourceTable.RemoveEntry(System.Int64) |  Removes the entry for a stable key id from this table. 
+M:Unity.Localization.ResourceTable.RemoveVariant(System.String,System.String) |  Removes one variant value from a key's entry in this table. 
+P:Unity.Localization.ResourceTable.SharedData |  The shared key data for the collection this table belongs to. 
+P:Unity.Localization.ResourceTable.TableCollectionName |  The name of the collection this table belongs to. 
+T:Unity.Localization.SharedEntryFlags |  Per-key flags stored once on the shared table entry and shared across every locale. 
+F:Unity.Localization.SharedEntryFlags.None |  No flags are set. 
+F:Unity.Localization.SharedEntryFlags.Smart |  The key's string values are Smart Strings, formatted through Smart Strings at resolve time. 
+T:Unity.Localization.SharedTableData |  The shared key table for a localization table collection: the set of string keys and their stable ids that ev
+M:Unity.Localization.SharedTableData.AddKey(System.String) |  Adds a key and returns its entry. 
+M:Unity.Localization.SharedTableData.AddKey(System.String,System.Int64) |  Adds a key with an explicit id and returns its entry. 
+M:Unity.Localization.SharedTableData.Clear |  Removes every key from the shared data. 
+P:Unity.Localization.SharedTableData.Entries |  The keys in this shared data, in their current order. 
+M:Unity.Localization.SharedTableData.GetEntry(System.String) |  Returns the entry for a key. 
+M:Unity.Localization.SharedTableData.GetEntry(System.Int64) |  Returns the entry for a stable id. 
+M:Unity.Localization.SharedTableData.GetId(System.String) |  Returns the stable id for a key. 
+M:Unity.Localization.SharedTableData.GetKey(System.Int64) |  Returns the key text for a stable id. 
+M:Unity.Localization.SharedTableData.IsSmart(System.Int64) |  Returns whether a key is marked as a Smart String. 
+P:Unity.Localization.SharedTableData.KeyGenerator |  The generator that assigns stable ids to new keys. 
+P:Unity.Localization.SharedTableData.Metadata |  Collection-level metadata shared across all locale tables. 
+M:Unity.Localization.SharedTableData.RemoveKey(System.String) |  Removes a key from the shared data. 
+M:Unity.Localization.SharedTableData.RenameKey(System.Int64,System.String) |  Renames a key while keeping its id. 
+M:Unity.Localization.SharedTableData.SetKeyOrder(System.Collections.Generic.IReadOnlyList`1&lt;System.Int64&gt |  Reorders the keys to match a given sequence of ids. 
+T:Unity.Localization.SharedTableData.SharedTableEntry |  A single key in the shared data, pairing the key text with its stable id. 
+P:Unity.Localization.SharedTableData.SharedTableEntry.Flags |  Per-key flags shared across every locale. 
+P:Unity.Localization.SharedTableData.SharedTableEntry.Id |  The stable id of the key. 
+P:Unity.Localization.SharedTableData.SharedTableEntry.IsSmart |  Whether the key's string values are Smart Strings. 
+P:Unity.Localization.SharedTableData.SharedTableEntry.Key |  The key text. 
+P:Unity.Localization.SharedTableData.SharedTableEntry.Metadata |  Metadata attached to the key across every locale. 
+P:Unity.Localization.SharedTableData.TableCollectionName |  The name of the table collection this shared data belongs to. 
+P:Unity.Localization.SharedTableData.TableCollectionNameGuid |  The asset guid of the table collection. 
+T:Unity.Localization.SpecificLocaleSelector |  Selects a fixed locale by its identifier when that locale is available. 
+P:Unity.Localization.SpecificLocaleSelector.LocaleId |  The identifier of the locale to select. 
+T:Unity.Localization.StringEntry |  Represents a localized string entry that stores a single text value with no variants. 
+M:Unity.Localization.StringEntry.#ctor |  Creates an empty entry. 
+M:Unity.Localization.StringEntry.#ctor(System.Int64,System.String) |  Creates an entry for a key id. 
+T:Unity.Localization.SystemLocaleSelector |  Detects the language the device is set to and matches the closest available locale. 
+M:Unity.Localization.SystemLocaleSelector.GetSystemCulture |  Returns the culture used to detect the startup locale. 
+T:Unity.Localization.TableEntryReference |  A serializable reference to a single table entry, identified either by its key text or by its stable key id. 
+M:Unity.Localization.TableEntryReference.Equals(Unity.Localization.TableEntryReference) |  Checks whether this reference identifies the same entry as another. 
+M:Unity.Localization.TableEntryReference.Equals(System.Object) |  Checks whether this reference equals another object. 
+M:Unity.Localization.TableEntryReference.GetHashCode |  Computes a hash code for this reference. 
+?:Unity.Localization.TableEntryReference.implop_TableEntryReference(long)(System.Int64) |  Converts a key id into an id-based entry reference. 
+?:Unity.Localization.TableEntryReference.implop_TableEntryReference(string)(System.String) |  Converts key text into a name-based entry reference. 
+P:Unity.Localization.TableEntryReference.IsEmpty |  Whether this reference points at nothing. 
+P:Unity.Localization.TableEntryReference.Key |  The key text of the referenced entry, or null when the reference is empty or id-based. 
+P:Unity.Localization.TableEntryReference.KeyId |  The stable key id of the referenced entry, or 0 when the reference is empty or name-based. 
+P:Unity.Localization.TableEntryReference.ReferenceType |  How this reference identifies its entry. 
+M:Unity.Localization.TableEntryReference.ResolveKeyId(Unity.Localization.SharedTableData) |  Resolves this reference to a numeric key id using the given shared table data. 
+M:Unity.Localization.TableEntryReference.ResolveKeyName(Unity.Localization.SharedTableData) |  Resolves this reference to a key name using the given shared table data. 
+M:Unity.Localization.TableEntryReference.ToString |  Returns a readable string describing this reference. 
+T:Unity.Localization.TableEntryReference.Type |  The way a table entry reference identifies its entry. 
+F:Unity.Localization.TableEntryReference.Type.Empty |  This reference points at no table entry. 
+F:Unity.Localization.TableEntryReference.Type.Id |  The entry is referenced by its stable key id. 
+F:Unity.Localization.TableEntryReference.Type.Name |  The entry is referenced by its key text. 
+T:Unity.Localization.TableReference |  A serializable reference to a table collection, identified either by its name or by its collection GUID. 
+M:Unity.Localization.TableReference.Equals(Unity.Localization.TableReference) |  Checks whether this reference identifies the same collection as another. 
+M:Unity.Localization.TableReference.Equals(System.Object) |  Checks whether this reference equals another object. 
+M:Unity.Localization.TableReference.FromGuid(System.String) |  Creates a table reference that identifies a collection by its GUID. 
+M:Unity.Localization.TableReference.FromGuid(UnityEngine.GUID) |  Creates a table reference that identifies a collection by its GUID. 
+M:Unity.Localization.TableReference.GetHashCode |  Computes a hash code for this reference. 
+?:Unity.Localization.TableReference.implop_TableReference(string)(System.String) |  Converts a collection name into a name-based table reference. 
+P:Unity.Localization.TableReference.IsEmpty |  Whether this reference points at nothing. 
+P:Unity.Localization.TableReference.ReferenceType |  How this reference identifies its collection. 
+P:Unity.Localization.TableReference.TableCollectionName |  The name of the referenced collection, or null when the reference is empty or GUID-based. 
+P:Unity.Localization.TableReference.TableCollectionNameGuid |  The GUID of the referenced collection, or an empty GUID when the reference is empty or name-based. 
+M:Unity.Localization.TableReference.ToString |  Returns a readable string describing this reference. 
+T:Unity.Localization.TableReference.Type |  The way a table reference identifies its collection. 
+F:Unity.Localization.TableReference.Type.Empty |  This reference points at no table collection. 
+F:Unity.Localization.TableReference.Type.Guid |  The collection is referenced by its GUID. 
+F:Unity.Localization.TableReference.Type.Name |  The collection is referenced by its name. 
+T:Unity.Localization.UI.LanguageDropdown |  A dropdown that lets the player pick a language. 
+M:Unity.Localization.UI.LanguageDropdown.#ctor |  Creates a language dropdown with no label. 
+M:Unity.Localization.UI.LanguageDropdown.#ctor(System.String) |  Creates a language dropdown with a label in front of it. 
+T:Unity.Localization.UI.LanguageRadioButtonGroup |  A radio button group that lets the player pick a language. 
+M:Unity.Localization.UI.LanguageRadioButtonGroup.#ctor |  Creates a language radio button group with no label. 
+M:Unity.Localization.UI.LanguageRadioButtonGroup.#ctor(System.String) |  Creates a language radio button group with a label above it. 
+T:Unity.Localization.VariantSelectorMetadata |  Makes a key variant-driven by attaching the selector that chooses its current variant. 
+M:Unity.Localization.VariantSelectorMetadata.AddKey(System.String) |  Adds key to the authored variant keys if absent. 
+M:Unity.Localization.VariantSelectorMetadata.#ctor |  Creates empty variant metadata. 
+M:Unity.Localization.VariantSelectorMetadata.#ctor(Unity.Localization.IVariantSelector) |  Creates variant metadata for a selector. 
+P:Unity.Localization.VariantSelectorMetadata.Keys |  The variant keys authored for this scope, used by the editor to lay out variant rows. 
+M:Unity.Localization.VariantSelectorMetadata.RemoveKey(System.String) |  Removes key from the authored variant keys. 
+P:Unity.Localization.VariantSelectorMetadata.Selector |  The selector that chooses the current variant key. 
+A:UnityEngine.LocalizationRuntimeModule | The Localization Runtime module provides the runtime foundation for localizing an application: locales, resour
+===== UnityEngine.LocalizationModule.xml 6
+T:UnityEngine.LocalizationAsset | An asset to represent a table of localized strings for one specific locale.
+P:UnityEngine.LocalizationAsset.isEditorAsset | Is this asset used to localize UI components of the Unity Editor
+P:UnityEngine.LocalizationAsset.localeIsoCode | ISO Code used to identify the locale. ex: en-uk, zh-hans, ja
+M:UnityEngine.LocalizationAsset.#ctor | Creates a new empty LocalizationAsset object.
+M:UnityEngine.LocalizationAsset.GetLocalizedString(System.String) | Get the localized string for the specified key.
+M:UnityEngine.LocalizationAsset.SetLocalizedString(System.String,System.String) | Set the localized string for the specified key
+===== UnityEditor.LocalizationRuntimeModule.xml 62
+T:Unity.Localization.Editor.AssetEntryEditorAttribute |  Associates an asset entry editor with the asset entry type it edits. 
+M:Unity.Localization.Editor.AssetEntryEditorAttribute.#ctor(System.Type) |  Associates the editor with an asset entry type. 
+P:Unity.Localization.Editor.AssetEntryEditorAttribute.EntryType |  The asset entry type this editor serves. 
+T:Unity.Localization.Editor.AssetProviderEditor |  Defines the editor-side companion to a runtime asset provider. 
+M:Unity.Localization.Editor.AssetProviderEditor.ClaimsPath(System.String) |  Returns whether this provider should serve a collection saved at a given path. 
+M:Unity.Localization.Editor.AssetProviderEditor.ClearRegistrations(Unity.Localization.Providers.IAssetProvider |  Drops every table registration the provider holds. 
+M:Unity.Localization.Editor.AssetProviderEditor.CreateReference(Unity.Localization.Editor.ResourceTableCollect |  Creates the table reference to store when a collection is assigned to a localized reference. 
+M:Unity.Localization.Editor.AssetProviderEditor.EnumerateCollections(Unity.Localization.Providers.IAssetProvid |  Returns the collections assigned to a provider. 
+M:Unity.Localization.Editor.AssetProviderEditor.GuidTableAddress(Unity.Localization.Editor.ResourceTableCollec |  Returns the address a per-locale table is served under, keyed by the collection guid. 
+M:Unity.Localization.Editor.AssetProviderEditor.RegisterCollection(Unity.Localization.Providers.IAssetProvider |  Registers every per-locale table in a collection with a provider. 
+M:Unity.Localization.Editor.AssetProviderEditor.RegisterTable(Unity.Localization.Providers.IAssetProvider,Unit |  Registers a single per-locale table with the provider. 
+M:Unity.Localization.Editor.AssetProviderEditor.SetLocaleEnabled(Unity.Localization.Providers.IAssetProvider,U |  Adds or removes a locale's tables across the provider's collections when the locale is toggled. 
+M:Unity.Localization.Editor.AssetProviderEditor.TableAddress(Unity.Localization.Editor.ResourceTableCollection |  Returns the address a per-locale table is served under, keyed by collection name. 
+M:Unity.Localization.Editor.AssetProviderEditor.UnregisterCollection(Unity.Localization.Providers.IAssetProvid |  Removes every per-locale table in a collection from a provider. 
+M:Unity.Localization.Editor.AssetProviderEditor.UnregisterTable(Unity.Localization.Providers.IAssetProvider,Un |  Removes a single per-locale table from the provider. 
+T:Unity.Localization.Editor.AssetProviderEditorAttribute |  Associates an asset provider editor with the provider type it serves. 
+M:Unity.Localization.Editor.AssetProviderEditorAttribute.#ctor(System.Type) |  Initializes a new instance of the Unity.Localization.Editor.AssetProviderEditorAttribute class. 
+P:Unity.Localization.Editor.AssetProviderEditorAttribute.ProviderType |  Gets the provider type this editor serves. 
+T:Unity.Localization.Editor.FileTableProviderEditor |  The editor half of a file-backed content source, supplying the writer that generates its table files. 
+M:Unity.Localization.Editor.FileTableProviderEditor.ClearRegistrations(Unity.Localization.Providers.IAssetProv |  Drops every collection the provider records. 
+M:Unity.Localization.Editor.FileTableProviderEditor.RegisterCollection(Unity.Localization.Providers.IAssetProv |  Records a collection so the provider serves its table files at runtime. 
+M:Unity.Localization.Editor.FileTableProviderEditor.UnregisterCollection(Unity.Localization.Providers.IAssetPr |  Drops a collection so the provider stops serving its table files. 
+P:Unity.Localization.Editor.FileTableProviderEditor.Writer |  The writer that turns a table snapshot into the provider's file format. 
+?:Unity.Localization.Editor.IAssetEntryEditor |  Edits one kind of localized asset entry in the Resource Tables window. 
+P:Unity.Localization.Editor.IAssetEntryEditor.AssetType |  The object type the field accepts. 
+M:Unity.Localization.Editor.IAssetEntryEditor.CreateDefaultField(Unity.Localization.IAssetEntry,Unity.Localiza |  Builds the field that edits the entry's default value. 
+M:Unity.Localization.Editor.IAssetEntryEditor.CreateVariantField(Unity.Localization.IAssetEntry,System.String, |  Builds the field that edits one variant value of the entry. 
+P:Unity.Localization.Editor.IAssetEntryEditor.KindLabel |  A short label for the storage kind, shown as a row indicator and in the Add Entry menu. 
+P:Unity.Localization.Editor.IAssetEntryEditor.KindTooltip |  A one-line explanation of how the kind stores and loads its asset, shown as the row indicator's tooltip. 
+?:Unity.Localization.Editor.IResourceCollectionExtension |  Marks a serializable class that attaches tool-specific data to a Unity.Localization.Editor.ResourceTableColle
+?:Unity.Localization.Editor.ITableFileWriter |  Writes a table snapshot to a file, so a file-backed provider can ship its tables as data instead of assets. 
+M:Unity.Localization.Editor.ITableFileWriter.Write(Unity.Localization.Providers.FileTables.ResourceTableData,S |  Writes a table snapshot to a stream. 
+T:Unity.Localization.Editor.LocalizationEditorSettings |  Provides editor access to the active localization settings for the project. 
+P:Unity.Localization.Editor.LocalizationEditorSettings.ActiveSettings |  Gets or sets the active localization settings for the project. 
+M:Unity.Localization.Editor.LocalizationEditorSettings.AddTable(Unity.Localization.Editor.ResourceTableCollect |  Adds a table for a locale to a collection, or returns the collection's existing table for that locale. 
+?:Unity.Localization.Editor.LocalizationEditorSettings.CollectionsChanged(System.Action) |  Occurs when the project's table collections change. 
+M:Unity.Localization.Editor.LocalizationEditorSettings.CreateCollection(System.String,System.String) |  Creates a table collection with one table for each available locale. 
+M:Unity.Localization.Editor.LocalizationEditorSettings.CreateStringEntry(Unity.Localization.Editor.ResourceTab |  Adds a string key to a collection across every one of its locale tables. 
+M:Unity.Localization.Editor.LocalizationEditorSettings.GetCollection(Unity.Localization.TableReference) |  Gets the table collection that a table reference points to. 
+M:Unity.Localization.Editor.LocalizationEditorSettings.GetCollections |  Gets every table collection in the project. 
+?:Unity.Localization.Editor.LocalizationEditorSettings.LocalesChanged(System.Action) |  Occurs when the set of available locales in the project changes. 
+T:Unity.Localization.Editor.ResourceEntryContext |  Carries the state and callbacks a Unity.Localization.Editor.ResourceEntryDrawer needs while it builds a value
+P:Unity.Localization.Editor.ResourceEntryContext.EntryProperty |  The serialized array element for this entry, for binding, or null when it is unavailable. 
+P:Unity.Localization.Editor.ResourceEntryContext.MarkDirty |  Marks the table dirty after a value change made outside a serialized-property binding. 
+P:Unity.Localization.Editor.ResourceEntryContext.Rebuild |  Rebuilds the tree after a change to the entry's structure. 
+P:Unity.Localization.Editor.ResourceEntryContext.Table |  The table whose locale value this cell edits. 
+T:Unity.Localization.Editor.ResourceEntryDrawer |  Renders the value cell for one Unity.Localization.IResourceEntry kind within a locale column. 
+M:Unity.Localization.Editor.ResourceEntryDrawer.CreateCell(Unity.Localization.IResourceEntry,Unity.Localizatio |  Builds the visual element that edits the entry's value. 
+T:Unity.Localization.Editor.ResourceEntryDrawerAttribute |  Associates a Unity.Localization.Editor.ResourceEntryDrawer with the entry type it renders. 
+M:Unity.Localization.Editor.ResourceEntryDrawerAttribute.#ctor(System.Type) |  Associates the drawer with an entry type. 
+P:Unity.Localization.Editor.ResourceEntryDrawerAttribute.EntryType |  The entry type this drawer renders. 
+T:Unity.Localization.Editor.ResourceTableCollection |  Represents the source asset for a set of localized tables: shared key data plus one table per locale. 
+M:Unity.Localization.Editor.ResourceTableCollection.AddExtension(Unity.Localization.Editor.IResourceCollection |  Attaches an extension to this collection. 
+M:Unity.Localization.Editor.ResourceTableCollection.AddTable(Unity.Localization.ResourceTable) |  Adds a per-locale table to the collection. 
+P:Unity.Localization.Editor.ResourceTableCollection.Extensions |  Gets the extensions attached to this collection. 
+M:Unity.Localization.Editor.ResourceTableCollection.GetExtension |  Returns the first attached extension of a type. 
+M:Unity.Localization.Editor.ResourceTableCollection.GetTable(Unity.Localization.LocaleIdentifier) |  Returns the table for a locale. 
+P:Unity.Localization.Editor.ResourceTableCollection.ProviderId |  Gets or sets the identifier of the asset provider this collection registers its tables and assets with. 
+M:Unity.Localization.Editor.ResourceTableCollection.RemoveExtension(Unity.Localization.Editor.IResourceCollect |  Removes an extension from this collection. 
+P:Unity.Localization.Editor.ResourceTableCollection.SharedData |  Gets or sets the shared key data for the collection. 
+P:Unity.Localization.Editor.ResourceTableCollection.TableCollectionName |  Gets the collection name. 
+P:Unity.Localization.Editor.ResourceTableCollection.Tables |  Gets the per-locale tables in this collection. 
