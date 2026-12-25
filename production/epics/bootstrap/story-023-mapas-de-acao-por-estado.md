@@ -59,7 +59,7 @@
 
 - `realm-of-steel-and-sorcery/Assets/Game/Foundation/Bootstrap/InputMapPolicy.cs`
 - `realm-of-steel-and-sorcery/Assets/Game/Foundation/Bootstrap/BootstrapConfig.cs` (alteração: tabela de mapas)
-- `realm-of-steel-and-sorcery/Assets/Game/Foundation/Abstractions/IInputMapSwitch.cs` (se a matriz exigir)
+- `realm-of-steel-and-sorcery/Assets/Game/Foundation/Abstractions/Composition/IInputMapSwitch.cs` (se a matriz exigir; pasta de domínio obrigatória, estrutura-002)
 - `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Bootstrap/InputMapPolicyTests.cs`
 - `realm-of-steel-and-sorcery/Assets/Tests/PlayMode/Bootstrap/InputMapActivationTests.cs`
 

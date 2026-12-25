@@ -1,0 +1,16 @@
+{
+    "name": "Realm.Foundation.Abstractions",
+    "rootNamespace": "Realm.Foundation.Abstractions",
+    "references": [
+        "Realm.Shared"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": true
+}

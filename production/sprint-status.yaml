@@ -30,7 +30,7 @@ stories:
     name: "Assembly Realm.Foundation.Abstractions com os contratos comuns"
     file: "production/epics/estrutura/story-002-realm-foundation-abstractions.md"
     priority: must-have
-    status: ready-for-dev
+    status: in-progress
     owner: ""
     estimate_days: 2.5
     blocker: ""

@@ -1,12 +1,12 @@
 # Story 002: Assembly Realm.Foundation.Abstractions com os contratos comuns
 
 > **Epic**: Estrutura de código, contratos e testes
-> **Status**: Ready
+> **Status**: In Progress
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: L
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: 2026-12-25 (QL-STORY-READY sprint 1)
+> **Last Updated**: 2026-12-25
 
 ## Context
 

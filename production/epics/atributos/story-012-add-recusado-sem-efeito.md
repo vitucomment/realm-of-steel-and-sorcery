@@ -57,7 +57,7 @@
 ## Files
 
 - `realm-of-steel-and-sorcery/Assets/Game/Core/Attributes/AttributeSheet.cs`
-- `realm-of-steel-and-sorcery/Assets/Game/Foundation/Abstractions/DiagnosticCode.cs` (valores novos)
+- `realm-of-steel-and-sorcery/Assets/Game/Foundation/Abstractions/Diagnostics/DiagnosticCode.cs` (valores novos)
 - `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Core/Attributes/ModifierCapacityTests.cs`
 
 ---
