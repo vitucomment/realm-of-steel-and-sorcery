@@ -1,13 +1,13 @@
 # Realm of Steel and Sorcery — Arquitetura-mestre
 
 ## Document Status
-- Version: 1.5 (histórico abaixo)
+- Version: 1.6 (histórico abaixo)
 - Last Updated: 2026-12-25
 - Engine: Unity 6000.7.1f1 (6.7 LTS), URP, C#, PC
 - Autor: Igris (Claude Code), por delegação de Victor (modo autônomo, 2026-12-24 e 2026-12-25)
 - GDDs Covered: os 22 GDDs do MVP aprovados em 71a91c6 (sistemas 1, 2, 3, 4, 5, 6, 10, 12, 13, 15, 16, 18, 20, 21, 35, 36, 37, 50, 52, 56, 58, 59)
-- ADRs Referenced: ADR-001 a ADR-010 (todos Accepted em 2026-12-25), com as emendas C1–C5 (2026-12-24) e C10–C13 (2026-12-25) das revisões independentes; ADR-015 e ADR-016 (Accepted em 2026-12-25), com as emendas do aceite (v1.5); ADR-013 (Proposed)
-- Requisitos: [tr-registry.yaml](tr-registry.yaml) (93 TR-IDs permanentes) e matriz em [requirements-traceability.md](requirements-traceability.md). A linha de base [tr-baseline-provisorio.md](tr-baseline-provisorio.md) (89 requisitos, IDs provisórios) fica como histórico.
+- ADRs Referenced: ADR-001 a ADR-010 (todos Accepted em 2026-12-25), com as emendas C1–C5 (2026-12-24) e C10–C13 (2026-12-25) das revisões independentes; ADR-015 e ADR-016 (Accepted em 2026-12-25), com as emendas do aceite (v1.5); ADR-013 (Accepted em 2026-12-25), com as emendas do aceite e do spike (v1.6)
+- Requisitos: [tr-registry.yaml](tr-registry.yaml) (95 TR-IDs permanentes) e matriz em [requirements-traceability.md](requirements-traceability.md). A linha de base [tr-baseline-provisorio.md](tr-baseline-provisorio.md) (89 requisitos, IDs provisórios) fica como histórico.
 - Revisões de arquitetura: [2026-12-24](architecture-review-2026-12-24.md) e [2026-12-25](architecture-review-2026-12-25.md), ambas CONCERNS. A v1.4 resolve o C14 da segunda.
 
 **Histórico de versões**
@@ -20,6 +20,7 @@
 | 1.3 | 2026-12-24 | Alinhada aos ADRs 009 e 010. |
 | 1.4 | 2026-12-25 | Conflito C14 da revisão de 2026-12-25: alinhada às emendas dos ADRs, que mandam sobre este documento. **C2**: o 5 ordena o 4 por `IActionCommandSink(ActorId, …)` em Abstractions, e a seta `5 ─► 4` vira dependência de contrato; `SetLocomotionIntent(Float2)`. **C3**: sai a seta Input (1) ─► Câmera (2); os dois se ligam por `ICameraInputSource`/`ICameraState` em Abstractions. **C4**: `ICombatSkeleton` devolve `PoseF` local à raiz, e quem compõe com a raiz é o leitor (12, despachante). **C5/C10**: a Locomoção é a dona do yaw da raiz; o `Tick` entrega o delta local e não gira nada; `ILocomotionReader.GetSimulationYaw`. **C11**: `Anchor` com `Float3` em Abstractions. **C12**: na simulação, só o Input lê `ICameraState`. **C13**: `IActionArbiter` fixado pelo ADR-009, com os tipos da assinatura em Abstractions. Também: invariante 4 reescrita (tipos próprios nos contratos sem engine), tabela de inversões consertada, retrofit do ADR-001 marcado como feito, cobertura pela matriz de 2026-12-25 e contagem do registro (100 entradas). |
 | 1.5 | 2026-12-25 | Emendas do aceite dos ADRs 015 e 016. **ADR-015**: `IPresentationQueue` ganha `RequestRumble(in RumbleRequest)` (API Boundaries, contratos de fronteira, inversões e Data Flow), o despachante entrega a vibração ao Input por `IRumbleOutput`, e o ADR-015 aparece como escrito e aceito em Required ADRs (remapeamento separado, VS). **ADR-016**: orçamento de quadro consolidado com a linha "Render 8,0 ms" lida como CPU da thread principal, dividida pelo §8, e a tabela de GPU do §8; ADR-016 entra em Required ADRs e na auditoria; risco de Rendering aponta o ADR-016. |
+| 1.6 | 2026-12-25 | Emendas do aceite do ADR-013 (UI de runtime). Module Ownership da Presentation ganha `Realm.Presentation.Ui`, SystemScreens (59) e Menus (35); dependências e contratos de UI (`IUiCommandSource`, `UiGesture`, `InputSchemeKind` em Abstractions; `IUiFrameDriver`, `IUiSystemRequests`, `ITextLocalizer`); caminho do quadro com a etapa 7 do `LateUpdate`; orçamento do HUD (0,5 ms de CPU e 0 B, 0,4 ms de GPU, recursos distintos); Open Question "UI Toolkit ou UGUI" fechada; ADR-013 em Required ADRs, na auditoria e no risco de UI. Também: contagens velhas corrigidas (itens 1–5 de Required ADRs como Accepted, Viabilidade sem o 015 adiado, ADR-001 Accepted na auditoria, registro com 140 entradas, 95 TR-IDs, cobertura 79/3/13). |
 - TD-ARCHITECTURE: 2026-12-24 — CONCERNS na v1 (setas para cima não declaradas, coluna de consumo ambígua, 56 Debug referenciando todos, lacunas do registro). Itens 1–4 resolvidos na v1.1; itens 5 e 6 também aplicados. Item 7 (aceitação dos ADRs) segue o caminho normal.
 - LP-FEASIBILITY: 2026-12-24 — CONCERNS, sem INFEASIBLE. Volume de infraestrutura antes do primeiro golpe e APIs pós-corte não verificadas. Resposta: spike de verificação antes da aceitação e corte do MVP (seção "Viabilidade").
 
@@ -36,7 +37,7 @@ O modelo conhece a Unity até ~2022 LTS; a versão fixada (6.7, dezembro de 2026
 | HIGH | Audio | APIs antigas viraram erro no 6.7 (`isReadyToPlay`, `SetDSPBufferSize`) | ADR-006 |
 | MEDIUM | Physics | `SimulationMode.Script`, `SyncTransforms` fora da referência local; `CharacterController.Move` com `Script`, `minMoveDistance = 0`, teleporte com `autoSyncTransforms` desligado | ADR-003 e ADR-010 (verificação) |
 | MEDIUM | Navigation | NavMesh não reverificado para 6.7 | ADR pendente (IA) |
-| MEDIUM | UI | UI Toolkit de runtime ganhou recursos no 6.7 (resumo) | ADR pendente (HUD) |
+| MEDIUM | UI | UI Toolkit de runtime ganhou recursos no 6.7 (resumo); entrada nativa sem `EventSystem`; localização embutida no núcleo | *(Emenda de 2026-12-25, aceite do ADR-013)* ADR-013 (UI Toolkit de runtime, `PanelInputConfiguration` em `Never`, localização embutida com `ReferencedAssetProvider`; spike de 2026-12-25) |
 | MEDIUM | Addressables/VFX Graph | Versões de pacote compatíveis com 6.7 não verificadas | ADR-004, ADR-006 (verificação) |
 
 Correção registrada: a referência local confundia o "Legacy Particle System" (emissores removidos em 2018.3) com o `ParticleSystem` atual. Corrigida em 2026-12-24.
@@ -115,13 +116,16 @@ Correção registrada: a referência local confundia o "Legacy Particle System" 
 |---|---|---|---|---|
 | 10 VFX | Pool de `VisualEffect`, orçamento contábil, `SignalRenderer` | — | `IPresentationQueue` e `Anchor` (`Float3`) em Abstractions, `IActionClock`, `ICameraState`. A âncora `Bone` chega em mundo: o despachante compõe a `PoseF` local com a raiz do passo (ADR-006 emenda C11) | VFX Graph (MEDIUM, versão), Renderer Feature Render Graph (HIGH) |
 | 52 Áudio | Pool de fontes, barramentos, variação, repetição | — | `IPresentationQueue` | `AudioSource`, `AudioMixer`, `AudioSettings.GetConfiguration`/`Reset` (HIGH) |
-| 50 HUD | Documentos de UI, view models | — | Eventos de 58, 15, 16, 21, 2, 37 | UI Toolkit runtime (ADR pendente) |
+| *(Emenda de 2026-12-25, aceite do ADR-013)* UI (base, `Realm.Presentation.Ui`) | `IUiFrameDriver` (etapa 7), `UiFrame`, pilha de telas, `FocusController`, `ITextLocalizer`, `UiScaleService`, `PanelSettings` `PS_Hud`/`PS_Menus`/`PS_Sistema` | `IUiSystemRequests` (só telas de sistema e inventário), `ITextLocalizer`, `IUiScreenStack` | 59 (`IGameClock`/`IGameState`, só no `IUiFrameDriver`), 6, `IUiCommandSource` (Abstractions) | UI Toolkit de runtime, localização embutida (HIGH; spike de 2026-12-25) |
+| 50 HUD | Cinco documentos de UI (um por bloco), view models, apresentadores | — | UI base; eventos de 58, 15, 16, 21, 2, 37 por `IStepEventSink<T>`; `ICameraState`, ponto de trava do `LockOnRegistry`; nenhum contrato de escrita | UI Toolkit runtime (ADR-013) |
+| *(Emenda de 2026-12-25, aceite do ADR-013)* 59 Telas de sistema (`Realm.Presentation.SystemScreens`) | Carregamento, derrota, erro, pausa | — | UI base (`IUiSystemRequests`) | UI Toolkit runtime (ADR-013) |
+| *(Emenda de 2026-12-25, aceite do ADR-013)* 35 Tela de inventário (`Realm.Presentation.Menus`) | Tela de inventário (no VS, Menus 51 e Configurações 53) | — | UI base, leitura do 35 e do 36; exceção nomeada: `IInventorySeenMarker` e o pedido de equipar do ADR-012 | UI Toolkit runtime (ADR-013; `ListView`, verificação 10) |
 
 ### Dependências
 
 ```
-Presentation:  10 VFX ─┐   52 Áudio ─┐   50 HUD ─────────────┐
-                       ▼             ▼                        ▼
+Presentation:  10 VFX ─┐   52 Áudio ─┐   50 HUD, telas 59, Menus 35 ─► UI base ─┐   (v1.6, ADR-013)
+                       ▼             ▼                                          ▼
 Feature:  12 ─► 15   13 ─► 15   16 ─► 58   18 ─► 4,5,2,59   20 ─► 5,3   21 ─► 20,15,16
           36 ─► 35,58,4   37 ─► 35,36,15
 Core:     5 ─► Abs(4)    1 ─► 5,3    3 ─► 4,5    15 ─► 5,58    2 ─► (filho visual)    58 ─► 6
@@ -140,6 +144,7 @@ As setas são referências de código ("depende de"). Nenhuma aponta para camada
 | 2 ─► 1 | `ICameraInputSource` | 1 | 2 (`LateUpdate`) | ADR-005 emenda C3 |
 | Feature/Core ─► Presentation | `IPresentationQueue`, `Anchor` (`Float3`), `SignalType`, `ContinuousId`, `RumbleRequest` *(Emenda de 2026-12-25, aceite do ADR-015)* | fila concreta do ADR-006 (Presentation) | sistemas de jogo | ADR-009, ADR-006 emenda C11, ADR-015 |
 | Presentation ─► 1 *(Emenda de 2026-12-25, aceite do ADR-015)* | `IRumbleOutput` (Abstractions) | 1 (`RumbleService`) | despachante do ADR-006, uma vez por `LateUpdate` | ADR-015 |
+| Presentation ─► 1 *(Emenda de 2026-12-25, aceite do ADR-013)* | `IUiCommandSource`, `UiGesture`, `InputSchemeKind` (Abstractions): gestos de tela dos mapas `sistema` e `ui`, esquema ativo, rótulo de tecla em `Span<char>` | 1 | UI base (`LateTick`, consumo único) | ADR-013 |
 | Leitores ─► 5 (tipos) | `IActionArbiter` com `CombatState`, `WindowKind`, `ActionRequest`, `ActionCategory`, `RequestSource` | 5 | 3, 13, 18, 20, 50, 56 | ADR-009 emenda C13 |
 
 Onde o fluxo de controle sobe, a interface pertence à camada de baixo e a de cima a implementa e registra:
@@ -186,7 +191,8 @@ LateUpdate (orquestrador)
   interpolação do filho visual → Pose (4) com t interpolado → peças e efeitos presos a ossos
   → Câmera (2, lê ICameraInputSource) → se nenhum passo rodou: flush de eventos → liberações → nascimentos (ADR-009)
   → Despachante de apresentação (10, 52; âncora Bone = PoseF local ∘ raiz do passo) → GameTimeBridge
-UI Toolkit (50) compõe o HUD depois da câmera
+  → 7 UI: IUiFrameDriver.LateTick(UiFrame) — HUD (50), pilha de telas (59, 35) (v1.6, emenda do ADR-013 ao ADR-003)
+Depois do LateUpdate (engine): layout e repintura dos painéis PS_Hud (0) → PS_Menus (100) → PS_Sistema (200), por cima do pós e dos glifos
 ```
 
 | Dado | Produtor → Consumidor | Tipo |
@@ -205,6 +211,8 @@ UI Toolkit (50) compõe o HUD depois da câmera
 | Pedidos forçados | 15, 16, 18 → 5 | Fila do próximo passo |
 | Pedidos de apresentação | Sistemas → 10, 52; vibração → despachante → 1 *(Emenda de 2026-12-25, aceite do ADR-015)* | Fila entregue no `LateUpdate`; a vibração passa pelo envelope do despachante (tempo de jogo do dono, máximo das entradas, pausa esvazia) e chega ao Input por `IRumbleOutput.SetFrameIntensity`, uma vez por quadro |
 | Entrada da câmera | 1 → 2 | `ICameraInputSource` (Abstractions): bordas e delta de órbita de quadro, consumidos uma vez no `LateUpdate` |
+| Gestos de tela *(Emenda de 2026-12-25, aceite do ADR-013)* | 1 → UI | `IUiCommandSource`: bordas dos mapas `sistema` (pausa, inventário, ligado em Jogando) e `ui` (só com tela aberta), consumidas uma vez no `LateTick`; a navegação vem do UI Toolkit pelas ações de projeto |
+| Escritas da UI *(Emenda de 2026-12-25, aceite do ADR-013)* | UI → 59, 35, 36, 52 | Lista fechada do ADR-013 §4: `IUiSystemRequests` (pausa de menu, quatro transições), `MarkSeen`, pedido de equipar (ADR-012), `RequestSound(Anchor.Ui)`; o HUD não escreve |
 | Estado da câmera | 2 → 1, 50, 10 | `ICameraState` (Abstractions), publicado no `LateUpdate`; o 1 o copia para o instantâneo na etapa 1 do passo seguinte. 5, 3 e 20 só pelo instantâneo (emenda C12) |
 
 **Threads.** Tudo roda na thread principal. A pose usa Animation Jobs da engine (o job de IK), sem dado de jogo cruzando threads. Nenhum job de gameplay no MVP.
@@ -311,7 +319,7 @@ public interface IStepEventSource<T> where T : unmanaged { SubscriptionToken Sub
 
 | ADR | Engine Compat | Version | GDD Linkage | Conflicts | Valid |
 |---|---|---|---|---|---|
-| ADR-001: Resolução de acertos | ✅ (retrofit) | ✅ | ✅ (retrofit) | Emenda GDD 15 e 59 (Derrota por `IGameOutcomeSink`), tabela de inversões (fase vira seta para baixo), ADR-010 (texto da física) | ✅ (retrofit revisado, Proposed) |
+| ADR-001: Resolução de acertos | ✅ (retrofit) | ✅ | ✅ (retrofit) | Emenda GDD 15 e 59 (Derrota por `IGameOutcomeSink`), tabela de inversões (fase vira seta para baixo), ADR-010 (texto da física) | ✅ (retrofit revisado; Accepted em 2026-12-25) |
 | ADR-002: Execução de ações e animação | ✅ | ✅ | ✅ | Emendado em 2026-12-24 (C1 dependências; C2 `IActionCommandSink`; C4 pose local; C5 yaw da Locomoção) e 2026-12-25 (C10 regimes de giro) | ✅ |
 | ADR-003: Bootstrap, passo fixo e estados | ✅ | ✅ | ✅ | Emendado em 2026-12-24 (C1) e 2026-12-25 (C14: diretriz do registro aponta o ADR-009) | ✅ |
 | ADR-004: Catálogo de conteúdo | ✅ | ✅ | ✅ | Nenhum | ✅ |
@@ -322,25 +330,26 @@ public interface IStepEventSource<T> where T : unmanaged { SubscriptionToken Sub
 | ADR-009: Arbitragem e registro de atores | ✅ | ✅ | ✅ | Emenda ADR-002 (morte, `ActionFinished`), ADR-003 (pré-passo, LateUpdate), ADR-006 (assembly da fila), GDD 5 regra 8. Emendado em 2026-12-25 (C13 tipos do `IActionArbiter` em Abstractions) | ✅ |
 | ADR-010: Física, camadas, cápsulas e empurrões | ✅ | ✅ | ✅ | Emenda a linha do Ataque, ADR-003 (exceção do `Teleport`), ADR-007 (`Float3`), GDD 3 (pergunta resolvida, regra 11). Emendado em 2026-12-25 (C10 escrita do yaw, `GetSimulationYaw`; aceite do ADR-016: flag `Static` só *Contribute GI*) | ✅ |
 | ADR-015: Vibração do controle *(Emenda de 2026-12-25, aceite do ADR-015)* | ✅ | ✅ | ✅ | Emenda ADR-006 (`RequestRumble`, envelope no despachante) e GDDs 1 e 18 (caminho do pedido, máximo, `duracao_max_vibracao`) | ✅ (Accepted em 2026-12-25) |
+| ADR-013: UI de runtime (HUD, telas de sistema, inventário) *(Emenda de 2026-12-25, aceite do ADR-013)* | ✅ | ✅ | ✅ | Emenda ADR-003 (etapa 7; pausa e inventário no mapa `sistema`, mapa `ui` só com tela aberta) e ADR-007 (contratos em Abstractions, asmdefs de UI, exceção de `*.Writing` para Menus). Recebeu as emendas do próprio spike (§1, §5, §8, §9) | ✅ (Accepted em 2026-12-25) |
 | ADR-016: Pipeline de renderização *(Emenda de 2026-12-25, aceite do ADR-016)* | ✅ | ✅ | ✅ | Emenda ADR-006 §3 (ordem dos passes), ADR-010 §1 (flag `Static`), este documento (orçamento) e `project.yaml` (`draw_call_limit`). Recebeu as emendas do próprio spike | ✅ (Accepted em 2026-12-25) |
 
 **ADR-001** foi escrito no Codex num formato curto e recebeu o retrofit ao modelo completo (Engine Compatibility, dependências, contratos, requisitos). Aceito em 2026-12-25 com os demais (ADRs 001–010 Accepted).
 
-**Cobertura** (matriz da revisão de 2026-12-25, [requirements-traceability.md](requirements-traceability.md)): de **93** TR-IDs, **70** cobertos por ADR (todos Accepted em 2026-12-25), **6** parciais e **17** lacunas. Em Foundation/Core, a única lacuna é TR-input-003 (vibração, ADR-015). A contagem antiga (89 provisórios, 64 cobertos, 25 lacunas) era da linha de base [tr-baseline-provisorio.md](tr-baseline-provisorio.md).
+**Cobertura** (matriz da revisão de 2026-12-25, [requirements-traceability.md](requirements-traceability.md)): de **95** TR-IDs, **79** cobertos por ADR Accepted, **3** parciais e **13** lacunas; todos os ADRs que cobrem (001–010, 013, 015 e 016) estão Accepted. *(Emenda de 2026-12-25, aceite do ADR-013)* Antes da v1.6 dizia 93 / 70 / 6 / 17, com a lacuna TR-input-003 em Foundation/Core, já coberta pelo ADR-015. A contagem antiga (89 provisórios, 64 cobertos, 25 lacunas) era da linha de base [tr-baseline-provisorio.md](tr-baseline-provisorio.md).
 
 ## Required ADRs
 
 ### Antes de começar a programar (Foundation e Core)
-1. ✅ *Escrito (Proposed).* **ADR-007 Estrutura de código: assemblies por módulo, DevTools condicional e testes** — cobre TR-debug-001, TR-debug-004 e a regra "nenhuma seta sobe" desta arquitetura.
-2. ✅ *Escrito (Proposed).* **ADR-008 Atributos, recursos, eventos de passo e view models sem alocação** — cobre TR-atributos-001, TR-atributos-002, TR-postura-003, TR-inventario-001 (eventos), TR-hud-002.
-3. ✅ *Escrito (Proposed).* **ADR-009 Runtime de arbitragem do Frame data e registro de atores** — cobre TR-framedata-004 e fixa `IActionArbiter` e o `ActorId` do ADR-001.
-4. ✅ *Escrito (Proposed).* **ADR-010 Física: camadas de colisão, cápsulas de atores e empurrões** — cobre TR-locomocao-003, TR-locomocao-004; fixa a matriz de camadas usada por 2, 3, 12 e 20 e tira a detecção de golpes do PhysX (emenda da linha do Ataque).
-5. ✅ *Feito (Proposed).* **Retrofit do ADR-001** ao modelo completo.
+1. ✅ *Escrito e aceito (Accepted em 2026-12-25).* **ADR-007 Estrutura de código: assemblies por módulo, DevTools condicional e testes** — cobre TR-debug-001, TR-debug-004 e a regra "nenhuma seta sobe" desta arquitetura.
+2. ✅ *Escrito e aceito (Accepted em 2026-12-25).* **ADR-008 Atributos, recursos, eventos de passo e view models sem alocação** — cobre TR-atributos-001, TR-atributos-002, TR-postura-003, TR-inventario-001 (eventos), TR-hud-002.
+3. ✅ *Escrito e aceito (Accepted em 2026-12-25).* **ADR-009 Runtime de arbitragem do Frame data e registro de atores** — cobre TR-framedata-004 e fixa `IActionArbiter` e o `ActorId` do ADR-001.
+4. ✅ *Escrito e aceito (Accepted em 2026-12-25).* **ADR-010 Física: camadas de colisão, cápsulas de atores e empurrões** — cobre TR-locomocao-003, TR-locomocao-004; fixa a matriz de camadas usada por 2, 3, 12 e 20 e tira a detecção de golpes do PhysX (emenda da linha do Ataque).
+5. ✅ *Feito e aceito (Accepted em 2026-12-25).* **Retrofit do ADR-001** ao modelo completo.
 
 ### Antes do sistema correspondente
 6. **ADR-011 IA: navegação, percepção, decisão escalonada e RNG** — TR-ia-001 a TR-ia-005.
 7. **ADR-012 Equipamento modular, religação de malhas e ponto de fixação da arma** — TR-equipamento-001, 002, 003, 005.
-8. **ADR-013 HUD em UI Toolkit** — TR-hud-001, 003, 004.
+8. ✅ *Escrito e aceito (Accepted em 2026-12-25).* *(Emenda de 2026-12-25, aceite do ADR-013)* **ADR-013 UI de runtime: HUD, telas de sistema e inventário** (UI Toolkit de runtime) — TR-hud-001, 003, 004, TR-bootstrap-006, TR-inventario-004, TR-catalogo-005. A história do equipar espera o ADR-012.
 9. **ADR-014 Interação, coleta e objetos de drop** — TR-loot-002, TR-loot-003.
 10. ✅ *Escrito e aceito (Accepted em 2026-12-25).* *(Emenda de 2026-12-25, aceite do ADR-015)* **ADR-015 Vibração do controle** — TR-input-003. O remapeamento (TR-input-004), que este item juntava, ficou fora do ADR-015 e vai para um ADR próprio no VS, com a persistência do ADR de save.
 10b. ✅ *Escrito e aceito (Accepted em 2026-12-25).* *(Emenda de 2026-12-25, aceite do ADR-016)* **ADR-016 Pipeline de renderização** (URP Forward+, APV, pós por Volume, cores protegidas, orçamento de GPU, perfis de PC) — antes do protótipo visual do Nível 0 e da pintura de albedo e trim sheets (gate-check de 2026-12-25, concern 3).
@@ -361,7 +370,7 @@ Alvo: 60 fps em PC, 16,6 ms. Valores de CPU na thread principal; GPU segue a bí
 | Pose dos atores visíveis com IK | 2,0 ms (≈0,15 ms por ator, ~0,9 ms com 6) | ADR-002, GDD 4 F6 | Medir no spike |
 | Câmera | 0,2 ms | ADR-005 | Medir no sprint 1 |
 | Apresentação: despachante, VFX (CPU), áudio | 1,0 ms (áudio 0,5) | ADR-006 | Medir no sprint 1 |
-| HUD | 0,5 ms | GDD 50 | ADR-013 |
+| HUD | 0,5 ms (`LateTick` do HUD + trabalho do UI Toolkit no `PS_Hud`), 0 B de GC por quadro | GDD 50, ADR-013 §10 *(Emenda de 2026-12-25, aceite do ADR-013)* | Medir no fim do épico 50 (verificações 3, 4 e 16; isolar antes o baseline de 6153 B por quadro do spike) |
 | IA (decisão escalonada) | 0,5 ms | Estimativa | ADR-011 |
 | Render (CPU da thread principal: submissão URP, sombras, pós) *(Emenda de 2026-12-25, aceite do ADR-016)* | 8,0 ms, divididos pelo ADR-016 §8: culling e GPU Resident Drawer 2,0; culling dos projetores de sombra 1,5; montagem do Render Graph e setup do URP 1,5; preparação do skinning em lote 1,0; Volumes e `PostFxDirector` 0,5; folga interna 1,5. Os ≈ 60 renderizadores com skinning da armadura modular ficam no SRP Batcher, fora do GPU Resident Drawer | ADR-016 §8 (provisório) | Medir no Nível 0 (V13 do ADR-016) |
 | Reserva (GC, picos, Editor) | 2,4 ms | — | — |
@@ -381,7 +390,7 @@ Alvo: 60 fps em PC, 16,6 ms. Valores de CPU na thread principal; GPU segue a bí
 | Pós (bloom, grading, tonemapping, vinheta, SMAA) | 1,2 ms | Provisório |
 | Recorte e cores protegidas | 0,2 ms | Provisório |
 | Glifos | 0,1 ms | ADR-006 |
-| HUD em UI Toolkit | 0,4 ms | Provisório |
+| HUD em UI Toolkit | 0,4 ms (GPU; não se confunde com os 0,5 ms de CPU, ADR-013 TD-5) | Provisório |
 | Reserva | 4,1 ms | — |
 | **Total** | **16,6 ms** | |
 
@@ -396,12 +405,12 @@ Alvo: 60 fps em PC, 16,6 ms. Valores de CPU na thread principal; GPU segue a bí
 - Debug (56): console e sobreposição de quadros primeiro; painéis depois.
 - Trilhas pré-assadas: ferramenta gera só os clipes do MVP; formato completo mantido.
 - IK: só no jogador e no chefe; soldados sem IK (mitigação do ADR-002).
-- ADRs 012, 014 e 015 adiados até seus sistemas; Equipamento, Loot e Inventário ficam fora do primeiro corte jogável.
+- ADRs 011, 012 e 014 adiados até seus sistemas (o 015 foi escrito e aceito em 2026-12-25, v1.6); Equipamento, Loot e Inventário ficam fora do primeiro corte jogável.
 - Inegociáveis: um relógio por ator, simulação separada da apresentação, dados em catálogo.
 
 **Plano B registrado:** se o spike mostrar custo ou instabilidade do grafo manual, usar o grafo manual só no jogador e no chefe e Mecanim com amostragem pelo relógio nos soldados. Só vale com revisão do ADR-002.
 
-**Registro de arquitetura:** 100 entradas, cobrindo os ADRs 001–010 (o retrofit do ADR-001 trouxe `life_state`, `phase_guard`, estágios, canais do 15 e `game_outcome`). Na v1.4 (2026-12-25), as entradas `play_action`, `combat_bone_poses`, `locomotion_root`, `root_motion_delta`, `frame_events`, `camera_state`, `combat_state`, `action_arbiter_query`, `combat_state_changed`, `locomotion_read` e `presentation_requests` foram revistas pelas emendas, e entraram o contrato `camera_input` e quatro padrões proibidos (`frame_data_references_animation_assembly`, `input_camera_cross_reference`, `combat_skeleton_world_pose`, `action_tick_writes_root`). Nenhuma entrada pendente.
+**Registro de arquitetura:** 140 entradas *(v1.6; eram 100 na v1.4)*, cobrindo os ADRs 001–010, 013, 015 e 016 (o retrofit do ADR-001 trouxe `life_state`, `phase_guard`, estágios, canais do 15 e `game_outcome`). Na v1.4 (2026-12-25), as entradas `play_action`, `combat_bone_poses`, `locomotion_root`, `root_motion_delta`, `frame_events`, `camera_state`, `combat_state`, `action_arbiter_query`, `combat_state_changed`, `locomotion_read` e `presentation_requests` foram revistas pelas emendas, e entraram o contrato `camera_input` e quatro padrões proibidos (`frame_data_references_animation_assembly`, `input_camera_cross_reference`, `combat_skeleton_world_pose`, `action_tick_writes_root`). Nenhuma entrada pendente.
 
 ## Architecture Principles
 
@@ -416,7 +425,7 @@ Alvo: 60 fps em PC, 16,6 ms. Valores de CPU na thread principal; GPU segue a bí
 | Pergunta | Precisa estar resolvida antes de |
 |---|---|
 | Taxa e escalonamento exatos da decisão da IA (10 Hz entre N inimigos) e orçamento de CPU | ADR-011, épico de IA |
-| UI Toolkit ou UGUI para o HUD no 6.7 (o 6.7 trouxe recursos novos ao UI Toolkit, resumo) | ADR-013 |
+| ~~UI Toolkit ou UGUI para o HUD no 6.7~~ *(Emenda de 2026-12-25, aceite do ADR-013)* Fechada: UI Toolkit de runtime para toda a UI de jogo (ADR-013 §1); UGUI fora do runtime | — |
 | Combinar ou não malhas das peças (draw calls × troca rápida) | ADR-012 |
 | Valores medidos de custo por ator visível (0,15 ms) e de montagem do catálogo | Primeiro sprint (verificações dos ADRs 002 e 004) |
 | Formato e dono do save | Vertical Slice |

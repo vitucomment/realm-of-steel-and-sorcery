@@ -35,7 +35,7 @@ O jogo precisa de um dono único para o estado global, os relógios, a pausa e a
 | **Depends On** | Nenhuma. Este ADR é a raiz do grafo: define as etapas do passo, que os ADRs 001 (lote de acertos, etapas 4–6) e 002 (`ActionPlayer.Tick`, etapa 3) ocupam. Eles dependem deste, não o contrário. *(Emenda de 2026-12-24, revisão independente C1.)* |
 | **Enables** | ADR-004 (catálogo: inicializado primeiro pelo Bootstrap); ADRs de câmera, VFX e áudio (relógios e interpolação) |
 | **Blocks** | Épicos de Bootstrap (59), Debug (56), Input (1) e de qualquer sistema com tempo de jogo |
-| **Ordering Note** | Emendado pelo ADR-007 (composição por instaladores, Debug fora da lista). ADR-002 deixou o tamanho do passo para este ADR; aqui ele vira fixo. Os GDDs que testam a 30 e 60 Hz (Locomoção F2/F5) continuam válidos: a simulação é sempre 60 Hz, a taxa de renderização varia |
+| **Ordering Note** | Emendado pelo ADR-007 (composição por instaladores, Debug fora da lista). ADR-002 deixou o tamanho do passo para este ADR; aqui ele vira fixo. Os GDDs que testam a 30 e 60 Hz (Locomoção F2/F5) continuam válidos: a simulação é sempre 60 Hz, a taxa de renderização varia. *(Emenda de 2026-12-25, aceite do ADR-013)* Emendado pelo ADR-013 (UI de runtime): etapa 7 do `LateUpdate` (`IUiFrameDriver.LateTick`), gestos de pausa e de abrir o inventário no mapa `sistema`, mapa `ui` ligado só com tela aberta (§4 e §5) |
 
 ## Context
 
@@ -104,6 +104,7 @@ Depois do laço, em `LateUpdate`, numa ordem fixa por `DefaultExecutionOrder` no
 4. Câmera própria (ADR-005), chamada aqui pelo orquestrador, seguindo o filho visual interpolado.
 5. Se nenhum passo rodou neste quadro: flush dos eventos de passo (ADR-008) → liberações → nascimentos do registro (ADR-009), nessa ordem.
 6. Despachante de apresentação (ADR-006): entrega ao VFX e ao Áudio os pedidos feitos nos passos deste quadro.
+7. *(Emenda de 2026-12-25, aceite do ADR-013)* UI (ADR-013 §3): o orquestrador chama `IUiFrameDriver.LateTick()`, que monta o `UiFrame` (tempo real, `GameTime`, pausa, estado) e percorre, em ordem fixa, a pilha de telas e os apresentadores do HUD. Vem depois da câmera (4), para o marcador projetar com a câmera final do quadro, e do despachante (6), para os view models já terem os eventos deste quadro. Nada nas etapas 1 a 6 muda. O `IUiFrameDriver` é o único consumidor de UI que recebe `IGameClock` e `IGameState`.
 
 **Passo manual de debug.** Sob pausa exclusiva de debug, cada F5 aceito executa exatamente um `Tick(1/60)` sem tocar o acumulador e sem ativar o mapa de gameplay; depois dele, `alpha = 1`. O acumulador é `double`.
 
@@ -114,7 +115,7 @@ Depois do laço, em `LateUpdate`, numa ordem fixa por `DefaultExecutionOrder` no
 **Adaptadores de tempo.** Como `Time.timeScale` fica em 1, o que roda no relógio da engine não para sozinho. O `GameTimeBridge` é o **único escritor** de velocidade e pausa nesses componentes, a cada quadro: VFX Graph (`playRate = GameScale × EffectiveSpeed` do ator dono, ou só `GameScale` se solto; instâncias registradas pelo VFX, ADR-006), `ParticleSystem` se houver (`main.simulationSpeed`), `PlayableDirector` de cena, e áudio de mundo por `AudioListener.pause` (fontes de UI com `ignoreListenerPause`; `AudioMixer.updateMode = UnscaledTime`). Rigidbodies, se houver, usam `RigidbodyInterpolation.None`.
 
 ### 5. Input por estado
-O Input System (pacote do núcleo no 6.7) mantém um `InputActionAsset` com mapas `gameplay`, `ui`, `sistema` e `debug`. O `GameStateMachine` ativa os mapas por estado a partir de dados. O Input System roda no modo de atualização padrão (dinâmico, por quadro), porque a interface precisa de entrada na pausa. O Input (1) grava **bordas** (`started`, `performed`, `canceled`) por callback num buffer próprio, com `ctx.time`; a etapa 1 de cada `Tick` consome as bordas com tempo ≤ fim daquele passo (o laço calcula, para cada passo do quadro, o instante real correspondente ao seu fim, interpolando entre o início e o fim do quadro pela fração do acumulador consumida; isso vale também sob lentidão de F1), e cada borda é consumida uma vez só, mesmo com 0 ou vários passos no quadro. Valores contínuos (movimento) são lidos com `ReadValue` no próprio passo. Bordas `canceled` geradas pela desativação de um mapa são descartadas. **Nunca** usar `wasPressedThisFrame` para gameplay. Teclas da pausa vão para o mapa `ui` e nunca chegam ao buffer.
+O Input System (pacote do núcleo no 6.7) mantém um `InputActionAsset` com mapas `gameplay`, `ui`, `sistema` e `debug`. O `GameStateMachine` ativa os mapas por estado a partir de dados. O Input System roda no modo de atualização padrão (dinâmico, por quadro), porque a interface precisa de entrada na pausa. O Input (1) grava **bordas** (`started`, `performed`, `canceled`) por callback num buffer próprio, com `ctx.time`; a etapa 1 de cada `Tick` consome as bordas com tempo ≤ fim daquele passo (o laço calcula, para cada passo do quadro, o instante real correspondente ao seu fim, interpolando entre o início e o fim do quadro pela fração do acumulador consumida; isso vale também sob lentidão de F1), e cada borda é consumida uma vez só, mesmo com 0 ou vários passos no quadro. Valores contínuos (movimento) são lidos com `ReadValue` no próprio passo. Bordas `canceled` geradas pela desativação de um mapa são descartadas. **Nunca** usar `wasPressedThisFrame` para gameplay. ~~Teclas da pausa vão para o mapa `ui` e nunca chegam ao buffer.~~ *(Emenda de 2026-12-25, aceite do ADR-013)* Os gestos que abrem telas a partir do jogo (menu de pausa e abrir o inventário) vão para o mapa `sistema`, que fica ligado em Jogando e nunca é lido pelo UI Toolkit; continuam fora do buffer de gameplay. O mapa `ui` é o mapa que a navegação nativa do UI Toolkit lê (ações de projeto, `InputSystem.actions`, com os nomes Navigate, Submit, Cancel, Point, Click, ScrollWheel), e por isso fica ligado **só quando há tela no topo da pilha**; com o mapa `ui` ligado em Jogando, WASD e setas navegariam a UI no meio da luta. O `InputActionAsset` deste ADR é atribuído como ações de projeto no Editor (só aceita atribuição em Edit Mode) e, como no player todos os mapas vêm habilitados, o `GameStateMachine` aplica a ativação por estado já no Bootstrap. Os gestos de dentro das telas (abas, ação secundária, fechar) vêm do mapa `ui`; o Input (1) junta as bordas dos dois mapas no `IUiCommandSource` (ADR-007, Abstractions), com consumo único no `LateTick` da UI.
 
 **Soltura de guarda na pausa (GDD 5, regra 15.6).** Ao entrar em pausa, o Input (1) guarda se Defesa estava segurada. Ao sair, se não estiver mais, emite uma borda de soltura com o tempo da retomada, consumida **na etapa 6 do primeiro `Tick`, fora do buffer da arbitragem** (GDD 5, regra 15.6). O relógio não avança na pausa.
 
@@ -129,7 +130,7 @@ Cena Bootstrap (persistente)
     ├ SceneTransitioner (fade, aditivo, prontidão, F2)
     └ SimulationLoop
          Update:  fila de transições → acumulador → Tick(1/60) × n
-         LateUpdate: interpolação → Pose() → câmera
+         LateUpdate: interpolação → Pose() → câmera → flush sem passo → despachante → UI (etapa 7, ADR-013)
 Cenas aditivas (arena, zonas) ── SceneContext ── pede serviços ao GameRoot
 ```
 
@@ -164,6 +165,7 @@ public interface IInterpolated { void Capture(); void Interpolate(float alpha); 
 - Serviços **must** ser C# puro injetado por construtor e testáveis em EditMode; MonoBehaviours são adaptadores finos.
 - A fila de transições **must** ser resolvida antes do laço de simulação no mesmo quadro.
 - Menus, fades e telas de carga **must** usar `UiTime`.
+- *(Emenda de 2026-12-25, aceite do ADR-013)* A UI **must** rodar só na etapa 7 do `LateUpdate`, por `IUiFrameDriver.LateTick`; o mapa `ui` **must** ficar desligado sem tela aberta, e os gestos de pausa e de abrir o inventário **must** estar no mapa `sistema`.
 - `max_passos_por_quadro` **must** vir de dados (padrão 5); o excesso é descartado, nunca acumulado.
 - Atores **must** separar raiz de simulação e filho visual; `IInterpolated` **must** escrever só no filho visual. **Must never** escrever na raiz fora do `Tick`.
 - Gameplay **must** consumir entrada pelo buffer de bordas do Input (1); **must never** usar `wasPressedThisFrame`/`WasPressedThisFrame`.
@@ -248,4 +250,5 @@ Sem código de jogo na raiz ainda. O projeto Unity em `realm-of-steel-and-sorcer
 - ADR-001 — resolução de acertos.
 - ADR-002 — execução de ações e animação.
 - ADR-004 — catálogo de conteúdo.
+- ADR-013 — UI de runtime; emenda este ADR na aceitação (etapa 7 e mapas `sistema`/`ui`). *(Emenda de 2026-12-25, aceite do ADR-013)*
 - GDDs: `design/gdd/bootstrap-e-estados-de-jogo.md`, `design/gdd/frame-data-e-arbitragem.md`, `design/gdd/debug-e-balanceamento.md`, `design/gdd/input-e-controlador-do-jogador.md`.

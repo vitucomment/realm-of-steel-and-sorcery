@@ -7,7 +7,7 @@ Engine: Unity 6000.7.1f1 (6.7 LTS), URP 17.7.0
 ## Coverage Summary
 - Total requirements: 95
 - Covered (Accepted): 79 (83%) — ADRs 001–010 Accepted em 2026-12-25 (eda29a3); atualizado mecanicamente: linhas cujos ADRs são todos ≤ 010
-- Covered (Proposed): 0 (0%) — só as que dependem de ADR-013, 015 ou 016 — 2026-12-25, integração do ADR-016: entraram TR-vfx-005 e TR-vfx-006, os dois cobertos (Proposed); 2026-12-25, depois da revisão: TR-input-003 passou a ADR-015 (Proposed); TR-hud-001, -003, -004, TR-bootstrap-006, TR-inventario-004 e TR-catalogo-005 passaram a ADR-013 (Proposed)
+- Covered (Proposed): 0 (0%) — ADRs 013, 015 e 016 aceitos em 2026-12-25 (01ca989, 9dbc461, 5b36b79); todo requisito coberto está sob ADR Accepted
 - Partial: 3
 - Gaps: 13
 - Nota (ADR-016, 2026-12-25): os requisitos de renderização que vêm da art bible (2.2, 2.3, 4.4, 8.B) e de `design/accessibility-requirements.md` (brilho/gama, reduzir flashes, sem desfoque de movimento) não têm GDD, e o `tr-registry.yaml` só aceita GDD como fonte. Ficam como requisitos do próprio ADR-016 (seção Requirements), sem TR-ID.
@@ -114,7 +114,7 @@ Engine: Unity 6000.7.1f1 (6.7 LTS), URP 17.7.0
 ## Known Gaps
 | TR-ID | Requisito (resumo) | ADR sugerido | Prazo |
 |---|---|---|---|
-| ~~TR-input-003~~ | Serviço de vibração (MVP, Core) | **Escrito em 2026-12-25:** ADR-015 Vibração do controle (Proposed; só vibração) | Aceitar antes do épico de Input/Impacto |
+| ~~TR-input-003~~ | Serviço de vibração (MVP, Core) | **Escrito em 2026-12-25:** ADR-015 Vibração do controle (Accepted; só vibração) | Aceitar antes do épico de Input/Impacto |
 | TR-input-004 | Remapeamento persistido (VS) | ADR próprio de remapeamento (o ADR-015 ficou só com a vibração) + ADR de save | VS |
 | TR-atributos-004 | Persistência de primários (VS) | ADR de Save/load | VS |
 | TR-inventario-002 | Seção de save do inventário (VS) | ADR de Save/load | VS |

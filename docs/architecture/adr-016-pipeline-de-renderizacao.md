@@ -412,7 +412,7 @@ Critérios de sucesso da decisão: Nível 0 a 60 fps no Alto na RTX 4050 Laptop;
 - ADR-005 (câmera): câmera única, FOV.
 - ADR-007 (estrutura de código): Renderer Features no assembly de Presentation; `RenderLayers` em `Realm.Shared`.
 - ADR-012 (equipamento, pendente): usa a métrica de batches do §8.
-- ADR-013 (HUD, pendente): HUD composto depois do quadro final.
+- ADR-013 (UI de runtime; ~~pendente~~ Accepted em 2026-12-25 — *Emenda de 2026-12-25, aceite do ADR-013*): HUD composto depois do quadro final, em painéis `ScreenSpaceOverlay` depois do `ProtectedEmissivePass` e do `SignalRenderer`, fora do pós; os 0,4 ms do §8 são a fatia de GPU do HUD, e os 0,5 ms do GDD 50 são CPU (ADR-013 §10, TD-5). As verificações 1 e 8 do ADR-013 com escala de render < 1 e upscaler rodam junto com a V7 deste ADR.
 - Futuro ADR do sistema 11 dinâmico: reabre o Surface Cache GI.
 - `design/art/art-bible.md` §§ 2.2, 2.3, 4.2, 4.4, 4.7, 8.B; `design/accessibility-requirements.md`; `design/gdd/vfx-e-particulas.md`; `production/gate-checks/2026-12-25-technical-setup-to-pre-production.md` (concern 3, recomendação 4).
 
