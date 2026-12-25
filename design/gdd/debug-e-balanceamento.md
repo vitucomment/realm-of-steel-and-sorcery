@@ -51,7 +51,7 @@ Serve o **Pilar 2 (Golpe com peso)** como ferramenta: "A fluidez vem de cancelam
    | `deus` | Jogador imortal (vida não desce de 1) | Dano (15), regra 13 |
    | `imortal alvo` | Alvo travado imortal | Dano (15) |
    | `mod <chave> <op> <valor>` | Modificador com fonte "debug" no jogador ou no alvo | Atributos (58) |
-   | `tempo <0.05–4>` | Multiplicador de debug da escala de tempo | Bootstrap (59), F1 |
+   | `tempo <0.1–4>` | Multiplicador de debug da escala de tempo | Bootstrap (59), F1 |
    | `recarregar` | Recarrega as definições do Banco a partir dos arquivos | Banco de dados (6) |
    | `ir <x> <y> <z>` | Teleporta o jogador | Locomoção (3) |
    | `ia <ligar/desligar>` | Congela a decisão da IA (atores parados em Livre) | IA (20) |
@@ -115,7 +115,7 @@ The custo_debug formula is defined as:
 - **Se `criar` recebe um ID inexistente**: o console mostra "ID não encontrado" e sugere IDs próximos (busca por prefixo).
 - **Se `recarregar` muda a duração de uma ação em curso**: a ação termina com a ficha antiga (regra 7). Nenhuma janela some no meio.
 - **Se `recarregar` falha na validação**: catálogo antigo mantido; erros listados.
-- **Se `tempo 0.05` e uma pausa estão ativos**: a pausa vence (F1 do Bootstrap: pausas > 0 → 0).
+- **Se `tempo 0.1` e uma pausa estão ativos**: a pausa vence (F1 do Bootstrap: pausas > 0 → 0).
 - **Se o console é aberto durante Derrota ou Carregando**: abre sem pedir pausa (pausa só em Jogando; regra 8 do 59); os comandos que dependem de Jogando respondem "indisponível neste estado".
 - **Se `deus` está ligado e o jogador recebe dano letal**: vida 1, sem morte; o log marca "bloqueado por deus".
 - **Se `ia desligar` congela um inimigo no meio de uma ação**: a ação termina normalmente; depois o inimigo fica em Livre sem novos pedidos.

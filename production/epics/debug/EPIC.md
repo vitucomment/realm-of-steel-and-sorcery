@@ -4,7 +4,7 @@
 > **GDD**: design/gdd/debug-e-balanceamento.md
 > **Architecture Module**: 56 Debug (núcleo `Realm.Foundation.DevTools`)
 > **Status**: Ready
-> **Stories**: Not yet created — run `/create-stories debug`
+> **Stories**: 20 stories (ver tabela)
 > **Manifest Version**: 2026-12-25
 
 ## Overview
@@ -42,3 +42,28 @@ O Debug é a bancada do Nível 0: a hipótese do MVP (o combate é divertido) s�
   (a lead sign-off too for Visual/Feel)
 - Regras do `docs/architecture/control-manifest.md` (versão 2026-12-25) respeitadas
 - Os painéis por módulo do GDD 56 não são exigidos aqui: são entregues nos épicos dos módulos
+
+## Stories
+
+| # | Story | Type | Status | ADR |
+|---|-------|------|--------|-----|
+| 001 | Assembly `Realm.Foundation.DevTools` condicional, sempre linkado, com `DevToolsInstaller` (Order 0) | Logic | Ready | ADR-007 |
+| 002 | `AddCommand` e execução de linhas; nome repetido recusado, desconhecido respondido | Logic | Ready | ADR-007 |
+| 003 | `ajuda` e `ajuda <comando>` | Logic | Ready | ADR-007 |
+| 004 | Estados e atalhos do Debug (Inativo, Console, Painéis, Sobreposições) | Logic | Ready | ADR-007 |
+| 005 | Abrir o console em Jogando pede pausa "debug" | Logic | Ready | ADR-003 |
+| 006 | F4 entra e sai da pausa de debug | Logic | Ready | ADR-003 |
+| 007 | F5 sob pausa exclusiva: 3 apertos = 3 passos; com perda de foco, nenhum | Integration | Ready | ADR-003 |
+| 008 | `tempo 0.5` → escala 0,5; com pausa → 0 | Integration | Ready | ADR-003 |
+| 009 | `recarregar` válido publica o catálogo entre passos | Integration | Ready | ADR-004 |
+| 010 | Diagnósticos no console com o sistema de origem e no log do Unity | Logic | Ready | ADR-007 |
+| 011 | Ator selecionado: alvo travado ou jogador | Logic | Ready | ADR-007 |
+| 012 | Medição de custo dos painéis e sobreposições com alerta de `teto_debug` | Logic | Ready | ADR-007 |
+| 013 | Comandos que dependem de Jogando respondem "indisponível neste estado" | Logic | Ready | ADR-003 |
+| 014 | `recarregar` inválido não muda o catálogo e lista os erros | Integration | Ready | ADR-004 |
+| 015 | Cores das sobreposições fora das zonas reservadas do combate | Logic | Ready | ADR-007 |
+| 016 | Custo desligado ≤ 0,01 ms | Integration | Ready | ADR-007 |
+| 017 | Build final sem o assembly de debug nem os comandos | Integration | Ready | ADR-007 |
+| 018 | Interface do console (entrada, histórico, Tab, teclado) | UI | Ready | ADR-007 |
+| 019 | Host de painéis (F2, arrastáveis, semitransparentes) | UI | Ready | ADR-007 |
+| 020 | Camada de sobreposições em cena (F3) | Visual/Feel | Ready | ADR-007 |
