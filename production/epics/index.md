@@ -11,7 +11,7 @@ Engine: Unity 6000.7.1f1
 | Registro de atores e spawner da arena | Foundation | Registro de atores | — | 17 stories | Ready |
 | Controlador de animação (ActionPlayer) | Foundation | 4 Animação | controlador-de-animacao.md | 19 stories | Ready |
 | Debug e balanceamento | Foundation | 56 Debug | debug-e-balanceamento.md | 20 stories | Ready |
-| Frame data e arbitragem | Core | 5 Frame data | frame-data-e-arbitragem.md | Not yet created | Ready |
+| Frame data e arbitragem | Core | 5 Frame data | frame-data-e-arbitragem.md | 31 stories | Ready |
 | Input e controlador do jogador | Core | 1 Input | input-e-controlador-do-jogador.md | Not yet created | Ready |
 | Locomoção | Core | 3 Locomoção | locomocao.md | Not yet created | Ready |
 | Câmera de terceira pessoa e lock-on | Core | 2 Câmera | camera-e-lock-on.md | Not yet created | Ready |
