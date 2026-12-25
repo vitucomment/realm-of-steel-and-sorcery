@@ -6,8 +6,8 @@ Engine: Unity 6000.7.1f1 (6.7 LTS), URP 17.7.0
 
 ## Coverage Summary
 - Total requirements: 95
-- Covered (Accepted): 73 (77%) — ADRs 001–010 Accepted em 2026-12-25 (eda29a3); atualizado mecanicamente: linhas cujos ADRs são todos ≤ 010
-- Covered (Proposed): 6 (6%) — só as que dependem de ADR-013, 015 ou 016 — 2026-12-25, integração do ADR-016: entraram TR-vfx-005 e TR-vfx-006, os dois cobertos (Proposed); 2026-12-25, depois da revisão: TR-input-003 passou a ADR-015 (Proposed); TR-hud-001, -003, -004, TR-bootstrap-006, TR-inventario-004 e TR-catalogo-005 passaram a ADR-013 (Proposed)
+- Covered (Accepted): 79 (83%) — ADRs 001–010 Accepted em 2026-12-25 (eda29a3); atualizado mecanicamente: linhas cujos ADRs são todos ≤ 010
+- Covered (Proposed): 0 (0%) — só as que dependem de ADR-013, 015 ou 016 — 2026-12-25, integração do ADR-016: entraram TR-vfx-005 e TR-vfx-006, os dois cobertos (Proposed); 2026-12-25, depois da revisão: TR-input-003 passou a ADR-015 (Proposed); TR-hud-001, -003, -004, TR-bootstrap-006, TR-inventario-004 e TR-catalogo-005 passaram a ADR-013 (Proposed)
 - Partial: 3
 - Gaps: 13
 - Nota (ADR-016, 2026-12-25): os requisitos de renderização que vêm da art bible (2.2, 2.3, 4.4, 8.B) e de `design/accessibility-requirements.md` (brilho/gama, reduzir flashes, sem desfoque de movimento) não têm GDD, e o `tr-registry.yaml` só aceita GDD como fonte. Ficam como requisitos do próprio ADR-016 (seção Requirements), sem TR-ID.
@@ -98,18 +98,18 @@ Engine: Unity 6000.7.1f1 (6.7 LTS), URP 17.7.0
 | TR-loot-002 | loot-desenhado.md | Objeto de coleta no mundo com malha Addressable, pool e posicionamento sem atravessar paredes | Core | GAP | ❌ GAP |
 | TR-loot-003 | loot-desenhado.md | Sistema de interação/coleta (alcance, cone, prompt, gesto) com Inventário e Equipamento atômicos | Input | GAP (ADR-010 só reserva a camada Interactable) | ❌ GAP |
 | TR-loot-004 | loot-desenhado.md | Validação de build do drop_fixo contra o equipamento do chefe e persistência de drops (VS) | Save | ADR-004 (validação); persistência VS sem ADR | ⚠️ Parcial |
-| TR-hud-001 | hud-de-combate.md | HUD em UI Toolkit de runtime com um documento por bloco, escala de UI e margens de segurança | UI | ADR-013 | 🟡 Coberto (Proposed) |
+| TR-hud-001 | hud-de-combate.md | HUD em UI Toolkit de runtime com um documento por bloco, escala de UI e margens de segurança | UI | ADR-013 | ✅ Coberto (Accepted) |
 | TR-hud-002 | hud-de-combate.md | View models com eventos de Atributos, Dano, Chefes e Câmera, zero alocação por quadro | UI | ADR-008 | ✅ Coberto (Accepted) |
-| TR-hud-003 | hud-de-combate.md | Orçamento de 0,5 ms por quadro e ordem de desenho do overlay em relação ao pós-processamento e aos sinais | UI | ADR-013 (orçamento, ordem dos painéis) + ADR-006 (glifos sob o HUD) | 🟡 Coberto (Proposed) |
-| TR-hud-004 | hud-de-combate.md | Acessibilidade de UI (contraste, tamanho de texto, localização de textos) | UI | ADR-013 | 🟡 Coberto (Proposed) |
+| TR-hud-003 | hud-de-combate.md | Orçamento de 0,5 ms por quadro e ordem de desenho do overlay em relação ao pós-processamento e aos sinais | UI | ADR-013 (orçamento, ordem dos painéis) + ADR-006 (glifos sob o HUD) | ✅ Coberto (Accepted) |
+| TR-hud-004 | hud-de-combate.md | Acessibilidade de UI (contraste, tamanho de texto, localização de textos) | UI | ADR-013 | ✅ Coberto (Accepted) |
 | TR-audio-001 | audio.md | Serviço de áudio por evento ID, pool de fontes emprestáveis, mixer com barramentos e limite de repetição | Audio | ADR-006 | ✅ Coberto (Accepted) |
 | TR-audio-002 | audio.md | Sinais de combate nunca cortados, com vozes reservadas | Audio | ADR-006 | ✅ Coberto (Accepted) |
 | TR-audio-003 | audio.md | Sons em tempo real (sem efeito de hit-stop), pausa por barramento e snapshots de estado | Audio | ADR-006, ADR-003 | ✅ Coberto (Accepted) |
 | TR-audio-004 | audio.md | Ouvinte híbrido na câmera com atenuação pela distância ao jogador e licença/origem validadas no catálogo | Audio | ADR-006, ADR-004 | ✅ Coberto (Accepted) |
 | TR-camera-005 | camera-e-lock-on.md | Fade do jogador por dither (não alfa) abaixo de dist_fade_jogador, compatível com o estilo pintado e a ordenação de transparência | Rendering | ADR-005 decide o gatilho; shader/material de dither em URP sem ADR | ⚠️ Parcial |
-| TR-bootstrap-006 | bootstrap-e-estados-de-jogo.md | Telas de sistema (pausa, carregamento, derrota, erro) navegáveis por teclado e controle, foco inicial definido, textos com folga de 30% para localização, em UiTime | UI | ADR-003 (UiTime, mapa ui) + ADR-013 (tecnologia, foco, +30%) | 🟡 Coberto (Proposed) |
-| TR-catalogo-005 | banco-de-dados-de-conteudo.md | chave_nome de localização por definição, com textos em tabela de localização embutida do 6.7, fora da definição | Core | ADR-004 (contrato comum) + ADR-013 (localização embutida do 6.7) | 🟡 Coberto (Proposed) |
-| TR-inventario-004 | inventario.md | Tela de inventário do MVP (abas por categoria, foco por teclado e controle, marca de novo, equipar, comparação do atributo principal) alimentada por view model sem alocação | UI | ADR-013 (o equipar depende do ADR-012) | 🟡 Coberto (Proposed) |
+| TR-bootstrap-006 | bootstrap-e-estados-de-jogo.md | Telas de sistema (pausa, carregamento, derrota, erro) navegáveis por teclado e controle, foco inicial definido, textos com folga de 30% para localização, em UiTime | UI | ADR-003 (UiTime, mapa ui) + ADR-013 (tecnologia, foco, +30%) | ✅ Coberto (Accepted) |
+| TR-catalogo-005 | banco-de-dados-de-conteudo.md | chave_nome de localização por definição, com textos em tabela de localização embutida do 6.7, fora da definição | Core | ADR-004 (contrato comum) + ADR-013 (localização embutida do 6.7) | ✅ Coberto (Accepted) |
+| TR-inventario-004 | inventario.md | Tela de inventário do MVP (abas por categoria, foco por teclado e controle, marca de novo, equipar, comparação do atributo principal) alimentada por view model sem alocação | UI | ADR-013 (o equipar depende do ADR-012) | ✅ Coberto (Accepted) |
 
 ## Known Gaps
 | TR-ID | Requisito (resumo) | ADR sugerido | Prazo |

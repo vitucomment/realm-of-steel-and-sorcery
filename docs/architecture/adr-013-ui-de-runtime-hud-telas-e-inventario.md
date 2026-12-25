@@ -1,7 +1,7 @@
 # ADR-013: UI de runtime — HUD, telas de sistema e inventário
 
 ## Status
-Proposed
+Accepted
 
 ## Date
 2026-12-25
