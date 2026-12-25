@@ -9,101 +9,74 @@
 #   done           ↔  Complete
 #   blocked        ↔  Blocked
 
-sprint: 2
-goal: "Manter identidades e facções corretas entre passos e recargas, notificar os participantes e consultar conteúdo por tipo, tag e apelido."
+sprint: 3
+goal: "Resolver transições e pausa antes da simulação de passo fixo e ordenar a apresentação do quadro."
 start: "2026-12-25"
 end: "2027-01-07"
 generated: "2026-12-25"
 updated: "2026-12-25"
 
 stories:
-  - id: "atores-007"
-    name: "Os participantes de ciclo de vida recebem OnSpawned na ordem dos dados da composição e OnReleased na ordem inversa"
-    file: "production/epics/atores/story-007-ordem-dos-participantes-de-ciclo-de-vida.md"
+  - id: "bootstrap-001"
+    name: "Carregar cena e morte do jogador no mesmo quadro levam a Derrota, com a carga descartada e registrada"
+    file: "production/epics/bootstrap/story-001-fila-de-transicoes-com-prioridade.md"
     priority: must-have
-    status: done
+    status: ready-for-dev
     owner: "engine-programmer"
     estimate_days: 1
     blocker: ""
-    completed: "2026-12-25"
-  - id: "atores-008"
-    name: "IsAlive devolve false para um ActorId de geração velha, de slot livre ou ActorId.None"
-    file: "production/epics/atores/story-008-is-alive-com-id-velho.md"
+    completed: ""
+  - id: "bootstrap-002"
+    name: "Com pausa pedida pelo menu e pela perda de foco, a volta do foco deixa o jogo pausado até o menu fechar"
+    file: "production/epics/bootstrap/story-002-pausa-por-pedidos-e-foco.md"
     priority: must-have
-    status: done
-    owner: "engine-programmer"
-    estimate_days: 0.5
-    blocker: ""
-    completed: "2026-12-25"
-  - id: "atores-009"
-    name: "Um registro novo, criado na recarga da arena com o contador de gerações do contexto persistente, nunca repete um ActorId já emitido no processo"
-    file: "production/epics/atores/story-009-geracao-monotonica-entre-recargas.md"
-    priority: must-have
-    status: done
-    owner: "engine-programmer"
-    estimate_days: 0.5
-    blocker: ""
-    completed: "2026-12-25"
-  - id: "atores-010"
-    name: "Nascimento e liberação pedidos no meio de um passo gravado não alteram a ordem dos demais atores nesse passo, e o slot liberado só é reaproveitado no passo seguinte com geração nova"
-    file: "production/epics/atores/story-010-nascimento-e-liberacao-no-meio-do-passo.md"
-    priority: must-have
-    status: done
+    status: ready-for-dev
     owner: "engine-programmer"
     estimate_days: 1
     blocker: ""
-    completed: "2026-12-25"
-  - id: "atores-011"
-    name: "Aplicar a fila com nascimentos e liberações e iterar ActiveSlots não aloca memória gerenciada"
-    file: "production/epics/atores/story-011-zero-alocacao-do-registro.md"
+    completed: ""
+  - id: "bootstrap-003"
+    name: "Pedido de pausa em Carregando, Derrota ou Menu principal é descartado e pedidos_pausa continua 0"
+    file: "production/epics/bootstrap/story-003-pausa-recusada-fora-de-jogando.md"
     priority: must-have
-    status: done
+    status: ready-for-dev
     owner: "engine-programmer"
     estimate_days: 0.5
     blocker: ""
-    completed: "2026-12-25"
-  - id: "atores-018"
-    name: "O registro guarda a facção recebida no SpawnRequest por slot e responde IFactionQuery, com Neutral para o ambiente e para ID inválido"
-    file: "production/epics/atores/story-018-faccao-por-slot-e-ifactionquery.md"
+    completed: ""
+  - id: "bootstrap-004"
+    name: "A escala F1 vale 0,1 com lentidões 0,1 e 0,5, sobe ao piso 0,05 com pedido 0,0 e é 0 com pausa ativa"
+    file: "production/epics/bootstrap/story-004-escala-de-tempo-f1.md"
     priority: must-have
-    status: done
+    status: ready-for-dev
     owner: "engine-programmer"
     estimate_days: 0.5
     blocker: ""
-    completed: "2026-12-25"
-  - id: "catalogo-002"
-    name: "Consulta por tag devolve exatamente os 3 itens marcados e consulta por tipo devolve os 5"
-    file: "production/epics/catalogo/story-002-consulta-por-tipo-e-tag.md"
+    completed: ""
+  - id: "bootstrap-005"
+    name: "Uma lentidão de 0,2 s pausada aos 0,1 s por 5 s continua por mais 0,1 s ao despausar"
+    file: "production/epics/bootstrap/story-005-lentidao-em-tempo-de-jogo.md"
     priority: must-have
-    status: done
+    status: ready-for-dev
     owner: "engine-programmer"
     estimate_days: 0.5
     blocker: ""
-    completed: "2026-12-25"
-  - id: "catalogo-003"
-    name: "Consulta por um ID com apelido devolve a definição do ID novo"
-    file: "production/epics/catalogo/story-003-resolucao-de-apelido.md"
+    completed: ""
+  - id: "bootstrap-006"
+    name: "O SimulationLoop executa Tick(1/60) pelo acumulador double, na ordem das etapas 0 a 6b, com teto de passos e descarte do excesso"
+    file: "production/epics/bootstrap/story-006-simulation-loop-passo-fixo.md"
     priority: must-have
-    status: done
+    status: ready-for-dev
     owner: "engine-programmer"
-    estimate_days: 0.5
+    estimate_days: 2.5
     blocker: ""
-    completed: "2026-12-25"
-  - id: "catalogo-004"
-    name: "Consulta por ID inexistente devolve \"ausente\" sem exceção e registra o ID e quem pediu"
-    file: "production/epics/catalogo/story-004-id-ausente-sem-excecao.md"
+    completed: ""
+  - id: "bootstrap-007"
+    name: "O orquestrador do LateUpdate chama as etapas 1 a 7 na ordem fixa, com alpha na interpolação e flush só quando nenhum passo rodou"
+    file: "production/epics/bootstrap/story-007-orquestrador-do-late-update.md"
     priority: must-have
-    status: done
+    status: ready-for-dev
     owner: "engine-programmer"
-    estimate_days: 0.5
+    estimate_days: 1
     blocker: ""
-    completed: "2026-12-25"
-  - id: "catalogo-005"
-    name: "Consulta com o banco não inicializado devolve \"ausente\" com o log \"consulta antes do boot\""
-    file: "production/epics/catalogo/story-005-consulta-antes-do-boot.md"
-    priority: must-have
-    status: done
-    owner: "engine-programmer"
-    estimate_days: 0.5
-    blocker: ""
-    completed: "2026-12-25"
+    completed: ""
