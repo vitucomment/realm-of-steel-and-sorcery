@@ -1,7 +1,7 @@
 # ADR-003: Bootstrap, passo fixo de simulação e estados de jogo
 
 ## Status
-Proposed
+Accepted
 
 ## Date
 2026-12-24

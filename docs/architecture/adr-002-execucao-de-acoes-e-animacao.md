@@ -1,7 +1,7 @@
 # ADR-002: Execução de ações e animação por PlayableGraph manual
 
 ## Status
-Proposed
+Accepted
 
 ## Date
 2026-12-24
@@ -32,7 +32,7 @@ Os sistemas Controlador de animação (4) e Frame data (5) precisam de um relóg
 
 | Field | Value |
 |-------|-------|
-| **Depends On** | ADR-003 (Proposed): dono do passo de simulação e do tempo de jogo. ADR-004 (Proposed): onde a definição `acao` e sua trilha de root motion são guardadas. *(Emenda de 2026-12-24, revisão independente C1: a dependência do documento 001 foi retirada para quebrar o ciclo. A ordem do passo vem do documento 003; o tipo `ActorId` mora em `Realm.Shared` e é atribuído pelo documento 009, que depende deste.)* |
+| **Depends On** | ADR-003 (Accepted): dono do passo de simulação e do tempo de jogo. ADR-004 (Accepted): onde a definição `acao` e sua trilha de root motion são guardadas. *(Emenda de 2026-12-24, revisão independente C1: a dependência do documento 001 foi retirada para quebrar o ciclo. A ordem do passo vem do documento 003; o tipo `ActorId` mora em `Realm.Shared` e é atribuído pelo documento 009, que depende deste.)* |
 | **Enables** | ADR do Bootstrap (o passo precisa chamar o tique de ações na etapa 3); ADR de VFX e Áudio (consomem eventos de quadro); ADR da câmera (lê o Transform após o root motion) |
 | **Blocks** | Épicos de Controlador de animação (4), Frame data (5), Locomoção (3), Ataque (12), Defesa (13), Impacto (18), IA (20) e Chefes (21) |
 | **Ordering Note** | Este ADR fixa o contrato de tempo e eventos. O tamanho do passo (fixo ou variável) é decidido no ADR-003; este ADR funciona com qualquer delta ≥ 0 |

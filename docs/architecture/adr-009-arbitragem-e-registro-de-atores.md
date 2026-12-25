@@ -1,7 +1,7 @@
 # ADR-009: Runtime de arbitragem do Frame data e registro de atores
 
 ## Status
-Proposed
+Accepted
 
 ## Date
 2026-12-24

@@ -1,7 +1,7 @@
 # ADR-008: Atributos, recursos, eventos de passo e view models sem alocação
 
 ## Status
-Proposed
+Accepted
 
 ## Date
 2026-12-24

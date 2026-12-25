@@ -1,7 +1,7 @@
 # ADR-004: Catálogo de conteúdo com ScriptableObjects e referências Addressables
 
 ## Status
-Proposed
+Accepted
 
 ## Date
 2026-12-24
@@ -32,7 +32,7 @@ Todo conteúdo nomeado do jogo (itens, atores, ações, golpes, atributos, sons,
 
 | Field | Value |
 |-------|-------|
-| **Depends On** | ADR-003 (Proposed): o Bootstrap inicializa o catálogo primeiro e lê sua configuração por referência direta |
+| **Depends On** | ADR-003 (Accepted): o Bootstrap inicializa o catálogo primeiro e lê sua configuração por referência direta |
 | **Enables** | ADR-002 (trilhas de raiz e de combate guardadas na definição `acao`, com hash do clipe); ADRs de VFX e Áudio (IDs `vfx.*` e `som.*`) |
 | **Blocks** | Épicos de Banco de dados (6) e de todo sistema que lê definições (3, 4, 5, 12, 13, 15, 16, 18, 20, 21, 35, 36, 37, 50, 52, 56, 58) |
 | **Ordering Note** | Aceitar junto com ADR-001, ADR-002 e ADR-003, antes de qualquer história dos épicos bloqueados |

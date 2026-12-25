@@ -1,7 +1,7 @@
 # ADR-005: Câmera própria de terceira pessoa com lock-on por candidatos
 
 ## Status
-Proposed
+Accepted
 
 ## Date
 2026-12-24
@@ -32,7 +32,7 @@ A câmera do GDD 2 usa dois relógios (órbita em tempo real, seguimento em temp
 
 | Field | Value |
 |-------|-------|
-| **Depends On** | ADR-003 (Proposed): ordem do `LateUpdate`, `GameTime`/`UiTime`, filho visual interpolado |
+| **Depends On** | ADR-003 (Accepted): ordem do `LateUpdate`, `GameTime`/`UiTime`, filho visual interpolado |
 | **Enables** | ADR-006 (VFX: profundidade de projeção do glifo e distância jogador–alvo publicadas pela câmera) |
 | **Blocks** | Épicos de Câmera (2), Input (1) (direção relativa à câmera), HUD (50) (alvo travado) |
 | **Ordering Note** | Substitui a menção a `CinemachineBrain` no ADR-003, etapa 4 do `LateUpdate` |

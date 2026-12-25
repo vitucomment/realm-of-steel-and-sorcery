@@ -1,7 +1,7 @@
 # ADR-010: Física: camadas de colisão, cápsulas de atores, empurrões e detecção de golpes
 
 ## Status
-Proposed
+Accepted
 
 ## Date
 2026-12-24

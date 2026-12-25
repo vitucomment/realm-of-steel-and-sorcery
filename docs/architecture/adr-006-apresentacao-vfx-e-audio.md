@@ -1,7 +1,7 @@
 # ADR-006: Apresentação de combate — VFX Graph em pool, sinais dedicados e áudio por eventos
 
 ## Status
-Proposed
+Accepted
 
 ## Date
 2026-12-24

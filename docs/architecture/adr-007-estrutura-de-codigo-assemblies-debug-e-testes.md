@@ -1,7 +1,7 @@
 # ADR-007: Estrutura de código: assemblies por módulo, debug condicional e testes
 
 ## Status
-Proposed
+Accepted
 
 ## Date
 2026-12-24

@@ -35,7 +35,7 @@ Testes de integração previstos com entradas permutadas, 100 repetições por c
 *Seções abaixo acrescentadas pelo retrofit ao modelo de ADR (`/architecture-decision retrofit`, 2026-12-24, Igris por delegação de Victor). O texto acima não foi alterado. Revisão: unity-specialist APROVADO COM NOTAS (8 notas) e TD-ADR CONCERNS (12 itens); as duas aplicadas nesta versão do retrofit.*
 
 ## Status
-Proposed
+Accepted
 
 ## Date
 2026-12-24 (data do retrofit; a decisão é do mesmo dia, linha 3)
