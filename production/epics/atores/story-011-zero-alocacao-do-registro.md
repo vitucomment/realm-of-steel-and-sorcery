@@ -1,12 +1,12 @@
 # Story 011: Aplicar a fila com nascimentos e liberações e iterar ActiveSlots não aloca memória gerenciada
 
 > **Epic**: Registro de atores e spawner da arena
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: S
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: —
+> **Last Updated**: 2026-12-25
 
 ## Context
 
@@ -30,7 +30,7 @@
 
 *Do ADR-009 Constraints e Implementation Guideline 11, escopo desta story:*
 
-- [ ] Com registro, participantes falsos e sink aquecidos, 1000 ciclos de `RequestSpawn` + `RequestRelease` + `ApplyPending()` + iteração completa de `ActiveSlots` + `IsAlive` passam em `Is.Not.AllocatingGCMemory()`, incluindo ciclos com recusa por `max_atores` e diagnóstico
+- [x] Com registro, participantes falsos e sink aquecidos, 1000 ciclos de `RequestSpawn` + `RequestRelease` + `ApplyPending()` + iteração completa de `ActiveSlots` + `IsAlive` passam em `Is.Not.AllocatingGCMemory()`, incluindo ciclos com recusa por `max_atores` e diagnóstico
 
 ---
 
@@ -74,7 +74,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Actors/ActorRegistryAllocationTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 225/225 — production/qa/evidence/sprint-002-editmode.xml
 
 ---
 
@@ -82,3 +82,14 @@
 
 - Depends on: `production/epics/atores/story-006-recusa-por-max-atores.md`, `production/epics/atores/story-007-ordem-dos-participantes-de-ciclo-de-vida.md`
 - Unlocks: None
+
+## Completion Notes
+
+**Completed**: 2026-12-25
+**Criteria**: 1/1 passing
+**Test Evidence**: `production/qa/evidence/sprint-002-editmode.xml`
+**Reviewed by**: lead-programmer APPROVE, qa-lead ADEQUATE, unity-specialist aprovado.
+
+## Calls beyond the design
+
+- Mil ciclos medidos em EditMode com facções integradas. Não mede CPU de reconstrução dos slots nem IL2CPP.

@@ -1,12 +1,12 @@
 # Story 008: IsAlive devolve false para um ActorId de geração velha, de slot livre ou ActorId.None
 
 > **Epic**: Registro de atores e spawner da arena
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: S
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: —
+> **Last Updated**: 2026-12-25
 
 ## Context
 
@@ -31,7 +31,7 @@
 
 *Do ADR-009 Validation Criteria, escopo desta story:*
 
-- [ ] `IsAlive` devolve `false` para um `ActorId` cujo slot foi liberado e reocupado (geração antiga), para um slot livre, para `ActorId.None`, para `default(ActorId)` e para um slot fora de `[0, max_atores)`, e `true` só para o par (slot, geração) corrente de um slot ocupado
+- [x] `IsAlive` devolve `false` para um `ActorId` cujo slot foi liberado e reocupado (geração antiga), para um slot livre, para `ActorId.None`, para `default(ActorId)` e para um slot fora de `[0, max_atores)`, e `true` só para o par (slot, geração) corrente de um slot ocupado
 
 ---
 
@@ -78,7 +78,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Actors/ActorRegistryIsAliveTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 225/225 — production/qa/evidence/sprint-002-editmode.xml
 
 ---
 
@@ -86,3 +86,14 @@
 
 - Depends on: `production/epics/atores/story-002-menor-slot-livre-e-geracao.md`, `production/epics/atores/story-004-fila-liberacoes-antes-de-nascimentos.md`
 - Unlocks: `production/epics/atores/story-009-geracao-monotonica-entre-recargas.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-25
+**Criteria**: 1/1 passing
+**Test Evidence**: `production/qa/evidence/sprint-002-editmode.xml`
+**Reviewed by**: lead-programmer APPROVE, qa-lead ADEQUATE, unity-specialist aprovado.
+
+## Calls beyond the design
+
+- ActorKind.None = -1 mantém os tipos existentes. GetKind devolve None para IDs inválidos. Atualizados o contrato e o teste anterior de atores-001.

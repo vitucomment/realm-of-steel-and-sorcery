@@ -1,12 +1,12 @@
 # Story 010: Nascimento e liberação pedidos no meio de um passo gravado não alteram a ordem dos demais atores nesse passo, e o slot liberado só é reaproveitado no passo seguinte com geração nova
 
 > **Epic**: Registro de atores e spawner da arena
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: M
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: —
+> **Last Updated**: 2026-12-25
 
 ## Context
 
@@ -31,7 +31,7 @@
 
 *Do ADR-009 Validation Criteria, escopo desta story (a parte do registro):*
 
-- [ ] Num roteiro gravado de passos com 6 etapas falsas que anotam os slots iterados, um `RequestSpawn` e um `RequestRelease` feitos na etapa 3 do passo N deixam idênticas as sequências de slots das etapas 4–6 do passo N às de um roteiro sem esses pedidos; no passo N+1 o slot liberado aparece ocupado pelo nascimento com geração maior, e o resultado é o mesmo em 100 execuções
+- [x] Num roteiro gravado de passos com 6 etapas falsas que anotam os slots iterados, um `RequestSpawn` e um `RequestRelease` feitos na etapa 3 do passo N deixam idênticas as sequências de slots das etapas 4–6 do passo N às de um roteiro sem esses pedidos; no passo N+1 o slot liberado aparece ocupado pelo nascimento com geração maior, e o resultado é o mesmo em 100 execuções
 
 ---
 
@@ -78,7 +78,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Actors/ActorRegistryMidStepTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 225/225 — production/qa/evidence/sprint-002-editmode.xml
 
 ---
 
@@ -86,3 +86,14 @@
 
 - Depends on: `production/epics/atores/story-004-fila-liberacoes-antes-de-nascimentos.md`
 - Unlocks: None
+
+## Completion Notes
+
+**Completed**: 2026-12-25
+**Criteria**: 1/1 passing
+**Test Evidence**: `production/qa/evidence/sprint-002-editmode.xml`
+**Reviewed by**: lead-programmer APPROVE, qa-lead ADEQUATE, unity-specialist aprovado.
+
+## Calls beyond the design
+
+- Roteiro de seis etapas simulado em 100 execuções. O loop de produção depende de bootstrap.

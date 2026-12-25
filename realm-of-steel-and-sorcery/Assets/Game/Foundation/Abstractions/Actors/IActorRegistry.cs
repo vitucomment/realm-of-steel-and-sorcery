@@ -21,7 +21,7 @@ namespace Realm.Foundation.Abstractions
 
         /// <summary>Tipo do ator.</summary>
         /// <param name="actor">Ator consultado.</param>
-        /// <returns>Environment, Player, Enemy ou Boss.</returns>
+        /// <returns>Environment, Player, Enemy ou Boss. None se o ID não estiver vivo.</returns>
         ActorKind GetKind(ActorId actor);
 
         /// <summary>Identidade atual de um slot.</summary>

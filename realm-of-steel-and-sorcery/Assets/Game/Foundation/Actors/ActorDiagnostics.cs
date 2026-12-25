@@ -19,5 +19,11 @@ namespace Realm.Foundation.Actors
         public const DiagnosticCode SpawnRefusedPlayerSlotTaken = DiagnosticCode.SpawnRefusedPlayerSlotTaken;
         /// <summary>Não há slot livre para inimigo ou chefe.</summary>
         public const DiagnosticCode SpawnRefusedMaxActors = DiagnosticCode.SpawnRefusedMaxActors;
+
+        /// <summary>Composição encerrada na primeira aplicação.</summary>
+        public const DiagnosticCode ParticipantRegistrationClosed = DiagnosticCode.ParticipantRegistrationClosed;
+
+        /// <summary>O slot atingiu a geração máxima e não pode ser reutilizado.</summary>
+        public const DiagnosticCode GenerationExhausted = DiagnosticCode.GenerationExhausted;
     }
 }

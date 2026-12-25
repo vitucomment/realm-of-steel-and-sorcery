@@ -1,12 +1,12 @@
 # Story 018: O registro guarda a facção recebida no SpawnRequest por slot e responde IFactionQuery, com Neutral para o ambiente e para ID inválido
 
 > **Epic**: Registro de atores e spawner da arena
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: S
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: 2026-12-25 (story criada pelo lote do TD, decisão 22)
+> **Last Updated**: 2026-12-25
 
 ## Context
 
@@ -32,7 +32,7 @@
 
 *Do ADR-009 (emenda 2026-12-25) e da decisão 22 do lote do TD, escopo desta story:*
 
-- [ ] O `ActorRegistry` implementa `IFactionQuery`: depois da aplicação da fila, `GetFaction(id)` devolve a `FactionId` que veio no `SpawnRequest` do ator vivo `id`; o slot 0 devolve `Neutral` desde a construção; para `ActorId.None`, `default(ActorId)`, geração velha, slot livre ou slot fora de `[0, max_atores)`, devolve `Neutral` sem lançar exceção, e a facção de um slot liberado não vaza para o ator que o reocupa
+- [x] O `ActorRegistry` implementa `IFactionQuery`: depois da aplicação da fila, `GetFaction(id)` devolve a `FactionId` que veio no `SpawnRequest` do ator vivo `id`; o slot 0 devolve `Neutral` desde a construção; para `ActorId.None`, `default(ActorId)`, geração velha, slot livre ou slot fora de `[0, max_atores)`, devolve `Neutral` sem lançar exceção, e a facção de um slot liberado não vaza para o ator que o reocupa
 
 ---
 
@@ -87,7 +87,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Actors/ActorRegistryFactionTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 225/225 — production/qa/evidence/sprint-002-editmode.xml
 
 ---
 
@@ -95,3 +95,14 @@
 
 - Depends on: `production/epics/atores/story-001-slots-reservados-ambiente-e-jogador.md`, `production/epics/atores/story-004-fila-liberacoes-antes-de-nascimentos.md`, `production/epics/estrutura/story-001-realm-shared.md`, `production/epics/estrutura/story-002-realm-foundation-abstractions.md`
 - Unlocks: `production/epics/dano/story-016-mesma-faccao-descartada.md` e `story-020-acerto-resolvido-com-cada-estagio.md` (leem a facção por `IFactionQuery`); a story 013 preenche a facção no `SpawnRequest`
+
+## Completion Notes
+
+**Completed**: 2026-12-25
+**Criteria**: 1/1 passing
+**Test Evidence**: `production/qa/evidence/sprint-002-editmode.xml`
+**Reviewed by**: lead-programmer APPROVE, qa-lead ADEQUATE, unity-specialist aprovado.
+
+## Calls beyond the design
+
+- Facção por slot, Neutral para ID inválido e ambiente. A morte sem liberação é representada mantendo o slot ocupado. O combate virá em outro épico.

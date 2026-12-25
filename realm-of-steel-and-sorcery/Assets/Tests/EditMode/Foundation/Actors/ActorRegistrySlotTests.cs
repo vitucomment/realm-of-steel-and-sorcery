@@ -88,12 +88,12 @@ namespace Realm.Tests.EditMode.Foundation.Actors
         }
 
         [Test]
-        public void GetKind_EmptySlotOrNone_Throws()
+        public void GetKind_EmptySlotOrNone_ReturnsNone()
         {
             var registry = new ActorRegistry(MaxActors, new ActorTestLog());
 
-            Assert.Throws<System.ArgumentException>(() => registry.GetKind(new ActorId(2, 1)));
-            Assert.Throws<System.ArgumentException>(() => registry.GetKind(ActorId.None));
+            Assert.AreEqual(ActorKind.None, registry.GetKind(new ActorId(2, 1)));
+            Assert.AreEqual(ActorKind.None, registry.GetKind(ActorId.None));
         }
 
         [Test]

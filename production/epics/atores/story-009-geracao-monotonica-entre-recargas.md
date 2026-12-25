@@ -1,12 +1,12 @@
 # Story 009: Um registro novo, criado na recarga da arena com o contador de gerações do contexto persistente, nunca repete um ActorId já emitido no processo
 
 > **Epic**: Registro de atores e spawner da arena
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: S
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: —
+> **Last Updated**: 2026-12-25
 
 ## Context
 
@@ -31,7 +31,7 @@
 
 *Do ADR-009 §1, escopo desta story:*
 
-- [ ] Dois `ActorRegistry` construídos em sequência com o mesmo `ActorGenerationStore` (simulando recarga da arena) atribuem ao mesmo slot gerações sempre maiores que as do registro anterior, e um `ActorId` emitido pelo primeiro dá `IsAlive == false` no segundo, inclusive para os slots 0 e 1
+- [x] Dois `ActorRegistry` construídos em sequência com o mesmo `ActorGenerationStore` (simulando recarga da arena) atribuem ao mesmo slot gerações sempre maiores que as do registro anterior, e um `ActorId` emitido pelo primeiro dá `IsAlive == false` no segundo, inclusive para os slots 0 e 1
 
 ---
 
@@ -80,7 +80,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Actors/ActorGenerationStoreTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 225/225 — production/qa/evidence/sprint-002-editmode.xml
 
 ---
 
@@ -88,3 +88,14 @@
 
 - Depends on: `production/epics/atores/story-008-is-alive-com-id-velho.md`
 - Unlocks: `production/epics/atores/story-012-pre-passo-no-tick-e-no-late-update.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-25
+**Criteria**: 1/1 passing
+**Test Evidence**: `production/qa/evidence/sprint-002-editmode.xml`
+**Reviewed by**: lead-programmer APPROVE, qa-lead ADEQUATE, unity-specialist aprovado.
+
+## Calls beyond the design
+
+- Store explícito no construtor de três argumentos. O construtor de dois argumentos cria contexto independente. Esgotamento recusa o nascimento e relata o slot. Se faltar geração ao ambiente, a construção falha após diagnóstico.

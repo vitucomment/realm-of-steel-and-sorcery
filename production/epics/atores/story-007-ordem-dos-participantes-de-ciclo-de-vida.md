@@ -1,12 +1,12 @@
 # Story 007: Os participantes de ciclo de vida recebem OnSpawned na ordem dos dados da composição e OnReleased na ordem inversa
 
 > **Epic**: Registro de atores e spawner da arena
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: M
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: —
+> **Last Updated**: 2026-12-25
 
 ## Context
 
@@ -31,7 +31,7 @@
 
 *Do ADR-009 §1, escopo desta story:*
 
-- [ ] Com participantes registrados na ordem A, B, C, cada nascimento aplicado chama `OnSpawned(actor, kind, archetype)` em A, B, C, e cada liberação aplicada chama `OnReleased(actor)` em C, B, A, com o `ActorId` correto; `OnReleased` roda com o ator ainda vivo e o slot só fica livre depois do último participante; duas liberações na mesma aplicação chamam os participantes na ordem em que foram pedidas
+- [x] Com participantes registrados na ordem A, B, C, cada nascimento aplicado chama `OnSpawned(actor, kind, archetype)` em A, B, C, e cada liberação aplicada chama `OnReleased(actor)` em C, B, A, com o `ActorId` correto; `OnReleased` roda com o ator ainda vivo e o slot só fica livre depois do último participante; duas liberações na mesma aplicação chamam os participantes na ordem em que foram pedidas
 
 ---
 
@@ -85,7 +85,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Actors/ActorRegistryLifecycleTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 225/225 — production/qa/evidence/sprint-002-editmode.xml
 
 ---
 
@@ -93,3 +93,14 @@
 
 - Depends on: `production/epics/atores/story-004-fila-liberacoes-antes-de-nascimentos.md`
 - Unlocks: `production/epics/atores/story-011-zero-alocacao-do-registro.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-25
+**Criteria**: 1/1 passing
+**Test Evidence**: `production/qa/evidence/sprint-002-editmode.xml`
+**Reviewed by**: lead-programmer CONCERNS (corrigido), qa-lead ADEQUATE, unity-specialist aprovado.
+
+## Calls beyond the design
+
+- Registro fechado na primeira aplicação, mesmo vazia. Participantes em ordem de composição e liberação inversa. A primeira exceção é relançada ao término. Os dois testes com liberações consecutivas falharam antes de atualizar ActiveSlots a cada saída e passaram após a correção.

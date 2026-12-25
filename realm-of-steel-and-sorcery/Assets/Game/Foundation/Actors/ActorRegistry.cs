@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Runtime.ExceptionServices;
 using Realm.Foundation.Abstractions;
 using Realm.Shared;
 
@@ -21,7 +23,7 @@ namespace Realm.Foundation.Actors
     /// foreach (int slot in registry.ActiveSlots) { ActorId id = registry.FromSlot(slot); }
     /// </code>
     /// </example>
-    public sealed class ActorRegistry : IActorRegistry
+    public sealed class ActorRegistry : IActorRegistry, IFactionQuery
     {
         /// <summary>Slot do ambiente, o atacante 0 do ADR-001.</summary>
         public const int EnvironmentSlot = 0;
@@ -34,7 +36,11 @@ namespace Realm.Foundation.Actors
 
         private readonly int _maxActors;
         private readonly bool[] _occupied;
-        private readonly IGenerations _generations;
+        private readonly int[] _generations;
+        private readonly ActorGenerationStore _store;
+        private readonly FactionId[] _factions;
+        private readonly List<IActorLifecycleParticipant> _participants = new List<IActorLifecycleParticipant>();
+        private bool _compositionClosed;
         private readonly DefHandle[] _archetypes;
         private readonly IDiagnosticSink _diagnostics;
         private readonly ActorKind[] _kinds;
@@ -63,20 +69,6 @@ namespace Realm.Foundation.Actors
         private bool _applying;
         private int _lastTicket;
 
-        internal interface IGenerations
-        {
-            int this[int slot] { get; }
-            int Advance(int slot);
-        }
-
-        private sealed class Generations : IGenerations
-        {
-            private readonly int[] _values;
-            internal Generations(int capacity) => _values = new int[capacity];
-            public int this[int slot] => _values[slot];
-            public int Advance(int slot) => checked(++_values[slot]);
-        }
-
         /// <summary>Cria o registro com o ambiente já vivo no slot 0, com geração 1, fora da fila.</summary>
         /// <param name="maxActors">
         /// <c>max_atores</c> da arena (<see cref="IArenaLimits.MaxActors"/>), incluindo o slot 0; mínimo 2
@@ -86,9 +78,12 @@ namespace Realm.Foundation.Actors
         /// <exception cref="ArgumentOutOfRangeException">Se <paramref name="maxActors"/> for menor que 2.</exception>
         /// <example><code>var registry = new ActorRegistry(limits.MaxActors, diagnostics);</code></example>
         public ActorRegistry(int maxActors, IDiagnosticSink diagnostics)
-            : this(maxActors, diagnostics, null) { }
+            : this(maxActors, diagnostics, new ActorGenerationStore()) { }
 
-        internal ActorRegistry(int maxActors, IDiagnosticSink diagnostics, IGenerations generations)
+        /// <summary>Reutiliza os contadores do contexto persistente, inclusive no slot do ambiente.</summary>
+        /// <exception cref="InvalidOperationException">O ambiente esgotou as gerações disponíveis.</exception>
+        /// <example><code>var registry = new ActorRegistry(limits.MaxActors, diagnostics, store);</code></example>
+        public ActorRegistry(int maxActors, IDiagnosticSink diagnostics, ActorGenerationStore generations)
         {
             if (maxActors < FirstNonPlayerSlot)
                 throw new ArgumentOutOfRangeException(nameof(maxActors), maxActors,
@@ -96,7 +91,9 @@ namespace Realm.Foundation.Actors
 
             _maxActors = maxActors;
             _occupied = new bool[maxActors];
-            _generations = generations ?? new Generations(maxActors);
+            _store = generations ?? throw new ArgumentNullException(nameof(generations));
+            _generations = new int[maxActors];
+            _factions = new FactionId[maxActors];
             _diagnostics = diagnostics ?? throw new ArgumentNullException(nameof(diagnostics));
             _archetypes = new DefHandle[maxActors];
             _kinds = new ActorKind[maxActors];
@@ -106,7 +103,10 @@ namespace Realm.Foundation.Actors
 
             // Geração ≥ 1: default(ActorId) = (0, 0) nunca é o ambiente (estrutura/001).
             _occupied[EnvironmentSlot] = true;
-            _generations.Advance(EnvironmentSlot);
+            _store.EnsureCapacity(maxActors);
+            if (!AdvanceGeneration(EnvironmentSlot))
+                throw new InvalidOperationException("Gerações esgotadas para o ambiente.");
+            _factions[EnvironmentSlot] = FactionId.Neutral;
             _kinds[EnvironmentSlot] = ActorKind.Environment;
             RebuildActiveSlots();
         }
@@ -122,12 +122,31 @@ namespace Realm.Foundation.Actors
         }
 
         /// <inheritdoc/>
-        /// <exception cref="ArgumentException">Se o ator não estiver vivo.</exception>
-        public ActorKind GetKind(ActorId actor)
+        public ActorKind GetKind(ActorId actor) =>
+            IsAlive(actor) ? _kinds[actor.Slot] : ActorKind.None;
+
+        /// <inheritdoc/>
+        public FactionId GetFaction(ActorId actor) =>
+            IsAlive(actor) ? _factions[actor.Slot] : FactionId.Neutral;
+
+        private bool AdvanceGeneration(int slot)
         {
-            if (!IsAlive(actor))
-                throw new ArgumentException("GetKind só vale para ator vivo (IsAlive).", nameof(actor));
-            return _kinds[actor.Slot];
+            if (_store.TryAdvance(slot, out _generations[slot])) return true;
+            _diagnostics.Report(ActorDiagnostics.GenerationExhausted, ActorId.None, slot);
+            return false;
+        }
+
+        /// <summary>Inscreve na ordem da composição até a primeira aplicação, mesmo vazia.</summary>
+        /// <example><code>registry.RegisterParticipant(attributes);</code></example>
+        public void RegisterParticipant(IActorLifecycleParticipant participant)
+        {
+            if (participant == null) throw new ArgumentNullException(nameof(participant));
+            if (_compositionClosed)
+            {
+                _diagnostics.Report(ActorDiagnostics.ParticipantRegistrationClosed, ActorId.None, _participants.Count);
+                return;
+            }
+            _participants.Add(participant);
         }
 
         /// <inheritdoc/>
@@ -163,7 +182,7 @@ namespace Realm.Foundation.Actors
         /// <inheritdoc/>
         public void RequestRelease(ActorId actor)
         {
-            if (!IsAlive(actor) || _pending.Marked[actor.Slot])
+            if (!IsAlive(actor) || _pending.Marked[actor.Slot] || (_applying && _spare.Marked[actor.Slot]))
                 _diagnostics.Report(ActorDiagnostics.ReleaseInvalid, actor, actor.Slot);
             else if (actor.Slot == EnvironmentSlot)
                 _diagnostics.Report(ActorDiagnostics.ReleaseEnvironment, actor, actor.Slot);
@@ -179,27 +198,33 @@ namespace Realm.Foundation.Actors
         public void ApplyPending()
         {
             if (_applying) throw new InvalidOperationException("Aplicação recursiva da fila.");
+            _compositionClosed = true;
             if (_pending.ReleaseCount == 0 && _pending.SpawnCount == 0) return;
 
             Batch batch = _pending;
             _pending = _spare;
+            _spare = batch;
             _applying = true;
             try
             {
+                ExceptionDispatchInfo firstFailure = null;
                 for (int i = 0; i < batch.ReleaseCount; i++)
                 {
                     int slot = batch.Releases[i].Slot;
+                    NotifyParticipants(batch.Releases[i], false, ref firstFailure);
                     batch.Marked[slot] = false;
+                    _factions[slot] = FactionId.Neutral;
                     _occupied[slot] = false;
                     _archetypes[slot] = default;
+                    // O próximo participante já precisa enxergar a saída deste ator.
+                    RebuildActiveSlots();
                 }
-                if (batch.ReleaseCount != 0) RebuildActiveSlots();
 
-                System.Runtime.ExceptionServices.ExceptionDispatchInfo firstFailure = null;
                 for (int i = 0; i < batch.SpawnCount; i++)
                 {
                     var (ticket, request) = batch.Spawns[i];
                     ActorId result = i >= _maxActors ? ActorId.None : Spawn(request, ticket);
+                    if (result != ActorId.None) NotifyParticipants(result, true, ref firstFailure);
                     try
                     {
                         request.Sink?.OnSpawnResolved(ticket, result);
@@ -207,7 +232,7 @@ namespace Realm.Foundation.Actors
                     catch (Exception error)
                     {
                         // O erro do consumidor não cancela os tickets seguintes.
-                        firstFailure ??= System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(error);
+                        firstFailure ??= ExceptionDispatchInfo.Capture(error);
                     }
                 }
                 firstFailure?.Throw();
@@ -216,8 +241,25 @@ namespace Realm.Foundation.Actors
             {
                 Array.Clear(batch.Spawns, 0, batch.SpawnCount);
                 batch.SpawnCount = batch.ReleaseCount = 0;
-                _spare = batch;
                 _applying = false;
+            }
+        }
+
+        private void NotifyParticipants(ActorId actor, bool spawning, ref ExceptionDispatchInfo failure)
+        {
+            for (int i = 0; i < _participants.Count; i++)
+            {
+                try
+                {
+                    if (spawning)
+                        _participants[i].OnSpawned(actor, _kinds[actor.Slot], _archetypes[actor.Slot]);
+                    else
+                        _participants[_participants.Count - 1 - i].OnReleased(actor);
+                }
+                catch (Exception error)
+                {
+                    failure ??= ExceptionDispatchInfo.Capture(error);
+                }
             }
         }
 
@@ -231,12 +273,13 @@ namespace Realm.Foundation.Actors
                 int slot = FindSlotFor(request.Kind);
                 if (slot >= 0)
                 {
-                    int generation = _generations.Advance(slot);
+                    if (!AdvanceGeneration(slot)) return ActorId.None;
+                    _factions[slot] = request.Faction;
                     _kinds[slot] = request.Kind;
                     _archetypes[slot] = request.Archetype;
                     _occupied[slot] = true;
                     RebuildActiveSlots();
-                    return new ActorId(slot, generation);
+                    return new ActorId(slot, _generations[slot]);
                 }
 
                 switch (request.Kind)

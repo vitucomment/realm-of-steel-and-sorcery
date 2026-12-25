@@ -6,6 +6,9 @@ namespace Realm.Foundation.Abstractions
     /// <remarks>Uso: <c>if (registry.GetKind(a) == ActorKind.Boss) { }</c></remarks>
     public enum ActorKind
     {
+        /// <summary>Identidade inválida. Não representa um ator que possa nascer.</summary>
+        None = -1,
+
         /// <summary>Ambiente (slot 0).</summary>
         Environment,
 

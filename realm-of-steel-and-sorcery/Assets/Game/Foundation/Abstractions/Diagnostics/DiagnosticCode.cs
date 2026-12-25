@@ -55,5 +55,10 @@ namespace Realm.Foundation.Abstractions
         /// <summary>Registro de atores: SpawnRefusedMaxActors.</summary>
         SpawnRefusedMaxActors = 11,
 
+        /// <summary>Composição encerrada na primeira aplicação.</summary>
+        ParticipantRegistrationClosed = 12,
+
+        /// <summary>O slot atingiu a geração máxima e não pode ser reutilizado.</summary>
+        GenerationExhausted = 13,
     }
 }
