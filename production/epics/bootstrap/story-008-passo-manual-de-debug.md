@@ -1,0 +1,90 @@
+# Story 008: Em Jogando com pausa só de debug, F5 injeta um passo de 1/60 s sem liberar gameplay; com perda de foco junto, F5 não avança nem deixa pedido
+
+> **Epic**: Bootstrap e estados de jogo
+> **Status**: Ready
+> **Layer**: Foundation
+> **Type**: Logic
+> **Estimate**: S
+> **Manifest Version**: 2026-12-25
+> **Last Updated**: —
+
+## Context
+
+**GDD**: `design/gdd/bootstrap-e-estados-de-jogo.md`
+**Requirement**: `TR-bootstrap-003`
+*(Requirement text lives in `docs/architecture/tr-registry.yaml` — read fresh at review time)*
+
+**ADR Governing Implementation**: ADR-003: Bootstrap, passo fixo de simulação e estados de jogo
+**ADR Decision Summary**: Sob pausa exclusiva de debug, cada F5 aceito executa exatamente um `Tick(1/60)` sem tocar o acumulador e sem ativar o mapa de gameplay; depois dele, `alpha = 1`.
+**ADR Version**: 2026-12-24
+
+**Engine**: Unity 6000.7.1f1 | **Risk**: LOW
+**Engine Notes**: C# puro. A tecla F5 é do mapa `debug` e do épico debug; aqui só o canal `RequestManualStep()` do Bootstrap.
+
+**Control Manifest Rules (this layer)**:
+- Required: o acumulador é `double`; o passo manual não o toca
+- Forbidden: código de desenvolvimento em `#if` dentro de módulo de runtime (o canal fica no runtime, sem chamador no build final)
+
+---
+
+## Acceptance Criteria
+
+*Do GDD `design/gdd/bootstrap-e-estados-de-jogo.md`, critério 24:*
+
+- [ ] Em Jogando, pausar apenas por debug. F5 injeta um passo de 1/60 s sem liberar gameplay. Com perda de foco simultânea, F5 não avança nem deixa pedido para a volta do foco
+
+---
+
+## Implementation Notes
+
+*Do ADR-003 §4 ("Passo manual de debug") e GDD regra 9:*
+
+- `RequestManualStep()` é aceito só se `Current == Jogando` e o único motivo de pausa ativo é `Debug`. Qualquer outro motivo ou estado descarta o pedido **no próprio quadro**, sem acumular passos para depois.
+- Aceito: o laço executa um `Tick(1/60)` no quadro seguinte, sem tocar o acumulador; `GameScale` continua 0; o mapa de gameplay continua desligado; `alpha = 1` depois do passo.
+- O canal fica na API pública do Bootstrap (o debug só escreve por canais declarados, ADR-007 §5) e existe no build final sem chamador (risco aceito no EPIC do debug).
+
+---
+
+## Out of Scope
+
+- Épico `debug`: a tecla F5, o F4 que pede a pausa debug e o painel
+- Story 032: o comando de passo na extensão DevTools deste módulo
+
+---
+
+## Files
+
+- `realm-of-steel-and-sorcery/Assets/Game/Foundation/Bootstrap/SimulationLoop.cs` (alteração)
+- `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Bootstrap/ManualStepTests.cs`
+
+---
+
+## QA Test Cases
+
+*Do qa-lead (QL-STORY-READY ADEQUATE, 2026-12-25):*
+
+- **AC-1**: passo manual de 1/60 s (o "F5" do critério é exercitado por `RequestManualStep()`; a tecla é do épico `debug`)
+  - Given: Jogando com um único pedido de pausa de motivo Debug
+  - When: `RequestManualStep()` e o quadro seguinte rodam
+  - Then: exatamente 1 `Tick(1/60)`; acumulador inalterado; escala continua 0; mapa de gameplay continua desligado; `alpha == 1`
+  - Given: pausa Debug e pausa Foco ativas ao mesmo tempo
+  - When: `RequestManualStep()`, e depois o foco volta
+  - Then: nenhum tick no quadro seguinte nem depois da volta do foco (o pedido foi descartado no próprio quadro, com registro)
+  - Edge cases: pedido fora de Jogando (Carregando, Derrota) descartado; pedido sem pausa nenhuma descartado; três pedidos no mesmo quadro dão 1 tick, não 3; pausa Menu + Debug também recusa
+
+---
+
+## Test Evidence
+
+**Story Type**: Logic
+**Required evidence**:
+- Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Bootstrap/ManualStepTests.cs`: must exist and pass
+
+**Status**: [ ] Not yet created
+
+---
+
+## Dependencies
+
+- Depends on: `production/epics/bootstrap/story-006-simulation-loop-passo-fixo.md`, `production/epics/bootstrap/story-002-pausa-por-pedidos-e-foco.md`
+- Unlocks: `production/epics/bootstrap/story-032-extensao-devtools-do-bootstrap.md`
