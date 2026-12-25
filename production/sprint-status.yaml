@@ -75,7 +75,7 @@ stories:
     name: "Inscrição em canais só na composição, com token descartável"
     file: "production/epics/estrutura/story-006-inscricao-so-na-composicao.md"
     priority: must-have
-    status: ready-for-dev
+    status: in-progress
     owner: ""
     estimate_days: 0.5
     blocker: ""
@@ -93,16 +93,16 @@ stories:
     name: "Nível de API .NET Standard 2.1 e template de módulo"
     file: "production/epics/estrutura/story-009-nivel-de-api-e-template-de-asmdef.md"
     priority: nice-to-have
-    status: in-progress
+    status: done
     owner: ""
     estimate_days: 0.5
     blocker: ""
-    completed: ""
+    completed: "2026-12-25"
   - id: "atores-001"
     name: "Slot 0 é o ambiente desde a construção e o nascimento do jogador sempre recebe o slot 1"
     file: "production/epics/atores/story-001-slots-reservados-ambiente-e-jogador.md"
     priority: nice-to-have
-    status: backlog
+    status: in-progress
     owner: ""
     estimate_days: 0.5
     blocker: ""
