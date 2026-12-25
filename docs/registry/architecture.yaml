@@ -661,15 +661,18 @@ interfaces:
     consumers:
       - vfx (10)
       - audio (52)
+      - input (1) (vibração, pelo envelope do despachante e IRumbleOutput; emenda de 2026-12-25, aceite do ADR-015)
     adr: docs/architecture/adr-006-apresentacao-vfx-e-audio.md
     # antes (2026-12-24): signal_signature "IPresentationQueue.RequestVfx/RequestSignal/RequestSound, entregue no LateUpdate"
-    signal_signature: "IPresentationQueue.RequestVfx/StopVfx/RequestSignal/RequestSound, entregue no LateUpdate; contrato em Realm.Foundation.Abstractions (ADR-009) com Anchor (Float3), SignalType e ContinuousId (emenda C11); âncora Bone = PoseF local composta com a raiz de simulação do passo"
+    # antes (2026-12-25, até o aceite do ADR-015): sem RequestRumble
+    signal_signature: "IPresentationQueue.RequestVfx/StopVfx/RequestSignal/RequestSound/RequestRumble, entregue no LateUpdate; contrato em Realm.Foundation.Abstractions (ADR-009) com Anchor (Float3), SignalType e ContinuousId (emenda C11) e RumbleRequest (Intensity, Duration, ClockOwner; emenda de 2026-12-25, aceite do ADR-015); âncora Bone = PoseF local composta com a raiz de simulação do passo"
     referenced_by:
       - docs/architecture/adr-006-apresentacao-vfx-e-audio.md
       - docs/architecture/adr-003-bootstrap-passo-de-simulacao-e-estados.md
       - docs/architecture/adr-009-arbitragem-e-registro-de-atores.md
       - docs/architecture/adr-007-estrutura-de-codigo-assemblies-debug-e-testes.md
       - docs/architecture/adr-013-ui-de-runtime-hud-telas-e-inventario.md
+      - docs/architecture/adr-015-vibracao-do-controle.md
     added: 2026-12-24
     revised: 2026-12-25
   - contract: rumble_output
@@ -682,8 +685,9 @@ interfaces:
     signal_signature: "IRumbleOutput.SetFrameIntensity(float raw01), em Realm.Foundation.Abstractions; uma vez por LateUpdate, mesmo com 0. Pedido da simulação por IPresentationQueue.RequestRumble(in RumbleRequest { Intensity, Duration, ClockOwner }) (emenda ao ADR-006 na aceitação do ADR-015); envelope no despachante em ΔGameTime × EffectiveSpeed do dono, máximo das entradas, pausa esvazia"
     referenced_by:
       - docs/architecture/adr-015-vibracao-do-controle.md
+      - docs/architecture/adr-006-apresentacao-vfx-e-audio.md
     added: 2026-12-25
-    revised: ""
+    revised: 2026-12-25
   - contract: ui_frame_tick
     status: active
     pattern: direct_call

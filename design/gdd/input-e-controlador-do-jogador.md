@@ -79,7 +79,7 @@ Serve o **Pilar 2 (Golpe com peso)**: "Cada ataque e cada feitiço tem animaçã
 10. **Aperto fresco.** Quando um mapa de gameplay é (re)ligado (fim da pausa, fim do carregamento, volta da Derrota), botões que já estavam apertados **não** geram gesto até serem soltos e apertados de novo. A intenção de movimento, que é contínua, vale na hora.
 11. **Sinais de câmera.** Eixos de órbita (mouse delta e analógico direito) e a tecla de trava vão crus à Câmera (2), por esquema. Sensibilidade, inversão, gesto de troca de alvo e modo da trava (segurar ou alternar) são da câmera.
 12. **Controle desconectado.** Se o controle do esquema ativo desconecta em Jogando, o Input faz um pedido de pausa ao Bootstrap com motivo **"controle"**. O pedido é retirado quando qualquer dispositivo é usado de novo; o menu de pausa fica aberto (o jogador fecha).
-13. **Vibração.** O Input oferece um serviço de vibração do controle: pedidos (intensidade 0–1, duração) vindos do Impacto (18) e de outros sistemas, multiplicados por `escala_vibracao` (Configurações 53; 0 desliga) e limitados a `vibracao_max`. Não há vibração com o esquema Teclado+Mouse ativo, nem com o tempo de jogo parado.
+13. **Vibração.** O Input oferece um serviço de vibração do controle: pedidos (intensidade 0–1, duração) vindos do Impacto (18) e de outros sistemas, multiplicados por `escala_vibracao` (Configurações 53; 0 desliga) e limitados a `vibracao_max`. Não há vibração com o esquema Teclado+Mouse ativo, nem com o tempo de jogo parado. *(Emenda de 2026-12-25, aceite do ADR-015)* Origem do pedido: quem pede (o Impacto, 18) enfileira na fila de apresentação (`IPresentationQueue.RequestRumble`, ADR-006), e o despachante de apresentação entrega ao Input uma intensidade por quadro; o Input não recebe pedidos direto dos sistemas de jogo. Cada pedido tem a duração limitada a `duracao_max_vibracao`. Pedidos simultâneos combinam pelo **máximo**, nunca pela soma. A duração corre no tempo de jogo do jogador: no hit-stop a contagem quase para e o motor segura o nível, terminando depois do congelamento; a lentidão global do golpe final também a alonga.
 14. **Remapeamento.** Todas as ações de gameplay são remapeáveis pela API de rebinding do Input System. As sobrescritas são guardadas e carregadas pelas Configurações (53, VS). No MVP, os padrões da regra 7 valem fixos. Conflito de tecla é decidido na tela de remapeamento (53), nunca em jogo.
 15. **Sem estado estático.** Leitor, reconhecedores e serviço de vibração são instâncias criadas pelo Bootstrap (ordem: Banco de dados → Input → …), recebidas por injeção. Nada estático: o Play Mode do 6.6+ não recarrega o domínio.
 
@@ -107,7 +107,7 @@ Por botão, o reconhecedor de gesto tem os estados **Solto → Apertado (aguarda
 | Locomoção (3) | — | Intenção de movimento e marca `correndo` | 1 (formato da intenção, o mesmo da IA) |
 | IA de inimigos (20) | — | — (a IA produz a mesma forma de intenção e pedido) | 1 e 5 (formatos) |
 | Banco de dados (6) | Tabela gesto → pedido (`controle.<classe>`), limiares | — | 6 (formato); 12/13/22 (conteúdo) |
-| Impacto (18) | Pedidos de vibração | — | 1 (serviço) |
+| Impacto (18) | Pedidos de vibração (via fila de apresentação; o despachante entrega a intensidade do quadro ao Input) *(Emenda de 2026-12-25, aceite do ADR-015)* | — | 1 (serviço) |
 | HUD (50) | — | Esquema ativo (para ícones e textos de botão) | 1 |
 | Configurações (53, VS) | Sobrescritas de teclas, escala_vibracao, alternar/segurar | — | 53 guarda; 1 aplica |
 | Debug (56) | Mapa de debug; injeção de input gravado (testes) | Último gesto, pedidos emitidos, intenção | 56 |
@@ -236,6 +236,7 @@ The latencia_input formula is defined as:
 | limiar_atividade | 0.3 | 0.1–0.5 | Troca de esquema não acontece | Drift troca o esquema sozinho | Regra 3 |
 | escala_vibracao ★ | 1.0 | 0–1 | — | 0 = desligada (acessibilidade) | Regra 13 |
 | vibracao_max | 0.8 | 0.3–1 | Desconfortável | Impacto sem retorno tátil | Impacto (18) |
+| duracao_max_vibracao *(Emenda de 2026-12-25, aceite do ADR-015)* | 0.5 s (provisório) | 0.1–1 s | Vibração longa demais com hit-stop congelado | Corta a vibração de golpes pesados | Regra 13; hit-stop do Impacto (18) |
 | alternar_correr ★ | não (segurar) | sim/não | — | — | Acessibilidade |
 
 ★ = exposto ao jogador nas Configurações (53, VS). Tabela gesto → pedido: dados do Banco (6), conteúdo dos GDDs 12, 13 e 22.

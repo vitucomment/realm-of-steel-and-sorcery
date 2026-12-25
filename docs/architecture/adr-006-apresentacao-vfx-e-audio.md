@@ -36,6 +36,7 @@ VFX (10) e Áudio (52) recebem pedidos por ID vindos dos eventos de quadro (ADR-
 | **Enables** | Épicos de HUD (50) e Impacto (18) que pedem efeitos e sons |
 | **Blocks** | Épicos de VFX (10) e Áudio (52) |
 | **Ordering Note** | Aceitar junto com o ADR-005 ou depois dele, e depois de ADR-002 a ADR-004 |
+| **Amended By** | *(Emenda de 2026-12-25, aceite do ADR-015)* ADR-015 (vibração do controle): `IPresentationQueue` ganha `RequestRumble(in RumbleRequest)` (Key Interfaces) e o despachante ganha a etapa do envelope de vibração, que entrega uma intensidade por quadro a `IRumbleOutput` (Decision §1). *(Emenda de 2026-12-25, aceite do ADR-016)* ADR-016 (pipeline de renderização): no evento `AfterRenderingPostProcessing`, o `SignalRenderer` roda **depois** do `ProtectedEmissivePass` (Decision §3); nada mais muda neste ADR. |
 
 ## Context
 
@@ -58,6 +59,8 @@ Um adaptador `FrameEventPresenter` (deste ADR) é o consumidor de `IFrameEventSi
 
 Pedidos de VFX e áudio feitos no passo entram numa fila de apresentação com o índice do passo e a âncora resolvida (osso lógico pelo `ICombatSkeleton`, posição ou superfície com normal). No `LateUpdate`, depois da pose e da câmera (ADR-003/005), o despachante entrega a fila ao VFX e ao Áudio na ordem do passo. *(Emenda de 2026-12-25, revisão independente C11: desde a emenda C4 do ADR-002, o `ICombatSkeleton` devolve pose **local à raiz**. A âncora `Bone` é resolvida em mundo compondo essa pose com a raiz de simulação do ator naquele passo, como faz o Ataque (12) no ADR-010 §5; nunca se usa a pose local como se fosse de mundo.)* O áudio de um sinal e o glifo do mesmo sinal saem no mesmo quadro (GDD 52, F3: `passo_envio = passo_evento_visual`). Efeitos presos a ossos passam a seguir o **osso visual** correspondente do filho visual a partir do primeiro quadro.
 
+*(Emenda de 2026-12-25, aceite do ADR-015)* **Vibração.** Pedidos `RequestRumble` entram na mesma fila, com o índice do passo, e não são entregues antes do `LateUpdate`. No `LateUpdate`, **depois** de entregar VFX e áudio, o despachante passa os pedidos de vibração do quadro ao `RumbleEnvelope` (C# puro, neste módulo, até 8 entradas num array fixo): primeiro lê `IGameClock.IsPaused`/`GameScale` (pausa ou `GameScale` 0 esvazia as entradas e descarta os pedidos do quadro); senão, aceita os pedidos (duração limitada a `duracao_max_vibracao` do Input), envelhece cada entrada por `ΔGameTime × EffectiveSpeed` do `ClockOwner` (checando `IActorRegistry.IsAlive` a cada quadro e caindo para `ActorId.None` se o dono morreu) e combina as entradas vivas por **máximo**, nunca por soma. Por fim chama `IRumbleOutput.SetFrameIntensity(bruta)` uma vez por quadro, mesmo com 0. O `IRumbleOutput` é implementado pelo Input (1), único escritor dos motores. Detalhes e regras no ADR-015 §§ 1, 2 e 4.
+
 ### 2. VFX comum: VFX Graph com pool e reservas
 - Cada definição `vfx` (não sinal) aponta, por `AssetReference`, para um asset de VFX Graph. No carregamento da cena, o pool pré-aquece `n_pool` instâncias de `VisualEffect` por definição usada na arena.
 - O orçamento é contábil, não lido da GPU: cada definição declara `custo` e `pico_particulas`; o VFX mantém a soma das reservas das instâncias vivas (Tocando, Congelado e Terminando) e aplica F1/F2 do GDD 10 antes de tocar, sem ler `aliveParticleCount` da GPU.
@@ -68,6 +71,8 @@ Pedidos de VFX e áudio feitos no passo entram numa fila de apresentação com o
 
 ### 3. Sinais: renderizador dedicado depois do pós-processamento
 Glifos de sinal não são partículas. Um `SignalRenderer` desenha quads orientados à câmera por um **Renderer Feature do URP no evento `AfterRenderingPostProcessing`, escrito na API Render Graph** (o modo de compatibilidade saiu no 6.4), com shader próprio (`ZTest Always`, sem sombra). Assim os glifos não passam por tonemapping, bloom, color grading, DOF nem motion blur, e as cores reservadas da art bible (4.2) chegam à tela como validadas. O HUD em UI Toolkit de tela é composto depois e fica sempre por cima. O shader expõe escala, contorno extra e predefinição de cor por sinal (GDD 10, regra 12), com tamanho calculado por F4 (mínimo na tela × escala de acessibilidade) usando a profundidade no eixo da câmera e o raio de trava publicado (ADR-005). Os sinais vêm de uma reserva fixa de quads e nunca disputam orçamento. O fim de cada glifo é decidido lendo, a cada quadro, `IActionClock.ReferenceFrame` do ator fonte contra `endReferenceFrame`, respeitando o mínimo de exibição; o renderizador nunca conta tempo próprio, então o glifo congela junto no hit-stop. Faíscas e brilhos de acompanhamento de um sinal, se houver, são VFX comuns da classe Sinal dentro da reserva.
+
+*(Emenda de 2026-12-25, aceite do ADR-016)* **Ordem no `AfterRenderingPostProcessing`:** o `ProtectedEmissivePass` do ADR-016 (§7) roda **antes** do `SignalRenderer`; a ordem completa é `ProtectedEmissivePass` → `SignalRenderer` → (fora do URP) HUD em UI Toolkit. Os glifos continuam por cima das cores protegidas e abaixo do HUD; nada mais muda nesta seção.
 
 ### 4. Áudio: sistema nativo
 - `AudioService` (C# puro) com pool de `vozes_max` `AudioSource` emprestáveis + 4 exclusivas para sinais, pré-criadas no Bootstrap.
@@ -86,8 +91,9 @@ Passo (ADR-003): eventos de quadro (etapa 3), sinais (etapa 2), acertos (etapa 5
         └─► PresentationQueue (índice do passo, ID, âncora lógica)
 LateUpdate: pose → câmera → PresentationDispatcher
         ├─► VfxService ── pool VisualEffect (VFX Graph) ── orçamento contábil, F1–F3, playRate
-        ├─► SignalRenderer ── quads ZTest Always, F4, reserva fixa
-        └─► AudioService ── pool AudioSource + AudioMixer (barramentos, snapshots), F1–F3
+        ├─► SignalRenderer ── quads ZTest Always, F4, reserva fixa (depois do ProtectedEmissivePass, ADR-016)
+        ├─► AudioService ── pool AudioSource + AudioMixer (barramentos, snapshots), F1–F3
+        └─► RumbleEnvelope ── 8 entradas, máximo, pausa esvazia ─► IRumbleOutput (Input)   [Emenda de 2026-12-25, aceite do ADR-015]
 ```
 
 ### Key Interfaces
@@ -99,11 +105,22 @@ public interface IPresentationQueue {
     void StopVfx(ContinuousId handle);
     void RequestSignal(SignalType type, ActorId source, int endReferenceFrame);
     void RequestSound(DefHandle som, in Anchor anchor);
+    void RequestRumble(in RumbleRequest request);   // Emenda de 2026-12-25, aceite do ADR-015
 }
 public readonly struct Anchor { /* Bone(ActorId, CombatBoneId) | World(Float3) | Surface(Float3 point, Float3 normal) | Ui */ }
 // Emenda de 2026-12-25, revisão independente C11: Anchor mora com IPresentationQueue em Abstractions
 // (noEngineReferences: true, ADR-007), então usa Float3 de Realm.Shared, e não Vector3. A conversão
 // para Vector3 é do despachante, com engine, no LateUpdate. SignalType e ContinuousId também ficam em Abstractions.
+
+// (Emenda de 2026-12-25, aceite do ADR-015) Tipos novos em Abstractions, sem engine:
+public readonly struct RumbleRequest {
+    public readonly float Intensity;      // 0–1, já normalizada por quem pede, antes da escala do jogador
+    public readonly float Duration;       // segundos de tempo de jogo, contados no relógio do dono
+    public readonly ActorId ClockOwner;   // ActorId.None = só GameTime
+}
+public interface IRumbleOutput {          // implementado pelo Input (1); chamado só pelo despachante
+    void SetFrameIntensity(float raw01);  // uma vez por LateUpdate, mesmo com 0
+}
 ```
 
 ### Implementation Guidelines
@@ -195,4 +212,5 @@ Nenhum código existente. Instalar o pacote Visual Effect Graph no projeto no pr
 
 ## Related
 - ADR-001, ADR-002, ADR-003, ADR-004, ADR-005.
+- *(Emenda de 2026-12-25)* ADR-015 (vibração pela fila e envelope no despachante) e ADR-016 (ordem dos passes depois do pós), ambos emendam este ADR.
 - GDDs: `design/gdd/vfx-e-particulas.md`, `design/gdd/audio.md`.

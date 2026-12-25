@@ -43,7 +43,7 @@ A Locomoção (3), a Câmera (2), o Ataque (12) e a interação precisam de uma 
 | **Enables** | Épico de Ataque (varredura matemática), ADR-011 (navegação e evitação da IA usam as mesmas cápsulas lógicas), ADR-014 (camada de interação) |
 | **Blocks** | Épicos de Locomoção (3), Ataque (12), Câmera (2, colisão) e Impacto (18, empurrões) |
 | **Ordering Note** | A matriz de camadas é configurada no `TagManager`/`DynamicsManager` do projeto no primeiro sprint, junto com o esqueleto do ADR-007. |
-| **Amended By** | *(Emenda de 2026-12-25, revisão independente C10)* Acompanha a emenda C5 do ADR-002 (Locomoção dona do yaw da raiz): §2 ganha o caminho de escrita do yaw por passo, sem `Teleport`; §6 (etapa 3) ganha a ordem giro → rotação do delta → `Move`; `ILocomotionReader` ganha `GetSimulationYaw`, para o Ataque (12) compor a pose atual com a raiz atual (§5). Nenhuma decisão muda. |
+| **Amended By** | *(Emenda de 2026-12-25, revisão independente C10)* Acompanha a emenda C5 do ADR-002 (Locomoção dona do yaw da raiz): §2 ganha o caminho de escrita do yaw por passo, sem `Teleport`; §6 (etapa 3) ganha a ordem giro → rotação do delta → `Move`; `ILocomotionReader` ganha `GetSimulationYaw`, para o Ataque (12) compor a pose atual com a raiz atual (§5). Nenhuma decisão muda. *(Emenda de 2026-12-25, aceite do ADR-016)* ADR-016 (pipeline de renderização): no §1, o flag `Static` do cenário passa a ser só *Contribute GI* (bake do Adaptive Probe Volume); *Batching Static* não é usado (Static Batching desligado, ADR-016 §10). Nada muda na física. |
 
 ## Context
 
@@ -97,7 +97,7 @@ Duas restrições dos ADRs anteriores mudam a resposta habitual:
   - `Physics.queriesHitBackfaces = false`.
 
   Esses valores ficam **gravados no `DynamicsManager`**, e não só aplicados no boot, para que o Editor e os testes de Edit Mode vejam o mesmo estado. Toda consulta passa máscara explícita e `QueryTriggerInteraction.Ignore`, e só usa variantes NonAlloc com buffers pré-alocados.
-- O cenário é estático no sentido da física: sem Rigidbody. O flag `Static` é marcado por causa da renderização (batching, iluminação) e não afeta a física. Oclusores móveis ficam fora no MVP (ADR-005).
+- O cenário é estático no sentido da física: sem Rigidbody. O flag `Static` é marcado por causa da renderização e não afeta a física. *(Emenda de 2026-12-25, aceite do ADR-016)* Do flag `Static`, só *Contribute GI* é marcado (o cenário entra no bake do Adaptive Probe Volume); *Batching Static* não é usado, porque o Static Batching fica desligado (ADR-016 §10). Oclusores móveis ficam fora no MVP (ADR-005).
 
 ### 2. Cápsula de ator: `CharacterController` clássico
 - Cada ator tem um `CharacterController` na **raiz de simulação** (ADR-003), camada `ActorBody`. Raio, altura, `stepOffset` (`altura_degrau`) e `slopeLimit` (`inclinacao_max`) vêm de `locomocao.<arquetipo>`. Os demais parâmetros:

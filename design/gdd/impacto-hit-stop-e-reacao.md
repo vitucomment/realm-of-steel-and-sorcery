@@ -64,7 +64,7 @@ Serve o **Pilar 2 (Golpe com peso)**: "Cada ataque e cada feitiço tem animaçã
 8. **Morte.** Se o acerto vai matar (Dano 15 informa), o Impacto ainda faz hit-stop, tremor e efeitos, mas não pede reação (o 15 pede Morte).
 9. **Hit-stop.** Pede ao Controlador (4) velocidade local `vel_hitstop` para atacante e alvo, com duração F2 em tempo de jogo. Em acertos múltiplos do mesmo golpe no mesmo passo (giro em grupo), o atacante recebe **um** hit-stop com a maior duração entre os alvos, não a soma.
 10. **Lentidão global.** Só quando o acerto mata um ator marcado `chefe` (21): pedido de lentidão ao Bootstrap (59) com `valor_lentidao_final` e `dur_lentidao_final`.
-11. **Tremor e vibração.** Se o jogador é atacante ou alvo: pedido de tremor à Câmera (2) com amplitude F3 e pedido de vibração ao Input (1) com a mesma intensidade normalizada. Acertos entre inimigos (não existem no MVP) e acertos do jogador em alvos distantes sem trava usam metade da amplitude.
+11. **Tremor e vibração.** Se o jogador é atacante ou alvo: pedido de tremor à Câmera (2) com amplitude F3 e pedido de vibração com a mesma intensidade normalizada. *(Emenda de 2026-12-25, aceite do ADR-015)* O pedido de vibração vai pela fila de apresentação (`IPresentationQueue.RequestRumble`, com o jogador como dono do relógio), e não direto ao Input: o despachante de apresentação entrega a intensidade do quadro ao Input (1), que é quem escreve no controle. O efeito para o jogador é o mesmo. Acertos entre inimigos (não existem no MVP) e acertos do jogador em alvos distantes sem trava usam metade da amplitude.
 12. **Efeitos.** Pede ao VFX (10) o efeito `impacto.<material>.<variante>` no ponto de contato com a normal, e ao Áudio (52) o evento correspondente. Variantes: `normal`, `ponto_fraco`, `bloqueio`, `parry`, `imune`, `final`.
 13. **Empurrão (VS).** O pacote pode trazer `empurrao` (vetor); no MVP é ignorado. A partir do VS, é aplicado pela Locomoção (3) (F5 do 3).
 14. **Genérico por ator.** Mesmas regras; arquétipos diferem por super armor e fichas de reação.
@@ -83,7 +83,7 @@ Sem estados próprios: as reações são ações do Frame data (5). Por ator, o 
 | Atributos (58) | `nivel_super_armor_base` | — | 58 |
 | Controlador de animação (4) | — | Velocidade local (hit-stop); tranco aditivo | 4 |
 | Câmera (2) | — | Pedido de tremor | 2 |
-| Input (1) | — | Pedido de vibração | 1 |
+| Input (1) | — | Pedido de vibração, pela fila de apresentação (`RequestRumble`); o despachante entrega a intensidade ao Input *(Emenda de 2026-12-25, aceite do ADR-015)* | 1 |
 | VFX (10), Áudio (52) | — | Pedidos por material e variante | 10, 52 |
 | Bootstrap (59) | — | Pedido de lentidão (golpe final em chefe) | 59 |
 | Defesa (13), Postura (16), Ataque (12) | Resultados (parry, bloqueio, quebra, execução) | `aparado`, `executado`, tranco na quebra | 18 |

@@ -1,12 +1,12 @@
 # Realm of Steel and Sorcery — Arquitetura-mestre
 
 ## Document Status
-- Version: 1.4 (histórico abaixo)
+- Version: 1.5 (histórico abaixo)
 - Last Updated: 2026-12-25
 - Engine: Unity 6000.7.1f1 (6.7 LTS), URP, C#, PC
 - Autor: Igris (Claude Code), por delegação de Victor (modo autônomo, 2026-12-24 e 2026-12-25)
 - GDDs Covered: os 22 GDDs do MVP aprovados em 71a91c6 (sistemas 1, 2, 3, 4, 5, 6, 10, 12, 13, 15, 16, 18, 20, 21, 35, 36, 37, 50, 52, 56, 58, 59)
-- ADRs Referenced: ADR-001 a ADR-010 (todos Proposed), com as emendas C1–C5 (2026-12-24) e C10–C13 (2026-12-25) das revisões independentes
+- ADRs Referenced: ADR-001 a ADR-010 (todos Accepted em 2026-12-25), com as emendas C1–C5 (2026-12-24) e C10–C13 (2026-12-25) das revisões independentes; ADR-015 e ADR-016 (Accepted em 2026-12-25), com as emendas do aceite (v1.5); ADR-013 (Proposed)
 - Requisitos: [tr-registry.yaml](tr-registry.yaml) (93 TR-IDs permanentes) e matriz em [requirements-traceability.md](requirements-traceability.md). A linha de base [tr-baseline-provisorio.md](tr-baseline-provisorio.md) (89 requisitos, IDs provisórios) fica como histórico.
 - Revisões de arquitetura: [2026-12-24](architecture-review-2026-12-24.md) e [2026-12-25](architecture-review-2026-12-25.md), ambas CONCERNS. A v1.4 resolve o C14 da segunda.
 
@@ -19,6 +19,7 @@
 | 1.2 | 2026-12-24 | Alinhada aos ADRs 007 e 008. |
 | 1.3 | 2026-12-24 | Alinhada aos ADRs 009 e 010. |
 | 1.4 | 2026-12-25 | Conflito C14 da revisão de 2026-12-25: alinhada às emendas dos ADRs, que mandam sobre este documento. **C2**: o 5 ordena o 4 por `IActionCommandSink(ActorId, …)` em Abstractions, e a seta `5 ─► 4` vira dependência de contrato; `SetLocomotionIntent(Float2)`. **C3**: sai a seta Input (1) ─► Câmera (2); os dois se ligam por `ICameraInputSource`/`ICameraState` em Abstractions. **C4**: `ICombatSkeleton` devolve `PoseF` local à raiz, e quem compõe com a raiz é o leitor (12, despachante). **C5/C10**: a Locomoção é a dona do yaw da raiz; o `Tick` entrega o delta local e não gira nada; `ILocomotionReader.GetSimulationYaw`. **C11**: `Anchor` com `Float3` em Abstractions. **C12**: na simulação, só o Input lê `ICameraState`. **C13**: `IActionArbiter` fixado pelo ADR-009, com os tipos da assinatura em Abstractions. Também: invariante 4 reescrita (tipos próprios nos contratos sem engine), tabela de inversões consertada, retrofit do ADR-001 marcado como feito, cobertura pela matriz de 2026-12-25 e contagem do registro (100 entradas). |
+| 1.5 | 2026-12-25 | Emendas do aceite dos ADRs 015 e 016. **ADR-015**: `IPresentationQueue` ganha `RequestRumble(in RumbleRequest)` (API Boundaries, contratos de fronteira, inversões e Data Flow), o despachante entrega a vibração ao Input por `IRumbleOutput`, e o ADR-015 aparece como escrito e aceito em Required ADRs (remapeamento separado, VS). **ADR-016**: orçamento de quadro consolidado com a linha "Render 8,0 ms" lida como CPU da thread principal, dividida pelo §8, e a tabela de GPU do §8; ADR-016 entra em Required ADRs e na auditoria; risco de Rendering aponta o ADR-016. |
 - TD-ARCHITECTURE: 2026-12-24 — CONCERNS na v1 (setas para cima não declaradas, coluna de consumo ambígua, 56 Debug referenciando todos, lacunas do registro). Itens 1–4 resolvidos na v1.1; itens 5 e 6 também aplicados. Item 7 (aceitação dos ADRs) segue o caminho normal.
 - LP-FEASIBILITY: 2026-12-24 — CONCERNS, sem INFEASIBLE. Volume de infraestrutura antes do primeiro golpe e APIs pós-corte não verificadas. Resposta: spike de verificação antes da aceitação e corte do MVP (seção "Viabilidade").
 
@@ -31,7 +32,7 @@ O modelo conhece a Unity até ~2022 LTS; a versão fixada (6.7, dezembro de 2026
 | HIGH | Animation | Playables Delay removido no 6.7; módulo local recomenda Mecanim e não cobre mixers nem camada aditiva Humanoid | ADR-002 (grafo manual, sem Delay; verificação no 1º sprint) |
 | HIGH | Core | Play Mode sem recarga de domínio (6.6+); `EntityId` substitui `InstanceID` (6.4) | ADR-003 (sem estático, `SubsystemRegistration`, `ActorId` próprio) |
 | HIGH | Input | Input System vira pacote do núcleo (6.7, resumo) | ADR-003 (bordas por callback) |
-| HIGH | Rendering | Render Graph obrigatório no URP (modo de compatibilidade saiu no 6.4); Surface Cache GI substitui Enlighten | ADR-006 (Renderer Feature em Render Graph) |
+| HIGH | Rendering | Render Graph obrigatório no URP (modo de compatibilidade saiu no 6.4); Surface Cache GI substitui Enlighten | ADR-006 (Renderer Feature em Render Graph); *(Emenda de 2026-12-25, aceite do ADR-016)* ADR-016 (pipeline, APV no lugar do Surface Cache GI, passes depois do pós) |
 | HIGH | Audio | APIs antigas viraram erro no 6.7 (`isReadyToPlay`, `SetDSPBufferSize`) | ADR-006 |
 | MEDIUM | Physics | `SimulationMode.Script`, `SyncTransforms` fora da referência local; `CharacterController.Move` com `Script`, `minMoveDistance = 0`, teleporte com `autoSyncTransforms` desligado | ADR-003 e ADR-010 (verificação) |
 | MEDIUM | Navigation | NavMesh não reverificado para 6.7 | ADR pendente (IA) |
@@ -137,7 +138,8 @@ As setas são referências de código ("depende de"). Nenhuma aponta para camada
 | 5 ─► 4 (assembly com engine) | `IActionCommandSink.PlayAction(ActorId, ActionId, bool)`, `IActionClock` | 4 (serviço de ActionPlayers) | 5 | ADR-002 emenda C2 |
 | 1 ─► 2 | `ICameraState` (com `LockTarget` por `ActorId`) | 2 | 1 (etapa 1), 10, 50 | ADR-005 emendas C3 e C12 |
 | 2 ─► 1 | `ICameraInputSource` | 1 | 2 (`LateUpdate`) | ADR-005 emenda C3 |
-| Feature/Core ─► Presentation | `IPresentationQueue`, `Anchor` (`Float3`), `SignalType`, `ContinuousId` | fila concreta do ADR-006 (Presentation) | sistemas de jogo | ADR-009, ADR-006 emenda C11 |
+| Feature/Core ─► Presentation | `IPresentationQueue`, `Anchor` (`Float3`), `SignalType`, `ContinuousId`, `RumbleRequest` *(Emenda de 2026-12-25, aceite do ADR-015)* | fila concreta do ADR-006 (Presentation) | sistemas de jogo | ADR-009, ADR-006 emenda C11, ADR-015 |
+| Presentation ─► 1 *(Emenda de 2026-12-25, aceite do ADR-015)* | `IRumbleOutput` (Abstractions) | 1 (`RumbleService`) | despachante do ADR-006, uma vez por `LateUpdate` | ADR-015 |
 | Leitores ─► 5 (tipos) | `IActionArbiter` com `CombatState`, `WindowKind`, `ActionRequest`, `ActionCategory`, `RequestSource` | 5 | 3, 13, 18, 20, 50, 56 | ADR-009 emenda C13 |
 
 Onde o fluxo de controle sobe, a interface pertence à camada de baixo e a de cima a implementa e registra:
@@ -148,7 +150,7 @@ Onde o fluxo de controle sobe, a interface pertence à camada de baixo e a de ci
 | 15 sinaliza Vitória/Derrota | `IGameOutcomeSink` (59) | 59 implementa; 15 chama para baixo | Retrofit do ADR-001 + ADR-003 |
 | 59 roda as etapas do passo | `ISimulationStep` (59) | Todos os sistemas com etapa | ADR-003 |
 | Observadores recebem mudanças do domínio | `IStepEventSink<T>` (Abstractions) | 50, 37, 21, DevTools assinam canais dos donos | ADR-008 |
-| Feature pede efeitos à Presentation | `IPresentationQueue` (Abstractions, emenda do ADR-009) | 10, 52 consomem | ADR-006 |
+| Feature pede efeitos à Presentation | `IPresentationQueue` (Abstractions, emenda do ADR-009) | 10, 52 consomem; *(Emenda de 2026-12-25, aceite do ADR-015)* a vibração vai do despachante ao Input (1) por `IRumbleOutput` | ADR-006, ADR-015 |
 | Registro avisa nascimento e liberação | `IActorLifecycleParticipant` (Abstractions) | 58, 5, 16, 4, 3 e os demais, na ordem dos dados | ADR-009 |
 
 Não são inversões (setas para baixo): Equipamento, efeitos e conjuntos empurram modificadores ao 58 (`IModifierWriter`); cada extensão `*.DevTools` referencia o próprio módulo e o núcleo de debug (ADR-007). Contratos consumidos por módulos sem engine (`IActionClock`, `IActionCommandSink`, `IActionArbiter`, `IGameOutcomeSink`, `ISimulationStep`, soltura de guarda, `IDataCatalog<T>`) moram em `Realm.Foundation.Abstractions` (ADR-007).
@@ -201,7 +203,7 @@ UI Toolkit (50) compõe o HUD depois da câmera
 | Pacotes de acerto | 12 → 15 | Fila do passo |
 | Resultados do pipeline | 15 → 13, 16, 18 (estágios), 15 → 58 (`Alter` síncrono → `ResourceChange`), → 21, 50 | Chamadas em estágios; eventos de passo na 6b |
 | Pedidos forçados | 15, 16, 18 → 5 | Fila do próximo passo |
-| Pedidos de apresentação | Sistemas → 10, 52 | Fila entregue no `LateUpdate` |
+| Pedidos de apresentação | Sistemas → 10, 52; vibração → despachante → 1 *(Emenda de 2026-12-25, aceite do ADR-015)* | Fila entregue no `LateUpdate`; a vibração passa pelo envelope do despachante (tempo de jogo do dono, máximo das entradas, pausa esvazia) e chega ao Input por `IRumbleOutput.SetFrameIntensity`, uma vez por quadro |
 | Entrada da câmera | 1 → 2 | `ICameraInputSource` (Abstractions): bordas e delta de órbita de quadro, consumidos uma vez no `LateUpdate` |
 | Estado da câmera | 2 → 1, 50, 10 | `ICameraState` (Abstractions), publicado no `LateUpdate`; o 1 o copia para o instantâneo na etapa 1 do passo seguinte. 5, 3 e 20 só pelo instantâneo (emenda C12) |
 
@@ -263,7 +265,10 @@ public interface ILocomotionReader { Vector3 GetSimulationPosition(ActorId a); f
 public interface IPushSink { void ApplyPush(ActorId a, Vector3 v0); }   public interface ILocomotionTeleport { void Teleport(ActorId a, Vector3 p, float yaw); }
 // Presentation — contrato em Realm.Foundation.Abstractions (ADR-009; Anchor com Float3, emenda C11 do ADR-006):
 public interface IPresentationQueue { void RequestVfx(DefHandle v, in Anchor a, ContinuousId? h = null); void StopVfx(ContinuousId h);
-                                      void RequestSignal(SignalType t, ActorId src, int endFrame); void RequestSound(DefHandle s, in Anchor a); }            // ADR-006
+                                      void RequestSignal(SignalType t, ActorId src, int endFrame); void RequestSound(DefHandle s, in Anchor a);
+                                      void RequestRumble(in RumbleRequest r); }                                    // ADR-006; RequestRumble: Emenda de 2026-12-25, aceite do ADR-015
+public readonly struct RumbleRequest { public readonly float Intensity; public readonly float Duration; public readonly ActorId ClockOwner; }   // ADR-015
+public interface IRumbleOutput { void SetFrameIntensity(float raw01); }    // 1 implementa; só o despachante chama, uma vez por LateUpdate (ADR-015)
 // Anchor: Bone(ActorId, CombatBoneId) | World(Float3) | Surface(Float3 point, Float3 normal) | Ui
 ```
 
@@ -311,11 +316,13 @@ public interface IStepEventSource<T> where T : unmanaged { SubscriptionToken Sub
 | ADR-003: Bootstrap, passo fixo e estados | ✅ | ✅ | ✅ | Emendado em 2026-12-24 (C1) e 2026-12-25 (C14: diretriz do registro aponta o ADR-009) | ✅ |
 | ADR-004: Catálogo de conteúdo | ✅ | ✅ | ✅ | Nenhum | ✅ |
 | ADR-005: Câmera própria e lock-on | ✅ | ✅ | ✅ | Emendado em 2026-12-24 (C3 contratos em Abstractions; C6 máscara = camada 6) e 2026-12-25 (C12 leitores do `ICameraState`) | ✅ |
-| ADR-006: VFX e áudio | ✅ | ✅ | ✅ | Emendado em 2026-12-25 (C11 `Anchor` com `Float3`, âncora de osso composta com a raiz) | ✅ |
+| ADR-006: VFX e áudio | ✅ | ✅ | ✅ | Emendado em 2026-12-25 (C11 `Anchor` com `Float3`, âncora de osso composta com a raiz; aceite do ADR-015: `RequestRumble` e envelope no despachante; aceite do ADR-016: `ProtectedEmissivePass` antes do `SignalRenderer`) | ✅ |
 | ADR-007: Estrutura de código | ✅ | ✅ | ✅ | Emenda ADR-003 (composição) e ADR-004 (Authoring). Recebeu a colocação de C2, C3, C11, C12 e C13. A matriz de assemblies sai desta v1.4 | ✅ |
 | ADR-008: Atributos, recursos e eventos de passo | ✅ | ✅ | ✅ | Emenda ADR-003 (6b) e GDD 58 regra 8 | ✅ |
 | ADR-009: Arbitragem e registro de atores | ✅ | ✅ | ✅ | Emenda ADR-002 (morte, `ActionFinished`), ADR-003 (pré-passo, LateUpdate), ADR-006 (assembly da fila), GDD 5 regra 8. Emendado em 2026-12-25 (C13 tipos do `IActionArbiter` em Abstractions) | ✅ |
-| ADR-010: Física, camadas, cápsulas e empurrões | ✅ | ✅ | ✅ | Emenda a linha do Ataque, ADR-003 (exceção do `Teleport`), ADR-007 (`Float3`), GDD 3 (pergunta resolvida, regra 11). Emendado em 2026-12-25 (C10 escrita do yaw, `GetSimulationYaw`) | ✅ |
+| ADR-010: Física, camadas, cápsulas e empurrões | ✅ | ✅ | ✅ | Emenda a linha do Ataque, ADR-003 (exceção do `Teleport`), ADR-007 (`Float3`), GDD 3 (pergunta resolvida, regra 11). Emendado em 2026-12-25 (C10 escrita do yaw, `GetSimulationYaw`; aceite do ADR-016: flag `Static` só *Contribute GI*) | ✅ |
+| ADR-015: Vibração do controle *(Emenda de 2026-12-25, aceite do ADR-015)* | ✅ | ✅ | ✅ | Emenda ADR-006 (`RequestRumble`, envelope no despachante) e GDDs 1 e 18 (caminho do pedido, máximo, `duracao_max_vibracao`) | ✅ (Accepted em 2026-12-25) |
+| ADR-016: Pipeline de renderização *(Emenda de 2026-12-25, aceite do ADR-016)* | ✅ | ✅ | ✅ | Emenda ADR-006 §3 (ordem dos passes), ADR-010 §1 (flag `Static`), este documento (orçamento) e `project.yaml` (`draw_call_limit`). Recebeu as emendas do próprio spike | ✅ (Accepted em 2026-12-25) |
 
 **ADR-001** foi escrito no Codex num formato curto e recebeu o retrofit ao modelo completo (Engine Compatibility, dependências, contratos, requisitos). Aceito em 2026-12-25 com os demais (ADRs 001–010 Accepted).
 
@@ -335,14 +342,18 @@ public interface IStepEventSource<T> where T : unmanaged { SubscriptionToken Sub
 7. **ADR-012 Equipamento modular, religação de malhas e ponto de fixação da arma** — TR-equipamento-001, 002, 003, 005.
 8. **ADR-013 HUD em UI Toolkit** — TR-hud-001, 003, 004.
 9. **ADR-014 Interação, coleta e objetos de drop** — TR-loot-002, TR-loot-003.
-10. **ADR-015 Input: remapeamento e vibração** — TR-input-003, TR-input-004 (a persistência do remapeamento fica para o ADR de save).
+10. ✅ *Escrito e aceito (Accepted em 2026-12-25).* *(Emenda de 2026-12-25, aceite do ADR-015)* **ADR-015 Vibração do controle** — TR-input-003. O remapeamento (TR-input-004), que este item juntava, ficou fora do ADR-015 e vai para um ADR próprio no VS, com a persistência do ADR de save.
+10b. ✅ *Escrito e aceito (Accepted em 2026-12-25).* *(Emenda de 2026-12-25, aceite do ADR-016)* **ADR-016 Pipeline de renderização** (URP Forward+, APV, pós por Volume, cores protegidas, orçamento de GPU, perfis de PC) — antes do protótipo visual do Nível 0 e da pintura de albedo e trim sheets (gate-check de 2026-12-25, concern 3).
 
 ### Pode adiar (Vertical Slice)
 11. **Save/load e versionamento de seções** — TR-atributos-004, TR-inventario-002, persistência de TR-input-004.
+12. *(Emenda de 2026-12-25, aceite do ADR-015)* **Remapeamento de controles** — TR-input-004, junto com a persistência do ADR de save.
 
 ## Orçamento de quadro consolidado
 
-Alvo: 60 fps em PC, 16,6 ms. Valores de CPU na thread principal; GPU segue a bíblia de arte e o `teto_vfx` do GDD 10.
+Alvo: 60 fps em PC, 16,6 ms. Valores de CPU na thread principal; GPU segue a bíblia de arte e o `teto_vfx` do GDD 10. *(Emenda de 2026-12-25, aceite do ADR-016)* A GPU tem tabela própria (abaixo), fixada pelo ADR-016 §8; CPU e GPU rodam em paralelo e cada uma precisa caber nos 16,6 ms.
+
+**CPU, thread principal:**
 
 | Fatia | Orçamento | Fonte | Estado |
 |---|---|---|---|
@@ -352,9 +363,29 @@ Alvo: 60 fps em PC, 16,6 ms. Valores de CPU na thread principal; GPU segue a bí
 | Apresentação: despachante, VFX (CPU), áudio | 1,0 ms (áudio 0,5) | ADR-006 | Medir no sprint 1 |
 | HUD | 0,5 ms | GDD 50 | ADR-013 |
 | IA (decisão escalonada) | 0,5 ms | Estimativa | ADR-011 |
-| Render (submissão URP, sombras, pós) | 8,0 ms | Estimativa | Medir no Nível 0 |
+| Render (CPU da thread principal: submissão URP, sombras, pós) *(Emenda de 2026-12-25, aceite do ADR-016)* | 8,0 ms, divididos pelo ADR-016 §8: culling e GPU Resident Drawer 2,0; culling dos projetores de sombra 1,5; montagem do Render Graph e setup do URP 1,5; preparação do skinning em lote 1,0; Volumes e `PostFxDirector` 0,5; folga interna 1,5. Os ≈ 60 renderizadores com skinning da armadura modular ficam no SRP Batcher, fora do GPU Resident Drawer | ADR-016 §8 (provisório) | Medir no Nível 0 (V13 do ADR-016) |
 | Reserva (GC, picos, Editor) | 2,4 ms | — | — |
 | **Total** | **16,6 ms** | | |
+
+*(Emenda de 2026-12-25, aceite do ADR-016)* **Thread de renderização:** ≤ 12 ms (provisório, ADR-016 §8; roda em paralelo, mas precisa caber no quadro).
+
+**GPU (1080p, RTX 4050 Laptop, perfil Alto, pior caso do Nível 0; ADR-016 §8):**
+
+| Fatia | Orçamento | Fonte |
+|---|---|---|
+| Opacos (Forward+, URP Lit, APV por pixel) | 5,5 ms | Provisório |
+| Sombras (luz principal e até 4 adicionais) | 2,5 ms | Provisório |
+| SSAO, incluindo o pré-passe de profundidade e normais | 0,8 ms | Provisório |
+| Névoa (`RealmFog`) | 0,3 ms | Provisório |
+| Transparentes e VFX Graph | 1,5 ms | `teto_vfx` do GDD 10 |
+| Pós (bloom, grading, tonemapping, vinheta, SMAA) | 1,2 ms | Provisório |
+| Recorte e cores protegidas | 0,2 ms | Provisório |
+| Glifos | 0,1 ms | ADR-006 |
+| HUD em UI Toolkit | 0,4 ms | Provisório |
+| Reserva | 4,1 ms | — |
+| **Total** | **16,6 ms** | |
+
+**Draw calls e memória (ADR-016 §8, provisórios):** Batches ≤ 3000 e SetPass ≤ 300 no painel de renderização do Profiler, no pior caso do Nível 0 (é a leitura de `draw_call_limit` do `project.yaml`); VRAM ≤ ~4,5 GB (conceito, art bible 8.B), com teto de 256 MB para os dados do APV por cena; `memory_ceiling_mb: 6144` é RAM e continua provisório. Medição: player de desenvolvimento, 60 s de luta com o chefe, registro em `production/qa/evidence/`.
 
 ## Viabilidade (resposta ao LP-FEASIBILITY)
 

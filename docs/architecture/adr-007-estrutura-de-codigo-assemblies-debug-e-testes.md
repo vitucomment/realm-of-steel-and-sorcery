@@ -38,6 +38,7 @@ A arquitetura-mestre proíbe setas de dependência para cima e exige que as ferr
 | **Enables** | ADR-008, ADR-009, ADR-010 e o retrofit do ADR-001 (cada interface ganha um assembly dono); `/test-setup`; `/create-control-manifest` |
 | **Blocks** | O esqueleto do projeto (primeira story de Foundation) e toda story que crie código em `Assets/Game/` ou testes em `Assets/Tests/` |
 | **Ordering Note** | Os primeiros assemblies criados são `Realm.Shared` e `Realm.Foundation.Abstractions`. Nenhum módulo é escrito antes de existirem seu asmdef e sua linha na matriz. ADR-003, ADR-004 e ADR-007 são aceitos juntos. |
+| **Amended By** | *(Emenda de 2026-12-25, spike do ADR-016)* Só nota, sem mudança de decisão nem da matriz: o `.asmdef` de quem configura o GPU Resident Drawer por código (Editor ou runtime; `GPUResidentDrawerMode`) precisa referenciar `Unity.RenderPipelines.GPUDriven.Runtime` (ADR-016, Migration Plan, passo 3; `production/qa/evidence/spike-adr016-2026-12-25.md`, achado A5). |
 
 ## Context
 

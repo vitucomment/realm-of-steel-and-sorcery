@@ -78,8 +78,8 @@ platform:
 performance:
   target_framerate: 60
   frame_budget_ms: 16.67
-  draw_call_limit: 3000      # provisional, unsourced
-  memory_ceiling_mb: 6144    # provisional, unsourced
+  draw_call_limit: 3000      # provisional (Emenda de 2026-12-25, aceite do ADR-016): read as Profiler "Batches" <= 3000 and SetPass <= 300 in the worst case of Nivel 0 (ADR-016 §8); fixed after the first measurement (V13)
+  memory_ceiling_mb: 6144    # provisional, unsourced; system RAM (Emenda de 2026-12-25, aceite do ADR-016: VRAM is a separate ceiling, <= ~4.5 GB, APV <= 256 MB per scene, ADR-016 §8)
 
 testing:
   framework: unity-test-framework
