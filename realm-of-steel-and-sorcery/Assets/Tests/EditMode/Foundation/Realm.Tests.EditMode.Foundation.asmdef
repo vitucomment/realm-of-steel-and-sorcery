@@ -8,6 +8,7 @@
         "Realm.Foundation.Abstractions",
         "Realm.Foundation.Events",
         "Realm.Foundation.Actors",
+        "Realm.Foundation.Catalog",
         "Realm.Tests.Support",
         "Realm.Tooling.Editor"
     ],

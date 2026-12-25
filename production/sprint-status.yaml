@@ -111,7 +111,7 @@ stories:
     name: "Um nascimento recebe o menor slot livre e incrementa a geração desse slot"
     file: "production/epics/atores/story-002-menor-slot-livre-e-geracao.md"
     priority: nice-to-have
-    status: in-progress
+    status: done
     owner: ""
     estimate_days: 0.5
     blocker: ""
@@ -120,7 +120,7 @@ stories:
     name: "ActiveSlots devolve os slots vivos em ordem crescente e só muda quando a fila é aplicada"
     file: "production/epics/atores/story-003-active-slots-em-ordem-crescente.md"
     priority: nice-to-have
-    status: backlog
+    status: done
     owner: ""
     estimate_days: 0.5
     blocker: ""
@@ -129,7 +129,7 @@ stories:
     name: "Pedidos de nascimento e liberação só têm efeito na aplicação da fila, com liberações antes de nascimentos e cada grupo na ordem dos pedidos"
     file: "production/epics/atores/story-004-fila-liberacoes-antes-de-nascimentos.md"
     priority: nice-to-have
-    status: backlog
+    status: done
     owner: ""
     estimate_days: 1
     blocker: ""
@@ -138,7 +138,7 @@ stories:
     name: "Na aplicação da fila, cada nascimento chama OnSpawnResolved do sink indicado no pedido, com o ticket e o ActorId atribuído"
     file: "production/epics/atores/story-005-resultado-do-nascimento-por-sink.md"
     priority: nice-to-have
-    status: backlog
+    status: done
     owner: ""
     estimate_days: 0.5
     blocker: ""
@@ -147,7 +147,7 @@ stories:
     name: "Um nascimento sem slot livre dentro de max_atores chega ao sink como ActorId.None, com diagnóstico, sem ocupar slot nem chamar participantes"
     file: "production/epics/atores/story-006-recusa-por-max-atores.md"
     priority: nice-to-have
-    status: backlog
+    status: done
     owner: ""
     estimate_days: 0.5
     blocker: ""
@@ -156,7 +156,7 @@ stories:
     name: "Consulta por ID no catálogo Pronto devolve a definição com o contrato comum preenchido"
     file: "production/epics/catalogo/story-001-consulta-por-id-com-contrato-comum.md"
     priority: nice-to-have
-    status: backlog
+    status: done
     owner: ""
     estimate_days: 2.5
     blocker: ""

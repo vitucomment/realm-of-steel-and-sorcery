@@ -1,0 +1,17 @@
+{
+    "name": "Realm.Foundation.Catalog",
+    "rootNamespace": "Realm.Foundation.Catalog",
+    "references": [
+        "Realm.Shared",
+        "Realm.Foundation.Abstractions"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

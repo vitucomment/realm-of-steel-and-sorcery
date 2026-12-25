@@ -1,12 +1,12 @@
 # Story 001: Consulta por ID no catálogo Pronto devolve a definição com o contrato comum preenchido
 
 > **Epic**: Banco de dados de conteúdo (catálogo)
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: L
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: —
+> **Last Updated**: 2026-12-25
 
 ## Context
 
@@ -34,7 +34,7 @@
 
 *Do GDD `design/gdd/banco-de-dados-de-conteudo.md`, escopo desta story:*
 
-- [ ] **GIVEN** o catálogo Pronto, **WHEN** se consulta `item.espada_longa_ferro`, **THEN** volta a definição com todos os campos do contrato comum preenchidos (`id`, `tipo`, `chave_nome`, `tags`, `versao_dados`) (AC 7)
+- [x] **GIVEN** o catálogo Pronto, **WHEN** se consulta `item.espada_longa_ferro`, **THEN** volta a definição com todos os campos do contrato comum preenchidos (`id`, `tipo`, `chave_nome`, `tags`, `versao_dados`) (AC 7)
 
 ---
 
@@ -99,7 +99,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Catalog/ContentCatalogLookupTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 191/191 — production/qa/evidence/sprint-001-editmode.xml
 
 ---
 
@@ -107,3 +107,14 @@
 
 - Depends on: `production/epics/estrutura/story-001-realm-shared.md`, `production/epics/estrutura/story-002-realm-foundation-abstractions.md`, `production/epics/estrutura/story-007-matriz-e-check-assemblies.md`, `production/epics/estrutura/story-008-asmdefs-de-teste-e-execucao-cli.md`, `production/epics/estrutura/story-009-nivel-de-api-e-template-de-asmdef.md`
 - Unlocks: `production/epics/catalogo/story-002-consulta-por-tipo-e-tag.md`, `production/epics/catalogo/story-003-resolucao-de-apelido.md`, `production/epics/catalogo/story-004-id-ausente-sem-excecao.md`, `production/epics/catalogo/story-005-consulta-antes-do-boot.md`, `production/epics/catalogo/story-006-data-catalog-padrao-authoring.md`, `production/epics/catalogo/story-007-alteracao-em-jogo-recusada.md`, `production/epics/catalogo/story-008-validacao-id-duplicado.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-25
+**Criteria**: 1/1 passing
+**Test Evidence**: `production/qa/evidence/sprint-001-editmode.xml`
+**Reviewed by**: lead-programmer APPROVE, qa-lead ADEQUATE, unity-specialist aprovado. Revisão de engine pelo implementador, com revisão independente de código e QA.
+
+## Calls beyond the design
+
+- Force Text já ativo. Índices por tipo e tag ficam para catalogo-002. O dono do contexto deve chamar Dispose para destruir as cópias do Editor.
