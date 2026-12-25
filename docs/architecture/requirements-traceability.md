@@ -2,15 +2,16 @@
 Last Updated: 2026-12-25
 Engine: Unity 6000.7.1f1 (6.7 LTS), URP 17.7.0
 
-> Gerado por `/architecture-review full` (revisor independente, modo autônomo). IDs permanentes registrados em `tr-registry.yaml` (v2). Os 89 IDs provisórios da linha de base foram mantidos sem renumeração; 4 requisitos novos foram acrescentados. Relatório: [architecture-review-2026-12-25.md](architecture-review-2026-12-25.md) (anterior: [architecture-review-2026-12-24.md](architecture-review-2026-12-24.md)). Revisão de 2026-12-25: C1–C5 resolvidos; TR-animacao-003 e TR-ataque-001 voltam a 🟡.
+> Gerado por `/architecture-review full` (revisor independente, modo autônomo). IDs permanentes registrados em `tr-registry.yaml` (v2). Os 89 IDs provisórios da linha de base foram mantidos sem renumeração; 4 requisitos novos foram acrescentados (mais TR-vfx-005 e TR-vfx-006 em 2026-12-25, com o ADR-016). Relatório: [architecture-review-2026-12-25.md](architecture-review-2026-12-25.md) (anterior: [architecture-review-2026-12-24.md](architecture-review-2026-12-24.md)). Revisão de 2026-12-25: C1–C5 resolvidos; TR-animacao-003 e TR-ataque-001 voltam a 🟡.
 
 ## Coverage Summary
-- Total requirements: 93
+- Total requirements: 95
 - Covered (Accepted): 0 (0%) — nenhum ADR está Accepted
-- Covered (Proposed): 77 (83%) — 2026-12-25, depois da revisão: TR-input-003 passou a ADR-015 (Proposed); TR-hud-001, -003, -004, TR-bootstrap-006, TR-inventario-004 e TR-catalogo-005 passaram a ADR-013 (Proposed)
+- Covered (Proposed): 79 (83%) — 2026-12-25, integração do ADR-016: entraram TR-vfx-005 e TR-vfx-006, os dois cobertos (Proposed); 2026-12-25, depois da revisão: TR-input-003 passou a ADR-015 (Proposed); TR-hud-001, -003, -004, TR-bootstrap-006, TR-inventario-004 e TR-catalogo-005 passaram a ADR-013 (Proposed)
 - Partial: 3
 - Gaps: 13
 - Nota: os ADRs 001–010 foram aceitos depois desta matriz (commit eda29a3); as contagens de Accepted só são refeitas pela próxima `/architecture-review`.
+- Nota (ADR-016, 2026-12-25): os requisitos de renderização que vêm da art bible (2.2, 2.3, 4.4, 8.B) e de `design/accessibility-requirements.md` (brilho/gama, reduzir flashes, sem desfoque de movimento) não têm GDD, e o `tr-registry.yaml` só aceita GDD como fonte. Ficam como requisitos do próprio ADR-016 (seção Requirements), sem TR-ID.
 
 ## Full Matrix
 | Requirement ID | GDD | Requisito | Domínio | ADR Coverage | Status |
@@ -37,6 +38,8 @@ Engine: Unity 6000.7.1f1 (6.7 LTS), URP 17.7.0
 | TR-vfx-002 | vfx-e-particulas.md | Orçamento de custo e de partículas por quadro com reservas e descarte por prioridade | Rendering | ADR-006 | 🟡 Coberto (Proposed) |
 | TR-vfx-003 | vfx-e-particulas.md | Sinais de combate em renderizador dedicado, sem oclusão, tamanho mínimo, nunca cortados | Rendering | ADR-006 | 🟡 Coberto (Proposed) |
 | TR-vfx-004 | vfx-e-particulas.md | Efeitos presos ao ator avançam com a velocidade efetiva dele (congelam no hit-stop) | Rendering | ADR-006, ADR-002 | 🟡 Coberto (Proposed) |
+| TR-vfx-005 | vfx-e-particulas.md | Cores reservadas ficam nas faixas da art bible no quadro final, depois de bloom e tonemapping (critério 18 e Edge Cases) | Rendering | ADR-016 (tonemapping Neutral, bloom com limiar alto, V10; glifos e âmbar protegido por construção), ADR-006 | 🟡 Coberto (Proposed) |
+| TR-vfx-006 | vfx-e-particulas.md | Custo dos efeitos dentro de teto_vfx = 1,5 ms por quadro na RTX 4050 Laptop (F1, critério 11) | Rendering | ADR-006 (orçamento contábil), ADR-016 (fatia de 1,5 ms de transparentes e VFX no orçamento de GPU) | 🟡 Coberto (Proposed) |
 | TR-framedata-001 | frame-data-e-arbitragem.md | Janelas avaliadas pelo quadro de referência do relógio de ação, em tempo de ação do ator | Core | ADR-002 | 🟡 Coberto (Proposed) |
 | TR-framedata-002 | frame-data-e-arbitragem.md | Ordem fixa do passo de combate (pedidos, animação, locomoção, varredura, pipeline) por orquestrador | Core | ADR-003 | 🟡 Coberto (Proposed) |
 | TR-framedata-003 | frame-data-e-arbitragem.md | Validação das fichas de quadros (janelas, fases, ligações) no build | Core | ADR-004 | 🟡 Coberto (Proposed) |

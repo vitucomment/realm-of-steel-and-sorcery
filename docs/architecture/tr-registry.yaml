@@ -38,7 +38,7 @@
 #   line in any other shape is reported as unsupported layout, with its number.
 
 version: 2
-last_updated: "2026-12-24"
+last_updated: "2026-12-25"
 
 requirements:
 - id: TR-bootstrap-001
@@ -214,6 +214,22 @@ requirements:
   gdd: design/gdd/vfx-e-particulas.md
   requirement: "Efeitos presos ao ator avançam com a velocidade efetiva dele (congelam no hit-stop)"
   created: 2026-12-24
+  revised: ""
+  status: active
+
+- id: TR-vfx-005
+  system: vfx
+  gdd: design/gdd/vfx-e-particulas.md
+  requirement: "Cores reservadas ficam nas faixas da art bible no quadro final, depois de bloom e tonemapping (critério 18 e Edge Cases)"
+  created: 2026-12-25
+  revised: ""
+  status: active
+
+- id: TR-vfx-006
+  system: vfx
+  gdd: design/gdd/vfx-e-particulas.md
+  requirement: "Custo dos efeitos dentro de teto_vfx = 1,5 ms por quadro na RTX 4050 Laptop (F1, critério 11)"
+  created: 2026-12-25
   revised: ""
   status: active
 

@@ -269,6 +269,26 @@ state_ownership:
       - docs/architecture/adr-013-ui-de-runtime-hud-telas-e-inventario.md
     added: 2026-12-25
     revised: ""
+  - state: postfx_layer_weights
+    status: active
+    owner_system: apresentação (PostFxDirector, ADR-016)
+    adr: docs/architecture/adr-016-pipeline-de-renderizacao.md
+    interface: "IPostFxDirector.SetLayerTarget(PostFxLayer, float) / SetBrightness(float), no LateUpdate; também a mistura de cenários do APV e o filtro ProtectedEmissive → ReturnShrine enquanto o Volume de morte tem peso"
+    write_access: "Só o PostFxDirector; a simulação nunca lê nem escreve Volume, luz, cenário de APV ou camada de renderização"
+    referenced_by:
+      - docs/architecture/adr-016-pipeline-de-renderizacao.md
+    added: 2026-12-25
+    revised: ""
+  - state: render_quality_level
+    status: active
+    owner_system: bootstrap (59); configurações (53) no VS
+    adr: docs/architecture/adr-016-pipeline-de-renderizacao.md
+    interface: "QualitySettings com um URP Asset por perfil (Alto, Médio, Baixo); invariantes de legibilidade iguais nos três"
+    write_access: "GameRoot no boot (ADR-003); Configurações (53) no VS"
+    referenced_by:
+      - docs/architecture/adr-016-pipeline-de-renderizacao.md
+    added: 2026-12-25
+    revised: ""
 
 interfaces:
   - contract: play_action
@@ -731,6 +751,32 @@ interfaces:
       - docs/architecture/adr-013-ui-de-runtime-hud-telas-e-inventario.md
     added: 2026-12-25
     revised: ""
+  - contract: postfx_director
+    status: active
+    pattern: direct_call
+    producer: apresentação (estado de combate, morte, libertação, opções de brilho e de reduzir flashes)
+    consumers:
+      - PostFxDirector (pesos de Volume, cenários do APV, filtro do ProtectedEmissivePass)
+    adr: docs/architecture/adr-016-pipeline-de-renderizacao.md
+    signal_signature: "IPostFxDirector.SetLayerTarget(PostFxLayer { CombatClarity, Liberation, Death, AccessibilityBrightness, ReducedFlashes }, float weight01); SetBrightness(float offset -0,5..+0,5); assembly de Presentation; só no LateUpdate"
+    referenced_by:
+      - docs/architecture/adr-016-pipeline-de-renderizacao.md
+    added: 2026-12-25
+    revised: ""
+  - contract: render_layers
+    status: active
+    pattern: data_contract
+    producer: VFX/apresentação (Engaged), cenário (ProtectedEmissive, ReturnShrine)
+    consumers:
+      - EngagedRimPass (AfterRenderingOpaques)
+      - ProtectedEmissivePass (AfterRenderingPostProcessing, antes do SignalRenderer)
+    adr: docs/architecture/adr-016-pipeline-de-renderizacao.md
+    signal_signature: "RenderLayers.Engaged / ProtectedEmissive / ReturnShrine (const string em Realm.Shared), ligados por Renderer.renderingLayerMask; durante a morte o ProtectedEmissivePass desenha só ReturnShrine; intensidade âmbar por Shader.SetGlobalFloat ou material compartilhado, nunca MPB"
+    referenced_by:
+      - docs/architecture/adr-016-pipeline-de-renderizacao.md
+      - docs/architecture/adr-006-apresentacao-vfx-e-audio.md
+    added: 2026-12-25
+    revised: ""
 
 performance_budgets:
   - target_fps: 60
@@ -818,6 +864,24 @@ performance_budgets:
     notes: "LateTick do HUD + UI Toolkit no PS_Hud, com chefe e alvo travado; 0 B de GC por quadro (GDD 50, F3)"
     referenced_by:
       - docs/architecture/adr-013-ui-de-runtime-hud-telas-e-inventario.md
+    added: 2026-12-25
+    revised: ""
+  - system: render_cpu_main
+    status: active
+    budget_ms: 8.0
+    adr: docs/architecture/adr-016-pipeline-de-renderizacao.md
+    notes: "Provisório (architecture.md: estimativa). Thread principal: culling+GRD 2,0 (só MeshRenderer; os ~60 SkinnedMeshRenderer da armadura modular ficam fora do GRD); sombras 1,5; Render Graph/setup 1,5; skinning em lote 1,0; Volumes 0,5; folga 1,5. Thread de render ≤ 12 ms. Medir na V13, depois do aceite"
+    referenced_by:
+      - docs/architecture/adr-016-pipeline-de-renderizacao.md
+    added: 2026-12-25
+    revised: ""
+  - system: render_gpu
+    status: active
+    budget_ms: 16.6
+    adr: docs/architecture/adr-016-pipeline-de-renderizacao.md
+    notes: "Orçamento de GPU, não soma com a CPU. 1080p, Alto, RTX 4050 Laptop: opacos 5,5; sombras 2,5; SSAO com pré-passe de profundidade/normais 0,8; névoa 0,3; transparentes+VFX 1,5 (teto_vfx do GDD 10); pós 1,2; rim+protegidas 0,2; glifos 0,1 (ADR-006); HUD 0,4; reserva 4,1. Provisório, salvo VFX e glifos. Batches ≤ 3000 e SetPass ≤ 300 (provisório); VRAM ≤ 4,5 GB (conceito)"
+    referenced_by:
+      - docs/architecture/adr-016-pipeline-de-renderizacao.md
     added: 2026-12-25
     revised: ""
 
@@ -1107,6 +1171,78 @@ api_decisions:
       - docs/architecture/adr-013-ui-de-runtime-hud-telas-e-inventario.md
     added: 2026-12-25
     revised: ""
+  - purpose: render_pipeline
+    status: active
+    api: "URP 17.7 Forward+, Render Graph (RecordRenderGraph), câmera única, Linear, HDR, tonemapping Neutral, grading HDR; UniversalRendererData por script recebe postProcessData"
+    not: "ScriptableRenderPass.Execute, modo de compatibilidade, camera stacking, Deferred, ACES"
+    adr: docs/architecture/adr-016-pipeline-de-renderizacao.md
+    reason: "Render Graph obrigatório desde o 6.4; Neutral preserva o matiz das faixas reservadas"
+    referenced_by:
+      - docs/architecture/adr-016-pipeline-de-renderizacao.md
+    added: 2026-12-25
+    revised: ""
+  - purpose: global_illumination
+    status: active
+    api: "Adaptive Probe Volumes pré-calculados com cenários de luz; luzes Mixed em Baked Indirect; reflection probes pré-calculados"
+    not: "Lightmaps, Enlighten, Surface Cache GI (até o ADR do sistema 11 dinâmico), oclusão pré-calculada"
+    adr: docs/architecture/adr-016-pipeline-de-renderizacao.md
+    reason: "Luz fixa por zona na 1ª versão; sem UV2; transição ocupada/libertada por mistura de cenários"
+    referenced_by:
+      - docs/architecture/adr-016-pipeline-de-renderizacao.md
+    added: 2026-12-25
+    revised: ""
+  - purpose: anti_aliasing
+    status: active
+    api: "SMAA no modo de anti-aliasing da câmera (alto, médio, baixo por perfil)"
+    not: "TAA ou STP por padrão, MSAA"
+    adr: docs/architecture/adr-016-pipeline-de-renderizacao.md
+    reason: "Sem rastro temporal em armas e telégrafos (Pilar 2)"
+    referenced_by:
+      - docs/architecture/adr-016-pipeline-de-renderizacao.md
+    added: 2026-12-25
+    revised: ""
+  - purpose: draw_batching
+    status: active
+    api: "SRP Batcher + GPU Resident Drawer instanciado (cobre MeshRenderer; SkinnedMeshRenderer fica só no SRP Batcher)"
+    not: "Static Batching, flag Batching Static, MaterialPropertyBlock em renderizador do mundo ou de personagem"
+    adr: docs/architecture/adr-016-pipeline-de-renderizacao.md
+    reason: "Sem malhas duplicadas; Static Batching desligado por padrão no 6.7; MPB tira o renderizador do SRP Batcher"
+    referenced_by:
+      - docs/architecture/adr-016-pipeline-de-renderizacao.md
+      - docs/architecture/adr-010-fisica-camadas-capsulas-e-empurroes.md
+    added: 2026-12-25
+    revised: ""
+  - purpose: ambient_occlusion
+    status: active
+    api: "Renderer Feature Screen Space Ambient Occlusion (método padrão do 6.7), baixa e de raio curto, com pré-passe de profundidade/normais; cheia no Alto, metade no Médio, desligada no Baixo"
+    not: "AO forte ou de raio longo que duplique a oclusão pintada"
+    adr: docs/architecture/adr-016-pipeline-de-renderizacao.md
+    reason: "Art bible 2.2: regra contra iluminação dupla"
+    referenced_by:
+      - docs/architecture/adr-016-pipeline-de-renderizacao.md
+    added: 2026-12-25
+    revised: ""
+  - purpose: post_processing_and_fog
+    status: active
+    api: "Volumes base → região → clareza → libertação → morte → brilho → reduzir flashes, pesos 3–7 só pelo IPostFxDirector; névoa por VolumeComponent RealmFog em passe de profundidade (BeforeRenderingTransparents)"
+    not: "RenderSettings.fog, desfoque de movimento, profundidade de campo (nem em menus), granulação, aberração cromática, lens flare de tela"
+    adr: docs/architecture/adr-016-pipeline-de-renderizacao.md
+    reason: "Estados de luz da art bible 2.2 e 2.3; menus sem pós de cena; acessibilidade (reduzir flashes, movimento reduzido)"
+    referenced_by:
+      - docs/architecture/adr-016-pipeline-de-renderizacao.md
+    added: 2026-12-25
+    revised: ""
+  - purpose: protected_colors
+    status: active
+    api: "ProtectedEmissivePass em AfterRenderingPostProcessing, antes do SignalRenderer: camada ProtectedEmissive (ReturnShrine só, na morte), só a máscara emissiva (clip), ZTest LEqual, shader com variante DOTS_INSTANCING_ON"
+    not: "Compensação de intensidade contra o grading"
+    adr: docs/architecture/adr-016-pipeline-de-renderizacao.md
+    reason: "Âmbar sobrevive ao grading, à dessaturação de morte e ao brilho de acessibilidade (art bible 4.4, 2.2); garantia por construção só para glifos e âmbar protegido"
+    referenced_by:
+      - docs/architecture/adr-016-pipeline-de-renderizacao.md
+      - docs/architecture/adr-006-apresentacao-vfx-e-audio.md
+    added: 2026-12-25
+    revised: ""
 
 forbidden_patterns:
   - pattern: parallel_action_timer
@@ -1354,6 +1490,48 @@ forbidden_patterns:
     description: "Definição de conteúdo guardar texto exibido em vez de chave de localização."
     why: "GDD 6, regra 1 (TR-catalogo-005)."
     adr: docs/architecture/adr-013-ui-de-runtime-hud-telas-e-inventario.md
+    added: 2026-12-25
+  - pattern: render_pass_compatibility_mode
+    status: active
+    description: "Sobrescrever ScriptableRenderPass.Execute ou desenhar com CommandBuffer fora do Render Graph."
+    why: "O modo de compatibilidade saiu no 6.4; o passe não roda."
+    adr: docs/architecture/adr-016-pipeline-de-renderizacao.md
+    added: 2026-12-25
+  - pattern: world_material_property_block
+    status: active
+    description: "MaterialPropertyBlock em renderizador do mundo ou de personagem, inclusive para a intensidade do âmbar."
+    why: "Tira o renderizador do SRP Batcher e do GPU Resident Drawer; usar variante de material, material compartilhado, propriedade global ou camada de renderização."
+    adr: docs/architecture/adr-016-pipeline-de-renderizacao.md
+    added: 2026-12-25
+  - pattern: static_batching
+    status: active
+    description: "Static Batching nas Player Settings ou flag Batching Static no cenário."
+    why: "Duplica malhas sem ganho com o GPU Resident Drawer; incompatível com Surface Cache GI no futuro."
+    adr: docs/architecture/adr-016-pipeline-de-renderizacao.md
+    added: 2026-12-25
+  - pattern: baked_occlusion_culling
+    status: active
+    description: "Usar oclusão pré-calculada."
+    why: "Depreciada no 6.7."
+    adr: docs/architecture/adr-016-pipeline-de-renderizacao.md
+    added: 2026-12-25
+  - pattern: reserved_color_through_grading
+    status: active
+    description: "Confiar que o âmbar ou os glifos sobrevivam ao grading por compensação de intensidade."
+    why: "A morte (−100% de saturação) e o brilho de acessibilidade apagam a faixa; usar ProtectedEmissivePass ou SignalRenderer."
+    adr: docs/architecture/adr-016-pipeline-de-renderizacao.md
+    added: 2026-12-25
+  - pattern: simulation_touches_rendering
+    status: active
+    description: "Simulação lê ou escreve Volume, luz, cenário de APV ou camada de renderização."
+    why: "Princípio 2 da arquitetura; só o PostFxDirector e a apresentação escrevem."
+    adr: docs/architecture/adr-016-pipeline-de-renderizacao.md
+    added: 2026-12-25
+  - pattern: blur_and_lens_postfx
+    status: active
+    description: "Desfoque de movimento, profundidade de campo, granulação, aberração cromática ou lens flare de tela, em jogo ou em menus."
+    why: "Legibilidade do combate, art bible 2.2 (menus sem pós de cena) e acessibilidade (movimento reduzido)."
+    adr: docs/architecture/adr-016-pipeline-de-renderizacao.md
     added: 2026-12-25
 
 # Example:
