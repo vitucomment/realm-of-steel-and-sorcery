@@ -1,12 +1,12 @@
 # Story 001: HitPacket, HitResult e as saídas de estágio são readonly struct unmanaged em Realm.Core.Damage, assembly sem engine que passa na verificação da matriz
 
 > **Epic**: Dano e pipeline de acerto
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: S
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: —
+> **Last Updated**: 2026-12-26
 
 ## Context
 
@@ -32,7 +32,7 @@
 
 *Do ADR-001 "Tipos do lote" e da regra 1 do GDD 15, escopo desta story:*
 
-- [ ] `HitPacket`, `HitResult`, `DefenseOutcome`, `PostureOutcome`, `StatusOutcome` e `ImpactOutcome` existem em `Realm.Core.Damage` como `readonly struct` unmanaged sem campos de referência, com os campos da regra 1 do GDD 15 no `HitPacket`; o asmdef `Realm.Core.Damage` (`noEngineReferences: true`) tem sua linha em `tools/ci/assembly-matrix.json` e o `Check-Assemblies.ps1` passa
+- [x] `HitPacket`, `HitResult`, `DefenseOutcome`, `PostureOutcome`, `StatusOutcome` e `ImpactOutcome` existem em `Realm.Core.Damage` como `readonly struct` unmanaged sem campos de referência, com os campos da regra 1 do GDD 15 no `HitPacket`; o asmdef `Realm.Core.Damage` (`noEngineReferences: true`) tem sua linha em `tools/ci/assembly-matrix.json` e o `Check-Assemblies.ps1` passa
 
 ---
 
@@ -88,7 +88,7 @@
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Core/Damage/DamageTypesTests.cs`: must exist and pass
 - Saída do `Check-Assemblies.ps1` sem erro com a linha nova da matriz
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 417/417 — production/qa/evidence/sprint-006-editmode.xml
 
 ---
 
@@ -96,3 +96,17 @@
 
 - Depends on: `production/epics/estrutura/story-001-realm-shared.md`, `production/epics/estrutura/story-002-realm-foundation-abstractions.md`, `production/epics/estrutura/story-007-matriz-e-check-assemblies.md`, `production/epics/estrutura/story-008-asmdefs-de-teste-e-execucao-cli.md`, `production/epics/estrutura/story-009-nivel-de-api-e-template-de-asmdef.md`
 - Unlocks: `production/epics/dano/story-002-ordem-deterministica-do-lote.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-26
+**Criteria**: 1/1 passing
+**Test Evidence**: `production/qa/evidence/sprint-006-editmode.xml`
+**Reviewed by**: implementação e revisão pelo Igris no Claude Code (modo autônomo autorizado por Victor). EditMode 417/417.
+
+## Calls beyond the design
+
+- A linha da matriz lista as cinco referências do ADR; o asmdef referencia por ora só Realm.Shared e Realm.Foundation.Abstractions, porque Attributes, Attributes.Writing e FrameData ainda não existem (entram nas stories atributos-001 e frame-data-001)
+- Campos não detalhados no ADR: StrikeWindow (int), ImpactLevel (byte), PostureOutcome {Recipient, Applied, Broken}, StatusOutcome {Effect, AppliedCount}, ImpactOutcome {HitStopFrames, ReactionLevel, Knockback}
+- Termos da F1 num readonly struct DamageTerms e marcas Killed/Immune/Invulnerable no enum [Flags] HitResultFlags
+- Teste extra confere in/in/out nas assinaturas dos estágios (regra 6 do GDD 15)

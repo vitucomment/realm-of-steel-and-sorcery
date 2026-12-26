@@ -1,0 +1,17 @@
+{
+    "name": "Realm.Core.Damage",
+    "rootNamespace": "Realm.Core.Damage",
+    "references": [
+        "Realm.Shared",
+        "Realm.Foundation.Abstractions"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": true
+}

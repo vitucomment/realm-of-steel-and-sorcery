@@ -57,11 +57,11 @@ stories:
     name: "HitPacket, HitResult e as saídas de estágio são readonly struct unmanaged em Realm.Core.Damage, assembly sem engine que passa na verificação da matriz"
     file: "production/epics/dano/story-001-tipos-do-lote-e-assembly.md"
     priority: must-have
-    status: ready-for-dev
+    status: done
     owner: "gameplay-programmer"
     estimate_days: 0.5
     blocker: ""
-    completed: ""
+    completed: "2026-12-26"
   - id: "atributos-001"
     name: "Assemblies de leitura e escrita, com o serviço interno inalcançável pelo leitor"
     file: "production/epics/atributos/story-001-assemblies-leitura-e-escrita.md"
