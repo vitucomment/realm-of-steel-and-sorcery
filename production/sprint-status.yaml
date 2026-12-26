@@ -75,11 +75,11 @@ stories:
     name: "Com o estágio 1 respondendo 'invencível', nenhum dos estágios 2 a 6 é chamado e o resultado é invencivel"
     file: "production/epics/dano/story-003-invencivel-encerra-o-acerto.md"
     priority: must-have
-    status: ready-for-dev
+    status: done
     owner: "gameplay-programmer"
     estimate_days: 0.5
     blocker: ""
-    completed: ""
+    completed: "2026-12-26"
   - id: "input-005"
     name: "Com o analógico em |v| = 0.5 a intensidade é 0.4375 ± 0.001, e em |v| = 0.1 é 0"
     file: "production/epics/input/story-005-zona-morta-radial-f1.md"

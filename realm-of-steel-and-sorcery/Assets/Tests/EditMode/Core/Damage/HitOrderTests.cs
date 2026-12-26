@@ -21,7 +21,7 @@ namespace Realm.Tests.EditMode.Core.Damage
         public void SetUp()
         {
             _stages = new FakeStages();
-            _resolver = new HitBatchResolver(8, _stages, _stages, _stages, _stages);
+            _resolver = new HitBatchResolver(8, new FakeArbiter(), _stages, _stages, _stages, _stages);
         }
 
         private static HitPacket Packet(int frame, int attackerSlot, int targetSlot, uint hitId) =>

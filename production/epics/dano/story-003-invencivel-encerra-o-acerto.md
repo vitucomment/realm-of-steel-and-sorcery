@@ -1,12 +1,12 @@
 # Story 003: Com o estágio 1 respondendo "invencível", nenhum dos estágios 2 a 6 é chamado e o resultado é invencivel
 
 > **Epic**: Dano e pipeline de acerto
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: S
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: —
+> **Last Updated**: 2026-12-26
 
 ## Context
 
@@ -32,7 +32,7 @@
 
 *Do GDD 15, Acceptance Criteria 4:*
 
-- [ ] **GIVEN** um `IActionArbiter` falso cujo `IsInvulnerable(alvo)` responde verdadeiro, **WHEN** o lote resolve um acerto nesse alvo, **THEN** nenhum dos estágios 2 a 6 é chamado, a vida do alvo não muda e o `HitResult` sai com `Invulnerable` verdadeiro
+- [x] **GIVEN** um `IActionArbiter` falso cujo `IsInvulnerable(alvo)` responde verdadeiro, **WHEN** o lote resolve um acerto nesse alvo, **THEN** nenhum dos estágios 2 a 6 é chamado, a vida do alvo não muda e o `HitResult` sai com `Invulnerable` verdadeiro
 
 ---
 
@@ -81,7 +81,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Core/Damage/HitStageFlowTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 535/535 — production/qa/evidence/sprint-008-editmode.xml
 
 ---
 
@@ -89,3 +89,15 @@
 
 - Depends on: `production/epics/dano/story-002-ordem-deterministica-do-lote.md`, `production/epics/estrutura/story-002-realm-foundation-abstractions.md` (`IActionArbiter`)
 - Unlocks: `production/epics/dano/story-004-flags-pulam-estagios.md`, `production/epics/dano/story-005-parry-sem-dano-com-postura-no-atacante.md`, `production/epics/dano/story-006-composicao-dos-estagios.md`, `production/epics/dano/story-007-excecao-dentro-de-estagio.md`, `production/epics/dano/story-008-f1-dano-base.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-26
+**Criteria**: InvulnerableStageTests 4/4: alvo invencível não chama os estágios 2 a 6, resultado com Invulnerable e dano 0; uma consulta por acerto; alvo vulnerável segue a ordem; um invencível não interrompe o resto do lote passing
+**Test Evidence**: `production/qa/evidence/sprint-008-editmode.xml`
+**Reviewed by**: implementação e revisão pelo Igris no Claude Code (modo autônomo autorizado por Victor). EditMode 535/535.
+
+## Calls beyond the design
+
+- HitBatchResolver recebe IActionArbiter no construtor (estágio 1, só leitura); HitOrderTests passa um FakeArbiter
+- Vida não muda por construção: o lote ainda não escreve recurso (estágio 6 real é de stories seguintes)

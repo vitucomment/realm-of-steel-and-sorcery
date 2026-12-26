@@ -1,4 +1,5 @@
 using System;
+using Realm.Foundation.Abstractions;
 
 namespace Realm.Core.Damage
 {
@@ -12,16 +13,21 @@ namespace Realm.Core.Damage
         private readonly HitPacket[] _packets;
         private readonly HitResult[] _results;
         private readonly HitOrderComparer _order = new HitOrderComparer();
+        private readonly IActionArbiter _arbiter;
         private readonly IDefenseStage _defense;
         private readonly IPostureStage _posture;
         private readonly IStatusEffectStage _status;
         private readonly IImpactStage _impact;
         private int _count;
 
-        /// <summary>Cria o lote. O estágio de efeitos é opcional (VS); os outros três são obrigatórios.</summary>
-        public HitBatchResolver(int capacity, IDefenseStage defense, IPostureStage posture, IStatusEffectStage status, IImpactStage impact)
+        /// <summary>
+        /// Cria o lote. O árbitro responde o estágio 1 (invencibilidade, ADR-009, só leitura). O estágio de efeitos é
+        /// opcional (VS); os outros três são obrigatórios.
+        /// </summary>
+        public HitBatchResolver(int capacity, IActionArbiter arbiter, IDefenseStage defense, IPostureStage posture, IStatusEffectStage status, IImpactStage impact)
         {
             if (capacity <= 0) throw new ArgumentOutOfRangeException(nameof(capacity));
+            _arbiter = arbiter ?? throw new ArgumentNullException(nameof(arbiter));
             _defense = defense ?? throw new ArgumentNullException(nameof(defense));
             _posture = posture ?? throw new ArgumentNullException(nameof(posture));
             _status = status;
@@ -61,6 +67,10 @@ namespace Realm.Core.Damage
 
         private HitResult Resolve(in HitPacket packet)
         {
+            // Estágio 1: uma consulta por acerto; invencível encerra sem chamar 2 a 6 (o acerto ainda conta como consumido).
+            if (_arbiter.IsInvulnerable(packet.Target))
+                return new HitResult(default, default, default, default, 0, default, HitResultFlags.Invulnerable);
+
             HitResult soFar = default;
             if (_defense.Resolve(in packet, in soFar, out DefenseOutcome defense) == StageVerdict.Stop)
                 return new HitResult(in defense, default, default, default, 0, default, HitResultFlags.None);
