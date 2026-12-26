@@ -11,6 +11,7 @@
         "Realm.Core.Attributes",
         "Realm.Core.Attributes.Writing",
         "Realm.Core.FrameData",
+        "Realm.Core.Locomotion",
         "Realm.Core.Input",
         "Realm.Core.Input.Authoring",
         "Realm.Foundation.Catalog",

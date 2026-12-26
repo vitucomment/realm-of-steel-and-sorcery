@@ -1,12 +1,12 @@
 # Story 006: F2 — parado chega ao trote em 0.24 s, para em 0.16 s e inverte em 0.40 s
 
 > **Epic**: Locomoção
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: M
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: —
+> **Last Updated**: 2026-12-26
 
 ## Context
 
@@ -31,7 +31,7 @@
 
 *Do GDD, Acceptance Criteria 3 (F2):*
 
-- [ ] **GIVEN** ator parado e intenção de trote, **THEN** alcança 3.8 m/s em 0.24 s ± 1 passo. **WHEN** a intenção zera, **THEN** para em 0.16 s ± 1 passo. Na inversão de +3,8 para −3,8 m/s, cruzar zero em 0,16 s e chegar ao trote oposto em 0,40 s desde o comando, tolerância de um passo.
+- [x] **GIVEN** ator parado e intenção de trote, **THEN** alcança 3.8 m/s em 0.24 s ± 1 passo. **WHEN** a intenção zera, **THEN** para em 0.16 s ± 1 passo. Na inversão de +3,8 para −3,8 m/s, cruzar zero em 0,16 s e chegar ao trote oposto em 0,40 s desde o comando, tolerância de um passo.
 
 ---
 
@@ -83,7 +83,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Core/Locomotion/AccelerationTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] Created and passing (8 casos)
 
 ---
 
@@ -91,3 +91,16 @@
 
 - Depends on: story 004
 - Unlocks: story 007, story 009, story 011
+
+## Completion Notes
+
+**Completed**: 2026-12-26
+**Criteria**: AccelerationTests: parado → 3,8 m/s no passo 15 (0,24 s ± 1) sem passar de 3,8; parada em 0,16 s ± 1; inversão cruza zero em 0,16 s e chega a −3,8 em 0,40 s ± 1, sem apontar para −X durante a frenagem; 90° não passa de 3,8; andar a partir do trote desacelera a 24; dt 1/30 com os mesmos tempos ± 1 passo; garantia |v_nova| ≤ max(|v|, |v_alvo|) conferida em todos os passos — passing
+**Test Evidence**: `production/qa/evidence/sprint-010-editmode.xml`
+**Reviewed by**: implementação e revisão pelo Igris no Claude Code (modo autônomo autorizado por Victor). EditMode 638/638, Check-Assemblies OK (27 asmdefs).
+
+## Calls beyond the design
+
+- Criei o asmdef `Realm.Core.Locomotion` (Shared + Abstractions, com engine, como o épico prevê para o `CharacterController`) antes da locomocao-001, porque o M1 pôs a 006 primeiro; a 001 acrescenta o DTO e o Authoring.
+- `AccelerationRates` (aceleracao, desaceleracao) é o parâmetro do solver até o DTO `LocomotionDefinition` existir; os valores padrão moram só nos testes, como fixture do GDD.
+- Na inversão, se a frenagem termina dentro do passo, o resto do passo acelera do repouso (F2); se ocupa o passo todo, só encurta o vetor.

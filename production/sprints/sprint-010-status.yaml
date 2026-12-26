@@ -39,11 +39,11 @@ stories:
     name: "F2 — parado chega ao trote em 0.24 s, para em 0.16 s e inverte em 0.40 s"
     file: "production/epics/locomocao/story-006-f2-aceleracao-parada-e-inversao.md"
     priority: must-have
-    status: ready-for-dev
+    status: done
     owner: "gameplay-programmer"
     estimate_days: 1
     blocker: ""
-    completed: ""
+    completed: "2026-12-26"
   - id: "locomocao-007"
     name: "F3 — o corpo completa 180° em 0.25 s e o movimento já aponta para a direção nova"
     file: "production/epics/locomocao/story-007-f3-giro-de-180-em-0-25-s.md"
