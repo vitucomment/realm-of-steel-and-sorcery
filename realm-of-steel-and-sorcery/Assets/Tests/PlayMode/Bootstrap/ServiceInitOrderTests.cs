@@ -44,6 +44,8 @@ namespace Realm.Tests.PlayMode.Bootstrap
             LogAssert.Expect(LogType.Log, "[Bootstrap] Install FakeCatalogInstaller");
             LogAssert.Expect(LogType.Log, "[Bootstrap] Install FakeInputInstaller");
             LogAssert.Expect(LogType.Log, "[Bootstrap] Install FakeAudioInstaller");
+            // debug-001: o núcleo DevTools sempre instala em desenvolvimento, depois do selo.
+            LogAssert.Expect(LogType.Log, "[Bootstrap] DevInstall DevToolsInstaller");
 
             _root.SetActive(true);
             Assert.AreEqual(GameStateId.Initializing, root.State);
@@ -61,6 +63,8 @@ namespace Realm.Tests.PlayMode.Bootstrap
             Assert.AreEqual("Bootstrap", System.IO.Path.GetFileNameWithoutExtension(SceneUtility.GetScenePathByBuildIndex(0)));
 
             LogAssert.Expect(LogType.Log, "[Bootstrap] Install ActorGenerationInstaller");
+            // debug-001: o núcleo DevTools sempre instala em desenvolvimento, depois do selo.
+            LogAssert.Expect(LogType.Log, "[Bootstrap] DevInstall DevToolsInstaller");
             yield return SceneManager.LoadSceneAsync(0, LoadSceneMode.Single);
             var root = Object.FindFirstObjectByType<GameRoot>();
             _root = root != null ? root.gameObject : null;
