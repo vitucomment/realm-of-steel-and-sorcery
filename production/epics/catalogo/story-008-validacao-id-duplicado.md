@@ -1,12 +1,12 @@
 # Story 008: Validação retorna erro "ID duplicado" com os dois caminhos de arquivo
 
 > **Epic**: Banco de dados de conteúdo (catálogo)
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: M
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: —
+> **Last Updated**: 2026-12-26
 
 ## Context
 
@@ -32,7 +32,7 @@
 
 *Do GDD `design/gdd/banco-de-dados-de-conteudo.md`, escopo desta story:*
 
-- [ ] **GIVEN** duas definições com `item.espada_longa_ferro`, **WHEN** a validação roda, **THEN** ela retorna erro "ID duplicado" com os dois caminhos de arquivo (AC 1)
+- [x] **GIVEN** duas definições com `item.espada_longa_ferro`, **WHEN** a validação roda, **THEN** ela retorna erro "ID duplicado" com os dois caminhos de arquivo (AC 1)
 
 ---
 
@@ -88,7 +88,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Catalog/ContentValidatorDuplicateIdTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 406/406 — production/qa/evidence/sprint-006-editmode.xml
 
 ---
 
@@ -96,3 +96,16 @@
 
 - Depends on: `production/epics/catalogo/story-001-consulta-por-id-com-contrato-comum.md`
 - Unlocks: `production/epics/catalogo/story-009-validacao-formato-de-id.md`, `production/epics/catalogo/story-010-validacao-id-aposentado.md`, `production/epics/catalogo/story-011-validacao-referencia-inexistente.md`, `production/epics/catalogo/story-012-validacao-ciclo-e-cadeia-de-apelidos.md`, `production/epics/catalogo/story-013-erro-de-validacao-bloqueia-build.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-26
+**Criteria**: 1/1 passing
+**Test Evidence**: `production/qa/evidence/sprint-006-editmode.xml`
+**Reviewed by**: implementação e revisão pelo Igris no Claude Code (modo autônomo autorizado por Victor). EditMode 406/406.
+
+## Calls beyond the design
+
+- Asmdef novo Realm.Foundation.Catalog.Editor (só Editor), com linha na matriz e referência no asmdef de testes da Foundation. IValidationContext (Error/Warning com código e mensagem; o contexto já sabe ID e caminho) e IDefinitionValidator<in T> ficam no Catalog de runtime, como no ADR-004.
+- ContentValidator: núcleo sem disco (Validate sobre ValidationItem definição+caminho) e ValidateProject/FindDefinitions que varrem Assets/Content/Definitions; validadores de dono descobertos por TypeCache (classe concreta com construtor vazio) e chamados por reflexão, só no Editor. Duplicado: um erro por ID com todos os caminhos em ordem ordinal, independente da ordem de entrada.
+- ManifestGenerator (menu Realm/Catálogo/Gerar manifesto) valida antes e só grava sem erro, em Assets/Content/Catalog/CatalogManifest.asset, com tipos por DefinitionTypeAttribute; ainda não há conteúdo real, então não foi executado (sem teste automático: ferramenta de Editor que escreve asset). Validação sob demanda em Realm/Catálogo/Validar conteúdo.

@@ -1,0 +1,73 @@
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace Realm.Foundation.Catalog.Editor
+{
+    /// <summary>Gravidade de uma entrada do relatório.</summary>
+    public enum ValidationSeverity
+    {
+        /// <summary>Bloqueia o build.</summary>
+        Error,
+        /// <summary>Só informa.</summary>
+        Warning
+    }
+
+    /// <summary>Códigos das regras do validador do catálogo. Os donos usam os seus próprios.</summary>
+    public static class ValidationCodes
+    {
+        /// <summary>Duas ou mais definições com o mesmo ID (GDD 6, AC 1).</summary>
+        public const string DuplicateId = "id_duplicado";
+    }
+
+    /// <summary>Uma entrada do relatório: gravidade, código, mensagem, ID e caminhos dos assets.</summary>
+    public sealed class ValidationEntry
+    {
+        internal ValidationEntry(ValidationSeverity severity, string code, string message, string id, IReadOnlyList<string> paths)
+        {
+            Severity = severity;
+            Code = code;
+            Message = message;
+            Id = id;
+            Paths = paths;
+        }
+
+        /// <summary>Erro ou aviso.</summary>
+        public ValidationSeverity Severity { get; }
+        /// <summary>Código estável da regra.</summary>
+        public string Code { get; }
+        /// <summary>Mensagem para quem edita o conteúdo.</summary>
+        public string Message { get; }
+        /// <summary>ID da definição envolvida.</summary>
+        public string Id { get; }
+        /// <summary>Caminhos dos assets envolvidos.</summary>
+        public IReadOnlyList<string> Paths { get; }
+
+        /// <inheritdoc/>
+        public override string ToString() =>
+            $"[{(Severity == ValidationSeverity.Error ? "Erro" : "Aviso")}] {Code}: {Message} ({string.Join(", ", Paths)})";
+    }
+
+    /// <summary>Resultado de uma validação do conteúdo. Ex.: <c>if (report.HasErrors) ...</c></summary>
+    public sealed class ValidationReport
+    {
+        private readonly List<ValidationEntry> _entries = new List<ValidationEntry>();
+
+        /// <summary>Entradas na ordem em que as regras as acharam.</summary>
+        public IReadOnlyList<ValidationEntry> Entries => _entries;
+
+        /// <summary>Há ao menos um erro.</summary>
+        public bool HasErrors => _entries.Exists(e => e.Severity == ValidationSeverity.Error);
+
+        internal void Add(ValidationSeverity severity, string code, string message, string id, params string[] paths) =>
+            _entries.Add(new ValidationEntry(severity, code, message, id, Array.AsReadOnly(paths)));
+
+        /// <summary>Texto do relatório, uma linha por entrada.</summary>
+        public override string ToString()
+        {
+            var text = new StringBuilder();
+            foreach (ValidationEntry entry in _entries) text.AppendLine(entry.ToString());
+            return text.ToString();
+        }
+    }
+}

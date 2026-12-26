@@ -39,11 +39,11 @@ stories:
     name: "Validação retorna erro 'ID duplicado' com os dois caminhos de arquivo"
     file: "production/epics/catalogo/story-008-validacao-id-duplicado.md"
     priority: must-have
-    status: ready-for-dev
+    status: done
     owner: "engine-programmer"
     estimate_days: 1
     blocker: ""
-    completed: ""
+    completed: "2026-12-26"
   - id: "debug-001"
     name: "O assembly `Realm.Foundation.DevTools` existe só em Editor e build de desenvolvimento, sempre linkado, e o `DevToolsInstaller` (Order 0) registra o `IDevRegistry`"
     file: "production/epics/debug/story-001-assembly-nucleo-devtools.md"
