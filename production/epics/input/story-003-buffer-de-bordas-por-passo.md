@@ -1,12 +1,12 @@
 # Story 003: Cada borda gravada por callback com ctx.time é consumida uma única vez, pelo primeiro passo cujo fim em tempo real é maior ou igual ao seu carimbo, com 0, 1 ou vários passos no quadro
 
 > **Epic**: Input e controlador do jogador
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: M
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: —
+> **Last Updated**: 2026-12-26
 
 ## Context
 
@@ -32,7 +32,7 @@
 
 *Do ADR-003 §5 (Verification 5) e GDD 1 regra 8, escopo desta story:*
 
-- [ ] O buffer de bordas, alimentado por callbacks com `ctx.time`, entrega a cada etapa 1 só as bordas com carimbo ≤ fim real daquele passo, cada borda uma única vez: num quadro sem passo nenhuma borda se perde (sai no passo seguinte), num quadro com 3 passos cada borda sai no passo que contém seu carimbo, e o mesmo roteiro de eventos dá a mesma atribuição de passo a 30, 60 e 144 fps
+- [x] O buffer de bordas, alimentado por callbacks com `ctx.time`, entrega a cada etapa 1 só as bordas com carimbo ≤ fim real daquele passo, cada borda uma única vez: num quadro sem passo nenhuma borda se perde (sai no passo seguinte), num quadro com 3 passos cada borda sai no passo que contém seu carimbo, e o mesmo roteiro de eventos dá a mesma atribuição de passo a 30, 60 e 144 fps
 
 ---
 
@@ -92,7 +92,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Core/Input/InputEdgeBufferTests.cs`: must exist and pass; `realm-of-steel-and-sorcery/Assets/Tests/PlayMode/Core/Input/InputSystemEdgeAdapterTests.cs` (Editor com foco, não batchmode): must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 510/510 — production/qa/evidence/sprint-007-editmode.xml
 
 ---
 
@@ -100,3 +100,18 @@
 
 - Depends on: `production/epics/input/story-001-asset-de-acoes-e-assembly-do-input.md`, `production/epics/estrutura/story-008-asmdefs-de-teste-e-execucao-cli.md`; laço de simulação em passo fixo do épico bootstrap (`production/epics/bootstrap/`)
 - Unlocks: `production/epics/input/story-004-canceled-da-desativacao-descartado.md`, `production/epics/input/story-010-toque-sem-segurar-no-quadro-do-aperto.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-26
+**Criteria**: InputEdgeBufferTests: quadro sem passo não perde borda, 3 passos no quadro atribuem cada borda ao passo do carimbo, mesma atribuição a 30/60/144 fps; InputEdgeAdapterTests com InputTestFixture grava ctx.time e desinscreve no Dispose passing
+**Test Evidence**: `production/qa/evidence/sprint-007-editmode.xml`
+**Reviewed by**: implementação e revisão pelo Igris no Claude Code (modo autônomo autorizado por Victor). EditMode 510/510.
+
+## Calls beyond the design
+
+- Capacidade do anel vem de input.ajustes (edgeCapacity 64, novo knob capacidade_bordas)
+- Transbordo descarta a mais velha e reporta DiagnosticCode.InputEdgeOverflow=25
+- Saída menor que as bordas elegíveis deixa o resto para o passo seguinte, sem perda
+- EdgePhase próprio mantém o buffer sem dependência do Input System; ações de valor não são inscritas
+- Unity.InputSystem.TestFramework adicionado ao asmdef de teste do Core e à matriz

@@ -19,6 +19,7 @@ namespace Realm.Core.Input
             RumbleMax = d.rumbleMax;
             RumbleMaxDuration = d.rumbleMaxDuration;
             ToggleRun = d.toggleRun;
+            EdgeCapacity = d.edgeCapacity;
         }
 
         /// <summary>zona_morta.</summary>
@@ -39,6 +40,8 @@ namespace Realm.Core.Input
         public float RumbleMaxDuration { get; }
         /// <summary>alternar_correr.</summary>
         public bool ToggleRun { get; }
+        /// <summary>capacidade_bordas.</summary>
+        public int EdgeCapacity { get; }
     }
 
     /// <summary>Pedido de um par da tabela.</summary>

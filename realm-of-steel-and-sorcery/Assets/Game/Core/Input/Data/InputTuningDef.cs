@@ -26,6 +26,8 @@ namespace Realm.Core.Input
         [Range(0.3f, 1f)] public float rumbleMax;
         /// <summary>duracao_max_vibracao, segundos (regra 13).</summary>
         [Range(0.1f, 1f)] public float rumbleMaxDuration;
+        /// <summary>capacidade_bordas: tamanho do anel de bordas por passo (ADR-003 §5).</summary>
+        [Min(1)] public int edgeCapacity;
         /// <summary>alternar_correr (acessibilidade).</summary>
         public bool toggleRun;
     }

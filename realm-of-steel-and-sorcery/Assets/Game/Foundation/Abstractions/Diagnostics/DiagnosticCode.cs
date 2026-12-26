@@ -93,5 +93,8 @@ namespace Realm.Foundation.Abstractions
 
         /// <summary>Definição do Input ausente do catálogo (detail = handle pedido); sem constante de reserva.</summary>
         InputDefinitionMissing = 24,
+
+        /// <summary>Anel de bordas do Input cheio: a borda mais velha foi descartada (detail = índice da ação).</summary>
+        InputEdgeOverflow = 25,
     }
 }

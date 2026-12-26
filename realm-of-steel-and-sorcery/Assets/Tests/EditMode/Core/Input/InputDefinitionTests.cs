@@ -66,6 +66,7 @@ namespace Realm.Tests.EditMode.Core.Input
             Assert.AreEqual(0.8f, t.RumbleMax, 1e-6f);
             Assert.AreEqual(0.5f, t.RumbleMaxDuration, 1e-6f);
             Assert.IsFalse(t.ToggleRun);
+            Assert.AreEqual(64, t.EdgeCapacity);
         }
 
         [Test]

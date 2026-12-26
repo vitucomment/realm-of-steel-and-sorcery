@@ -26,4 +26,5 @@ MonoBehaviour:
     rumbleScale: 1
     rumbleMax: 0.8
     rumbleMaxDuration: 0.5
+    edgeCapacity: 64
     toggleRun: 0

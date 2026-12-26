@@ -14,7 +14,8 @@
         "Realm.Core.Input",
         "Realm.Core.Input.Authoring",
         "Realm.Foundation.Catalog",
-        "Unity.InputSystem"
+        "Unity.InputSystem",
+        "Unity.InputSystem.TestFramework"
     ],
     "includePlatforms": [
         "Editor"
