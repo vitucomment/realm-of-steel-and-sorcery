@@ -20,6 +20,8 @@ namespace Realm.Foundation.Bootstrap
         private SimulationLoop _loop;
         private LateFrameOrchestrator _late;
         private FocusPauseAdapter _focus;
+        private SceneTransitioner _transitioner;
+        private ISceneOps _sceneOps;
 
         /// <summary>Resolvedor do contexto global, para o SceneContext das cenas aditivas.</summary>
         public IServiceResolver Services => _services;
@@ -30,6 +32,12 @@ namespace Realm.Foundation.Bootstrap
         /// <summary>Só para testes: define o config antes de ativar o objeto.</summary>
         internal void SetConfig(BootstrapConfig config) => _config = config;
 
+        /// <summary>Só para testes: troca as operações de cena antes de ativar o objeto.</summary>
+        internal void SetSceneOps(ISceneOps ops) => _sceneOps = ops;
+
+        /// <summary>Transicionador de cenas da sessão.</summary>
+        public SceneTransitioner Transitioner => _transitioner;
+
         private void Awake()
         {
             if (_config == null)
@@ -39,9 +47,14 @@ namespace Realm.Foundation.Bootstrap
                 return;
             }
 
-            var runner = new CompositionRunner(_config, message => Debug.Log(message, this));
+            ISceneOps ops = _sceneOps ?? new UnitySceneOps();
+            var runner = new CompositionRunner(_config, message => Debug.Log(message, this), r =>
+                _transitioner = new SceneTransitioner(_config, r.Services.Resolve<IGameClock>(), r.Machine, ops, r.Services));
             _services = runner.Services;
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
+#if UNITY_EDITOR
+            runner.InitialScene = new EditorSessionSceneProvider();
+#endif
             bool ok = runner.Run(DiscoverDevInstallers());
 #else
             bool ok = runner.Run();
@@ -56,6 +69,7 @@ namespace Realm.Foundation.Bootstrap
         private void Update()
         {
             _machine.ResolvePending();
+            _transitioner?.Tick();
             _loop.Advance(Time.unscaledDeltaTime);
         }
 
@@ -85,6 +99,14 @@ namespace Realm.Foundation.Bootstrap
             }
             return found;
         }
+
+#if UNITY_EDITOR
+        // Lê a cena guardada pelo gancho de Editor (Realm.Foundation.Bootstrap.Editor); não existe em build.
+        private sealed class EditorSessionSceneProvider : IInitialSceneProvider
+        {
+            public string ScenePath => UnityEditor.SessionState.GetString(PlayModeSceneKeys.OpenScene, string.Empty);
+        }
+#endif
 #endif
     }
 }

@@ -36,4 +36,22 @@ namespace Realm.Foundation.Bootstrap
             Required = required;
         }
     }
+
+    /// <summary>Cena válida do BootstrapConfig. Ex.: <c>new SceneEntry("Arena", "Assets/Scenes/Arena.unity")</c>.</summary>
+    [Serializable]
+    public struct SceneEntry
+    {
+        /// <summary>Id usado nos pedidos de carga e em cena_inicial.</summary>
+        public string Id;
+
+        /// <summary>Caminho da cena no build.</summary>
+        public string Path;
+
+        /// <summary>Cria a entrada.</summary>
+        public SceneEntry(string id, string path)
+        {
+            Id = id;
+            Path = path;
+        }
+    }
 }

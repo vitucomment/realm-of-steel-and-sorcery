@@ -25,7 +25,7 @@ namespace Realm.Tests.PlayMode.Bootstrap
         public void SetUp()
         {
             _mode = Physics.simulationMode;
-            _config = ScriptableObject.CreateInstance<BootstrapConfig>();
+            _config = TestConfigs.Create();
         }
 
         [TearDown]
@@ -43,6 +43,7 @@ namespace Realm.Tests.PlayMode.Bootstrap
             go.SetActive(false);
             var root = go.AddComponent<GameRoot>();
             root.SetConfig(_config);
+            root.SetSceneOps(new InstantSceneOps());
             go.SetActive(true);
             _roots.Add(go);
             return root;
@@ -52,10 +53,7 @@ namespace Realm.Tests.PlayMode.Bootstrap
         public IEnumerator SecondSession_StartsWithoutPausesOrSlowdowns()
         {
             GameRoot first = Spawn();
-            yield return null;
-            var firstState = first.Services.Resolve<GameStateMachine>();
-            firstState.RequestTransition(new TransitionRequest(TransitionReason.LoadComplete));
-            yield return null;
+            yield return WaitForPlaying(first);
             Assert.AreEqual(GameStateId.Playing, first.State);
             var firstClock = first.Services.Resolve<GameClock>();
             firstClock.RequestPause(PauseReason.Menu);
@@ -70,9 +68,7 @@ namespace Realm.Tests.PlayMode.Bootstrap
                 "O registro da sessão anterior foi descartado no OnDestroy.");
 
             GameRoot second = Spawn();
-            yield return null;
-            second.Services.Resolve<GameStateMachine>().RequestTransition(new TransitionRequest(TransitionReason.LoadComplete));
-            yield return null;
+            yield return WaitForPlaying(second);
             var clock = second.Services.Resolve<GameClock>();
 
             Assert.AreNotSame(firstClock, clock);
@@ -83,6 +79,12 @@ namespace Realm.Tests.PlayMode.Bootstrap
             second.SendMessage("OnApplicationFocus", false);
             yield return null;
             Assert.AreEqual(1, clock.PauseCount, "A perda de foco gera um pedido só, sem inscrição dobrada.");
+        }
+
+        private static IEnumerator WaitForPlaying(GameRoot root)
+        {
+            float limit = Time.realtimeSinceStartup + 10f;
+            while (root.State != GameStateId.Playing && Time.realtimeSinceStartup < limit) yield return null;
         }
 
         [Test]

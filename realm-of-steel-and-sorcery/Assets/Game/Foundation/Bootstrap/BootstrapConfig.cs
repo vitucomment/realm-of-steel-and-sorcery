@@ -11,6 +11,10 @@ namespace Realm.Foundation.Bootstrap
         internal const float DefaultLoadTimeoutSeconds = 30f;
         internal static bool Development => Debug.isDebugBuild;
         [SerializeField] private InstallerEntry[] _installers = System.Array.Empty<InstallerEntry>();
+        [SerializeField] private SceneEntry[] _scenes = System.Array.Empty<SceneEntry>();
+        [SerializeField] private string _initialScene = "Arena";
+        [SerializeField, Range(0.1f, 1f)] private float _fadeOutSeconds = 0.35f;
+        [SerializeField, Range(0.1f, 1.5f)] private float _fadeInSeconds = 0.5f;
         [SerializeField] private bool _pauseOnFocusLoss = true;
         [SerializeField, Range(DefaultMinimumSlowdown, 0.5f)] private float _minimumSlowdown = DefaultMinimumSlowdown;
         [SerializeField, Range(10f, 120f)] private float _loadTimeoutSeconds = DefaultLoadTimeoutSeconds;
@@ -22,6 +26,39 @@ namespace Realm.Foundation.Bootstrap
 
         /// <summary>Só para testes e para o gerador de assets do Editor, antes da composição.</summary>
         internal void SetInstallers(InstallerEntry[] installers) => _installers = installers ?? System.Array.Empty<InstallerEntry>();
+
+        /// <summary>Cenas válidas (id → caminho no build). Somente leitura em runtime.</summary>
+        public System.Collections.Generic.IReadOnlyList<SceneEntry> Scenes => _scenes;
+
+        /// <summary>cena_inicial do GDD 59: id de uma entrada de <see cref="Scenes"/>.</summary>
+        public string InitialScene => _initialScene;
+
+        /// <summary>t_fade_saida, em segundos reais (0,1 a 1).</summary>
+        public float FadeOutSeconds => Mathf.Clamp(_fadeOutSeconds, 0.1f, 1f);
+
+        /// <summary>t_fade_entrada, em segundos reais (0,1 a 1,5).</summary>
+        public float FadeInSeconds => Mathf.Clamp(_fadeInSeconds, 0.1f, 1.5f);
+
+        /// <summary>Caminho da cena de id <paramref name="id"/>, ou nulo. Ex.: <c>config.PathOf("Arena")</c>.</summary>
+        public string PathOf(string id)
+        {
+            foreach (var entry in _scenes) if (entry.Id == id) return entry.Path;
+            return null;
+        }
+
+        /// <summary>Id da cena de caminho <paramref name="path"/>, ou nulo.</summary>
+        public string IdOfPath(string path)
+        {
+            foreach (var entry in _scenes) if (entry.Path == path) return entry.Id;
+            return null;
+        }
+
+        /// <summary>Só para testes e para o gerador de assets do Editor.</summary>
+        internal void SetScenes(SceneEntry[] scenes, string initialScene)
+        {
+            _scenes = scenes ?? System.Array.Empty<SceneEntry>();
+            _initialScene = initialScene;
+        }
 
         /// <summary>Permite que a perda de foco peça pausa em Jogando.</summary>
         public bool PauseOnFocusLoss => _pauseOnFocusLoss;

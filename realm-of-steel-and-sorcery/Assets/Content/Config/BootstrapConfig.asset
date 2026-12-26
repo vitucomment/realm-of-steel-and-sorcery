@@ -13,6 +13,12 @@ MonoBehaviour:
   m_Name: BootstrapConfig
   m_EditorClassIdentifier: Realm.Foundation.Bootstrap::Realm.Foundation.Bootstrap.BootstrapConfig
   _installers: []
+  _scenes:
+  - Id: Arena
+    Path: Assets/Scenes/SampleScene.unity
+  _initialScene: Arena
+  _fadeOutSeconds: 0.35
+  _fadeInSeconds: 0.5
   _pauseOnFocusLoss: 1
   _minimumSlowdown: 0.05
   _loadTimeoutSeconds: 30

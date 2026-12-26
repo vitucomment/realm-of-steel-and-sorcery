@@ -10,6 +10,7 @@
         "Realm.Foundation.Actors",
         "Realm.Foundation.Catalog",
         "Realm.Foundation.Bootstrap",
+        "Realm.Foundation.Bootstrap.Editor",
         "Realm.Tests.Support",
         "Realm.Tooling.Editor"
     ],

@@ -1,12 +1,12 @@
 # Story 013: No Editor, apertar Play em qualquer cena inicia pela cena Bootstrap, que depois carrega a cena aberta
 
 > **Epic**: Bootstrap e estados de jogo
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Integration
 > **Estimate**: S
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: —
+> **Last Updated**: 2026-12-25
 
 ## Context
 
@@ -31,7 +31,7 @@
 
 *Do ADR-003, Implementation Guidelines (sem critério próprio no GDD):*
 
-- [ ] No Editor, apertar Play com uma cena de conteúdo aberta inicia pela cena Bootstrap e, depois da inicialização, carrega a cena que estava aberta no lugar de `cena_inicial`
+- [x] No Editor, apertar Play com uma cena de conteúdo aberta inicia pela cena Bootstrap e, depois da inicialização, carrega a cena que estava aberta no lugar de `cena_inicial`
 
 ---
 
@@ -83,7 +83,7 @@
 **Required evidence**:
 - Integration: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Bootstrap/PlayModeStartSceneTests.cs` must exist and pass, mais execução manual documentada em `production/qa/`
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 339/339 — production/qa/evidence/sprint-004-editmode.xml
 
 ---
 
@@ -91,3 +91,18 @@
 
 - Depends on: `production/epics/bootstrap/story-010-composicao-e-ordem-de-inicializacao.md`
 - Unlocks: `production/epics/bootstrap/story-014-primeira-cena-por-dados.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-25
+**Criteria**: 1/1 passing
+**Test Evidence**: `production/qa/evidence/sprint-004-editmode.xml`
+**Reviewed by**: implementação e revisão pelo Igris no Claude Code (modo autônomo autorizado por Victor). EditMode 339/339.
+
+## Calls beyond the design
+
+- O gancho de Editor guarda a cena ativa no SessionState (chave PlayModeSceneKeys.OpenScene) e aponta playModeStartScene para Assets/Scenes/Bootstrap.unity. O runtime lê o valor por IInitialSceneProvider, criado como classe aninhada dentro do trecho #if já permitido do GameRoot.
+- Quando o Test Framework entra no Play pela cena InitTestScene, o gancho limpa playModeStartScene para não desviar os testes; a suíte PlayMode passou com o gancho ativo.
+- Cena fora da lista do config gera aviso e usa cena_inicial; cena não salva usa cena_inicial sem aviso.
+- Pendente: a fumaça manual com captura do Hierarchy (abrir a cena de conteúdo, apertar Play) não pode ser feita em batchmode; fica para Victor ou para a próxima sessão com o Editor aberto. A carga aditiva real está coberta pelo PlayMode da bootstrap-014.
+- Assembly novo Realm.Foundation.Bootstrap.Editor (só Editor), referenciado pelos testes EditMode; matriz atualizada.

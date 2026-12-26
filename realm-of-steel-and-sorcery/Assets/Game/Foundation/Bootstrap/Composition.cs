@@ -37,10 +37,17 @@ namespace Realm.Foundation.Bootstrap
         private readonly Action<string> _log;
 
         /// <summary>Cria a composição com o destino do log de ordem.</summary>
-        public Composition(Action<string> log) => _log = log ?? throw new ArgumentNullException(nameof(log));
+        public Composition(Action<string> log) : this(log, new ServiceRegistry()) { }
 
-        /// <summary>Registro do contexto global.</summary>
-        public ServiceRegistry Registry { get; } = new ServiceRegistry();
+        /// <summary>Composição de um contexto de cena sobre o registro dado.</summary>
+        public Composition(Action<string> log, ServiceRegistry registry)
+        {
+            _log = log ?? throw new ArgumentNullException(nameof(log));
+            Registry = registry ?? throw new ArgumentNullException(nameof(registry));
+        }
+
+        /// <summary>Registro do contexto em composição.</summary>
+        public ServiceRegistry Registry { get; }
 
         /// <summary>Roda os Install na ordem da lista, com uma linha de log por instalador.</summary>
         /// <exception cref="InvalidOperationException">Tipo inexistente, duplicado, sem construtor vazio ou sem IServiceInstaller.</exception>

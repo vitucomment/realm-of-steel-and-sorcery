@@ -1,12 +1,12 @@
 # Story 014: Com cena_inicial = arena, ao fim da inicialização a arena é a cena carregada e o estado é Jogando
 
 > **Epic**: Bootstrap e estados de jogo
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Integration
 > **Estimate**: M
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: —
+> **Last Updated**: 2026-12-25
 
 ## Context
 
@@ -32,7 +32,7 @@
 
 *Do GDD `design/gdd/bootstrap-e-estados-de-jogo.md`, critério 5:*
 
-- [ ] **GIVEN** `cena_inicial` = arena, **WHEN** a inicialização termina, **THEN** a arena é a cena carregada e o estado é Jogando
+- [x] **GIVEN** `cena_inicial` = arena, **WHEN** a inicialização termina, **THEN** a arena é a cena carregada e o estado é Jogando
 
 ---
 
@@ -87,7 +87,7 @@
 **Required evidence**:
 - Integration: `realm-of-steel-and-sorcery/Assets/Tests/PlayMode/Bootstrap/InitialSceneLoadTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 339/339 — production/qa/evidence/sprint-004-editmode.xml
 
 ---
 
@@ -95,3 +95,18 @@
 
 - Depends on: `production/epics/bootstrap/story-010-composicao-e-ordem-de-inicializacao.md`, `production/epics/bootstrap/story-013-play-pela-cena-bootstrap.md`
 - Unlocks: `production/epics/bootstrap/story-015-servico-opcional-falha.md`, `production/epics/bootstrap/story-016-duracao-da-transicao-f2.md`, `production/epics/bootstrap/story-019-timeout-de-prontidao.md`, `production/epics/bootstrap/story-020-cena-inexistente.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-25
+**Criteria**: 1/1 passing
+**Test Evidence**: `production/qa/evidence/sprint-004-editmode.xml`
+**Reviewed by**: implementação e revisão pelo Igris no Claude Code (modo autônomo autorizado por Victor). EditMode 339/339.
+
+## Calls beyond the design
+
+- Evidência PlayMode 6/6 (InitialSceneLoadTests): TestArena entra aditiva, vira a cena ativa, o SceneContext é ligado e o estado passa por Carregando → Jogando. Sequência e prontidão cobertas em EditMode (SceneTransitionerTests).
+- SceneTransitioner é C# puro sobre ISceneOps; UnitySceneOps usa SceneManager com carga aditiva e recusa cena fora do build; os testes carregam a TestArena pelo EditorSceneManager.LoadSceneAsyncInPlayMode.
+- O SceneContext não procura o GameRoot: o transicionador entrega o contexto global no Activate. O SceneContext tem registro próprio com pai (ServiceRegistry(parent)), roda os instaladores da cena e é descartado com ela. Participantes de prontidão = componentes da própria cena que implementam IReadinessParticipant, consultados por IsReady a cada quadro.
+- Fades t_fade_saida (0,35 s) e t_fade_entrada (0,5 s) entraram no BootstrapConfig como tempo em UiTime, sem véu visual. Cena inexistente já vira Erro com mensagem; os testes desse caso são da bootstrap-020.
+- Provisório: o BootstrapConfig.asset real aponta "Arena" para Assets/Scenes/SampleScene.unity até a arena existir. Os testes PlayMode que só precisam do fluxo usam InstantSceneOps.

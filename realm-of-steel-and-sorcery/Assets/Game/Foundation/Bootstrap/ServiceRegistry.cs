@@ -17,6 +17,13 @@ namespace Realm.Foundation.Bootstrap
         private readonly List<Type> _resolving = new List<Type>();
         private readonly List<object> _created = new List<object>();
         private bool _disposed;
+        private readonly ServiceRegistry _parent;
+
+        /// <summary>Contexto global. Ex.: <c>new ServiceRegistry()</c>.</summary>
+        public ServiceRegistry() { }
+
+        /// <summary>Contexto de cena: o que não for registrado aqui é pedido ao pai (o GameRoot).</summary>
+        public ServiceRegistry(ServiceRegistry parent) => _parent = parent ?? throw new ArgumentNullException(nameof(parent));
 
         /// <summary>Depois do selo, Register é erro. Ex.: <c>registry.IsSealed</c>.</summary>
         public bool IsSealed { get; private set; }
@@ -50,6 +57,10 @@ namespace Realm.Foundation.Bootstrap
             if (_disposed) throw new ObjectDisposedException(nameof(ServiceRegistry));
             if (_instances.TryGetValue(type, out object existing)) return existing;
             if (!_factories.TryGetValue(type, out var factory))
+            {
+                if (_parent != null) return _parent.Resolve(type);
+            }
+            if (factory == null)
                 throw new InvalidOperationException($"Serviço ausente: {type.Name}{Chain(null)}.");
             if (_resolving.Contains(type))
                 throw new InvalidOperationException($"Dependência circular: {Chain(type)}.");

@@ -30,8 +30,7 @@ namespace Realm.Tests.PlayMode.Bootstrap
         [UnityTest]
         public IEnumerator GameRoot_InstallsInConfigOrderAndEntersLoading()
         {
-            _config = ScriptableObject.CreateInstance<BootstrapConfig>();
-            _config.SetInstallers(new[]
+            _config = TestConfigs.Create(installers: new[]
             {
                 new InstallerEntry(typeof(FakeCatalogInstaller), true),
                 new InstallerEntry(typeof(FakeInputInstaller), true),
@@ -41,6 +40,7 @@ namespace Realm.Tests.PlayMode.Bootstrap
             _root.SetActive(false);
             var root = _root.AddComponent<GameRoot>();
             root.SetConfig(_config);
+            root.SetSceneOps(new InstantSceneOps());
             LogAssert.Expect(LogType.Log, "[Bootstrap] Install FakeCatalogInstaller");
             LogAssert.Expect(LogType.Log, "[Bootstrap] Install FakeInputInstaller");
             LogAssert.Expect(LogType.Log, "[Bootstrap] Install FakeAudioInstaller");

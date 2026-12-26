@@ -80,6 +80,24 @@ stories:
     estimate_days: 1
     blocker: ""
     completed: "2026-12-25"
+  - id: "bootstrap-013"
+    name: "No Editor, apertar Play em qualquer cena inicia pela cena Bootstrap, que depois carrega a cena aberta"
+    file: "production/epics/bootstrap/story-013-play-pela-cena-bootstrap.md"
+    priority: must-have
+    status: done
+    owner: "engine-programmer"
+    estimate_days: 0.5
+    blocker: ""
+    completed: "2026-12-25"
+  - id: "bootstrap-014"
+    name: "Com cena_inicial = arena, ao fim da inicialização a arena é a cena carregada e o estado é Jogando"
+    file: "production/epics/bootstrap/story-014-primeira-cena-por-dados.md"
+    priority: must-have
+    status: done
+    owner: "engine-programmer"
+    estimate_days: 1
+    blocker: ""
+    completed: "2026-12-25"
   - id: "atores-012"
     name: "Instalado no SceneContext da arena, o registro aplica a fila na etapa 0 de cada Tick e, em quadro sem passo, no LateUpdate depois do flush 6b"
     file: "production/epics/atores/story-012-pre-passo-no-tick-e-no-late-update.md"

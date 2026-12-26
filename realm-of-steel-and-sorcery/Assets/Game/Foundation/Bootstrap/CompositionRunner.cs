@@ -27,11 +27,15 @@ namespace Realm.Foundation.Bootstrap
 
         private readonly BootstrapConfig _config;
         private readonly Action<string> _log;
-        private readonly ISceneTransitioner _transitioner;
+        private readonly Func<CompositionRunner, ISceneTransitioner> _transitioner;
         private readonly Composition _composition;
 
         /// <summary>Prepara a composição. O transicionador é nulo até existir o real (bootstrap-014).</summary>
         public CompositionRunner(BootstrapConfig config, Action<string> log, ISceneTransitioner transitioner = null)
+            : this(config, log, transitioner == null ? null : new Func<CompositionRunner, ISceneTransitioner>(_ => transitioner)) { }
+
+        /// <summary>Variante em que o transicionador é criado depois da máquina, com acesso ao runner.</summary>
+        public CompositionRunner(BootstrapConfig config, Action<string> log, Func<CompositionRunner, ISceneTransitioner> transitioner)
         {
             _config = config ? config : throw new ArgumentNullException(nameof(config));
             _log = log ?? throw new ArgumentNullException(nameof(log));
@@ -44,6 +48,12 @@ namespace Realm.Foundation.Bootstrap
 
         /// <summary>Máquina de estados resolvida na composição.</summary>
         public GameStateMachine Machine { get; private set; }
+
+        /// <summary>Provedor que pode substituir cena_inicial; definir antes de Run.</summary>
+        public IInitialSceneProvider InitialScene { get; set; }
+
+        /// <summary>Cena escolhida para a primeira carga, depois de Run.</summary>
+        public string FirstScene { get; private set; }
 
         /// <summary>Nome do serviço obrigatório que falhou, ou nulo.</summary>
         public string FailedService { get; private set; }
@@ -70,7 +80,7 @@ namespace Realm.Foundation.Bootstrap
             _composition.Seal();
 
             Machine = registry.Resolve<GameStateMachine>();
-            if (_transitioner != null) Machine.AttachTransitioner(_transitioner);
+            if (_transitioner != null) Machine.AttachTransitioner(_transitioner(this));
             int mark = registry.CreatedCount;
             for (int i = 0; i < installers.Length; i++)
             {
@@ -84,7 +94,8 @@ namespace Realm.Foundation.Bootstrap
             }
 
             if (devInstallers != null) _composition.InstallDev(devInstallers, registry.Resolve<IDiagnosticSink>());
-            Machine.RequestTransition(new TransitionRequest(TransitionReason.ServicesReady));
+            FirstScene = InitialSceneSelector.Select(config, InitialScene?.ScenePath, _log);
+            Machine.RequestTransition(new TransitionRequest(TransitionReason.ServicesReady, FirstScene));
             return true;
         }
 

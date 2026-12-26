@@ -34,11 +34,21 @@ Em Jogando, pausar apenas por debug. F5 injeta um passo de 1/60 s sem liberar ga
 
 **GIVEN** uma sessão de Play Mode que terminou com a pausa ativa, **WHEN** o Play Mode é iniciado de novo sem recarga de domínio, **THEN** pedidos_pausa = 0 e a escala de tempo = 1
 
+### [bootstrap-013](../../production/epics/bootstrap/story-013-play-pela-cena-bootstrap.md) · 0.5 d · bootstrap-010
+
+No Editor, apertar Play com uma cena de conteúdo aberta inicia pela cena Bootstrap e, depois da inicialização, carrega a cena que estava aberta no lugar de `cena_inicial`
+
+### [bootstrap-014](../../production/epics/bootstrap/story-014-primeira-cena-por-dados.md) · 1 d · bootstrap-010, bootstrap-013
+
+**GIVEN** `cena_inicial` = arena, **WHEN** a inicialização termina, **THEN** a arena é a cena carregada e o estado é Jogando
+
 ### [atores-012](../../production/epics/atores/story-012-pre-passo-no-tick-e-no-late-update.md) · 1 d · atores-009, bootstrap-006, 007, 010
 
 Em PlayMode, com a arena carregada, um nascimento pedido entre passos é aplicado antes da etapa 1 do próximo `Tick`; com o jogo pausado (nenhum passo no quadro), o mesmo pedido é aplicado no `LateUpdate`, depois do flush dos canais de passo e antes do despachante, e o `ActorGenerationStore` é o mesmo objeto do contexto persistente entre duas cargas da arena
 
 ## Capacidade e riscos
+
+**Mudança de escopo (2026-12-25):** atores-012 exige a arena carregada pelo SceneContext, que nasce na bootstrap-014 (e esta depende da 013). As duas entraram antes da atores-012; o sprint passa a 8,5 dias estimados.
 
 7.0 dias estimados. Risco alto em bootstrap-010 (composição, linker IL2CPP, descoberta de IDevInstaller). 017 e 018 entram antes da 010 com transicionador falso; a ligação com a cena real fica para bootstrap-014.
 
