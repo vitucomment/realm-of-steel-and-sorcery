@@ -9,92 +9,83 @@
 #   done           ↔  Complete
 #   blocked        ↔  Blocked
 
-sprint: 9
-goal: "Regras básicas do Core: fontes e limites dos atributos, invencibilidade e intervalo do Frame data, flags do lote, teclado e direção no mundo do Input, mapas de ação por estado."
-start: "2027-01-22"
-end: "2027-02-05"
+sprint: 10
+goal: "Pré-condições para ligar os módulos à arena: recursos e F3, hit-stop, composição e ajustes do dano, bordas da desativação e instantâneo de entrada."
+start: "2027-02-05"
+end: "2027-02-19"
 generated: "2026-12-26"
 updated: "2026-12-26"
 
 stories:
-  - id: "atributos-005"
-    name: "Remover uma fonte com 4 modificadores tira os 4 e devolve as chaves ao valor sem a fonte"
-    file: "production/epics/atributos/story-005-remover-fonte.md"
+  - id: "atributos-010"
+    name: "F3 dá 0,25 ao jogador com resist_fogo 0,9, 0 ao inimigo com 1,0 e 2,0 com −1,5"
+    file: "production/epics/atributos/story-010-f3-multiplicador-de-resistencia.md"
     priority: must-have
-    status: done
+    status: ready-for-dev
     owner: "gameplay-programmer"
     estimate_days: 0.5
     blocker: ""
-    completed: "2026-12-26"
-  - id: "atributos-006"
-    name: "A mesma fonte adicionando o mesmo modificador duas vezes conta uma vez"
-    file: "production/epics/atributos/story-006-mesma-fonte-conta-uma-vez.md"
+    completed: ""
+  - id: "atributos-013"
+    name: "alterar(vida, −25) com vida 10 deixa 0 com um único evento de zerou; alterar(vida, +500) com máximo 200 deixa 200"
+    file: "production/epics/atributos/story-013-alterar-recurso.md"
     priority: must-have
-    status: done
+    status: ready-for-dev
     owner: "gameplay-programmer"
-    estimate_days: 0.5
-    blocker: ""
-    completed: "2026-12-26"
-  - id: "atributos-007"
-    name: "mult_vel_acao com percentuais somando +0,6 fica em 1,25 com a marca 'no limite' ligada"
-    file: "production/epics/atributos/story-007-limite-e-marca-no-limite.md"
-    priority: must-have
-    status: done
-    owner: "gameplay-programmer"
-    estimate_days: 0.5
-    blocker: ""
-    completed: "2026-12-26"
-  - id: "frame-data-005"
-    name: "Numa esquiva com invencibilidade [2, 18], 'invencível?' responde não no 1, sim do 2 ao 18 e não no 19"
-    file: "production/epics/frame-data/story-005-invencibilidade-quadro-a-quadro.md"
-    priority: must-have
-    status: done
-    owner: "gameplay-programmer"
-    estimate_days: 0.5
-    blocker: ""
-    completed: "2026-12-26"
-  - id: "frame-data-006"
-    name: "Com invencibilidade [5, 5] e o passo pulando do quadro 4 para o 7, o acerto avaliado nesse passo é invencível"
-    file: "production/epics/frame-data/story-006-avaliacao-por-intervalo-na-queda-de-quadros.md"
-    priority: must-have
-    status: done
-    owner: "gameplay-programmer"
-    estimate_days: 0.5
-    blocker: ""
-    completed: "2026-12-26"
-  - id: "dano-004"
-    name: "Um pacote imbloqueavel não chama o estágio 2, e um pacote sem_defesa não chama nem o 1 nem o 2"
-    file: "production/epics/dano/story-004-flags-pulam-estagios.md"
-    priority: must-have
-    status: done
-    owner: "gameplay-programmer"
-    estimate_days: 0.5
-    blocker: ""
-    completed: "2026-12-26"
-  - id: "input-007"
-    name: "Com WASD em intensidade 1 e o analógico a 0.4 no mesmo quadro, a intenção usa o teclado e não há soma"
-    file: "production/epics/input/story-007-teclado-vence-analogico-sem-soma.md"
-    priority: must-have
-    status: done
-    owner: "gameplay-programmer"
-    estimate_days: 0.5
-    blocker: ""
-    completed: "2026-12-26"
-  - id: "input-008"
-    name: "Com giro da câmera 90° e o analógico para a frente, a direção no mundo é (1, 0, 0) ± 0.001"
-    file: "production/epics/input/story-008-direcao-no-mundo-pelo-yaw-f2.md"
-    priority: must-have
-    status: done
-    owner: "gameplay-programmer"
-    estimate_days: 0.5
-    blocker: ""
-    completed: "2026-12-26"
-  - id: "bootstrap-023"
-    name: "O GameStateMachine ativa os mapas gameplay, ui, sistema e debug por estado a partir de dados, com o mapa ui ligado só com tela aberta"
-    file: "production/epics/bootstrap/story-023-mapas-de-acao-por-estado.md"
-    priority: must-have
-    status: done
-    owner: "engine-programmer"
     estimate_days: 1
     blocker: ""
-    completed: "2026-12-26"
+    completed: ""
+  - id: "frame-data-007"
+    name: "Com hit-stop de 0.1 s no quadro 10 de uma janela [8, 14], a janela fica ativa no hit-stop e termina no quadro 14 do tempo da ação"
+    file: "production/epics/frame-data/story-007-janela-continua-no-hit-stop.md"
+    priority: must-have
+    status: ready-for-dev
+    owner: "gameplay-programmer"
+    estimate_days: 0.5
+    blocker: ""
+    completed: ""
+  - id: "dano-006"
+    name: "Compor o serviço do Dano sem IDefenseStage, IPostureStage ou IImpactStage, ou com dois implementadores do mesmo estágio, é erro de composição, e um registro depois do congelamento é recusado com diagnóstico"
+    file: "production/epics/dano/story-006-composicao-dos-estagios.md"
+    priority: must-have
+    status: ready-for-dev
+    owner: "gameplay-programmer"
+    estimate_days: 0.5
+    blocker: ""
+    completed: ""
+  - id: "dano-021"
+    name: "Um pacote submetido com o lote cheio gera HitBatchFull no IDiagnosticSink, os pacotes dentro da capacidade resolvem e o excedente nunca chega ao passo seguinte"
+    file: "production/epics/dano/story-021-lote-cheio-gera-diagnostico.md"
+    priority: must-have
+    status: ready-for-dev
+    owner: "gameplay-programmer"
+    estimate_days: 0.5
+    blocker: ""
+    completed: ""
+  - id: "dano-022"
+    name: "Os ajustes do dano vêm de uma definição de dados com os padrões do GDD, e um valor fora da faixa segura é um erro do ContentValidator com o ID e o nome do campo"
+    file: "production/epics/dano/story-022-ajustes-do-dano-por-dados.md"
+    priority: must-have
+    status: ready-for-dev
+    owner: "gameplay-programmer"
+    estimate_days: 0.5
+    blocker: ""
+    completed: ""
+  - id: "input-004"
+    name: "Bordas canceled geradas pela desativação de um mapa são descartadas e nunca viram gesto nem pedido"
+    file: "production/epics/input/story-004-canceled-da-desativacao-descartado.md"
+    priority: must-have
+    status: ready-for-dev
+    owner: "gameplay-programmer"
+    estimate_days: 0.5
+    blocker: ""
+    completed: ""
+  - id: "input-009"
+    name: "Na etapa 1 de cada passo o Input monta um único instantâneo com a intenção, a marca correndo, o yaw e o alvo travado, e todo leitor da simulação vê os mesmos valores naquele passo"
+    file: "production/epics/input/story-009-instantaneo-de-entrada-e-correndo.md"
+    priority: must-have
+    status: ready-for-dev
+    owner: "gameplay-programmer"
+    estimate_days: 1
+    blocker: ""
+    completed: ""
