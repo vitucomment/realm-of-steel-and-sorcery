@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Realm.Foundation.Abstractions;
 using Realm.Shared;
 using UnityEngine;
 using Object = UnityEngine.Object;
@@ -13,6 +14,7 @@ namespace Realm.Foundation.Catalog
         private Definition[] _definitions = Array.Empty<Definition>();
         private Dictionary<string, IReadOnlyList<DefHandle>> _byType;
         private Dictionary<DefHandle, IReadOnlyList<DefHandle>> _byTag;
+        private Dictionary<Type, DataTable> _data;
 
         /// <summary>Estado da montagem, inicialmente NotInitialized.</summary>
         public CatalogState State { get; private set; }
@@ -43,6 +45,7 @@ namespace Realm.Foundation.Catalog
                 }
                 FlattenAliases(manifest.Aliases);
                 BuildIndexes();
+                BuildData();
                 State = CatalogState.Ready;
             }
             catch
@@ -94,6 +97,30 @@ namespace Realm.Foundation.Catalog
             else if (_byTag.TryGetValue(tag, out var items))
                 return items;
             return Array.Empty<DefHandle>();
+        }
+
+        /// <summary>
+        /// Leitor dos dados de módulo do DTO <typeparamref name="T"/> (padrão Authoring). O instalador do módulo o
+        /// registra: <c>registry.Register(r =&gt; r.Resolve&lt;ContentCatalog&gt;().Data&lt;ActionFrameData&gt;());</c>.
+        /// </summary>
+        /// <exception cref="InvalidOperationException">Catálogo não montado.</exception>
+        public IDataCatalog<T> Data<T>()
+        {
+            if (State != CatalogState.Ready) throw new InvalidOperationException("Catálogo: dados antes do boot.");
+            return _data.TryGetValue(typeof(T), out DataTable table) ? (IDataCatalog<T>)table : EmptyDataCatalog<T>.Instance;
+        }
+
+        // Cada definição de dados copia o próprio DTO para a tabela do seu tipo, indexada pelo handle.
+        private void BuildData()
+        {
+            _data = new Dictionary<Type, DataTable>();
+            for (int i = 1; i < _definitions.Length; i++)
+            {
+                if (!(_definitions[i] is IDataDefinition definition)) continue;
+                if (!_data.TryGetValue(definition.DataType, out DataTable table))
+                    _data.Add(definition.DataType, table = definition.CreateTable(_definitions.Length));
+                definition.CopyInto(table, i);
+            }
         }
 
         private void FlattenAliases(ReadOnlySpan<CatalogManifest.Alias> aliases)
@@ -175,6 +202,7 @@ namespace Realm.Foundation.Catalog
             _handles = null;
             _byType = null;
             _byTag = null;
+            _data = null;
             State = CatalogState.NotInitialized;
         }
     }

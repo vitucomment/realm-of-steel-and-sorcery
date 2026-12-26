@@ -1,12 +1,12 @@
 # Story 006: Módulo sem engine lê os dados da sua definição por IDataCatalog<T>, a partir de uma cópia imutável montada no boot
 
 > **Epic**: Banco de dados de conteúdo (catálogo)
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: M
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: —
+> **Last Updated**: 2026-12-26
 
 ## Context
 
@@ -32,7 +32,7 @@
 
 *Do ADR-004 §1 (emenda do ADR-007), escopo desta story:*
 
-- [ ] Uma definição de teste no padrão Authoring (subclasse que embrulha um DTO `[Serializable]`) é registrada no catálogo por um adaptador; `IDataCatalog<TDto>.TryGet(handle)` devolve os valores do DTO; alterar o asset depois da montagem não muda o que o leitor recebe; handle inválido ou de outro tipo devolve `false` sem exceção; o `TryGet` não aloca
+- [x] Uma definição de teste no padrão Authoring (subclasse que embrulha um DTO `[Serializable]`) é registrada no catálogo por um adaptador; `IDataCatalog<TDto>.TryGet(handle)` devolve os valores do DTO; alterar o asset depois da montagem não muda o que o leitor recebe; handle inválido ou de outro tipo devolve `false` sem exceção; o `TryGet` não aloca
 
 ---
 
@@ -83,7 +83,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Catalog/DataCatalogTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 395/395 — production/qa/evidence/sprint-006-editmode.xml
 
 ---
 
@@ -91,3 +91,16 @@
 
 - Depends on: `production/epics/catalogo/story-001-consulta-por-id-com-contrato-comum.md`
 - Unlocks: stories de Authoring dos épicos `frame-data`, `atributos` e `dano` (a criar); `production/epics/catalogo/story-021-recarga-validada-durante-golpe.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-26
+**Criteria**: 1/1 passing
+**Test Evidence**: `production/qa/evidence/sprint-006-editmode.xml`
+**Reviewed by**: implementação e revisão pelo Igris no Claude Code (modo autônomo autorizado por Victor). EditMode 395/395.
+
+## Calls beyond the design
+
+- Mecanismo: base genérica DataDefinition<TDto> no Catalog, que a subclasse do Authoring de cada módulo herda. Na montagem, cada definição cria a tabela tipada do seu DTO e copia o próprio dado nela, indexado pelo handle: o Catalog não conhece o Authoring por código e não usa reflexão (a definição carrega o tipo genérico). ContentCatalog.Data<T>() entrega o IDataCatalog<T>; o instalador do módulo o registra.
+- Cópia: profunda, pela serialização da engine (JsonUtility) só na montagem, para struct e classe; listas internas do DTO não ficam compartilhadas com o asset. Para DTO classe o leitor recebe a mesma cópia em toda consulta: é somente leitura por contrato, não por tipo (o dono do DTO decide se o expõe imutável). DTO que nenhuma definição usa devolve leitor vazio.
+- Leitor sem engine: o teste lê só por IDataCatalog<T>, mas no asmdef EditMode da Foundation (que tem engine); o asmdef noEngineReferences do leitor real nasce com o primeiro módulo (frame-data-001).

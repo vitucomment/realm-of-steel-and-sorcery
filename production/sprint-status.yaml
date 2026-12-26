@@ -21,11 +21,11 @@ stories:
     name: "Módulo sem engine lê os dados da sua definição por IDataCatalog<T>, a partir de uma cópia imutável montada no boot"
     file: "production/epics/catalogo/story-006-data-catalog-padrao-authoring.md"
     priority: must-have
-    status: ready-for-dev
+    status: done
     owner: "engine-programmer"
     estimate_days: 1
     blocker: ""
-    completed: ""
+    completed: "2026-12-26"
   - id: "catalogo-007"
     name: "Em build de desenvolvimento, alterar um campo de definição em tempo de jogo é recusado com erro no log"
     file: "production/epics/catalogo/story-007-alteracao-em-jogo-recusada.md"
