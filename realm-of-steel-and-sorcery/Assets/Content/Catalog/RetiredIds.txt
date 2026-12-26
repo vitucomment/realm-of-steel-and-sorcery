@@ -1,0 +1,2 @@
+# IDs aposentados do catálogo (ADR-004 §6, GDD 6 regra 5).
+# Um ID por linha; '#' começa comentário. Nunca apague uma linha: um save antigo pode ter o ID.

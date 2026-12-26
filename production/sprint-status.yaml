@@ -21,10 +21,11 @@ stories:
     name: "Validação retorna erro 'ID aposentado reutilizado' quando uma definição nova usa um ID da lista de aposentados"
     file: "production/epics/catalogo/story-010-validacao-id-aposentado.md"
     priority: must-have
-    status: ready-for-dev
+    status: done
     owner: "engine-programmer"
     estimate_days: 0.5
     blocker: ""
+    completed: "2026-12-26"
   - id: "debug-003"
     name: "`ajuda` lista os comandos registrados com a ajuda de cada um, e `ajuda <comando>` mostra a ajuda daquele comando"
     file: "production/epics/debug/story-003-comando-ajuda.md"
@@ -33,6 +34,7 @@ stories:
     owner: "tools-programmer"
     estimate_days: 0.5
     blocker: ""
+    completed: ""
   - id: "atributos-003"
     name: "F1 com espada 30, anel 5, Força +12% e conjunto +20% dá dano físico 35, multiplicador 1,32 e bruto 46,2; espada 20 com F14 dá 22,4"
     file: "production/epics/atributos/story-003-f1-valor-final.md"
@@ -41,6 +43,7 @@ stories:
     owner: "gameplay-programmer"
     estimate_days: 1
     blocker: ""
+    completed: ""
   - id: "atributos-004"
     name: "Multiplicador 1,5 sobre o multiplicador físico leva o bruto a 69,3 e, removido, volta a 46,2"
     file: "production/epics/atributos/story-004-multiplicador-raro.md"
@@ -49,6 +52,7 @@ stories:
     owner: "gameplay-programmer"
     estimate_days: 0.5
     blocker: ""
+    completed: ""
   - id: "frame-data-003"
     name: "Depois do Tick, prevFrame e curFrame vêm do relógio de ação do ator, com base −1 após uma troca de ação"
     file: "production/epics/frame-data/story-003-quadros-do-relogio-apos-o-tick.md"
@@ -57,6 +61,7 @@ stories:
     owner: "gameplay-programmer"
     estimate_days: 0.5
     blocker: ""
+    completed: ""
   - id: "frame-data-004"
     name: "Em Livre, o pedido do buffer é aceito na etapa 2 e o fim natural da ação devolve o ator a Livre"
     file: "production/epics/frame-data/story-004-fim-de-acao-volta-a-livre.md"
@@ -65,6 +70,7 @@ stories:
     owner: "gameplay-programmer"
     estimate_days: 1
     blocker: ""
+    completed: ""
   - id: "dano-003"
     name: "Com o estágio 1 respondendo 'invencível', nenhum dos estágios 2 a 6 é chamado e o resultado é invencivel"
     file: "production/epics/dano/story-003-invencivel-encerra-o-acerto.md"
@@ -73,6 +79,7 @@ stories:
     owner: "gameplay-programmer"
     estimate_days: 0.5
     blocker: ""
+    completed: ""
   - id: "input-005"
     name: "Com o analógico em |v| = 0.5 a intensidade é 0.4375 ± 0.001, e em |v| = 0.1 é 0"
     file: "production/epics/input/story-005-zona-morta-radial-f1.md"
@@ -81,6 +88,7 @@ stories:
     owner: "gameplay-programmer"
     estimate_days: 0.5
     blocker: ""
+    completed: ""
   - id: "input-006"
     name: "Com W + D e giro 0° a direção no mundo é (0.707, 0, 0.707) com intensidade 1, e com W + S a intensidade é 0"
     file: "production/epics/input/story-006-movimento-pelo-teclado-f4.md"
@@ -89,3 +97,4 @@ stories:
     owner: "gameplay-programmer"
     estimate_days: 0.5
     blocker: ""
+    completed: ""

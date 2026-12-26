@@ -1,12 +1,12 @@
 # Story 010: Validação retorna erro "ID aposentado reutilizado" quando uma definição nova usa um ID da lista de aposentados
 
 > **Epic**: Banco de dados de conteúdo (catálogo)
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: S
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: —
+> **Last Updated**: 2026-12-26
 
 ## Context
 
@@ -30,7 +30,7 @@
 
 *Do GDD `design/gdd/banco-de-dados-de-conteudo.md`, escopo desta story:*
 
-- [ ] **GIVEN** um ID na lista de aposentados, **WHEN** uma definição nova usa esse ID, **THEN** a validação retorna erro "ID aposentado reutilizado" (AC 3)
+- [x] **GIVEN** um ID na lista de aposentados, **WHEN** uma definição nova usa esse ID, **THEN** a validação retorna erro "ID aposentado reutilizado" (AC 3)
 
 ---
 
@@ -77,7 +77,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Catalog/ContentValidatorRetiredIdTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 520/520 — production/qa/evidence/sprint-008-editmode.xml
 
 ---
 
@@ -85,3 +85,15 @@
 
 - Depends on: `production/epics/catalogo/story-008-validacao-id-duplicado.md`
 - Unlocks: `production/epics/catalogo/story-012-validacao-ciclo-e-cadeia-de-apelidos.md`, `production/epics/catalogo/story-013-erro-de-validacao-bloqueia-build.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-26
+**Criteria**: ContentValidatorRetiredIdTests 6/6: ID aposentado reutilizado gera erro id_aposentado_reutilizado com ID e caminho; comparação exata; parser do RetiredIds.txt; manifesto grava os aposentados passing
+**Test Evidence**: `production/qa/evidence/sprint-008-editmode.xml`
+**Reviewed by**: implementação e revisão pelo Igris no Claude Code (modo autônomo autorizado por Victor). EditMode 520/520.
+
+## Calls beyond the design
+
+- RetiredIds.txt em Assets/Content/Catalog (um ID por linha, # comenta), unido aos aposentados do manifesto em ValidationOptions.ForProject
+- ManifestGenerator.Write recebe a lista de aposentados e a grava no manifesto

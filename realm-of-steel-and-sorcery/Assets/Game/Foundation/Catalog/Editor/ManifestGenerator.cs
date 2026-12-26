@@ -33,14 +33,14 @@ namespace Realm.Foundation.Catalog.Editor
                 manifest = ScriptableObject.CreateInstance<CatalogManifest>();
                 AssetDatabase.CreateAsset(manifest, ManifestPath);
             }
-            Write(manifest, items);
+            Write(manifest, items, ValidationOptions.ReadRetiredFile());
             AssetDatabase.SaveAssets();
             Debug.Log($"[Catálogo] Manifesto gerado com {items.Count} definições.");
             return report;
         }
 
-        /// <summary>Grava definições e tipos num manifesto existente.</summary>
-        public static void Write(CatalogManifest manifest, IReadOnlyList<ValidationItem> items)
+        /// <summary>Grava definições, tipos e (se dados) os IDs aposentados num manifesto existente.</summary>
+        public static void Write(CatalogManifest manifest, IReadOnlyList<ValidationItem> items, IReadOnlyList<string> retired = null)
         {
             using var serialized = new SerializedObject(manifest);
             SerializedProperty definitions = serialized.FindProperty("definitions");
@@ -57,6 +57,12 @@ namespace Realm.Foundation.Catalog.Editor
                 SerializedProperty entry = table.GetArrayElementAtIndex(i);
                 entry.FindPropertyRelative("prefix").stringValue = types[i].attr.Prefix;
                 entry.FindPropertyRelative("assemblyQualifiedName").stringValue = types[i].t.AssemblyQualifiedName;
+            }
+            if (retired != null)
+            {
+                SerializedProperty retiredList = serialized.FindProperty("retired");
+                retiredList.arraySize = retired.Count;
+                for (int i = 0; i < retired.Count; i++) retiredList.GetArrayElementAtIndex(i).stringValue = retired[i];
             }
             serialized.ApplyModifiedPropertiesWithoutUndo();
         }

@@ -42,6 +42,7 @@ namespace Realm.Foundation.Catalog.Editor
             var report = new ValidationReport();
             CheckIdFormat(items, options, report);
             CheckDuplicateIds(items, report);
+            CheckRetiredReuse(items, options, report);
             ReferenceRule.Check(items, options, report);
             RunOwnerValidators(items, ownerValidators ?? DiscoverValidators(), report);
             return report;
@@ -89,6 +90,19 @@ namespace Realm.Foundation.Catalog.Editor
         }
 
         // Um erro por ID repetido, com todos os caminhos em ordem estável (a ordem de entrada não decide nada).
+        private static void CheckRetiredReuse(IReadOnlyList<ValidationItem> items, ValidationOptions options, ValidationReport report)
+        {
+            if (options.Retired == null || options.Retired.Count == 0) return;
+            var retired = new HashSet<string>(options.Retired, StringComparer.Ordinal);
+            foreach (ValidationItem item in items.OrderBy(i => i.Path, StringComparer.Ordinal))
+            {
+                string id = item.Definition != null ? item.Definition.Id : null;
+                if (string.IsNullOrEmpty(id) || !retired.Contains(id)) continue;
+                report.Add(ValidationSeverity.Error, ValidationCodes.RetiredIdReused,
+                    $"ID aposentado reutilizado '{id}' em {item.Path}", id, new[] { item.Path });
+            }
+        }
+
         private static void CheckDuplicateIds(IReadOnlyList<ValidationItem> items, ValidationReport report)
         {
             var byId = new Dictionary<string, List<string>>(StringComparer.Ordinal);

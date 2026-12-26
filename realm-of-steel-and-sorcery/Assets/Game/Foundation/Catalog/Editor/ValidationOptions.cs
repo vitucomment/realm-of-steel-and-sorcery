@@ -23,6 +23,31 @@ namespace Realm.Foundation.Catalog.Editor
         /// <summary>IDs aposentados.</summary>
         public IReadOnlyCollection<string> Retired { get; set; } = Array.Empty<string>();
 
+        /// <summary>Lista de aposentados versionada, editada à mão: um ID por linha, <c>#</c> começa comentário.</summary>
+        public const string RetiredIdsPath = "Assets/Content/Catalog/RetiredIds.txt";
+
+        /// <summary>Lê os IDs de um texto no formato de <see cref="RetiredIdsPath"/>, sem repetição, na ordem do arquivo.</summary>
+        public static List<string> ParseRetiredIds(string text)
+        {
+            var ids = new List<string>();
+            var seen = new HashSet<string>(StringComparer.Ordinal);
+            if (string.IsNullOrEmpty(text)) return ids;
+            foreach (string raw in text.Split('\n'))
+            {
+                int hash = raw.IndexOf('#');
+                string line = (hash >= 0 ? raw.Substring(0, hash) : raw).Trim();
+                if (line.Length > 0 && seen.Add(line)) ids.Add(line);
+            }
+            return ids;
+        }
+
+        /// <summary>IDs do arquivo de aposentados do projeto; vazio se o arquivo não existe.</summary>
+        public static List<string> ReadRetiredFile()
+        {
+            var asset = AssetDatabase.LoadAssetAtPath<UnityEngine.TextAsset>(RetiredIdsPath);
+            return ParseRetiredIds(asset != null ? asset.text : null);
+        }
+
         /// <summary>Opções do projeto: prefixos descobertos e tamanho do primeiro <c>CatalogConfig</c> encontrado.</summary>
         public static ValidationOptions ForProject()
         {
@@ -39,6 +64,9 @@ namespace Realm.Foundation.Catalog.Editor
                 var manifest = AssetDatabase.LoadAssetAtPath<CatalogManifest>(AssetDatabase.GUIDToAssetPath(manifestGuid));
                 if (manifest != null) ReadManifest(manifest, options);
             }
+            var retired = new List<string>(options.Retired);
+            foreach (string id in ReadRetiredFile()) if (!retired.Contains(id)) retired.Add(id);
+            options.Retired = retired;
             return options;
         }
 

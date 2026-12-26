@@ -33,6 +33,9 @@ namespace Realm.Foundation.Catalog.Editor
 
         /// <summary>Campo serializado do tipo Definition em vez de DefinitionRef (ADR-004).</summary>
         public const string DefinitionField = "campo_definition";
+
+        /// <summary>Definição nova usa um ID da lista de aposentados (GDD 6, AC 3): um save antigo pode ter esse ID.</summary>
+        public const string RetiredIdReused = "id_aposentado_reutilizado";
     }
 
     /// <summary>Uma entrada do relatório: gravidade, código, mensagem, ID e caminhos dos assets.</summary>
