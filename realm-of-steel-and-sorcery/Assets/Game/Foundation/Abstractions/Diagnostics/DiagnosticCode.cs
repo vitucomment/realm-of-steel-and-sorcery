@@ -60,5 +60,17 @@ namespace Realm.Foundation.Abstractions
 
         /// <summary>O slot atingiu a geração máxima e não pode ser reutilizado.</summary>
         GenerationExhausted = 13,
+
+        /// <summary>Transição inválida ou preterida na resolução.</summary>
+        TransitionRejected = 14,
+
+        /// <summary>Pausa recusada fora da partida.</summary>
+        PauseRejected = 15,
+
+        /// <summary>Capacidade da fila de transições atingida.</summary>
+        TransitionQueueFull = 16,
+
+        /// <summary>Excesso de passos descartado ao atingir o teto do quadro.</summary>
+        StepsClipped = 17,
     }
 }

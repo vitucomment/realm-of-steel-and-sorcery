@@ -1,12 +1,12 @@
 # Story 003: Pedido de pausa em Carregando, Derrota ou Menu principal é descartado e pedidos_pausa continua 0
 
 > **Epic**: Bootstrap e estados de jogo
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: S
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: —
+> **Last Updated**: 2026-12-25
 
 ## Context
 
@@ -31,7 +31,7 @@
 
 *Do GDD `design/gdd/bootstrap-e-estados-de-jogo.md`, critério 12:*
 
-- [ ] **GIVEN** os estados Carregando, Derrota e Menu principal, **WHEN** chega um pedido de pausa, **THEN** ele é descartado e pedidos_pausa continua 0
+- [x] **GIVEN** os estados Carregando, Derrota e Menu principal, **WHEN** chega um pedido de pausa, **THEN** ele é descartado e pedidos_pausa continua 0
 
 ---
 
@@ -77,7 +77,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Bootstrap/PauseOutsidePlayingTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 294/294 — production/qa/evidence/sprint-003-editmode.xml
 
 ---
 
@@ -85,3 +85,14 @@
 
 - Depends on: `production/epics/bootstrap/story-002-pausa-por-pedidos-e-foco.md`
 - Unlocks: nenhuma story deste épico diretamente
+
+## Completion Notes
+
+**Completed**: 2026-12-25
+**Criteria**: 1/1 passing
+**Test Evidence**: `production/qa/evidence/sprint-003-editmode.xml`
+**Reviewed by**: implementação pelo Codex; revisão de código e de QA pelo Igris no Claude Code, independente do implementador. EditMode 294/294, Check-Assemblies OK (13 asmdefs).
+
+## Calls beyond the design
+
+- Pedido de pausa feito em Carregando no mesmo quadro em que a carga termina é avaliado no estado resultante (Jogando) e aceito; coberto por PauseAlongsideCompletedLoad_UsesResultingPlayingState.

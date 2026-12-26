@@ -1,12 +1,12 @@
 # Story 002: Com pausa pedida pelo menu e pela perda de foco, a volta do foco deixa o jogo pausado até o menu fechar
 
 > **Epic**: Bootstrap e estados de jogo
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: M
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: —
+> **Last Updated**: 2026-12-25
 
 ## Context
 
@@ -32,7 +32,7 @@
 
 *Do GDD `design/gdd/bootstrap-e-estados-de-jogo.md`, critério 11:*
 
-- [ ] **GIVEN** Jogando, **WHEN** o menu de pausa e a perda de foco pedem pausa e depois o foco volta, **THEN** o jogo continua pausado (pedidos_pausa = 1) até o menu ser fechado
+- [x] **GIVEN** Jogando, **WHEN** o menu de pausa e a perda de foco pedem pausa e depois o foco volta, **THEN** o jogo continua pausado (pedidos_pausa = 1) até o menu ser fechado
 
 ---
 
@@ -84,7 +84,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Bootstrap/PauseRequestTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 294/294 — production/qa/evidence/sprint-003-editmode.xml
 
 ---
 
@@ -92,3 +92,14 @@
 
 - Depends on: `production/epics/bootstrap/story-001-fila-de-transicoes-com-prioridade.md`
 - Unlocks: `production/epics/bootstrap/story-003-pausa-recusada-fora-de-jogando.md`, `production/epics/bootstrap/story-004-escala-de-tempo-f1.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-25
+**Criteria**: 1/1 passing
+**Test Evidence**: `production/qa/evidence/sprint-003-editmode.xml`
+**Reviewed by**: implementação pelo Codex; revisão de código e de QA pelo Igris no Claude Code, independente do implementador. EditMode 294/294, Check-Assemblies OK (13 asmdefs).
+
+## Calls beyond the design
+
+- FocusPauseAdapter recebe o foco encaminhado pelo GameRoot, sem evento estático. Pedidos de pausa entram numa fila e só valem no ResolvePending do quadro seguinte.

@@ -23,7 +23,7 @@ namespace Realm.Foundation.Actors
     /// foreach (int slot in registry.ActiveSlots) { ActorId id = registry.FromSlot(slot); }
     /// </code>
     /// </example>
-    public sealed class ActorRegistry : IActorRegistry, IFactionQuery
+    public sealed class ActorRegistry : IActorRegistry, IFactionQuery, IActorQueue
     {
         /// <summary>Slot do ambiente, o atacante 0 do ADR-001.</summary>
         public const int EnvironmentSlot = 0;

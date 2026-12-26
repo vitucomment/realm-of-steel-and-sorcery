@@ -14,13 +14,18 @@ namespace Realm.Foundation.Abstractions
         /// <summary>Duração do passo em segundos de jogo (1/60).</summary>
         public readonly float Dt;
 
+        /// <summary>Fim do passo no relógio real, para consumir bordas de entrada até esse instante.</summary>
+        public readonly double RealEndTime;
+
         /// <summary>Cria os dados de um passo.</summary>
         /// <param name="index">Índice do passo.</param>
         /// <param name="dt">Duração do passo, em segundos.</param>
-        public SimTick(long index, float dt)
+        /// <param name="realEndTime">Instante final em segundos reais.</param>
+        public SimTick(long index, float dt, double realEndTime = 0)
         {
             Index = index;
             Dt = dt;
+            RealEndTime = realEndTime;
         }
     }
 }

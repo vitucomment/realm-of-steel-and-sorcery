@@ -1,7 +1,7 @@
 # Story 007: O orquestrador do LateUpdate chama as etapas 1 a 7 na ordem fixa, com alpha na interpolação e flush só quando nenhum passo rodou
 
 > **Epic**: Bootstrap e estados de jogo
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: M
@@ -32,7 +32,7 @@
 
 *Do ADR-003 §4 ("Depois do laço, em `LateUpdate`") — sem critério próprio no GDD:*
 
-- [ ] O orquestrador chama, a cada quadro, as etapas 1 (`IInterpolated.Interpolate(alpha)`), 2 (pose), 3 (peças presas a ossos), 4 (câmera), 5 (flush de eventos → liberações → nascimentos, só se nenhum passo rodou no quadro), 6 (despachante de apresentação) e 7 (`IUiFrameDriver.LateTick`), nessa ordem, sem alocar
+- [x] O orquestrador chama, a cada quadro, as etapas 1 (`IInterpolated.Interpolate(alpha)`), 2 (pose), 3 (peças presas a ossos), 4 (câmera), 5 (flush de eventos → liberações → nascimentos, só se nenhum passo rodou no quadro), 6 (despachante de apresentação) e 7 (`IUiFrameDriver.LateTick`), nessa ordem, sem alocar
 
 ---
 
@@ -87,7 +87,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Bootstrap/LateFrameOrchestratorTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 294/294 — production/qa/evidence/sprint-003-editmode.xml
 
 ---
 
@@ -95,3 +95,14 @@
 
 - Depends on: `production/epics/bootstrap/story-006-simulation-loop-passo-fixo.md`
 - Unlocks: `production/epics/bootstrap/story-010-composicao-e-ordem-de-inicializacao.md`, `production/epics/bootstrap/story-024-game-time-bridge.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-25
+**Criteria**: 1/1 passing
+**Test Evidence**: `production/qa/evidence/sprint-003-editmode.xml`
+**Reviewed by**: implementação pelo Codex; revisão de código e de QA pelo Igris no Claude Code, independente do implementador. EditMode 294/294, Check-Assemblies OK (13 asmdefs).
+
+## Calls beyond the design
+
+- LateStage usa o número da etapa como valor. Câmera e UI são únicas (duplicata lança exceção). As etapas 1 e 5 são executadas pelo próprio SimulationLoop.

@@ -9,6 +9,7 @@
         "Realm.Foundation.Events",
         "Realm.Foundation.Actors",
         "Realm.Foundation.Catalog",
+        "Realm.Foundation.Bootstrap",
         "Realm.Tests.Support",
         "Realm.Tooling.Editor"
     ],

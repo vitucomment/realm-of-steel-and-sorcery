@@ -1,7 +1,7 @@
 # Story 006: O SimulationLoop executa Tick(1/60) pelo acumulador double, na ordem das etapas 0 a 6b, com teto de passos e descarte do excesso
 
 > **Epic**: Bootstrap e estados de jogo
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: L
@@ -34,7 +34,7 @@
 
 *Do ADR-003 §4 e Implementation Guidelines (sem critério próprio no GDD):*
 
-- [ ] O `SimulationLoop` soma `unscaledDelta × GameScale` a um acumulador `double`, executa `Tick(1/60)` enquanto houver ao menos 1/60 s acumulado e `passos < max_passos_por_quadro`, chama os `ISimulationStep` registrados na ordem das etapas 0, 1, 2, 3, 3b, 4, 5, 6 e 6b (dentro da etapa, na ordem do `BootstrapConfig`), descarta o excesso com aviso quando o teto corta passos, expõe `alpha = acumulador / (1/60)` e não aloca por passo
+- [x] O `SimulationLoop` soma `unscaledDelta × GameScale` a um acumulador `double`, executa `Tick(1/60)` enquanto houver ao menos 1/60 s acumulado e `passos < max_passos_por_quadro`, chama os `ISimulationStep` registrados na ordem das etapas 0, 1, 2, 3, 3b, 4, 5, 6 e 6b (dentro da etapa, na ordem do `BootstrapConfig`), descarta o excesso com aviso quando o teto corta passos, expõe `alpha = acumulador / (1/60)` e não aloca por passo
 
 ---
 
@@ -100,7 +100,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Bootstrap/SimulationLoopTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 294/294 — production/qa/evidence/sprint-003-editmode.xml
 
 ---
 
@@ -108,3 +108,14 @@
 
 - Depends on: `production/epics/bootstrap/story-004-escala-de-tempo-f1.md`, `production/epics/estrutura/story-003-step-event-channel-buffer-duplo.md`
 - Unlocks: `production/epics/bootstrap/story-007-orquestrador-do-late-update.md`, `production/epics/bootstrap/story-008-passo-manual-de-debug.md`, `production/epics/bootstrap/story-010-composicao-e-ordem-de-inicializacao.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-25
+**Criteria**: 1/1 passing
+**Test Evidence**: `production/qa/evidence/sprint-003-editmode.xml`
+**Reviewed by**: implementação pelo Codex; revisão de código e de QA pelo Igris no Claude Code, independente do implementador. EditMode 294/294, Check-Assemblies OK (13 asmdefs).
+
+## Calls beyond the design
+
+- SimStage com valores fixos (PhysicsSync = 7, EventFlush = 8) e ordem do ADR por tabela. Dentro da etapa, a ordem é a do array entregue pela composição (o BootstrapConfig não lista passos). Exceções só são capturadas em 6b. PhysicsSyncStep põe Physics.simulationMode = Script sem chamar Simulate. RequestSingleStep devolve false até bootstrap-008. SimTick ganhou RealEndTime. ProjectSettings/DynamicsManager.asset foi reserializado pela Unity 6.7.

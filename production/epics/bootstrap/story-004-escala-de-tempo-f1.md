@@ -1,7 +1,7 @@
 # Story 004: A escala F1 vale 0,1 com lentidões 0,1 e 0,5, sobe ao piso 0,05 com pedido 0,0 e é 0 com pausa ativa
 
 > **Epic**: Bootstrap e estados de jogo
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: S
@@ -32,7 +32,7 @@
 
 *Do GDD `design/gdd/bootstrap-e-estados-de-jogo.md`, critério 13 (F1):*
 
-- [ ] **GIVEN** pedidos de lentidão 0.1 e 0.5, **WHEN** a escala é calculada, **THEN** = 0.1. **GIVEN** um pedido 0.0, **THEN** = 0.05. **GIVEN** pausa ativa, **THEN** = 0 independentemente dos pedidos
+- [x] **GIVEN** pedidos de lentidão 0.1 e 0.5, **WHEN** a escala é calculada, **THEN** = 0.1. **GIVEN** um pedido 0.0, **THEN** = 0.05. **GIVEN** pausa ativa, **THEN** = 0 independentemente dos pedidos
 
 ---
 
@@ -85,7 +85,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Bootstrap/GameScaleFormulaTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 294/294 — production/qa/evidence/sprint-003-editmode.xml
 
 ---
 
@@ -93,3 +93,14 @@
 
 - Depends on: `production/epics/bootstrap/story-002-pausa-por-pedidos-e-foco.md`
 - Unlocks: `production/epics/bootstrap/story-005-lentidao-em-tempo-de-jogo.md`, `production/epics/bootstrap/story-006-simulation-loop-passo-fixo.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-25
+**Criteria**: 1/1 passing
+**Test Evidence**: `production/qa/evidence/sprint-003-editmode.xml`
+**Reviewed by**: implementação pelo Codex; revisão de código e de QA pelo Igris no Claude Code, independente do implementador. EditMode 294/294, Check-Assemblies OK (13 asmdefs).
+
+## Calls beyond the design
+
+- O piso de lentidão vale antes do multiplicador F1 de depuração, que fica limitado a [0,1; 4] e só existe em build de desenvolvimento.

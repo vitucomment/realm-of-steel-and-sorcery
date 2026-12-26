@@ -1,12 +1,12 @@
 # Story 001: Carregar cena e morte do jogador no mesmo quadro levam a Derrota, com a carga descartada e registrada
 
 > **Epic**: Bootstrap e estados de jogo
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: M
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: —
+> **Last Updated**: 2026-12-25
 
 ## Context
 
@@ -32,7 +32,7 @@
 
 *Do GDD `design/gdd/bootstrap-e-estados-de-jogo.md`, critério 6:*
 
-- [ ] **GIVEN** o estado Jogando, **WHEN** chegam no mesmo quadro um pedido Carregar cena e um evento de morte do jogador, **THEN** o estado vai para Derrota e o pedido de carga é descartado com registro
+- [x] **GIVEN** o estado Jogando, **WHEN** chegam no mesmo quadro um pedido Carregar cena e um evento de morte do jogador, **THEN** o estado vai para Derrota e o pedido de carga é descartado com registro
 
 ---
 
@@ -88,7 +88,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Bootstrap/GameStateMachineTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 294/294 — production/qa/evidence/sprint-003-editmode.xml
 
 ---
 
@@ -96,3 +96,14 @@
 
 - Depends on: `production/epics/estrutura/story-002-realm-foundation-abstractions.md`, `production/epics/estrutura/story-009-nivel-de-api-e-template-de-asmdef.md`
 - Unlocks: `production/epics/bootstrap/story-002-pausa-por-pedidos-e-foco.md`, `production/epics/bootstrap/story-010-composicao-e-ordem-de-inicializacao.md`, `production/epics/bootstrap/story-017-vaga-unica-de-espera-na-carga.md`, `production/epics/bootstrap/story-018-encerrar-durante-carregando.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-25
+**Criteria**: 1/1 passing
+**Test Evidence**: `production/qa/evidence/sprint-003-editmode.xml`
+**Reviewed by**: implementação pelo Codex; revisão de código e de QA pelo Igris no Claude Code, independente do implementador. EditMode 294/294, Check-Assemblies OK (13 asmdefs).
+
+## Calls beyond the design
+
+- Fila fixa de 32 pedidos; cheia, descarta o de menor prioridade (no empate, o mais novo) e Quit nunca é descartado nem registrado. Prioridade avaliada no estado da resolução. DiagnosticDetail = destino << 8 | motivo.

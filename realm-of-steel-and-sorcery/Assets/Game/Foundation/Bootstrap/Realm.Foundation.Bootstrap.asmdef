@@ -1,0 +1,17 @@
+{
+    "name": "Realm.Foundation.Bootstrap",
+    "rootNamespace": "Realm.Foundation.Bootstrap",
+    "references": [
+        "Realm.Shared",
+        "Realm.Foundation.Abstractions"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
