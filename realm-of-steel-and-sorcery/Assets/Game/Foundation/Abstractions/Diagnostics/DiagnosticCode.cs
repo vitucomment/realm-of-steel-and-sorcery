@@ -72,5 +72,8 @@ namespace Realm.Foundation.Abstractions
 
         /// <summary>Excesso de passos descartado ao atingir o teto do quadro.</summary>
         StepsClipped = 17,
+
+        /// <summary>Passo manual de debug recusado: fora de Jogando ou com pausa que não é só de debug.</summary>
+        SingleStepRejected = 18,
     }
 }

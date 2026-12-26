@@ -53,6 +53,9 @@ namespace Realm.Foundation.Bootstrap
         /// <summary>Quantidade de pedidos aceitos ainda não descartados.</summary>
         public int PauseCount => _active.Count;
 
+        /// <summary>O último ResolvePauses viu o estado Jogando.</summary>
+        internal bool IsPlaying => _playing;
+
         /// <inheritdoc/>
         public bool IsPaused => PauseCount != 0;
 

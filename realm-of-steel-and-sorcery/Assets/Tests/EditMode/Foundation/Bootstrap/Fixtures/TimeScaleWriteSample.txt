@@ -1,0 +1,25 @@
+// Controle positivo da bootstrap-009: as linhas marcadas com WRITE devem ser achadas.
+public class Sample
+{
+    void Writes()
+    {
+        Time.timeScale = 0f; // WRITE
+        Time . timeScale+=1; // WRITE
+        UnityEngine.Time.timeScale *= 2f; // WRITE
+        Time.timeScale /= 2f; // WRITE
+        Time.timeScale -= 0.5f; // WRITE
+        Time.fixedDeltaTime = 1f / 60f; // WRITE
+        UnityEngine.Time.fixedDeltaTime += 0.01f; // WRITE
+    }
+
+    void Reads()
+    {
+        var s = Time.timeScale;
+        bool b = s == Time.timeScale || Time.fixedDeltaTime <= 1f || Time.timeScale != 0f;
+        // Time.timeScale = 0f; comentário não conta
+        /* Time.fixedDeltaTime = 1f; bloco também não */
+        string t = "Time.timeScale = 0";
+        string v = @"Time.fixedDeltaTime = 1 "" ainda string";
+        char c = '"';
+    }
+}

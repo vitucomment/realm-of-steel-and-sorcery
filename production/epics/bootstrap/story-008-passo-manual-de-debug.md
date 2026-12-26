@@ -1,7 +1,7 @@
 # Story 008: Em Jogando com pausa só de debug, F5 injeta um passo de 1/60 s sem liberar gameplay; com perda de foco junto, F5 não avança nem deixa pedido
 
 > **Epic**: Bootstrap e estados de jogo
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: S
@@ -31,7 +31,7 @@
 
 *Do GDD `design/gdd/bootstrap-e-estados-de-jogo.md`, critério 24:*
 
-- [ ] Em Jogando, pausar apenas por debug. F5 injeta um passo de 1/60 s sem liberar gameplay. Com perda de foco simultânea, F5 não avança nem deixa pedido para a volta do foco
+- [x] Em Jogando, pausar apenas por debug. F5 injeta um passo de 1/60 s sem liberar gameplay. Com perda de foco simultânea, F5 não avança nem deixa pedido para a volta do foco
 
 ---
 
@@ -80,7 +80,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Bootstrap/ManualStepTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 305/305 — production/qa/evidence/sprint-004-editmode.xml
 
 ---
 
@@ -88,3 +88,16 @@
 
 - Depends on: `production/epics/bootstrap/story-006-simulation-loop-passo-fixo.md`, `production/epics/bootstrap/story-002-pausa-por-pedidos-e-foco.md`
 - Unlocks: `production/epics/bootstrap/story-032-extensao-devtools-do-bootstrap.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-25
+**Criteria**: 1/1 passing
+**Test Evidence**: `production/qa/evidence/sprint-004-editmode.xml`
+**Reviewed by**: implementação e revisão pelo Igris no Claude Code (modo autônomo autorizado por Victor). EditMode 305/305.
+
+## Calls beyond the design
+
+- O pedido recusado gera o diagnóstico novo SingleStepRejected (18). As condições são conferidas no pedido e de novo no Advance, depois da fila do quadro, o que cobre a perda de foco que chega após o aceite.
+- Alpha fica em 1 depois do passo manual até o próximo passo normal, e não só no quadro do passo, para a pose visual não voltar à fração antiga do acumulador.
+- O mapa de gameplay não existe ainda (bootstrap-023). O passo manual não toca em input; o teste confere GameScale = 0.

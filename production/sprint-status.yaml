@@ -9,74 +9,83 @@
 #   done           ↔  Complete
 #   blocked        ↔  Blocked
 
-sprint: 3
-goal: "Resolver transições e pausa antes da simulação de passo fixo e ordenar a apresentação do quadro."
-start: "2026-12-25"
-end: "2027-01-07"
+sprint: 4
+goal: "Compor o jogo pela cena Bootstrap, fechar os casos de carga e encerramento e ligar o registro de atores ao laço."
+start: "2026-12-26"
+end: "2027-01-08"
 generated: "2026-12-25"
 updated: "2026-12-25"
 
 stories:
-  - id: "bootstrap-001"
-    name: "Carregar cena e morte do jogador no mesmo quadro levam a Derrota, com a carga descartada e registrada"
-    file: "production/epics/bootstrap/story-001-fila-de-transicoes-com-prioridade.md"
-    priority: must-have
-    status: done
-    owner: "engine-programmer"
-    estimate_days: 1
-    blocker: ""
-    completed: "2026-12-25"
-  - id: "bootstrap-002"
-    name: "Com pausa pedida pelo menu e pela perda de foco, a volta do foco deixa o jogo pausado até o menu fechar"
-    file: "production/epics/bootstrap/story-002-pausa-por-pedidos-e-foco.md"
-    priority: must-have
-    status: done
-    owner: "engine-programmer"
-    estimate_days: 1
-    blocker: ""
-    completed: "2026-12-25"
-  - id: "bootstrap-003"
-    name: "Pedido de pausa em Carregando, Derrota ou Menu principal é descartado e pedidos_pausa continua 0"
-    file: "production/epics/bootstrap/story-003-pausa-recusada-fora-de-jogando.md"
+  - id: "bootstrap-008"
+    name: "Em Jogando com pausa só de debug, F5 injeta um passo de 1/60 s sem liberar gameplay; com perda de foco junto, F5 não avança nem deixa pedido"
+    file: "production/epics/bootstrap/story-008-passo-manual-de-debug.md"
     priority: must-have
     status: done
     owner: "engine-programmer"
     estimate_days: 0.5
     blocker: ""
     completed: "2026-12-25"
-  - id: "bootstrap-004"
-    name: "A escala F1 vale 0,1 com lentidões 0,1 e 0,5, sobe ao piso 0,05 com pedido 0,0 e é 0 com pausa ativa"
-    file: "production/epics/bootstrap/story-004-escala-de-tempo-f1.md"
+  - id: "bootstrap-009"
+    name: "Um teste de varredura não encontra escrita direta na escala de tempo da engine fora do Bootstrap"
+    file: "production/epics/bootstrap/story-009-varredura-de-escrita-na-escala.md"
     priority: must-have
     status: done
     owner: "engine-programmer"
     estimate_days: 0.5
     blocker: ""
     completed: "2026-12-25"
-  - id: "bootstrap-005"
-    name: "Uma lentidão de 0,2 s pausada aos 0,1 s por 5 s continua por mais 0,1 s ao despausar"
-    file: "production/epics/bootstrap/story-005-lentidao-em-tempo-de-jogo.md"
+  - id: "bootstrap-017"
+    name: "Dois pedidos Carregar cena (A, depois B) em Carregando resultam em só B carregada ao fim da carga atual"
+    file: "production/epics/bootstrap/story-017-vaga-unica-de-espera-na-carga.md"
     priority: must-have
-    status: done
+    status: ready-for-dev
     owner: "engine-programmer"
     estimate_days: 0.5
     blocker: ""
-    completed: "2026-12-25"
-  - id: "bootstrap-006"
-    name: "O SimulationLoop executa Tick(1/60) pelo acumulador double, na ordem das etapas 0 a 6b, com teto de passos e descarte do excesso"
-    file: "production/epics/bootstrap/story-006-simulation-loop-passo-fixo.md"
+    completed: ""
+  - id: "bootstrap-018"
+    name: "Encerrar em Carregando espera a carga terminar (ou estourar o timeout) antes de entrar em Encerrando"
+    file: "production/epics/bootstrap/story-018-encerrar-durante-carregando.md"
     priority: must-have
-    status: done
+    status: ready-for-dev
+    owner: "engine-programmer"
+    estimate_days: 0.5
+    blocker: ""
+    completed: ""
+  - id: "bootstrap-010"
+    name: "Com a ordem 6 → 1 → 52 → 56 na configuração, os serviços inicializam nessa ordem, registrada no log, e o estado vai para Carregando"
+    file: "production/epics/bootstrap/story-010-composicao-e-ordem-de-inicializacao.md"
+    priority: must-have
+    status: ready-for-dev
     owner: "engine-programmer"
     estimate_days: 2.5
     blocker: ""
-    completed: "2026-12-25"
-  - id: "bootstrap-007"
-    name: "O orquestrador do LateUpdate chama as etapas 1 a 7 na ordem fixa, com alpha na interpolação e flush só quando nenhum passo rodou"
-    file: "production/epics/bootstrap/story-007-orquestrador-do-late-update.md"
+    completed: ""
+  - id: "bootstrap-011"
+    name: "Um serviço obrigatório que falha leva a Erro com o nome do serviço, sem carregar cena de jogo"
+    file: "production/epics/bootstrap/story-011-servico-obrigatorio-falha.md"
     priority: must-have
-    status: done
+    status: ready-for-dev
+    owner: "engine-programmer"
+    estimate_days: 0.5
+    blocker: ""
+    completed: ""
+  - id: "bootstrap-012"
+    name: "Uma sessão de Play Mode terminada com pausa ativa começa a seguinte, sem recarga de domínio, com pedidos_pausa = 0 e escala 1"
+    file: "production/epics/bootstrap/story-012-zerar-estado-sem-recarga-de-dominio.md"
+    priority: must-have
+    status: ready-for-dev
     owner: "engine-programmer"
     estimate_days: 1
     blocker: ""
-    completed: "2026-12-25"
+    completed: ""
+  - id: "atores-012"
+    name: "Instalado no SceneContext da arena, o registro aplica a fila na etapa 0 de cada Tick e, em quadro sem passo, no LateUpdate depois do flush 6b"
+    file: "production/epics/atores/story-012-pre-passo-no-tick-e-no-late-update.md"
+    priority: must-have
+    status: ready-for-dev
+    owner: "engine-programmer"
+    estimate_days: 1
+    blocker: ""
+    completed: ""

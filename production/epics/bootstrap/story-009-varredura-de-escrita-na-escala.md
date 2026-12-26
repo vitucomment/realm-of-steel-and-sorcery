@@ -1,7 +1,7 @@
 # Story 009: Um teste de varredura não encontra escrita direta na escala de tempo da engine fora do Bootstrap
 
 > **Epic**: Bootstrap e estados de jogo
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: S
@@ -30,7 +30,7 @@
 
 *Do GDD `design/gdd/bootstrap-e-estados-de-jogo.md`, critério 17:*
 
-- [ ] **GIVEN** um sistema qualquer, **WHEN** ele tenta mudar a escala de tempo da engine por fora do Bootstrap, **THEN** um teste de varredura do código não encontra nenhuma escrita direta em `Time.timeScale` fora do Bootstrap, nem nenhuma escrita em `Time.fixedDeltaTime` em lugar nenhum, inclusive no Bootstrap (decisão 17 do lote do TD)
+- [x] **GIVEN** um sistema qualquer, **WHEN** ele tenta mudar a escala de tempo da engine por fora do Bootstrap, **THEN** um teste de varredura do código não encontra nenhuma escrita direta em `Time.timeScale` fora do Bootstrap, nem nenhuma escrita em `Time.fixedDeltaTime` em lugar nenhum, inclusive no Bootstrap (decisão 17 do lote do TD)
 
 ---
 
@@ -79,7 +79,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Bootstrap/TimeScaleWriteScanTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 305/305 — production/qa/evidence/sprint-004-editmode.xml
 
 ---
 
@@ -87,3 +87,15 @@
 
 - Depends on: `production/epics/estrutura/story-008-asmdefs-de-teste-e-execucao-cli.md`
 - Unlocks: nenhuma story deste épico diretamente
+
+## Completion Notes
+
+**Completed**: 2026-12-25
+**Criteria**: 1/1 passing
+**Test Evidence**: `production/qa/evidence/sprint-004-editmode.xml`
+**Reviewed by**: implementação e revisão pelo Igris no Claude Code (modo autônomo autorizado por Victor). EditMode 305/305.
+
+## Calls beyond the design
+
+- O varredor fica no assembly de testes e troca comentários, strings, strings verbatim e interpoladas e chars por espaços antes da regex. Strings interpoladas com strings aninhadas nas chaves podem confundir o varredor, mas só gerariam falso positivo, nunca falso negativo em código real.
+- Escrita indireta (using static, reflexão) continua com o /code-review, como prevê a story.

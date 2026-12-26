@@ -19,6 +19,8 @@ namespace Realm.Foundation.Bootstrap
         private readonly Action[] _flushChannels;
         private readonly IDiagnosticSink _diagnostics;
         private readonly IActorQueue _actorQueue;
+        private bool _singleStepPending;
+        private bool _holdManualAlpha;
 
         /// <summary>Congela a composição. Ex.: new SimulationLoop(clock, config.MaxStepsPerFrame, steps).</summary>
         public SimulationLoop(GameClock clock, int maxStepsPerFrame, ISimulationStep[] steps = null,
@@ -61,7 +63,20 @@ namespace Realm.Foundation.Bootstrap
         /// <inheritdoc/>
         public void SetDebugTimeScale(float multiplier) => _clock.SetDebugTimeScale(multiplier);
         /// <inheritdoc/>
-        public bool RequestSingleStep() => false; // O estado Jogando passa a autorizar o pedido em bootstrap-008.
+        /// <remarks>Aceito só em Jogando com a pausa de debug como único pedido ativo. Vários pedidos no
+        /// mesmo quadro executam um único passo; o recusado é descartado na hora, com diagnóstico.</remarks>
+        public bool RequestSingleStep()
+        {
+            if (CanSingleStep())
+            {
+                _singleStepPending = true;
+                return true;
+            }
+            _diagnostics?.Report(DiagnosticCode.SingleStepRejected, ActorId.None, _clock.PauseCount);
+            return false;
+        }
+
+        private bool CanSingleStep() => _clock.IsPlaying && _clock.OnlyDebugPause;
 
         /// <summary>Avança o quadro. Ex.: loop.Advance(1.0 / 30.0).</summary>
         public void Advance(double unscaledDelta)
@@ -82,6 +97,25 @@ namespace Realm.Foundation.Bootstrap
             Alpha = (float)(Accumulator / StepSeconds);
             for (int i = 1; i <= count; i++)
                 Tick(Math.Min(_clock.UiTime, frameStart + (i * StepSeconds - previous) / scale));
+            if (count > 0) _holdManualAlpha = false;
+
+            // Passo manual de debug (ADR-003 §4): depois da fila de transições, fora do acumulador.
+            // As condições são conferidas de novo, porque a fila deste quadro pode ter mudado as pausas.
+            if (_singleStepPending)
+            {
+                _singleStepPending = false;
+                if (CanSingleStep())
+                {
+                    Tick(_clock.UiTime);
+                    _holdManualAlpha = true;
+                }
+                else
+                {
+                    _diagnostics?.Report(DiagnosticCode.SingleStepRejected, ActorId.None, _clock.PauseCount);
+                }
+            }
+            // Depois de um passo manual a pose lógica já é a final: alpha fica em 1 até um passo normal.
+            if (_holdManualAlpha) Alpha = 1f;
 
             if (available > count)
             {
