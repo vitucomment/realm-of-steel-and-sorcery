@@ -8,7 +8,8 @@ namespace Realm.Foundation.Animation
     /// Núcleo de tempo do ActionPlayer de um ator, em C# puro (ADR-002). Guarda <c>t_acao</c> em double e
     /// <c>quadro_ref</c> (F2) e é a fonte única de tempo de combate desse ator (<see cref="IActionClock"/>).
     /// O fim natural é registrado no passo em que o tempo chega ao fim e só sai em <see cref="FlushFinished"/>,
-    /// chamado no lote do fim da etapa 3; nunca no meio de <see cref="Tick"/>.
+    /// chamado no lote do fim da etapa 3; nunca no meio de <see cref="Tick"/>. Os eventos de quadro (F4) também
+    /// são juntados em <see cref="Tick"/> e entregues por <see cref="FlushStep"/>, antes do fim de ação.
     /// </summary>
     /// <example>
     /// <code>
@@ -20,16 +21,24 @@ namespace Realm.Foundation.Animation
     /// </example>
     public sealed class ActionPlayerCore : IActionClock
     {
+        /// <summary>Capacidade padrão do lote de eventos de quadro por passo.</summary>
+        public const int DefaultEventCapacity = 16;
+
         private readonly ActionFinished[] _finishedBuffer = new ActionFinished[1];
+        private readonly FrameEventBatch _events;
         private ActionPlayback _playback;
+        private double _absoluteTime;
+        private long _previousAbsoluteFrame = FrameEventCursor.StartFrame;
         private bool _finishPending;
         private bool _ended;
 
         /// <summary>Cria o núcleo do ator, sem ação (quadro 0).</summary>
         /// <param name="actorId">Ator dono deste relógio.</param>
-        public ActionPlayerCore(ActorId actorId)
+        /// <param name="eventCapacity">Capacidade declarada do lote de eventos de quadro por passo.</param>
+        public ActionPlayerCore(ActorId actorId, int eventCapacity = DefaultEventCapacity)
         {
             ActorId = actorId;
+            _events = new FrameEventBatch(eventCapacity);
             CurrentAction = ActionId.None;
         }
 
@@ -54,6 +63,12 @@ namespace Realm.Foundation.Animation
         /// <summary>A ação corrente chegou ao fim natural (sem loop) e o tempo está travado na duração.</summary>
         public bool HasEnded => _ended;
 
+        /// <summary>Eventos de quadro juntados desde o último flush, em ordem.</summary>
+        public ReadOnlySpan<FrameEvent> PendingFrameEvents => _events.AsSpan();
+
+        /// <summary>Eventos descartados por lote cheio desde a criação (diagnóstico).</summary>
+        public int DroppedFrameEvents => _events.Dropped;
+
         /// <summary>Começa uma ação do tempo 0. Descarta um fim ainda não entregue da ação anterior.</summary>
         /// <param name="actionId">Ação a tocar.</param>
         /// <param name="playback">Dados de reprodução.</param>
@@ -63,6 +78,8 @@ namespace Realm.Foundation.Animation
             _playback = playback ?? throw new ArgumentNullException(nameof(playback));
             CurrentAction = actionId;
             ActionTime = 0.0;
+            _absoluteTime = 0.0;
+            _previousAbsoluteFrame = FrameEventCursor.StartFrame;
             ReferenceFrame = 0;
             EffectiveSpeed = 0f;
             _finishPending = false;
@@ -89,7 +106,7 @@ namespace Realm.Foundation.Animation
             EffectiveSpeed = localSpeed * actionSpeed;
             if (_ended) return;
 
-            double time = ActionTime + ActionTimeMath.Advance(gameDelta, localSpeed, actionSpeed);
+            double time = _absoluteTime + ActionTimeMath.Advance(gameDelta, localSpeed, actionSpeed);
             double duration = _playback.Duration;
             if (!_playback.Loop && time >= duration - ActionTimeMath.EndEpsilon)
             {
@@ -98,8 +115,47 @@ namespace Realm.Foundation.Animation
                 _finishPending = true;
             }
 
-            ActionTime = time;
-            ReferenceFrame = ActionTimeMath.ReferenceFrame(time);
+            _absoluteTime = time;
+            long absoluteFrame = (long)Math.Floor(time * ActionTimeMath.ReferenceRate + ActionTimeMath.FrameEpsilon);
+            FrameEventCursor.Collect(_playback.Events, _playback.LoopFrames, _previousAbsoluteFrame, absoluteFrame,
+                ActorId, CurrentAction, _events);
+            if (absoluteFrame > _previousAbsoluteFrame) _previousAbsoluteFrame = absoluteFrame;
+
+            if (_playback.Loop)
+            {
+                int n = _playback.LoopFrames;
+                ReferenceFrame = (int)(absoluteFrame % n);
+                double local = time - Math.Floor(time / duration) * duration;
+                ActionTime = local < duration ? local : 0.0;
+            }
+            else
+            {
+                ActionTime = time;
+                ReferenceFrame = (int)absoluteFrame;
+            }
+        }
+
+        /// <summary>
+        /// Entrega do fim do passo: primeiro os eventos de quadro a <paramref name="frameEvents"/>, depois o fim
+        /// natural a <paramref name="finished"/> (um evento no último quadro sai antes do fim, GDD 4). Esvazia os dois.
+        /// </summary>
+        /// <param name="frameEvents">Destino dos eventos de quadro.</param>
+        /// <param name="finished">Destino do fim de ação.</param>
+        public void FlushStep(IFrameEventSink frameEvents, IActionFinishedSink finished)
+        {
+            FlushFrameEvents(frameEvents);
+            FlushFinished(finished);
+        }
+
+        /// <summary>Entrega os eventos de quadro juntados, se houver, e esvazia o lote.</summary>
+        /// <param name="sink">Destino.</param>
+        /// <returns>Verdadeiro se houve entrega.</returns>
+        public bool FlushFrameEvents(IFrameEventSink sink)
+        {
+            if (_events.Count == 0) return false;
+            sink.OnFrameEvents(_events.AsSpan());
+            _events.Clear();
+            return true;
         }
 
         /// <summary>

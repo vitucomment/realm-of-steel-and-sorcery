@@ -30,11 +30,11 @@ stories:
     name: "Eventos de quadro nunca pulam, com queda de quadros e em loop"
     file: "production/epics/animacao/story-002-eventos-de-quadro-nunca-pulam.md"
     priority: must-have
-    status: ready-for-dev
+    status: done
     owner: "gameplay-programmer"
     estimate_days: 1
     blocker: ""
-    completed: ""
+    completed: "2026-12-26"
   - id: "locomocao-006"
     name: "F2 — parado chega ao trote em 0.24 s, para em 0.16 s e inverte em 0.40 s"
     file: "production/epics/locomocao/story-006-f2-aceleracao-parada-e-inversao.md"

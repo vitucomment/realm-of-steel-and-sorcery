@@ -1,12 +1,12 @@
 # Story 002: Eventos de quadro nunca pulam, com queda de quadros e em loop
 
 > **Epic**: Controlador de animação (ActionPlayer)
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: M
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: 2026-12-25 (lote do TD)
+> **Last Updated**: 2026-12-26
 
 ## Context
 
@@ -32,7 +32,7 @@
 
 *Do GDD `design/gdd/controlador-de-animacao.md`, critério 2:*
 
-- [ ] **GIVEN** eventos nos quadros 0, 12 e 14, **WHEN** a ação é avançada com passos que vão de 10 direto para 14, **THEN** disparam 0 (no início), depois 12 e 14 no mesmo passo, nessa ordem (F4). Em loop de 48 quadros, congelar em 46 e avançar até 50 após retomar. Exigir silêncio durante a pausa e eventos 47, 0 e 2 uma vez cada, nessa ordem.
+- [x] **GIVEN** eventos nos quadros 0, 12 e 14, **WHEN** a ação é avançada com passos que vão de 10 direto para 14, **THEN** disparam 0 (no início), depois 12 e 14 no mesmo passo, nessa ordem (F4). Em loop de 48 quadros, congelar em 46 e avançar até 50 após retomar. Exigir silêncio durante a pausa e eventos 47, 0 e 2 uma vez cada, nessa ordem.
 
 ---
 
@@ -87,7 +87,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Animation/FrameEventCursorTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] Created and passing (11 casos)
 
 ---
 
@@ -95,3 +95,18 @@
 
 - Depends on: `production/epics/animacao/story-001-acao-termina-no-tempo-e-quadro-certos.md`
 - Unlocks: `production/epics/animacao/story-005-acao-interrompida-nao-dispara-eventos-futuros.md`, `production/epics/animacao/story-013-mesma-acao-mesmos-quadros-para-jogador-e-inimigo.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-26
+**Criteria**: FrameEventCursorTests: evento 0 no primeiro passo e 12, 14 no mesmo lote no salto 10 → 14; loop de 48 congelado em 46 sem eventos e depois 47, 0, 2 uma vez cada com quadro local; passo que atravessa dois ciclos emite cada ocorrência em ordem; mesmo quadro na ordem da lista; intervalo semiaberto; evento no último quadro antes do ActionFinished — passing
+**Test Evidence**: `production/qa/evidence/sprint-010-editmode.xml`
+**Reviewed by**: implementação e revisão pelo Igris no Claude Code (modo autônomo autorizado por Victor). EditMode 630/630, Check-Assemblies OK.
+
+## Calls beyond the design
+
+- O núcleo guarda o tempo absoluto (soma dos ciclos) para detectar eventos; `ActionTime` e `ReferenceFrame` do `IActionClock` continuam locais ao ciclo.
+- `ActionFrameEvent { ReferenceFrame, Id }` é o evento dos dados; `ActionPlayback.Create` copia e ordena de forma estável e recusa quadro fora da ação (em loop, fora de [0, N)) e loop mais curto que um quadro de referência.
+- `FrameEventBatch` com capacidade padrão 16 por ator e passo; o excedente é descartado e contado em `DroppedFrameEvents` (diagnóstico para o Debug).
+- `FlushStep(eventos, fins)` entrega os eventos antes do fim de ação; o serviço da story 004 monta o lote de todos os atores.
+- "Congelar" no teste é delta 0; `EffectiveSpeed` só passa a refletir a pausa com a F1 completa (story 003).
