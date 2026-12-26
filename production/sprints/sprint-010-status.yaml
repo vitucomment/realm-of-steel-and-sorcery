@@ -57,11 +57,11 @@ stories:
     name: "Instantâneo de entrada por passo com intenção, correndo, yaw e alvo travado"
     file: "production/epics/input/story-009-instantaneo-de-entrada-e-correndo.md"
     priority: must-have
-    status: ready-for-dev
+    status: done
     owner: "gameplay-programmer"
     estimate_days: 1
     blocker: ""
-    completed: ""
+    completed: "2026-12-26"
   - id: "input-010"
     name: "Toque sem segurar põe o pedido fraco no buffer no quadro do aperto"
     file: "production/epics/input/story-010-toque-sem-segurar-no-quadro-do-aperto.md"

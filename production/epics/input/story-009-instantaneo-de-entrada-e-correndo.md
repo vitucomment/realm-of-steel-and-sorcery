@@ -1,12 +1,12 @@
 # Story 009: Na etapa 1 de cada passo o Input monta um único instantâneo com a intenção, a marca correndo, o yaw e o alvo travado, e todo leitor da simulação vê os mesmos valores naquele passo
 
 > **Epic**: Input e controlador do jogador
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: M
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: 2026-12-25 (lote do TD)
+> **Last Updated**: 2026-12-26
 
 ## Context
 
@@ -32,7 +32,7 @@
 
 *Do ADR-005 (emenda C12) e GDD 1 regras 4 e 5, escopo desta story:*
 
-- [ ] Em cada passo, a etapa 1 lê o `ICameraState` uma vez e publica um instantâneo com intenção (direção no mundo e intensidade, stories 005–008), marca `correndo`, `Yaw` e `ActorId` do alvo travado; se a câmera mudar o yaw entre a etapa 1 e a etapa 3, os leitores do passo continuam vendo o valor copiado, e o `ICameraState` não é lido de novo até a etapa 1 do passo seguinte
+- [x] Em cada passo, a etapa 1 lê o `ICameraState` uma vez e publica um instantâneo com intenção (direção no mundo e intensidade, stories 005–008), marca `correndo`, `Yaw` e `ActorId` do alvo travado; se a câmera mudar o yaw entre a etapa 1 e a etapa 3, os leitores do passo continuam vendo o valor copiado, e o `ICameraState` não é lido de novo até a etapa 1 do passo seguinte
 
 ---
 
@@ -87,7 +87,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Core/Input/InputSnapshotBuilderTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] Created and passing (10 casos)
 
 ---
 
@@ -95,3 +95,18 @@
 
 - Depends on: `production/epics/estrutura/story-002-realm-foundation-abstractions.md` (`InputStepSnapshot`, `IInputSnapshotReader`, `MoveIntent`, `IMoveIntentSink`); `production/epics/input/story-007-teclado-vence-analogico-sem-soma.md`, `production/epics/input/story-008-direcao-no-mundo-pelo-yaw-f2.md`; laço de simulação (etapa 1) do épico bootstrap (`production/epics/bootstrap/`)
 - Unlocks: `production/epics/input/story-015-carregando-sem-pedido-e-intencao-zero.md`, `production/epics/input/story-023-custo-do-input-por-quadro.md`; consumo da intenção em `production/epics/locomocao/` e `production/epics/frame-data/`
+
+## Completion Notes
+
+**Completed**: 2026-12-26
+**Criteria**: InputSnapshotBuilderTests: yaw 30°, alvo 7, W e Shift publicam intenção (0,5; 0,866), Running, CameraYawDeg 30 e LockTarget 7 com uma leitura do ICameraState; câmera a 60° depois da etapa 1 → dois leitores da etapa 3 veem 30° e o contador segue em 1 até o passo seguinte, que lê 60°; sem trava → None; L3 alterna e desliga com intensidade 0; Shift segurado; alternar_correr faz o Shift alternar; dois passos no mesmo quadro leem duas vezes; etapa 1 aquecida não aloca — passing
+**Test Evidence**: `production/qa/evidence/sprint-010-editmode.xml`
+**Reviewed by**: implementação e revisão pelo Igris no Claude Code (modo autônomo autorizado por Victor). EditMode 654/654, Check-Assemblies OK.
+
+## Calls beyond the design
+
+- `IPlayerInputSource` + `PlayerInputFrame` separam a leitura das ações (com engine, `ReadValue` no `Step`) do montador; a fonte concreta sobre `RealmInputActions` fica para o registro de passos de módulo na composição (trecho 6 do M1), junto do registro do `InputSimulationStep`.
+- `PlayerActor` é propriedade definida pela composição no spawn do jogador; com `None`, o instantâneo é montado mas nenhuma intenção é entregue.
+- `alternar_correr` entra como `bool` no construtor (de `InputTuning.ToggleRun`).
+- Alternar `correndo` parado não tem efeito: a alternância é desligada no mesmo passo em que a intensidade é 0.
+- `MoveIntent.FacingTarget` recebe o alvo travado da câmera.
