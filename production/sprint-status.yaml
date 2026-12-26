@@ -57,11 +57,11 @@ stories:
     name: "Três acertos no mesmo passo, em ordem aleatória de chegada, resolvem sempre na mesma ordem (quadro, atacante, alvo, golpe_id) em 100 execuções, com empate e pacote ambiental"
     file: "production/epics/dano/story-002-ordem-deterministica-do-lote.md"
     priority: must-have
-    status: ready-for-dev
+    status: done
     owner: "gameplay-programmer"
     estimate_days: 1
     blocker: ""
-    completed: ""
+    completed: "2026-12-26"
   - id: "debug-002"
     name: "`AddCommand` registra um comando e o console executa a linha com os argumentos; nome repetido é recusado e nome desconhecido responde 'comando desconhecido'"
     file: "production/epics/debug/story-002-registro-e-execucao-de-comandos.md"

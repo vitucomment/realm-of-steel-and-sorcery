@@ -1,0 +1,82 @@
+using System;
+
+namespace Realm.Core.Damage
+{
+    /// <summary>
+    /// Lote de acertos do passo (ADR-001): <see cref="Submit"/> copia para um array pré-alocado, <see cref="ResolveBatch"/>
+    /// ordena pela chave total e percorre os estágios na ordem fixa, e o contador volta a zero. Sem <c>List&lt;T&gt;</c>.
+    /// Esta versão cobre a ordem; invencibilidade, dano e a tabela de pulos chegam nas stories seguintes.
+    /// </summary>
+    public sealed class HitBatchResolver : IHitPacketSink
+    {
+        private readonly HitPacket[] _packets;
+        private readonly HitResult[] _results;
+        private readonly HitOrderComparer _order = new HitOrderComparer();
+        private readonly IDefenseStage _defense;
+        private readonly IPostureStage _posture;
+        private readonly IStatusEffectStage _status;
+        private readonly IImpactStage _impact;
+        private int _count;
+
+        /// <summary>Cria o lote. O estágio de efeitos é opcional (VS); os outros três são obrigatórios.</summary>
+        public HitBatchResolver(int capacity, IDefenseStage defense, IPostureStage posture, IStatusEffectStage status, IImpactStage impact)
+        {
+            if (capacity <= 0) throw new ArgumentOutOfRangeException(nameof(capacity));
+            _defense = defense ?? throw new ArgumentNullException(nameof(defense));
+            _posture = posture ?? throw new ArgumentNullException(nameof(posture));
+            _status = status;
+            _impact = impact ?? throw new ArgumentNullException(nameof(impact));
+            _packets = new HitPacket[capacity];
+            _results = new HitResult[capacity];
+        }
+
+        /// <summary>Pacotes aguardando o próximo <see cref="ResolveBatch"/>.</summary>
+        public int Pending => _count;
+
+        /// <summary>Pacotes recusados por capacidade desde a criação (o tratamento é da story 021).</summary>
+        public int Overflowed { get; private set; }
+
+        /// <summary>Resultados do último lote, na ordem de resolução.</summary>
+        public ReadOnlySpan<HitResult> LastResults => new ReadOnlySpan<HitResult>(_results, 0, LastCount);
+
+        /// <summary>Quantos pacotes o último lote resolveu.</summary>
+        public int LastCount { get; private set; }
+
+        /// <inheritdoc/>
+        public void Submit(in HitPacket packet)
+        {
+            if (_count == _packets.Length) { Overflowed++; return; }
+            _packets[_count++] = packet;
+        }
+
+        /// <summary>Ordena e resolve o lote do passo; ao fim, o contador volta a zero.</summary>
+        public void ResolveBatch()
+        {
+            int count = _count;
+            if (count > 1) Array.Sort(_packets, 0, count, _order);
+            for (int i = 0; i < count; i++) _results[i] = Resolve(in _packets[i]);
+            LastCount = count;
+            _count = 0;
+        }
+
+        private HitResult Resolve(in HitPacket packet)
+        {
+            HitResult soFar = default;
+            if (_defense.Resolve(in packet, in soFar, out DefenseOutcome defense) == StageVerdict.Stop)
+                return new HitResult(in defense, default, default, default, 0, default, HitResultFlags.None);
+            soFar = new HitResult(in defense, default, default, default, 0, default, HitResultFlags.None);
+
+            if (_posture.Resolve(in packet, in soFar, out PostureOutcome posture) == StageVerdict.Stop)
+                return new HitResult(in defense, in posture, default, default, 0, default, HitResultFlags.None);
+            soFar = new HitResult(in defense, in posture, default, default, 0, default, HitResultFlags.None);
+
+            StatusOutcome status = default;
+            if (_status != null && _status.Resolve(in packet, in soFar, out status) == StageVerdict.Stop)
+                return new HitResult(in defense, in posture, in status, default, 0, default, HitResultFlags.None);
+            soFar = new HitResult(in defense, in posture, in status, default, 0, default, HitResultFlags.None);
+
+            _impact.Resolve(in packet, in soFar, out ImpactOutcome impact);
+            return new HitResult(in defense, in posture, in status, in impact, 0, default, HitResultFlags.None);
+        }
+    }
+}

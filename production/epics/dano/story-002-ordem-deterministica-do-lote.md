@@ -1,12 +1,12 @@
 # Story 002: Três acertos no mesmo passo, em ordem aleatória de chegada, resolvem sempre na mesma ordem (quadro, atacante, alvo, golpe_id) em 100 execuções, com empate e pacote ambiental
 
 > **Epic**: Dano e pipeline de acerto
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: M
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: —
+> **Last Updated**: 2026-12-26
 
 ## Context
 
@@ -33,7 +33,7 @@
 
 *Do GDD 15, Acceptance Criteria 9:*
 
-- [ ] **GIVEN** três acertos no mesmo passo submetidos em ordem aleatória de chegada, **THEN** a ordem de resolução é sempre a mesma (quadro, ID do atacante, ID do alvo, `golpe_id`) em 100 execuções, incluindo um empate nos três primeiros campos (desempate por `golpe_id`) e um pacote ambiental (atacante slot 0)
+- [x] **GIVEN** três acertos no mesmo passo submetidos em ordem aleatória de chegada, **THEN** a ordem de resolução é sempre a mesma (quadro, ID do atacante, ID do alvo, `golpe_id`) em 100 execuções, incluindo um empate nos três primeiros campos (desempate por `golpe_id`) e um pacote ambiental (atacante slot 0)
 
 ---
 
@@ -84,7 +84,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Core/Damage/HitOrderTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 484/484 — production/qa/evidence/sprint-007-editmode.xml
 
 ---
 
@@ -92,3 +92,16 @@
 
 - Depends on: `production/epics/dano/story-001-tipos-do-lote-e-assembly.md`, `production/epics/atores/story-001-slots-reservados-ambiente-e-jogador.md`
 - Unlocks: `production/epics/dano/story-003-invencivel-encerra-o-acerto.md`, `production/epics/dano/story-015-golpe-id-repetido-descartado.md`, `production/epics/dano/story-016-mesma-faccao-descartada.md`, `production/epics/dano/story-021-lote-cheio-gera-diagnostico.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-26
+**Criteria**: 1/1 passing
+**Test Evidence**: `production/qa/evidence/sprint-007-editmode.xml`
+**Reviewed by**: implementação e revisão pelo Igris no Claude Code (modo autônomo autorizado por Victor). EditMode 484/484.
+
+## Calls beyond the design
+
+- HitBatchResolver recebe capacidade e os estágios pelo construtor (efeitos opcional); nesta story só percorre defesa, postura, efeitos e impacto respeitando Stop; invencibilidade, dano e tabela de pulos ficam para as stories seguintes
+- Submit acima da capacidade é recusado e contado em Overflowed; o tratamento é da story 021
+- Resultados do lote em array pré-alocado, expostos por LastResults (ReadOnlySpan)
