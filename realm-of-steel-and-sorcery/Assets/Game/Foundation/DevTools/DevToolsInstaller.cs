@@ -5,7 +5,7 @@ using UnityEngine.Scripting;
 namespace Realm.Foundation.DevTools
 {
     /// <summary>
-    /// Instalador do núcleo (Order 0): cria o <see cref="DevRegistry"/> e o publica como <see cref="IDevRegistry"/> no
+    /// Instalador do núcleo (Order 0): cria o <see cref="DevRegistry"/>, registra o comando <c>ajuda</c> e o publica como <see cref="IDevRegistry"/> no
     /// escopo de dev, onde as extensões (Order ≥ 100) o resolvem. Publicar duas vezes é recusado pelo escopo.
     /// </summary>
     [Preserve]
@@ -18,7 +18,9 @@ namespace Realm.Foundation.DevTools
         public void Install(IDevScope scope)
         {
             if (scope == null) throw new ArgumentNullException(nameof(scope));
-            scope.Publish<IDevRegistry>(new DevRegistry(scope.Resolve<IDiagnosticSink>()));
+            var registry = new DevRegistry(scope.Resolve<IDiagnosticSink>());
+            HelpCommand.Register(registry);
+            scope.Publish<IDevRegistry>(registry);
         }
     }
 }

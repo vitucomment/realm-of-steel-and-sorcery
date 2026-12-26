@@ -50,6 +50,7 @@ namespace Realm.Tests.EditMode.Foundation.DevTools
 
             // Assert
             Assert.IsNotNull(scope.Resolve<IDevRegistry>());
+            Assert.IsTrue(((DevRegistry)scope.Resolve<IDevRegistry>()).TryGetCommand(HelpCommand.Name, out _), "debug-003: ajuda é do núcleo");
             Assert.IsNotNull(typeof(DevToolsInstaller).GetCustomAttribute<PreserveAttribute>());
         }
 

@@ -1,12 +1,12 @@
 # Story 003: `ajuda` lista os comandos registrados com a ajuda de cada um, e `ajuda <comando>` mostra a ajuda daquele comando
 
 > **Epic**: Debug e balanceamento
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: S
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: —
+> **Last Updated**: 2026-12-26
 
 ## Context
 
@@ -32,7 +32,7 @@
 
 *Do GDD `design/gdd/debug-e-balanceamento.md` (regra 3), escopo desta story:*
 
-- [ ] `ajuda` lista todos os comandos registrados (núcleo e extensões) em ordem alfabética, cada um com a primeira linha da sua ajuda; `ajuda <comando>` mostra a ajuda completa daquele comando; `ajuda <inexistente>` responde "comando desconhecido: <nome>"
+- [x] `ajuda` lista todos os comandos registrados (núcleo e extensões) em ordem alfabética, cada um com a primeira linha da sua ajuda; `ajuda <comando>` mostra a ajuda completa daquele comando; `ajuda <inexistente>` responde "comando desconhecido: <nome>"
 
 ---
 
@@ -80,7 +80,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/DevTools/HelpCommandTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 520/520 — production/qa/evidence/sprint-008-editmode.xml
 
 ---
 
@@ -88,3 +88,14 @@
 
 - Depends on: `production/epics/debug/story-002-registro-e-execucao-de-comandos.md`
 - Unlocks: `production/epics/debug/story-017-build-final-sem-debug.md`, `production/epics/debug/story-018-interface-do-console.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-26
+**Criteria**: HelpCommandTests 4/4 e DevToolsInstallerTests: ajuda lista em ordem alfabética com a primeira linha, ajuda <comando> mostra a ajuda completa, inexistente responde comando desconhecido, extensão registrada depois aparece passing
+**Test Evidence**: `production/qa/evidence/sprint-008-editmode.xml`
+**Reviewed by**: implementação e revisão pelo Igris no Claude Code (modo autônomo autorizado por Victor). EditMode 520/520.
+
+## Calls beyond the design
+
+- HelpCommand registrado pelo DevToolsInstaller no núcleo; formato 'nome — resumo' por linha
