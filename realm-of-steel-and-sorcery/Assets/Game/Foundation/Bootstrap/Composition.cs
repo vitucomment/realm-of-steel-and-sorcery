@@ -46,6 +46,18 @@ namespace Realm.Foundation.Bootstrap
         /// <exception cref="InvalidOperationException">Tipo inexistente, duplicado, sem construtor vazio ou sem IServiceInstaller.</exception>
         public void InstallGame(IReadOnlyList<InstallerEntry> entries)
         {
+            var installers = CreateInstallers(entries);
+            for (int i = 0; i < installers.Length; i++)
+            {
+                _log(LogPrefix + "Install " + installers[i].GetType().Name);
+                installers[i].Install(Registry);
+            }
+        }
+
+        /// <summary>Valida a lista e cria os instaladores, sem rodar Install.</summary>
+        /// <exception cref="InvalidOperationException">Tipo inexistente, duplicado, sem construtor vazio ou sem IServiceInstaller.</exception>
+        public IServiceInstaller[] CreateInstallers(IReadOnlyList<InstallerEntry> entries)
+        {
             if (entries == null) throw new ArgumentNullException(nameof(entries));
             var seen = new HashSet<Type>();
             var installers = new IServiceInstaller[entries.Count];
@@ -56,11 +68,7 @@ namespace Realm.Foundation.Bootstrap
                 if (!seen.Add(type)) throw new InvalidOperationException($"Instalador duplicado no BootstrapConfig: {type.Name}.");
                 installers[i] = Create<IServiceInstaller>(type);
             }
-            for (int i = 0; i < installers.Length; i++)
-            {
-                _log(LogPrefix + "Install " + installers[i].GetType().Name);
-                installers[i].Install(Registry);
-            }
+            return installers;
         }
 
         /// <summary>Fecha o registro do jogo.</summary>

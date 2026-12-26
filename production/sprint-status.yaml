@@ -66,11 +66,11 @@ stories:
     name: "Um serviço obrigatório que falha leva a Erro com o nome do serviço, sem carregar cena de jogo"
     file: "production/epics/bootstrap/story-011-servico-obrigatorio-falha.md"
     priority: must-have
-    status: ready-for-dev
+    status: done
     owner: "engine-programmer"
     estimate_days: 0.5
     blocker: ""
-    completed: ""
+    completed: "2026-12-25"
   - id: "bootstrap-012"
     name: "Uma sessão de Play Mode terminada com pausa ativa começa a seguinte, sem recarga de domínio, com pedidos_pausa = 0 e escala 1"
     file: "production/epics/bootstrap/story-012-zerar-estado-sem-recarga-de-dominio.md"

@@ -1,12 +1,12 @@
 # Story 011: Um serviço obrigatório que falha leva a Erro com o nome do serviço, sem carregar cena de jogo
 
 > **Epic**: Bootstrap e estados de jogo
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: S
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: —
+> **Last Updated**: 2026-12-25
 
 ## Context
 
@@ -31,7 +31,7 @@
 
 *Do GDD `design/gdd/bootstrap-e-estados-de-jogo.md`, critério 2:*
 
-- [ ] **GIVEN** um serviço obrigatório configurado para falhar, **WHEN** o jogo inicia, **THEN** o estado vai para Erro, a mensagem nomeia o serviço e nenhuma cena de jogo é carregada
+- [x] **GIVEN** um serviço obrigatório configurado para falhar, **WHEN** o jogo inicia, **THEN** o estado vai para Erro, a mensagem nomeia o serviço e nenhuma cena de jogo é carregada
 
 ---
 
@@ -79,7 +79,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Bootstrap/RequiredServiceFailureTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 332/332 — production/qa/evidence/sprint-004-editmode.xml
 
 ---
 
@@ -87,3 +87,18 @@
 
 - Depends on: `production/epics/bootstrap/story-010-composicao-e-ordem-de-inicializacao.md`
 - Unlocks: `production/epics/bootstrap/story-015-servico-opcional-falha.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-25
+**Criteria**: 1/1 passing
+**Test Evidence**: `production/qa/evidence/sprint-004-editmode.xml`
+**Reviewed by**: implementação e revisão pelo Igris no Claude Code (modo autônomo autorizado por Victor). EditMode 332/332.
+
+## Calls beyond the design
+
+- Inicializar um serviço = construir, depois do selo e na ordem do config, todos os tipos que o instalador registrou (um registro gravador por instalador). Falha = exceção no Install, exceção na fábrica ou fábrica que devolve nulo.
+- O nome do serviço é o nome do instalador sem o sufixo Installer (CatalogoInstaller → Catalogo). A mensagem vai para GameStateMachine.ErrorMessage, via TransitionRequest.Fail(mensagem), para a tela de erro (bootstrap-031).
+- Na falha, os serviços criados depois da máquina de estados recebem Dispose em ordem inversa e são esquecidos pelo registro; os serviços do próprio Bootstrap continuam vivos, para a máquina ir a Erro.
+- Falha de opcional já registra aviso e segue; os testes desse caminho são da bootstrap-015.
+- Tentar de novo a partir de Erro de inicialização continua questão aberta (repetir a composição ou fechar), como a story previa.

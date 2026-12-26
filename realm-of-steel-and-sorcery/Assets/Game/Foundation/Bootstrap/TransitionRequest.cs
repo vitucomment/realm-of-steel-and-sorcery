@@ -35,6 +35,12 @@ namespace Realm.Foundation.Bootstrap
         /// <summary>Pedido de carga. Ex.: <c>state.RequestTransition(TransitionRequest.Load("Arena"));</c></summary>
         public static TransitionRequest Load(string scene) => new TransitionRequest(TransitionReason.LoadScene, scene);
 
+        /// <summary>Pedido de falha com mensagem. Ex.: <c>TransitionRequest.Fail("Falha ao iniciar: Catalogo")</c>.</summary>
+        public static TransitionRequest Fail(string message) => new TransitionRequest(TransitionReason.Failure, message);
+
+        /// <summary>Mensagem do pedido de falha (o mesmo campo da cena).</summary>
+        public string Message => Reason == TransitionReason.Failure ? Scene : null;
+
         /// <summary>Cena do pedido de carga; nula nos outros motivos.</summary>
         public string Scene { get; }
 

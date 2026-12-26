@@ -39,23 +39,18 @@ namespace Realm.Foundation.Bootstrap
                 return;
             }
 
-            var composition = new Composition(message => Debug.Log(message, this));
-            BootstrapConfig config = _config;
-            composition.Registry.Register(_ => config);
-            new BootstrapInstaller().Install(composition.Registry);
-            composition.InstallGame(config.Installers);
-            composition.Seal();
-            _services = composition.Registry;
-
-            _machine = _services.Resolve<GameStateMachine>();
+            var runner = new CompositionRunner(_config, message => Debug.Log(message, this));
+            _services = runner.Services;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            bool ok = runner.Run(DiscoverDevInstallers());
+#else
+            bool ok = runner.Run();
+#endif
+            _machine = runner.Machine;
             _loop = _services.Resolve<SimulationLoop>();
             _late = _services.Resolve<LateFrameOrchestrator>();
-            _focus = new FocusPauseAdapter(_services.Resolve<IGameClock>(), _machine, config);
-
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
-            composition.InstallDev(DiscoverDevInstallers(), _services.Resolve<IDiagnosticSink>());
-#endif
-            _machine.RequestTransition(new TransitionRequest(TransitionReason.ServicesReady));
+            _focus = new FocusPauseAdapter(_services.Resolve<IGameClock>(), _machine, _config);
+            if (!ok) Debug.LogError("[Bootstrap] Falha ao iniciar: " + runner.FailedService, this);
         }
 
         private void Update()
@@ -68,7 +63,13 @@ namespace Realm.Foundation.Bootstrap
 
         private void OnApplicationFocus(bool hasFocus) => _focus?.OnApplicationFocus(hasFocus);
 
-        private void OnDestroy() => _focus?.Dispose();
+        private void OnDestroy()
+        {
+            _focus?.Dispose();
+            _focus = null;
+            _services?.Dispose();
+            _services = null;
+        }
 
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
         // Única exceção a #if em runtime (ADR-003 §1): só assemblies *.DevTools declaram instaladores de dev.

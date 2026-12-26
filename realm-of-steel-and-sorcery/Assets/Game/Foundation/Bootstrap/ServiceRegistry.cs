@@ -10,11 +10,13 @@ namespace Realm.Foundation.Bootstrap
     /// na primeira resolução; ciclo é erro com a cadeia na mensagem. Só na thread principal, na composição.
     /// </summary>
     /// <example><code>registry.Register&lt;IGameClock&gt;(r =&gt; new GameClock()); registry.Seal(); var clock = registry.Resolve&lt;IGameClock&gt;();</code></example>
-    public sealed class ServiceRegistry : IServiceRegistry, IServiceResolver
+    public sealed class ServiceRegistry : IServiceRegistry, IServiceResolver, IDisposable
     {
         private readonly Dictionary<Type, Func<IServiceResolver, object>> _factories = new Dictionary<Type, Func<IServiceResolver, object>>();
         private readonly Dictionary<Type, object> _instances = new Dictionary<Type, object>();
         private readonly List<Type> _resolving = new List<Type>();
+        private readonly List<object> _created = new List<object>();
+        private bool _disposed;
 
         /// <summary>Depois do selo, Register é erro. Ex.: <c>registry.IsSealed</c>.</summary>
         public bool IsSealed { get; private set; }
@@ -37,10 +39,16 @@ namespace Realm.Foundation.Bootstrap
 
         /// <inheritdoc/>
         /// <exception cref="InvalidOperationException">Serviço ausente ou dependência circular, com a cadeia.</exception>
-        public T Resolve<T>() where T : class
+        public T Resolve<T>() where T : class => (T)Resolve(typeof(T));
+
+        /// <summary>Instâncias distintas criadas até agora, na ordem de criação.</summary>
+        public int CreatedCount => _created.Count;
+
+        /// <summary>Resolução não genérica, usada pela composição para inicializar cada serviço registrado.</summary>
+        internal object Resolve(Type type)
         {
-            Type type = typeof(T);
-            if (_instances.TryGetValue(type, out object existing)) return (T)existing;
+            if (_disposed) throw new ObjectDisposedException(nameof(ServiceRegistry));
+            if (_instances.TryGetValue(type, out object existing)) return existing;
             if (!_factories.TryGetValue(type, out var factory))
                 throw new InvalidOperationException($"Serviço ausente: {type.Name}{Chain(null)}.");
             if (_resolving.Contains(type))
@@ -51,12 +59,41 @@ namespace Realm.Foundation.Bootstrap
             {
                 object instance = factory(this) ?? throw new InvalidOperationException($"A fábrica de {type.Name} devolveu nulo.");
                 _instances.Add(type, instance);
-                return (T)instance;
+                if (!ContainsReference(instance)) _created.Add(instance);
+                return instance;
             }
             finally
             {
                 _resolving.RemoveAt(_resolving.Count - 1);
             }
+        }
+
+        /// <summary>Descarta, em ordem inversa, as instâncias criadas a partir de <paramref name="mark"/> e as esquece.</summary>
+        internal void DisposeCreatedSince(int mark)
+        {
+            for (int i = _created.Count - 1; i >= mark; i--)
+            {
+                object instance = _created[i];
+                _created.RemoveAt(i);
+                var keys = new List<Type>();
+                foreach (var pair in _instances) if (ReferenceEquals(pair.Value, instance)) keys.Add(pair.Key);
+                foreach (Type key in keys) _instances.Remove(key);
+                (instance as IDisposable)?.Dispose();
+            }
+        }
+
+        /// <summary>Descarta todos os serviços em ordem inversa de criação. Ex.: GameRoot.OnDestroy.</summary>
+        public void Dispose()
+        {
+            if (_disposed) return;
+            DisposeCreatedSince(0);
+            _disposed = true;
+        }
+
+        private bool ContainsReference(object instance)
+        {
+            for (int i = 0; i < _created.Count; i++) if (ReferenceEquals(_created[i], instance)) return true;
+            return false;
         }
 
         private string Chain(Type closing)

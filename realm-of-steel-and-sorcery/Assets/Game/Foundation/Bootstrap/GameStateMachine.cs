@@ -17,7 +17,7 @@ namespace Realm.Foundation.Bootstrap
     {
         private readonly GameClock _clock;
         private readonly IDiagnosticSink _diagnostics;
-        private readonly ISceneTransitioner _transitioner;
+        private ISceneTransitioner _transitioner;
         private readonly IApplicationQuitter _quitter;
         private readonly double _loadTimeout;
         private TransitionRequest[] _requests;
@@ -57,6 +57,12 @@ namespace Realm.Foundation.Bootstrap
 
         /// <inheritdoc/>
         public GameStateId Current { get; private set; }
+
+        /// <summary>Mensagem do último Erro, para a tela de erro. Ex.: "Falha ao iniciar: Catalogo".</summary>
+        public string ErrorMessage { get; private set; }
+
+        /// <summary>Liga o transicionador na composição, antes do primeiro quadro.</summary>
+        internal void AttachTransitioner(ISceneTransitioner transitioner) => _transitioner = transitioner;
 
         /// <summary>Há um Encerrar esperando o fim da carga.</summary>
         public bool QuitPending => _quitHeld;
@@ -137,6 +143,7 @@ namespace Realm.Foundation.Bootstrap
             TransitionRequest request = _batch[winner];
             GameStateId previous = Current;
             Current = request.Target;
+            if (Current == GameStateId.Error) ErrorMessage = request.Message;
             if (Current == GameStateId.Loading) BeginLoad(request.Scene);
             // Fechar a janela na Inicialização fecha o processo direto, sem ouvintes (GDD 59, Edge Cases).
             if (request.Reason == TransitionReason.Quit && previous == GameStateId.Initializing) _quitter?.Quit();
@@ -200,6 +207,7 @@ namespace Realm.Foundation.Bootstrap
             {
                 DiscardPendingLoad();
                 Current = GameStateId.Error;
+                ErrorMessage = finished.Message;
                 return TransitionReason.Failure;
             }
             if (_hasPendingLoad)
