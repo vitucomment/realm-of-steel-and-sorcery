@@ -21,6 +21,7 @@ namespace Realm.Foundation.Bootstrap
         private LateFrameOrchestrator _late;
         private FocusPauseAdapter _focus;
         private ShutdownSequence _shutdown;
+        private DefeatController _defeat;
         private SceneTransitioner _transitioner;
         private ISceneOps _sceneOps;
 
@@ -71,6 +72,10 @@ namespace Realm.Foundation.Bootstrap
             _services.Resolve<ApplicationQuitAdapter>().Attach(_machine);
             _shutdown = _services.Resolve<ShutdownSequence>();
             _shutdown.Log = message => Debug.LogWarning(message, this);
+            // A tela de derrota (bootstrap-030) chama Defeat.Continue(); até lá só o automático age.
+            _defeat = new DefeatController(_services.Resolve<IGameClock>(), _machine,
+                () => _config.IdOfPath(_transitioner?.CurrentScenePath), _config.DefeatMinSeconds,
+                Mathf.Max(_config.DefeatMinSeconds, _config.DefeatAutoSeconds));
             if (!ok) Debug.LogError("[Bootstrap] Falha ao iniciar: " + runner.FailedService, this);
         }
 
@@ -79,8 +84,12 @@ namespace Realm.Foundation.Bootstrap
             _machine.ResolvePending();
             _transitioner?.Tick();
             _shutdown.Tick();
+            _defeat.Tick();
             _loop.Advance(Time.unscaledDeltaTime);
         }
+
+        /// <summary>Timers da Derrota; a tela de derrota envia "continuar" por aqui.</summary>
+        internal DefeatController Defeat => _defeat;
 
         private void LateUpdate() => _late.LateTick();
 

@@ -28,6 +28,7 @@ namespace Realm.Foundation.Bootstrap
         private bool _hasPendingLoad;
         private bool _quitHeld;
         private double _loadStart;
+        private readonly double _defeatFreeze;
 
         /// <summary>Cria a fila fixa. Ex.: <c>new GameStateMachine(GameStateId.Initializing, clock, diagnostics)</c>.</summary>
         /// <param name="initial">Estado inicial.</param>
@@ -37,9 +38,11 @@ namespace Realm.Foundation.Bootstrap
         /// <param name="transitioner">Executor das cargas; nulo em testes sem cena.</param>
         /// <param name="quitter">Fecha o processo no Encerrar durante a Inicialização.</param>
         /// <param name="loadTimeoutSeconds">timeout_carregamento, em segundos reais de interface.</param>
+        /// <param name="defeatFreezeSeconds">t_congelar_derrota: o mundo corre a 1× esse tempo ao entrar em Derrota.</param>
         public GameStateMachine(GameStateId initial, GameClock clock, IDiagnosticSink diagnostics, int capacity = 32,
             ISceneTransitioner transitioner = null, IApplicationQuitter quitter = null,
-            float loadTimeoutSeconds = BootstrapConfig.DefaultLoadTimeoutSeconds)
+            float loadTimeoutSeconds = BootstrapConfig.DefaultLoadTimeoutSeconds,
+            float defeatFreezeSeconds = BootstrapConfig.DefaultDefeatFreezeSeconds)
         {
             if (capacity < 1) throw new ArgumentOutOfRangeException(nameof(capacity));
             if (!(loadTimeoutSeconds > 0f)) throw new ArgumentOutOfRangeException(nameof(loadTimeoutSeconds));
@@ -48,6 +51,7 @@ namespace Realm.Foundation.Bootstrap
             _transitioner = transitioner;
             _quitter = quitter;
             _loadTimeout = loadTimeoutSeconds;
+            _defeatFreeze = defeatFreezeSeconds;
             _requests = new TransitionRequest[capacity];
             _batch = new TransitionRequest[capacity];
             Current = initial;
@@ -115,6 +119,8 @@ namespace Realm.Foundation.Bootstrap
                     : ResolveSettled(count);
 
                 if (previous == GameStateId.Playing && Current != GameStateId.Playing) _clock.ClearPauses();
+                if (Current != previous && (Current == GameStateId.Defeat || previous == GameStateId.Defeat))
+                    _clock.SetDefeatFreeze(Current == GameStateId.Defeat ? _defeatFreeze : 0);
                 _clock.ResolvePauses(Current == GameStateId.Playing, _diagnostics);
                 if (Current != previous) StateChanged?.Invoke(previous, Current, reason);
             }

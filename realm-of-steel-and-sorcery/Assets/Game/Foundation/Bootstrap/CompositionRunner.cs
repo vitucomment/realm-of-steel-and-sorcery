@@ -72,6 +72,12 @@ namespace Realm.Foundation.Bootstrap
             BootstrapConfig config = _config;
             registry.Register(_ => config);
             new BootstrapInstaller().Install(registry);
+            if (config.ValidationError != null)
+            {
+                FailedService = "BootstrapConfig (" + config.ValidationError + ")";
+                _log(Composition.LogPrefix + "Falha ao iniciar: " + FailedService);
+                return Abort();
+            }
 
             var installers = _composition.CreateInstallers(config.Installers);
             var groups = new List<Type>[installers.Length];

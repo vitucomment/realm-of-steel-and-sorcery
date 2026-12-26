@@ -10,6 +10,7 @@ namespace Realm.Foundation.Bootstrap
         internal const float DefaultMinimumSlowdown = 0.05f;
         internal const float DefaultLoadTimeoutSeconds = 30f;
         internal const float DefaultShutdownTimeoutSeconds = 5f;
+        internal const float DefaultDefeatFreezeSeconds = 0.5f;
         internal static bool Development => Debug.isDebugBuild;
         [SerializeField] private InstallerEntry[] _installers = System.Array.Empty<InstallerEntry>();
         [SerializeField] private SceneEntry[] _scenes = System.Array.Empty<SceneEntry>();
@@ -22,6 +23,9 @@ namespace Realm.Foundation.Bootstrap
         [SerializeField, Range(DefaultMinimumSlowdown, 0.5f)] private float _minimumSlowdown = DefaultMinimumSlowdown;
         [SerializeField, Range(10f, 120f)] private float _loadTimeoutSeconds = DefaultLoadTimeoutSeconds;
         [SerializeField, Range(1f, 15f)] private float _shutdownTimeoutSeconds = DefaultShutdownTimeoutSeconds;
+        [SerializeField, Range(0.5f, 3f)] private float _defeatMinSeconds = 1.5f;
+        [SerializeField, Range(0.5f, 6f)] private float _defeatAutoSeconds = 2.5f;
+        [SerializeField, Range(0f, 1f)] private float _defeatFreezeSeconds = DefaultDefeatFreezeSeconds;
         [SerializeField, Min(1)] private int _maxStepsRelease = 5;
         [SerializeField, Min(1)] private int _maxStepsDevelopment = 16;
 
@@ -87,6 +91,26 @@ namespace Realm.Foundation.Bootstrap
 
         /// <summary>Só para testes: timeout_encerramento.</summary>
         internal void SetShutdownTimeout(float seconds) => _shutdownTimeoutSeconds = seconds;
+
+        /// <summary>t_derrota_min, em segundos reais (0,5 a 3): antes disso "continuar" é ignorado.</summary>
+        public float DefeatMinSeconds => Mathf.Clamp(_defeatMinSeconds, 0.5f, 3f);
+
+        /// <summary>t_derrota_auto, em segundos reais (até 6): a recarga começa sozinha.</summary>
+        public float DefeatAutoSeconds => Mathf.Clamp(_defeatAutoSeconds, 0.5f, 6f);
+
+        /// <summary>t_congelar_derrota, em segundos reais (0 a 1): o mundo corre a 1× antes de a escala zerar.</summary>
+        public float DefeatFreezeSeconds => Mathf.Clamp(_defeatFreezeSeconds, 0f, 1f);
+
+        /// <summary>Só para testes: tempos da Derrota.</summary>
+        internal void SetDefeatTimes(float minSeconds, float autoSeconds)
+        {
+            _defeatMinSeconds = minSeconds;
+            _defeatAutoSeconds = autoSeconds;
+        }
+
+        /// <summary>Restrição entre knobs violada, ou nulo. A composição recusa o config com erro (vai a Erro).</summary>
+        public string ValidationError =>
+            DefeatMinSeconds > DefeatAutoSeconds ? "t_derrota_min maior que t_derrota_auto" : null;
 
         /// <summary>Teto de passos do laço para o perfil da build (ADR-003 §4).</summary>
         public int MaxStepsPerFrame => Mathf.Max(1, Development ? _maxStepsDevelopment : _maxStepsRelease);

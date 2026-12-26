@@ -33,6 +33,7 @@ namespace Realm.Foundation.Bootstrap
         private readonly float _floor;
         private readonly bool _development = BootstrapConfig.Development;
         private bool _playing = true;
+        private double _defeatRunsUntil = double.NegativeInfinity;
 
         /// <summary>Valores padrão de BootstrapConfig sem criar um asset temporário.</summary>
         public GameClock() => _floor = BootstrapConfig.DefaultMinimumSlowdown;
@@ -70,6 +71,9 @@ namespace Realm.Foundation.Bootstrap
                 float slowest = 1f;
                 foreach (var request in _slowdowns)
                     slowest = Math.Min(slowest, request.Scale);
+                // Derrota: a fonte interna espera t_congelar_derrota antes de zerar; até lá o mundo corre a 1× (ADR-003).
+                if (!_playing && UiTime < _defeatRunsUntil - 1e-6)
+                    return GameScaleFormula.Evaluate(false, 1f, _floor, DebugTimeScale);
                 return GameScaleFormula.Evaluate(!_playing || IsPaused, slowest, _floor, DebugTimeScale);
             }
         }
@@ -81,6 +85,10 @@ namespace Realm.Foundation.Bootstrap
             _pending.Add(request);
             return request;
         }
+
+        /// <summary>A máquina chama ao entrar em Derrota (segundos reais) e ao sair dela (zero).</summary>
+        internal void SetDefeatFreeze(double seconds) =>
+            _defeatRunsUntil = seconds > 0 ? UiTime + seconds : double.NegativeInfinity;
 
         internal void ClearPauses()
         {

@@ -1,12 +1,12 @@
 # Story 022: Na tela de derrota, "continuar" em 1,0 s é ignorado, em 1,6 s começa a recarga, e sem aperto a recarga começa em 2,5 s
 
 > **Epic**: Bootstrap e estados de jogo
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: M
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: —
+> **Last Updated**: 2026-12-26
 
 ## Context
 
@@ -32,7 +32,7 @@
 
 *Do GDD `design/gdd/bootstrap-e-estados-de-jogo.md`, critério 19 (F3):*
 
-- [ ] **GIVEN** a tela de derrota, **WHEN** "continuar" é apertado em 1.0 s, **THEN** é ignorado. **WHEN** é apertado em 1.6 s, **THEN** a recarga começa. **WHEN** ninguém aperta, **THEN** a recarga começa em 2.5 s
+- [x] **GIVEN** a tela de derrota, **WHEN** "continuar" é apertado em 1.0 s, **THEN** é ignorado. **WHEN** é apertado em 1.6 s, **THEN** a recarga começa. **WHEN** ninguém aperta, **THEN** a recarga começa em 2.5 s
 
 ---
 
@@ -86,7 +86,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Bootstrap/DefeatContinueTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 388/388 — production/qa/evidence/sprint-005-editmode.xml
 
 ---
 
@@ -94,3 +94,16 @@
 
 - Depends on: `production/epics/bootstrap/story-001-fila-de-transicoes-com-prioridade.md`, `production/epics/bootstrap/story-004-escala-de-tempo-f1.md`, `production/epics/bootstrap/story-014-primeira-cena-por-dados.md`
 - Unlocks: `production/epics/bootstrap/story-025-morte-simultanea-jogador-e-chefe.md`, `production/epics/bootstrap/story-030-tela-de-derrota.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-26
+**Criteria**: 1/1 passing
+**Test Evidence**: `production/qa/evidence/sprint-005-editmode.xml`
+**Reviewed by**: implementação e revisão pelo Igris no Claude Code (modo autônomo autorizado por Victor). EditMode 388/388.
+
+## Calls beyond the design
+
+- DefeatController (puro, UiTime) observa a entrada em Derrota; Continue() antes de t_derrota_min devolve falso sem guardar; a partir dele pede Carregar cena da arena atual no mesmo quadro; o automático sai em t_derrota_auto; uma carga por Derrota. Limites toleram 1 µs (1,5 s exatos aceitos). O GameRoot o cria e expõe Defeat para a tela da bootstrap-030; a cena vem de IdOfPath(CurrentScenePath).
+- Congelamento atrasado: o GameStateMachine chama GameClock.SetDefeatFreeze ao entrar em Derrota (t_congelar_derrota, knob DefeatFreezeSeconds 0–1, padrão 0,5) e ao sair; nesse intervalo GameScale = F1 com lentidão 1 (o multiplicador de debug continua valendo). As pausas já eram zeradas ao sair de Jogando.
+- t_derrota_min > t_derrota_auto: BootstrapConfig.ValidationError, e a composição vai a Erro antes dos instaladores. Desligar o mapa de gameplay fica com o Input, que lê o estado (épico input); aqui não há mapa a desligar.

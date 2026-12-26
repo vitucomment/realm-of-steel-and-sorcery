@@ -26,7 +26,8 @@ namespace Realm.Foundation.Bootstrap
             registry.Register<IGameClock>(r => r.Resolve<GameClock>());
             registry.Register(r => new GameStateMachine(GameStateId.Initializing, r.Resolve<GameClock>(),
                 r.Resolve<IDiagnosticSink>(), quitter: r.Resolve<IApplicationQuitter>(),
-                loadTimeoutSeconds: r.Resolve<BootstrapConfig>().LoadTimeoutSeconds));
+                loadTimeoutSeconds: r.Resolve<BootstrapConfig>().LoadTimeoutSeconds,
+                defeatFreezeSeconds: r.Resolve<BootstrapConfig>().DefeatFreezeSeconds));
             registry.Register<IGameState>(r => r.Resolve<GameStateMachine>());
             registry.Register(r => new ShutdownSequence(r.Resolve<IGameClock>(), r.Resolve<IGameState>(),
                 r.Resolve<IApplicationQuitter>(), r.Resolve<ShutdownListenerSet>(),
