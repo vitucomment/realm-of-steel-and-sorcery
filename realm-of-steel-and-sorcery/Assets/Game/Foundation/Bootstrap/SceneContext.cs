@@ -34,9 +34,14 @@ namespace Realm.Foundation.Bootstrap
             composition.Seal();
             _services.InitializeAll();
 
+            var listeners = new List<ISceneContextListener>();
             foreach (GameObject root in gameObject.scene.GetRootGameObjects())
                 foreach (var behaviour in root.GetComponentsInChildren<MonoBehaviour>(true))
+                {
                     if (behaviour is IReadinessParticipant participant) participants.Add(participant);
+                    if (behaviour is ISceneContextListener listener) listeners.Add(listener);
+                }
+            foreach (var listener in listeners) listener.OnContextBound(_services);
             return participants;
         }
 

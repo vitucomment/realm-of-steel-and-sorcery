@@ -1,27 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
-<test-run id="2" testcasecount="9" result="Passed" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-26 03:49:12Z" end-time="2026-12-26 03:49:19Z" duration="6,0480357">
-  <test-suite type="TestSuite" id="1025" name="realm-of-steel-and-sorcery" fullname="realm-of-steel-and-sorcery" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-12-26 03:49:12Z" end-time="2026-12-26 03:49:19Z" duration="6.048036" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+<test-run id="2" testcasecount="11" result="Passed" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-26 03:52:00Z" end-time="2026-12-26 03:52:08Z" duration="7,7697611">
+  <test-suite type="TestSuite" id="1028" name="realm-of-steel-and-sorcery" fullname="realm-of-steel-and-sorcery" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-12-26 03:52:00Z" end-time="2026-12-26 03:52:08Z" duration="7.769761" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
     <properties>
       <property name="platform" value="PlayMode" />
     </properties>
-    <test-suite type="Assembly" id="1040" name="Realm.Tests.PlayMode.dll" fullname="C:/Igris/projetos/rpg-3d/realm-of-steel-and-sorcery/Library/ScriptAssemblies/Realm.Tests.PlayMode.dll" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-12-26 03:49:13Z" end-time="2026-12-26 03:49:19Z" duration="6.042167" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <test-suite type="Assembly" id="1046" name="Realm.Tests.PlayMode.dll" fullname="C:/Igris/projetos/rpg-3d/realm-of-steel-and-sorcery/Library/ScriptAssemblies/Realm.Tests.PlayMode.dll" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-12-26 03:52:00Z" end-time="2026-12-26 03:52:08Z" duration="7.763143" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
       <properties>
-        <property name="_PID" value="111968" />
+        <property name="_PID" value="77624" />
         <property name="_APPDOMAIN" value="Unity Child Domain" />
         <property name="platform" value="PlayMode" />
         <property name="EditorOnly" value="False" />
       </properties>
-      <test-suite type="TestSuite" id="1041" name="Realm" fullname="Realm" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-12-26 03:49:13Z" end-time="2026-12-26 03:49:19Z" duration="6.041749" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <test-suite type="TestSuite" id="1047" name="Realm" fullname="Realm" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-12-26 03:52:00Z" end-time="2026-12-26 03:52:08Z" duration="7.762619" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
         <properties />
-        <test-suite type="TestSuite" id="1042" name="Tests" fullname="Realm.Tests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-12-26 03:49:13Z" end-time="2026-12-26 03:49:19Z" duration="6.041557" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <test-suite type="TestSuite" id="1048" name="Tests" fullname="Realm.Tests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-12-26 03:52:00Z" end-time="2026-12-26 03:52:08Z" duration="7.762374" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
           <properties />
-          <test-suite type="TestSuite" id="1043" name="PlayMode" fullname="Realm.Tests.PlayMode" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-12-26 03:49:13Z" end-time="2026-12-26 03:49:19Z" duration="6.041372" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <test-suite type="TestSuite" id="1049" name="PlayMode" fullname="Realm.Tests.PlayMode" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-12-26 03:52:00Z" end-time="2026-12-26 03:52:08Z" duration="7.762158" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
             <properties />
-            <test-suite type="TestSuite" id="1046" name="Bootstrap" fullname="Realm.Tests.PlayMode.Bootstrap" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-26 03:49:13Z" end-time="2026-12-26 03:49:15Z" duration="2.624528" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <test-suite type="TestSuite" id="1052" name="Bootstrap" fullname="Realm.Tests.PlayMode.Bootstrap" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-26 03:52:00Z" end-time="2026-12-26 03:52:02Z" duration="2.628518" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
               <properties />
-              <test-suite type="TestFixture" id="1032" name="InitialSceneLoadTests" fullname="Realm.Tests.PlayMode.Bootstrap.InitialSceneLoadTests" classname="Realm.Tests.PlayMode.Bootstrap.InitialSceneLoadTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-26 03:49:13Z" end-time="2026-12-26 03:49:13Z" duration="0.882410" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <test-suite type="TestFixture" id="1038" name="InitialSceneLoadTests" fullname="Realm.Tests.PlayMode.Bootstrap.InitialSceneLoadTests" classname="Realm.Tests.PlayMode.Bootstrap.InitialSceneLoadTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-26 03:52:00Z" end-time="2026-12-26 03:52:01Z" duration="0.886531" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
                 <properties />
-                <test-case id="1033" name="InitialScene_IsLoadedAdditivelyAndGameReachesPlaying" fullname="Realm.Tests.PlayMode.Bootstrap.InitialSceneLoadTests.InitialScene_IsLoadedAdditivelyAndGameReachesPlaying" methodname="InitialScene_IsLoadedAdditivelyAndGameReachesPlaying" classname="Realm.Tests.PlayMode.Bootstrap.InitialSceneLoadTests" runstate="Runnable" seed="1018359103" result="Passed" start-time="2026-12-26 03:49:13Z" end-time="2026-12-26 03:49:13Z" duration="0.870761" asserts="0">
+                <test-case id="1039" name="InitialScene_IsLoadedAdditivelyAndGameReachesPlaying" fullname="Realm.Tests.PlayMode.Bootstrap.InitialSceneLoadTests.InitialScene_IsLoadedAdditivelyAndGameReachesPlaying" methodname="InitialScene_IsLoadedAdditivelyAndGameReachesPlaying" classname="Realm.Tests.PlayMode.Bootstrap.InitialSceneLoadTests" runstate="Runnable" seed="2056013927" result="Passed" start-time="2026-12-26 03:52:00Z" end-time="2026-12-26 03:52:01Z" duration="0.870007" asserts="0">
                   <properties>
                     <property name="_JOINTYPE" value="UnityCombinatorial" />
                     <property name="retryIteration" value="0" />
@@ -31,15 +31,15 @@
 ]]></output>
                 </test-case>
               </test-suite>
-              <test-suite type="TestFixture" id="1034" name="PlayModeResetTests" fullname="Realm.Tests.PlayMode.Bootstrap.PlayModeResetTests" classname="Realm.Tests.PlayMode.Bootstrap.PlayModeResetTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-26 03:49:13Z" end-time="2026-12-26 03:49:15Z" duration="1.710449" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <test-suite type="TestFixture" id="1040" name="PlayModeResetTests" fullname="Realm.Tests.PlayMode.Bootstrap.PlayModeResetTests" classname="Realm.Tests.PlayMode.Bootstrap.PlayModeResetTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-26 03:52:01Z" end-time="2026-12-26 03:52:02Z" duration="1.710383" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
                 <properties />
-                <test-case id="1036" name="BootstrapAssembly_HasNoMutableStaticState" fullname="Realm.Tests.PlayMode.Bootstrap.PlayModeResetTests.BootstrapAssembly_HasNoMutableStaticState" methodname="BootstrapAssembly_HasNoMutableStaticState" classname="Realm.Tests.PlayMode.Bootstrap.PlayModeResetTests" runstate="Runnable" seed="557256722" result="Passed" start-time="2026-12-26 03:49:13Z" end-time="2026-12-26 03:49:13Z" duration="0.002980" asserts="0">
+                <test-case id="1042" name="BootstrapAssembly_HasNoMutableStaticState" fullname="Realm.Tests.PlayMode.Bootstrap.PlayModeResetTests.BootstrapAssembly_HasNoMutableStaticState" methodname="BootstrapAssembly_HasNoMutableStaticState" classname="Realm.Tests.PlayMode.Bootstrap.PlayModeResetTests" runstate="Runnable" seed="1604615299" result="Passed" start-time="2026-12-26 03:52:01Z" end-time="2026-12-26 03:52:01Z" duration="0.003108" asserts="0">
                   <properties>
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1035" name="SecondSession_StartsWithoutPausesOrSlowdowns" fullname="Realm.Tests.PlayMode.Bootstrap.PlayModeResetTests.SecondSession_StartsWithoutPausesOrSlowdowns" methodname="SecondSession_StartsWithoutPausesOrSlowdowns" classname="Realm.Tests.PlayMode.Bootstrap.PlayModeResetTests" runstate="Runnable" seed="658221185" result="Passed" start-time="2026-12-26 03:49:13Z" end-time="2026-12-26 03:49:15Z" duration="1.705793" asserts="0">
+                <test-case id="1041" name="SecondSession_StartsWithoutPausesOrSlowdowns" fullname="Realm.Tests.PlayMode.Bootstrap.PlayModeResetTests.SecondSession_StartsWithoutPausesOrSlowdowns" methodname="SecondSession_StartsWithoutPausesOrSlowdowns" classname="Realm.Tests.PlayMode.Bootstrap.PlayModeResetTests" runstate="Runnable" seed="1891069377" result="Passed" start-time="2026-12-26 03:52:01Z" end-time="2026-12-26 03:52:02Z" duration="1.705616" asserts="0">
                   <properties>
                     <property name="_JOINTYPE" value="UnityCombinatorial" />
                     <property name="retryIteration" value="0" />
@@ -50,9 +50,9 @@
 ]]></output>
                 </test-case>
               </test-suite>
-              <test-suite type="TestFixture" id="1037" name="ServiceInitOrderTests" fullname="Realm.Tests.PlayMode.Bootstrap.ServiceInitOrderTests" classname="Realm.Tests.PlayMode.Bootstrap.ServiceInitOrderTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-26 03:49:15Z" end-time="2026-12-26 03:49:15Z" duration="0.030512" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <test-suite type="TestFixture" id="1043" name="ServiceInitOrderTests" fullname="Realm.Tests.PlayMode.Bootstrap.ServiceInitOrderTests" classname="Realm.Tests.PlayMode.Bootstrap.ServiceInitOrderTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-26 03:52:02Z" end-time="2026-12-26 03:52:02Z" duration="0.030494" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
                 <properties />
-                <test-case id="1039" name="BootstrapScene_IsFirstInBuildAndWiresRealConfig" fullname="Realm.Tests.PlayMode.Bootstrap.ServiceInitOrderTests.BootstrapScene_IsFirstInBuildAndWiresRealConfig" methodname="BootstrapScene_IsFirstInBuildAndWiresRealConfig" classname="Realm.Tests.PlayMode.Bootstrap.ServiceInitOrderTests" runstate="Runnable" seed="1441323855" result="Passed" start-time="2026-12-26 03:49:15Z" end-time="2026-12-26 03:49:15Z" duration="0.024455" asserts="0">
+                <test-case id="1045" name="BootstrapScene_IsFirstInBuildAndWiresRealConfig" fullname="Realm.Tests.PlayMode.Bootstrap.ServiceInitOrderTests.BootstrapScene_IsFirstInBuildAndWiresRealConfig" methodname="BootstrapScene_IsFirstInBuildAndWiresRealConfig" classname="Realm.Tests.PlayMode.Bootstrap.ServiceInitOrderTests" runstate="Runnable" seed="1380917377" result="Passed" start-time="2026-12-26 03:52:02Z" end-time="2026-12-26 03:52:02Z" duration="0.024510" asserts="0">
                   <properties>
                     <property name="_JOINTYPE" value="UnityCombinatorial" />
                     <property name="retryIteration" value="0" />
@@ -61,7 +61,7 @@
                   <output><![CDATA[[Bootstrap] Install ActorGenerationInstaller
 ]]></output>
                 </test-case>
-                <test-case id="1038" name="GameRoot_InstallsInConfigOrderAndEntersLoading" fullname="Realm.Tests.PlayMode.Bootstrap.ServiceInitOrderTests.GameRoot_InstallsInConfigOrderAndEntersLoading" methodname="GameRoot_InstallsInConfigOrderAndEntersLoading" classname="Realm.Tests.PlayMode.Bootstrap.ServiceInitOrderTests" runstate="Runnable" seed="651431941" result="Passed" start-time="2026-12-26 03:49:15Z" end-time="2026-12-26 03:49:15Z" duration="0.004667" asserts="0">
+                <test-case id="1044" name="GameRoot_InstallsInConfigOrderAndEntersLoading" fullname="Realm.Tests.PlayMode.Bootstrap.ServiceInitOrderTests.GameRoot_InstallsInConfigOrderAndEntersLoading" methodname="GameRoot_InstallsInConfigOrderAndEntersLoading" classname="Realm.Tests.PlayMode.Bootstrap.ServiceInitOrderTests" runstate="Runnable" seed="1509102999" result="Passed" start-time="2026-12-26 03:52:02Z" end-time="2026-12-26 03:52:02Z" duration="0.004737" asserts="0">
                   <properties>
                     <property name="_JOINTYPE" value="UnityCombinatorial" />
                     <property name="retryIteration" value="0" />
@@ -74,13 +74,13 @@
                 </test-case>
               </test-suite>
             </test-suite>
-            <test-suite type="TestSuite" id="1044" name="Foundation" fullname="Realm.Tests.PlayMode.Foundation" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-26 03:49:15Z" end-time="2026-12-26 03:49:19Z" duration="3.415460" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <test-suite type="TestSuite" id="1050" name="Foundation" fullname="Realm.Tests.PlayMode.Foundation" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-26 03:52:02Z" end-time="2026-12-26 03:52:08Z" duration="5.132134" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
               <properties />
-              <test-suite type="TestSuite" id="1045" name="Bootstrap" fullname="Realm.Tests.PlayMode.Foundation.Bootstrap" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-26 03:49:15Z" end-time="2026-12-26 03:49:19Z" duration="3.414791" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <test-suite type="TestSuite" id="1051" name="Bootstrap" fullname="Realm.Tests.PlayMode.Foundation.Bootstrap" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-26 03:52:02Z" end-time="2026-12-26 03:52:08Z" duration="5.131462" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
                 <properties />
-                <test-suite type="TestFixture" id="1028" name="ActorRegistryPreStepTests" fullname="Realm.Tests.PlayMode.Foundation.Bootstrap.ActorRegistryPreStepTests" classname="Realm.Tests.PlayMode.Foundation.Bootstrap.ActorRegistryPreStepTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-26 03:49:15Z" end-time="2026-12-26 03:49:19Z" duration="3.414552" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <test-suite type="TestFixture" id="1031" name="ActorRegistryPreStepTests" fullname="Realm.Tests.PlayMode.Foundation.Bootstrap.ActorRegistryPreStepTests" classname="Realm.Tests.PlayMode.Foundation.Bootstrap.ActorRegistryPreStepTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-26 03:52:02Z" end-time="2026-12-26 03:52:06Z" duration="3.413455" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
                   <properties />
-                  <test-case id="1031" name="ArenaReload_KeepsGenerationStoreAndCreatesNewRegistry" fullname="Realm.Tests.PlayMode.Foundation.Bootstrap.ActorRegistryPreStepTests.ArenaReload_KeepsGenerationStoreAndCreatesNewRegistry" methodname="ArenaReload_KeepsGenerationStoreAndCreatesNewRegistry" classname="Realm.Tests.PlayMode.Foundation.Bootstrap.ActorRegistryPreStepTests" runstate="Runnable" seed="703657971" result="Passed" start-time="2026-12-26 03:49:15Z" end-time="2026-12-26 03:49:17Z" duration="1.707861" asserts="0">
+                  <test-case id="1034" name="ArenaReload_KeepsGenerationStoreAndCreatesNewRegistry" fullname="Realm.Tests.PlayMode.Foundation.Bootstrap.ActorRegistryPreStepTests.ArenaReload_KeepsGenerationStoreAndCreatesNewRegistry" methodname="ArenaReload_KeepsGenerationStoreAndCreatesNewRegistry" classname="Realm.Tests.PlayMode.Foundation.Bootstrap.ActorRegistryPreStepTests" runstate="Runnable" seed="636242320" result="Passed" start-time="2026-12-26 03:52:02Z" end-time="2026-12-26 03:52:04Z" duration="1.707105" asserts="0">
                     <properties>
                       <property name="_JOINTYPE" value="UnityCombinatorial" />
                       <property name="retryIteration" value="0" />
@@ -95,7 +95,7 @@
 [Bootstrap] Transição para Assets/Tests/PlayMode/Bootstrap/Scenes/TestArena.unity: t_espera 0,002 s.
 ]]></output>
                   </test-case>
-                  <test-case id="1030" name="Paused_SpawnIsAppliedInLateUpdateOfSameFrame" fullname="Realm.Tests.PlayMode.Foundation.Bootstrap.ActorRegistryPreStepTests.Paused_SpawnIsAppliedInLateUpdateOfSameFrame" methodname="Paused_SpawnIsAppliedInLateUpdateOfSameFrame" classname="Realm.Tests.PlayMode.Foundation.Bootstrap.ActorRegistryPreStepTests" runstate="Runnable" seed="694070113" result="Passed" start-time="2026-12-26 03:49:17Z" end-time="2026-12-26 03:49:18Z" duration="0.852876" asserts="0">
+                  <test-case id="1033" name="Paused_SpawnIsAppliedInLateUpdateOfSameFrame" fullname="Realm.Tests.PlayMode.Foundation.Bootstrap.ActorRegistryPreStepTests.Paused_SpawnIsAppliedInLateUpdateOfSameFrame" methodname="Paused_SpawnIsAppliedInLateUpdateOfSameFrame" classname="Realm.Tests.PlayMode.Foundation.Bootstrap.ActorRegistryPreStepTests" runstate="Runnable" seed="1027937411" result="Passed" start-time="2026-12-26 03:52:04Z" end-time="2026-12-26 03:52:05Z" duration="0.852713" asserts="0">
                     <properties>
                       <property name="_JOINTYPE" value="UnityCombinatorial" />
                       <property name="retryIteration" value="0" />
@@ -107,7 +107,7 @@
 [Bootstrap] Transição para Assets/Tests/PlayMode/Bootstrap/Scenes/TestArena.unity: t_espera 0,001 s.
 ]]></output>
                   </test-case>
-                  <test-case id="1029" name="Running_SpawnIsAppliedByNextFrame" fullname="Realm.Tests.PlayMode.Foundation.Bootstrap.ActorRegistryPreStepTests.Running_SpawnIsAppliedByNextFrame" methodname="Running_SpawnIsAppliedByNextFrame" classname="Realm.Tests.PlayMode.Foundation.Bootstrap.ActorRegistryPreStepTests" runstate="Runnable" seed="265421763" result="Passed" start-time="2026-12-26 03:49:18Z" end-time="2026-12-26 03:49:19Z" duration="0.852890" asserts="0">
+                  <test-case id="1032" name="Running_SpawnIsAppliedByNextFrame" fullname="Realm.Tests.PlayMode.Foundation.Bootstrap.ActorRegistryPreStepTests.Running_SpawnIsAppliedByNextFrame" methodname="Running_SpawnIsAppliedByNextFrame" classname="Realm.Tests.PlayMode.Foundation.Bootstrap.ActorRegistryPreStepTests" runstate="Runnable" seed="721439276" result="Passed" start-time="2026-12-26 03:52:05Z" end-time="2026-12-26 03:52:06Z" duration="0.852717" asserts="0">
                     <properties>
                       <property name="_JOINTYPE" value="UnityCombinatorial" />
                       <property name="retryIteration" value="0" />
@@ -120,11 +120,40 @@
 ]]></output>
                   </test-case>
                 </test-suite>
+                <test-suite type="TestFixture" id="1035" name="ArenaSpawnerInitialPopulationTests" fullname="Realm.Tests.PlayMode.Foundation.Bootstrap.ArenaSpawnerInitialPopulationTests" classname="Realm.Tests.PlayMode.Foundation.Bootstrap.ArenaSpawnerInitialPopulationTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-26 03:52:06Z" end-time="2026-12-26 03:52:08Z" duration="1.717686" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                  <properties />
+                  <test-case id="1037" name="OtherCompletionAndHierarchy_SameSlots" fullname="Realm.Tests.PlayMode.Foundation.Bootstrap.ArenaSpawnerInitialPopulationTests.OtherCompletionAndHierarchy_SameSlots" methodname="OtherCompletionAndHierarchy_SameSlots" classname="Realm.Tests.PlayMode.Foundation.Bootstrap.ArenaSpawnerInitialPopulationTests" runstate="Runnable" seed="863927995" result="Passed" start-time="2026-12-26 03:52:06Z" end-time="2026-12-26 03:52:07Z" duration="0.861508" asserts="0">
+                    <properties>
+                      <property name="_JOINTYPE" value="UnityCombinatorial" />
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                    <output><![CDATA[[Bootstrap] Install ActorGenerationInstaller
+[Bootstrap] Install FixtureArenaInstaller
+[Bootstrap] Install ArenaActorsInstaller
+[Bootstrap] Install RecorderInstaller
+[Bootstrap] Transição para Assets/Tests/PlayMode/Bootstrap/Scenes/TestArena.unity: t_espera 0,009 s.
+]]></output>
+                  </test-case>
+                  <test-case id="1036" name="ReverseCompletion_ShuffledHierarchy_SlotsFollowList" fullname="Realm.Tests.PlayMode.Foundation.Bootstrap.ArenaSpawnerInitialPopulationTests.ReverseCompletion_ShuffledHierarchy_SlotsFollowList" methodname="ReverseCompletion_ShuffledHierarchy_SlotsFollowList" classname="Realm.Tests.PlayMode.Foundation.Bootstrap.ArenaSpawnerInitialPopulationTests" runstate="Runnable" seed="878046716" result="Passed" start-time="2026-12-26 03:52:07Z" end-time="2026-12-26 03:52:08Z" duration="0.854969" asserts="0">
+                    <properties>
+                      <property name="_JOINTYPE" value="UnityCombinatorial" />
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                    <output><![CDATA[[Bootstrap] Install ActorGenerationInstaller
+[Bootstrap] Install FixtureArenaInstaller
+[Bootstrap] Install ArenaActorsInstaller
+[Bootstrap] Install RecorderInstaller
+[Bootstrap] Transição para Assets/Tests/PlayMode/Bootstrap/Scenes/TestArena.unity: t_espera 0,003 s.
+]]></output>
+                  </test-case>
+                </test-suite>
               </test-suite>
             </test-suite>
-            <test-suite type="TestFixture" id="1026" name="PlayModeInfrastructureTests" fullname="Realm.Tests.PlayMode.PlayModeInfrastructureTests" classname="Realm.Tests.PlayMode.PlayModeInfrastructureTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-26 03:49:19Z" end-time="2026-12-26 03:49:19Z" duration="0.001111" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <test-suite type="TestFixture" id="1029" name="PlayModeInfrastructureTests" fullname="Realm.Tests.PlayMode.PlayModeInfrastructureTests" classname="Realm.Tests.PlayMode.PlayModeInfrastructureTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-26 03:52:08Z" end-time="2026-12-26 03:52:08Z" duration="0.001183" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
               <properties />
-              <test-case id="1027" name="PlayModeRunner_SeesSupportAssembly_RunsTest" fullname="Realm.Tests.PlayMode.PlayModeInfrastructureTests.PlayModeRunner_SeesSupportAssembly_RunsTest" methodname="PlayModeRunner_SeesSupportAssembly_RunsTest" classname="Realm.Tests.PlayMode.PlayModeInfrastructureTests" runstate="Runnable" seed="799937571" result="Passed" start-time="2026-12-26 03:49:19Z" end-time="2026-12-26 03:49:19Z" duration="0.000232" asserts="0">
+              <test-case id="1030" name="PlayModeRunner_SeesSupportAssembly_RunsTest" fullname="Realm.Tests.PlayMode.PlayModeInfrastructureTests.PlayModeRunner_SeesSupportAssembly_RunsTest" methodname="PlayModeRunner_SeesSupportAssembly_RunsTest" classname="Realm.Tests.PlayMode.PlayModeInfrastructureTests" runstate="Runnable" seed="1326306413" result="Passed" start-time="2026-12-26 03:52:08Z" end-time="2026-12-26 03:52:08Z" duration="0.000248" asserts="0">
                 <properties>
                   <property name="retryIteration" value="0" />
                   <property name="repeatIteration" value="0" />

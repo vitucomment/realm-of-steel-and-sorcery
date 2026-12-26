@@ -1,7 +1,7 @@
 # Story 013: A população inicial é aplicada num passo 0 antes do primeiro Tick, com slots na ordem da lista da arena, qualquer que seja a ordem de término das cargas
 
 > **Epic**: Registro de atores e spawner da arena
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Integration
 > **Estimate**: M
@@ -31,7 +31,7 @@
 
 *Do ADR-009 §1 e Implementation Guideline 4, escopo desta story:*
 
-- [ ] Em PlayMode, com uma lista de arena [jogador, inimigo A, inimigo B, chefe] e cargas de prefab que terminam em ordem invertida, o passo 0 roda antes do primeiro `Tick` e atribui os slots 1, 2, 3, 4 nessa ordem da lista, e a hierarquia da cena embaralhada não muda o resultado
+- [x] Em PlayMode, com uma lista de arena [jogador, inimigo A, inimigo B, chefe] e cargas de prefab que terminam em ordem invertida, o passo 0 roda antes do primeiro `Tick` e atribui os slots 1, 2, 3, 4 nessa ordem da lista, e a hierarquia da cena embaralhada não muda o resultado
 
 ---
 
@@ -81,7 +81,7 @@
 **Required evidence**:
 - Integration: `realm-of-steel-and-sorcery/Assets/Tests/PlayMode/Foundation/Bootstrap/ArenaSpawnerInitialPopulationTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 388/388 — production/qa/evidence/sprint-005-editmode.xml
 
 ---
 
@@ -89,3 +89,17 @@
 
 - Depends on: `production/epics/atores/story-005-resultado-do-nascimento-por-sink.md`, `production/epics/atores/story-012-pre-passo-no-tick-e-no-late-update.md`; carga aditiva da arena, prontidão e `ArenaDefinition`/`ArenaData` do épico `production/epics/bootstrap/` (stories em criação)
 - Unlocks: `production/epics/atores/story-014-pool-por-arquetipo-em-conteiner-inativo.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-26
+**Criteria**: 1/1 passing
+**Test Evidence**: `production/qa/evidence/sprint-005-editmode.xml`
+**Reviewed by**: implementação e revisão pelo Igris no Claude Code (modo autônomo autorizado por Victor). EditMode 388/388.
+
+## Calls beyond the design
+
+- Evidência de integração: PlayMode 11/11 em production/qa/evidence/sprint-005-playmode.xml (ArenaSpawnerInitialPopulationTests, duas ordens de término e de hierarquia).
+- ArenaData e SpawnEntry (arquétipo, ActorKind, ponto como Vector3) criados em Realm.Foundation.Bootstrap como DTO mínimo da decisão 15; ArenaData implementa IArenaLimits. O tipo de definição ArenaDefinition continua fora (catálogo).
+- O spawner recebe os serviços da cena por um gancho novo, ISceneContextListener, chamado pelo SceneContext depois do InitializeAll, sem busca global. Facção e carga do prefab vêm de IArchetypeSource (Arena), serviço da cena que o catálogo implementará; no teste, fixture.
+- Prontidão: o passo 0 roda na própria carga (OnContextBound), antes de qualquer prefab terminar; IsReady só fica verdadeiro com todas as cargas prontas, e é isso que segura o primeiro Tick (Carregando tem escala zero).

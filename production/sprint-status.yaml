@@ -75,11 +75,11 @@ stories:
     name: "A população inicial é aplicada num passo 0 antes do primeiro Tick, com slots na ordem da lista da arena, qualquer que seja a ordem de término das cargas"
     file: "production/epics/atores/story-013-populacao-inicial-na-ordem-da-lista.md"
     priority: must-have
-    status: ready-for-dev
+    status: done
     owner: "engine-programmer"
     estimate_days: 1
     blocker: ""
-    completed: ""
+    completed: "2026-12-26"
   - id: "bootstrap-024"
     name: "O GameTimeBridge é o único escritor de velocidade e pausa em VFX Graph, ParticleSystem, PlayableDirector e áudio de mundo, a cada quadro"
     file: "production/epics/bootstrap/story-024-game-time-bridge.md"
