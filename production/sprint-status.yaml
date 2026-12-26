@@ -10,20 +10,65 @@
 #   blocked        ↔  Blocked
 
 sprint: 10
-goal: "Pré-condições para ligar os módulos à arena: recursos e F3, hit-stop, composição e ajustes do dano, bordas da desativação e instantâneo de entrada."
+goal: "Primeiro trecho do caminho mínimo do M1: relógio e eventos da animação, aceleração e giro da locomoção, instantâneo de entrada e toque, recursos e F1 do dano."
 start: "2027-02-05"
 end: "2027-02-19"
 generated: "2026-12-26"
 updated: "2026-12-26"
 
 stories:
-  - id: "atributos-010"
-    name: "F3 dá 0,25 ao jogador com resist_fogo 0,9, 0 ao inimigo com 1,0 e 2,0 com −1,5"
-    file: "production/epics/atributos/story-010-f3-multiplicador-de-resistencia.md"
+  - id: "animacao-001"
+    name: "Ação de 24 quadros a 30 fps termina em 0,8 s com último quadro_ref 48"
+    file: "production/epics/animacao/story-001-acao-termina-no-tempo-e-quadro-certos.md"
+    priority: must-have
+    status: ready-for-dev
+    owner: "animation-specialist"
+    estimate_days: 1
+    blocker: ""
+    completed: ""
+  - id: "animacao-002"
+    name: "Eventos de quadro nunca pulam, com queda de quadros e em loop"
+    file: "production/epics/animacao/story-002-eventos-de-quadro-nunca-pulam.md"
+    priority: must-have
+    status: ready-for-dev
+    owner: "animation-specialist"
+    estimate_days: 1
+    blocker: ""
+    completed: ""
+  - id: "locomocao-006"
+    name: "F2 — parado chega ao trote em 0.24 s, para em 0.16 s e inverte em 0.40 s"
+    file: "production/epics/locomocao/story-006-f2-aceleracao-parada-e-inversao.md"
+    priority: must-have
+    status: ready-for-dev
+    owner: "gameplay-programmer"
+    estimate_days: 1
+    blocker: ""
+    completed: ""
+  - id: "locomocao-007"
+    name: "F3 — o corpo completa 180° em 0.25 s e o movimento já aponta para a direção nova"
+    file: "production/epics/locomocao/story-007-f3-giro-de-180-em-0-25-s.md"
     priority: must-have
     status: ready-for-dev
     owner: "gameplay-programmer"
     estimate_days: 0.5
+    blocker: ""
+    completed: ""
+  - id: "input-009"
+    name: "Na etapa 1 de cada passo o Input monta um único instantâneo com a intenção, a marca correndo, o yaw e o alvo travado, e todo leitor da simulação vê os mesmos valores naquele passo"
+    file: "production/epics/input/story-009-instantaneo-de-entrada-e-correndo.md"
+    priority: must-have
+    status: ready-for-dev
+    owner: "gameplay-programmer"
+    estimate_days: 1
+    blocker: ""
+    completed: ""
+  - id: "input-010"
+    name: "Com o botão de fraco sem segurar mapeado, um aperto no quadro 100 põe o pedido fraco no buffer do Frame data no quadro 100"
+    file: "production/epics/input/story-010-toque-sem-segurar-no-quadro-do-aperto.md"
+    priority: must-have
+    status: ready-for-dev
+    owner: "gameplay-programmer"
+    estimate_days: 1
     blocker: ""
     completed: ""
   - id: "atributos-013"
@@ -35,54 +80,9 @@ stories:
     estimate_days: 1
     blocker: ""
     completed: ""
-  - id: "frame-data-007"
-    name: "Com hit-stop de 0.1 s no quadro 10 de uma janela [8, 14], a janela fica ativa no hit-stop e termina no quadro 14 do tempo da ação"
-    file: "production/epics/frame-data/story-007-janela-continua-no-hit-stop.md"
-    priority: must-have
-    status: ready-for-dev
-    owner: "gameplay-programmer"
-    estimate_days: 0.5
-    blocker: ""
-    completed: ""
-  - id: "dano-006"
-    name: "Compor o serviço do Dano sem IDefenseStage, IPostureStage ou IImpactStage, ou com dois implementadores do mesmo estágio, é erro de composição, e um registro depois do congelamento é recusado com diagnóstico"
-    file: "production/epics/dano/story-006-composicao-dos-estagios.md"
-    priority: must-have
-    status: ready-for-dev
-    owner: "gameplay-programmer"
-    estimate_days: 0.5
-    blocker: ""
-    completed: ""
-  - id: "dano-021"
-    name: "Um pacote submetido com o lote cheio gera HitBatchFull no IDiagnosticSink, os pacotes dentro da capacidade resolvem e o excedente nunca chega ao passo seguinte"
-    file: "production/epics/dano/story-021-lote-cheio-gera-diagnostico.md"
-    priority: must-have
-    status: ready-for-dev
-    owner: "gameplay-programmer"
-    estimate_days: 0.5
-    blocker: ""
-    completed: ""
-  - id: "dano-022"
-    name: "Os ajustes do dano vêm de uma definição de dados com os padrões do GDD, e um valor fora da faixa segura é um erro do ContentValidator com o ID e o nome do campo"
-    file: "production/epics/dano/story-022-ajustes-do-dano-por-dados.md"
-    priority: must-have
-    status: ready-for-dev
-    owner: "gameplay-programmer"
-    estimate_days: 0.5
-    blocker: ""
-    completed: ""
-  - id: "input-004"
-    name: "Bordas canceled geradas pela desativação de um mapa são descartadas e nunca viram gesto nem pedido"
-    file: "production/epics/input/story-004-canceled-da-desativacao-descartado.md"
-    priority: must-have
-    status: ready-for-dev
-    owner: "gameplay-programmer"
-    estimate_days: 0.5
-    blocker: ""
-    completed: ""
-  - id: "input-009"
-    name: "Na etapa 1 de cada passo o Input monta um único instantâneo com a intenção, a marca correndo, o yaw e o alvo travado, e todo leitor da simulação vê os mesmos valores naquele passo"
-    file: "production/epics/input/story-009-instantaneo-de-entrada-e-correndo.md"
+  - id: "dano-008"
+    name: "Com dano_atk 20, mult_dano_fisico 1,12, golpe forte 1,8, defesa 4 e resistência 0, o dano final é 36"
+    file: "production/epics/dano/story-008-f1-dano-base.md"
     priority: must-have
     status: ready-for-dev
     owner: "gameplay-programmer"
