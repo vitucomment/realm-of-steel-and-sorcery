@@ -1,12 +1,12 @@
 # Story 006: Com W + D e giro 0° a direção no mundo é (0.707, 0, 0.707) com intensidade 1, e com W + S a intensidade é 0
 
 > **Epic**: Input e controlador do jogador
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: S
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: —
+> **Last Updated**: 2026-12-26
 
 ## Context
 
@@ -32,7 +32,7 @@
 
 *Do GDD 1, critério 3 (F4), escopo desta story:*
 
-- [ ] **GIVEN** W + D apertadas e giro da câmera 0°, **THEN** a intenção tem direção no mundo (0.707, 0, 0.707) ± 0.001 e intensidade 1. **GIVEN** W + S, **THEN** intensidade 0 e direção nula
+- [x] **GIVEN** W + D apertadas e giro da câmera 0°, **THEN** a intenção tem direção no mundo (0.707, 0, 0.707) ± 0.001 e intensidade 1. **GIVEN** W + S, **THEN** intensidade 0 e direção nula
 
 ---
 
@@ -81,7 +81,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Core/Input/KeyboardIntentMathTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 546/546 — production/qa/evidence/sprint-008-editmode.xml
 
 ---
 
@@ -89,3 +89,14 @@
 
 - Depends on: `production/epics/input/story-002-definicao-de-dados-do-input.md`, `production/epics/estrutura/story-001-realm-shared.md`
 - Unlocks: `production/epics/input/story-007-teclado-vence-analogico-sem-soma.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-26
+**Criteria**: KeyboardIntentMathTests 5/5: W+D com giro 0° dá (0.707, 0, 0.707) e intensidade 1; W+S dá 0 e direção nula; andar alternado usa intensidade_andar da definição; leitor nasce sem andar passing
+**Test Evidence**: `production/qa/evidence/sprint-008-editmode.xml`
+**Reviewed by**: implementação e revisão pelo Igris no Claude Code (modo autônomo autorizado por Victor). EditMode 546/546.
+
+## Calls beyond the design
+
+- KeyboardIntentReader guarda a alternância de andar na instância; KeyboardIntentMath pura

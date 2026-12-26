@@ -1,12 +1,12 @@
 # Story 005: Com o analógico em |v| = 0.5 a intensidade é 0.4375 ± 0.001, e em |v| = 0.1 é 0
 
 > **Epic**: Input e controlador do jogador
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: S
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: —
+> **Last Updated**: 2026-12-26
 
 ## Context
 
@@ -32,7 +32,7 @@
 
 *Do GDD 1, critério 1 (F1), escopo desta story:*
 
-- [ ] **GIVEN** analógico com |v| = 0.5 e os padrões `zona_morta` 0.15 e `zona_externa` 0.05, **THEN** intensidade = 0.4375 ± 0.001. **GIVEN** |v| = 0.1, **THEN** intensidade 0
+- [x] **GIVEN** analógico com |v| = 0.5 e os padrões `zona_morta` 0.15 e `zona_externa` 0.05, **THEN** intensidade = 0.4375 ± 0.001. **GIVEN** |v| = 0.1, **THEN** intensidade 0
 
 ---
 
@@ -82,7 +82,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Core/Input/StickIntentMathTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 546/546 — production/qa/evidence/sprint-008-editmode.xml
 
 ---
 
@@ -90,3 +90,15 @@
 
 - Depends on: `production/epics/input/story-002-definicao-de-dados-do-input.md`, `production/epics/estrutura/story-001-realm-shared.md`
 - Unlocks: `production/epics/input/story-007-teclado-vence-analogico-sem-soma.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-26
+**Criteria**: StickIntentMathTests 6/6: |v| 0.5 com os padrões de input.ajustes dá 0.4375; |v| 0.1 dá 0 e direção nula; radial em qualquer ângulo; zona externa satura em 1; zona morta alterada muda o valor; zonas degeneradas reportam InputTuningInvalid=26 passing
+**Test Evidence**: `production/qa/evidence/sprint-008-editmode.xml`
+**Reviewed by**: implementação e revisão pelo Igris no Claude Code (modo autônomo autorizado por Victor). EditMode 546/546.
+
+## Calls beyond the design
+
+- ScreenMoveIntent (tela, antes da F2) separado do MoveIntent das Abstractions (mundo)
+- ProjectInputTuning nos testes lê o asset real pelo InputDefinitions.Load

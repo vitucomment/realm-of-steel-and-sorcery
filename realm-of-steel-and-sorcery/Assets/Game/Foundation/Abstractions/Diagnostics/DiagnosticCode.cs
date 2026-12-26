@@ -96,5 +96,8 @@ namespace Realm.Foundation.Abstractions
 
         /// <summary>Anel de bordas do Input cheio: a borda mais velha foi descartada (detail = índice da ação).</summary>
         InputEdgeOverflow = 25,
+
+        /// <summary>Ajuste do Input degenerado, como 1 − zona_morta − zona_externa ≤ 0; a intenção sai nula.</summary>
+        InputTuningInvalid = 26,
     }
 }
