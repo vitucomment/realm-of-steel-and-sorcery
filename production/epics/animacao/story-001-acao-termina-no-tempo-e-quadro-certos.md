@@ -1,12 +1,12 @@
 # Story 001: Ação de 24 quadros a 30 fps termina em 0,8 s com último quadro_ref 48
 
 > **Epic**: Controlador de animação (ActionPlayer)
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: M
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: 2026-12-25 (lote do TD)
+> **Last Updated**: 2026-12-26
 
 ## Context
 
@@ -33,7 +33,7 @@
 
 *Do GDD `design/gdd/controlador-de-animacao.md`, critério 1:*
 
-- [ ] **GIVEN** uma ação de 24 quadros de clipe a 30 fps, **WHEN** tocada a velocidade 1 até o fim, **THEN** o aviso "ação terminou" chega em t_acao = 0.8 s (± 1/60 s) e o último quadro_ref reportado é 48 (F2).
+- [x] **GIVEN** uma ação de 24 quadros de clipe a 30 fps, **WHEN** tocada a velocidade 1 até o fim, **THEN** o aviso "ação terminou" chega em t_acao = 0.8 s (± 1/60 s) e o último quadro_ref reportado é 48 (F2).
 
 ---
 
@@ -88,7 +88,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Animation/ActionPlayerCoreTimeTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] Created and passing (12 casos)
 
 ---
 
@@ -96,3 +96,18 @@
 
 - Depends on: `production/epics/estrutura/story-001-realm-shared.md`, `production/epics/estrutura/story-002-realm-foundation-abstractions.md`, `production/epics/estrutura/story-008-asmdefs-de-teste-e-execucao-cli.md`, `production/epics/estrutura/story-009-nivel-de-api-e-template-de-asmdef.md`
 - Unlocks: `production/epics/animacao/story-002-eventos-de-quadro-nunca-pulam.md`, `production/epics/animacao/story-003-velocidade-da-acao-e-velocidade-local.md`, `production/epics/animacao/story-010-root-motion-do-clipe-step.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-26
+**Criteria**: ActionPlayerCoreTimeTests: 24 quadros a 30 fps em passos de 1/60 s termina no passo 48 com t_acao 0,8 s, último quadro_ref 48 e um único ActionFinished entregue no flush; passos de 1/30 e 1/20 s terminam em 0,8 s ± um passo sem passar de 48; 15 passos em float dão quadro_ref 15; t_acao 0,25 s dá quadro_ref 15 e quadro_clipe 7 — passing
+**Test Evidence**: `production/qa/evidence/sprint-010-editmode.xml`
+**Reviewed by**: implementação e revisão pelo Igris no Claude Code (modo autônomo autorizado por Victor). EditMode 619/619, Check-Assemblies OK (26 asmdefs).
+
+## Calls beyond the design
+
+- `Realm.Foundation.Animation` com `noEngineReferences: false`, porque o mesmo assembly recebe o `PlayableGraph` nas stories 009+; o núcleo em `Core/` não usa `UnityEngine`.
+- `EndEpsilon` de 1e-9 s para dar a ação por terminada: sem ele, 16 passos de 0,05 s somam 0,7999… em double e o fim esperaria um passo a mais.
+- Fim pendente sai por `FlushFinished(sink)` (um núcleo) ou `TryTakeFinished` (para o serviço da story 004 montar o lote de todos os atores). `Play` antes do flush descarta o fim pendente da ação anterior.
+- Sem ação, o relógio fica congelado no quadro 0 com `CurrentAction = ActionId.None`.
+- `RootMotionDelta` (sempre zero até a story 010) leva `PlanarXZ` e `YawDegrees`.

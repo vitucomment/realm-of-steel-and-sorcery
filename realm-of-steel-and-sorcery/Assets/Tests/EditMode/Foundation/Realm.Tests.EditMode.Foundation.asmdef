@@ -7,6 +7,7 @@
         "Realm.Shared",
         "Realm.Foundation.Abstractions",
         "Realm.Foundation.Events",
+        "Realm.Foundation.Animation",
         "Realm.Foundation.Actors",
         "Realm.Foundation.Catalog",
         "Realm.Foundation.Bootstrap",

@@ -11,6 +11,7 @@
     "Realm.Shared": { "internal": [], "external": [] },
     "Realm.Foundation.Abstractions": { "internal": ["Realm.Shared"], "external": [] },
     "Realm.Foundation.Events": { "internal": ["Realm.Shared", "Realm.Foundation.Abstractions"], "external": [] },
+    "Realm.Foundation.Animation": { "internal": ["Realm.Shared", "Realm.Foundation.Abstractions"], "external": [] },
     "Realm.Foundation.Actors": { "internal": ["Realm.Shared", "Realm.Foundation.Abstractions"], "external": [] },
     "Realm.Foundation.Catalog": { "internal": ["Realm.Shared", "Realm.Foundation.Abstractions"], "external": [] },
     "Realm.Foundation.Bootstrap": { "internal": ["Realm.Shared", "Realm.Foundation.Abstractions"], "external": [] },
@@ -30,7 +31,7 @@
     "Realm.Tests.Support": { "internal": ["Realm.Shared", "Realm.Foundation.Abstractions", "Realm.Core.Attributes.Writing", "Realm.Core.Attributes"], "external": [] },
     "Realm.Tests.EditMode.Core": { "internal": ["Realm.Shared", "Realm.Foundation.Abstractions", "Realm.Tests.Support", "Realm.Core.Damage", "Realm.Core.Attributes", "Realm.Core.Attributes.Writing", "Realm.Core.FrameData", "Realm.Core.Input", "Realm.Core.Input.Authoring", "Realm.Foundation.Catalog"], "external": ["UnityEngine.TestRunner", "UnityEditor.TestRunner", "Unity.InputSystem", "Unity.InputSystem.TestFramework"] },
     "Realm.Tests.EditMode.Feature": { "internal": ["Realm.Shared", "Realm.Foundation.Abstractions", "Realm.Tests.Support", "Realm.Core.Attributes.Writing"], "external": ["UnityEngine.TestRunner", "UnityEditor.TestRunner"] },
-    "Realm.Tests.EditMode.Foundation": { "internal": ["Realm.Shared", "Realm.Foundation.Abstractions", "Realm.Foundation.Events", "Realm.Foundation.Actors", "Realm.Foundation.Catalog", "Realm.Foundation.Bootstrap", "Realm.Foundation.Bootstrap.Editor", "Realm.Foundation.Bootstrap.Arena", "Realm.Foundation.Catalog.Editor", "Realm.Foundation.DevTools", "Realm.Tests.Support", "Realm.Tooling.Editor"], "external": ["UnityEngine.TestRunner", "UnityEditor.TestRunner"] },
+    "Realm.Tests.EditMode.Foundation": { "internal": ["Realm.Shared", "Realm.Foundation.Abstractions", "Realm.Foundation.Events", "Realm.Foundation.Animation", "Realm.Foundation.Actors", "Realm.Foundation.Catalog", "Realm.Foundation.Bootstrap", "Realm.Foundation.Bootstrap.Editor", "Realm.Foundation.Bootstrap.Arena", "Realm.Foundation.Catalog.Editor", "Realm.Foundation.DevTools", "Realm.Tests.Support", "Realm.Tooling.Editor"], "external": ["UnityEngine.TestRunner", "UnityEditor.TestRunner"] },
     "Realm.Tests.EditMode.Presentation": { "internal": ["Realm.Shared", "Realm.Foundation.Abstractions", "Realm.Tests.Support"], "external": ["UnityEngine.TestRunner", "UnityEditor.TestRunner"] },
     "Realm.Tests.PlayMode": { "internal": ["Realm.Shared", "Realm.Foundation.Abstractions", "Realm.Foundation.Actors", "Realm.Foundation.Bootstrap", "Realm.Foundation.Bootstrap.Arena", "Realm.Foundation.DevTools", "Realm.Tests.Support"], "external": ["UnityEngine.TestRunner", "Unity.PerformanceTesting"] }
   }
