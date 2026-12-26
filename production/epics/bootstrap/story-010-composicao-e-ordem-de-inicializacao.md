@@ -1,7 +1,7 @@
 # Story 010: Com a ordem 6 → 1 → 52 → 56 na configuração, os serviços inicializam nessa ordem, registrada no log, e o estado vai para Carregando
 
 > **Epic**: Bootstrap e estados de jogo
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Integration
 > **Estimate**: L
@@ -34,7 +34,7 @@
 
 *Do GDD `design/gdd/bootstrap-e-estados-de-jogo.md`, critério 1:*
 
-- [ ] **GIVEN** a configuração com a ordem 6 → 1 → 52 → 56, **WHEN** o jogo inicia, **THEN** os serviços inicializam exatamente nessa ordem (registrada no log) e o estado vai para Carregando
+- [x] **GIVEN** a configuração com a ordem 6 → 1 → 52 → 56, **WHEN** o jogo inicia, **THEN** os serviços inicializam exatamente nessa ordem (registrada no log) e o estado vai para Carregando
 
 ---
 
@@ -101,7 +101,7 @@
 **Required evidence**:
 - Integration: `realm-of-steel-and-sorcery/Assets/Tests/PlayMode/Bootstrap/ServiceInitOrderTests.cs` e `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Bootstrap/ServiceRegistryTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 326/326 — production/qa/evidence/sprint-004-editmode.xml
 
 ---
 
@@ -109,3 +109,20 @@
 
 - Depends on: `production/epics/bootstrap/story-001-fila-de-transicoes-com-prioridade.md`, `production/epics/bootstrap/story-006-simulation-loop-passo-fixo.md`, `production/epics/bootstrap/story-007-orquestrador-do-late-update.md`, `production/epics/estrutura/story-008-asmdefs-de-teste-e-execucao-cli.md`
 - Unlocks: `production/epics/bootstrap/story-011-servico-obrigatorio-falha.md`, `production/epics/bootstrap/story-012-zerar-estado-sem-recarga-de-dominio.md`, `production/epics/bootstrap/story-013-play-pela-cena-bootstrap.md`, `production/epics/bootstrap/story-014-primeira-cena-por-dados.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-25
+**Criteria**: 1/1 passing
+**Test Evidence**: `production/qa/evidence/sprint-004-editmode.xml`
+**Reviewed by**: implementação e revisão pelo Igris no Claude Code (modo autônomo autorizado por Victor). EditMode 326/326.
+
+## Calls beyond the design
+
+- PlayMode 3/3 em production/qa/evidence/sprint-004-playmode.xml: GameRoot com instaladores falsos registra a ordem e entra em Carregando; a cena Bootstrap é a 0 do build e liga o BootstrapConfig real.
+- A lógica da composição fica na classe pura Composition (testável em EditMode); o GameRoot só a chama. O BootstrapInstaller registra os serviços do próprio Bootstrap antes da lista do config, sem linha no log de ordem; o BootstrapConfig é registrado pelo GameRoot.
+- A descoberta de IDevInstaller só olha assemblies cujo nome termina em .DevTools, para instaladores de teste não entrarem no jogo no Editor. Ainda não existe assembly DevTools, então o 56 é verificado em EditMode com entradas falsas.
+- Falha de instalador de dev vira diagnóstico DevInstallerFailed (21) e o jogo segue; publicar tipo do runtime gera DevPublishRejected (20) e lança exceção.
+- Ainda não há instaladores reais de 6, 1 e 52: o BootstrapConfig.asset nasce com a lista vazia. Os passos de simulação e participantes de LateUpdate dos módulos ainda não são registrados pela composição; o laço nasce só com o PhysicsSyncStep. O registro por módulo entra com o primeiro módulo que tiver passo.
+- Cena e asset foram gerados por um script de Editor temporário (removido depois). A referência ao config na cena foi corrigida no YAML, e o teste PlayMode da cena real protege essa ligação. SampleScene continua no build, depois da Bootstrap.
+- Realm.Tests.PlayMode passou a referenciar Shared, Abstractions e Bootstrap (matriz atualizada). AssemblyInfo do Bootstrap expõe internals aos testes EditMode e PlayMode.

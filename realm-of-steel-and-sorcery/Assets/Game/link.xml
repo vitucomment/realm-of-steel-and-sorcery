@@ -1,0 +1,4 @@
+<linker>
+  <!-- Instaladores criados por reflexão pelo GameRoot (ADR-007, emenda do spike: um assembly por nome completo, sem curinga). -->
+  <assembly fullname="Realm.Foundation.Bootstrap" preserve="all"/>
+</linker>

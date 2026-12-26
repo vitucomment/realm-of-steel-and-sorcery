@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="3" result="Passed" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-26 02:30:47Z" end-time="2026-12-26 02:30:48Z" duration="0,0799032">
+  <test-suite type="TestSuite" id="1014" name="realm-of-steel-and-sorcery" fullname="realm-of-steel-and-sorcery" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-26 02:30:47Z" end-time="2026-12-26 02:30:48Z" duration="0.079903" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1020" name="Realm.Tests.PlayMode.dll" fullname="C:/Igris/projetos/rpg-3d/realm-of-steel-and-sorcery/Library/ScriptAssemblies/Realm.Tests.PlayMode.dll" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-26 02:30:47Z" end-time="2026-12-26 02:30:48Z" duration="0.073420" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="74712" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1021" name="Realm" fullname="Realm" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-26 02:30:47Z" end-time="2026-12-26 02:30:48Z" duration="0.072833" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1022" name="Tests" fullname="Realm.Tests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-26 02:30:47Z" end-time="2026-12-26 02:30:48Z" duration="0.072539" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1023" name="PlayMode" fullname="Realm.Tests.PlayMode" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-26 02:30:47Z" end-time="2026-12-26 02:30:48Z" duration="0.072352" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1024" name="Bootstrap" fullname="Realm.Tests.PlayMode.Bootstrap" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-26 02:30:47Z" end-time="2026-12-26 02:30:48Z" duration="0.069460" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1017" name="ServiceInitOrderTests" fullname="Realm.Tests.PlayMode.Bootstrap.ServiceInitOrderTests" classname="Realm.Tests.PlayMode.Bootstrap.ServiceInitOrderTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-26 02:30:47Z" end-time="2026-12-26 02:30:48Z" duration="0.068542" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1019" name="BootstrapScene_IsFirstInBuildAndWiresRealConfig" fullname="Realm.Tests.PlayMode.Bootstrap.ServiceInitOrderTests.BootstrapScene_IsFirstInBuildAndWiresRealConfig" methodname="BootstrapScene_IsFirstInBuildAndWiresRealConfig" classname="Realm.Tests.PlayMode.Bootstrap.ServiceInitOrderTests" runstate="Runnable" seed="2047799627" result="Passed" start-time="2026-12-26 02:30:48Z" end-time="2026-12-26 02:30:48Z" duration="0.049238" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1018" name="GameRoot_InstallsInConfigOrderAndEntersLoading" fullname="Realm.Tests.PlayMode.Bootstrap.ServiceInitOrderTests.GameRoot_InstallsInConfigOrderAndEntersLoading" methodname="GameRoot_InstallsInConfigOrderAndEntersLoading" classname="Realm.Tests.PlayMode.Bootstrap.ServiceInitOrderTests" runstate="Runnable" seed="266632046" result="Passed" start-time="2026-12-26 02:30:48Z" end-time="2026-12-26 02:30:48Z" duration="0.007946" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[Bootstrap] Install FakeCatalogInstaller
+[Bootstrap] Install FakeInputInstaller
+[Bootstrap] Install FakeAudioInstaller
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+            <test-suite type="TestFixture" id="1015" name="PlayModeInfrastructureTests" fullname="Realm.Tests.PlayMode.PlayModeInfrastructureTests" classname="Realm.Tests.PlayMode.PlayModeInfrastructureTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-26 02:30:48Z" end-time="2026-12-26 02:30:48Z" duration="0.002632" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1016" name="PlayModeRunner_SeesSupportAssembly_RunsTest" fullname="Realm.Tests.PlayMode.PlayModeInfrastructureTests.PlayModeRunner_SeesSupportAssembly_RunsTest" methodname="PlayModeRunner_SeesSupportAssembly_RunsTest" classname="Realm.Tests.PlayMode.PlayModeInfrastructureTests" runstate="Runnable" seed="930856718" result="Passed" start-time="2026-12-26 02:30:48Z" end-time="2026-12-26 02:30:48Z" duration="0.001505" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: C:/Users/victo/AppData/LocalLow/DefaultCompany/realm-of-steel-and-sorcery\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

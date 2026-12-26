@@ -78,5 +78,11 @@ namespace Realm.Foundation.Abstractions
 
         /// <summary>Carga pendente substituída ou descartada durante Carregando.</summary>
         PendingLoadDiscarded = 19,
+
+        /// <summary>Instalador de dev tentou publicar um tipo que o runtime já registra.</summary>
+        DevPublishRejected = 20,
+
+        /// <summary>Instalador de dev lançou exceção; o jogo segue sem ele.</summary>
+        DevInstallerFailed = 21,
     }
 }

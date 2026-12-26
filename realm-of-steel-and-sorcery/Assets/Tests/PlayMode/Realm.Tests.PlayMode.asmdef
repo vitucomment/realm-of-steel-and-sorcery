@@ -3,6 +3,9 @@
     "rootNamespace": "Realm.Tests.PlayMode",
     "references": [
         "UnityEngine.TestRunner",
+        "Realm.Shared",
+        "Realm.Foundation.Abstractions",
+        "Realm.Foundation.Bootstrap",
         "Realm.Tests.Support",
         "Unity.PerformanceTesting"
     ],

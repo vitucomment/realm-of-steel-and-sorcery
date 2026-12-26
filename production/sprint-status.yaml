@@ -57,11 +57,11 @@ stories:
     name: "Com a ordem 6 → 1 → 52 → 56 na configuração, os serviços inicializam nessa ordem, registrada no log, e o estado vai para Carregando"
     file: "production/epics/bootstrap/story-010-composicao-e-ordem-de-inicializacao.md"
     priority: must-have
-    status: ready-for-dev
+    status: done
     owner: "engine-programmer"
     estimate_days: 2.5
     blocker: ""
-    completed: ""
+    completed: "2026-12-25"
   - id: "bootstrap-011"
     name: "Um serviço obrigatório que falha leva a Erro com o nome do serviço, sem carregar cena de jogo"
     file: "production/epics/bootstrap/story-011-servico-obrigatorio-falha.md"
