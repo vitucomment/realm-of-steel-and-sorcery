@@ -32,11 +32,15 @@ namespace Realm.Foundation.Catalog.Editor
         /// <summary>Pasta das definições do jogo.</summary>
         public const string DefinitionsFolder = "Assets/Content/Definitions";
 
-        /// <summary>Valida os itens com os validadores dados (nulo = descobertos no projeto).</summary>
-        public static ValidationReport Validate(IReadOnlyList<ValidationItem> items, IReadOnlyList<object> ownerValidators = null)
+        /// <summary>Valida os itens com os validadores e opções dados (nulo = descobertos no projeto).</summary>
+        public static ValidationReport Validate(IReadOnlyList<ValidationItem> items, IReadOnlyList<object> ownerValidators = null,
+            ValidationOptions options = null)
         {
             if (items == null) throw new ArgumentNullException(nameof(items));
+            options ??= ValidationOptions.ForProject();
+            options.RegisteredPrefixes ??= ValidationOptions.DiscoverPrefixes();
             var report = new ValidationReport();
+            CheckIdFormat(items, options, report);
             CheckDuplicateIds(items, report);
             RunOwnerValidators(items, ownerValidators ?? DiscoverValidators(), report);
             return report;
@@ -68,6 +72,18 @@ namespace Realm.Foundation.Catalog.Editor
             {
                 if (entry.Severity == ValidationSeverity.Error) UnityEngine.Debug.LogError("[Catálogo] " + entry);
                 else UnityEngine.Debug.LogWarning("[Catálogo] " + entry);
+            }
+        }
+
+        // Um erro de formato por definição, com o ID e o caminho.
+        private static void CheckIdFormat(IReadOnlyList<ValidationItem> items, ValidationOptions options, ValidationReport report)
+        {
+            foreach (ValidationItem item in items)
+            {
+                if (item.Definition == null) continue;
+                string id = item.Definition.Id;
+                if (IdFormatRule.Check(id, options.MaxIdLength, options.RegisteredPrefixes, out string code, out string reason)) continue;
+                report.Add(ValidationSeverity.Error, code, $"ID '{id}' inválido em {item.Path}: {reason}", id, item.Path);
             }
         }
 

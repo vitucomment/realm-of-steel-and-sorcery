@@ -18,6 +18,12 @@ namespace Realm.Foundation.Catalog.Editor
     {
         /// <summary>Duas ou mais definições com o mesmo ID (GDD 6, AC 1).</summary>
         public const string DuplicateId = "id_duplicado";
+
+        /// <summary>ID fora do formato (GDD 6, regra 2).</summary>
+        public const string IdFormat = "id_formato";
+
+        /// <summary>Prefixo do ID não é um tipo registrado (GDD 6, regra 7).</summary>
+        public const string UnregisteredType = "tipo_nao_registrado";
     }
 
     /// <summary>Uma entrada do relatório: gravidade, código, mensagem, ID e caminhos dos assets.</summary>

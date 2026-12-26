@@ -21,11 +21,11 @@ stories:
     name: "Validação gera erro de formato para IDs com maiúscula, espaço, acento ou mais de 64 caracteres"
     file: "production/epics/catalogo/story-009-validacao-formato-de-id.md"
     priority: must-have
-    status: ready-for-dev
+    status: done
     owner: "engine-programmer"
     estimate_days: 0.5
     blocker: ""
-    completed: ""
+    completed: "2026-12-26"
   - id: "catalogo-011"
     name: "Validação retorna erro de referência com o caminho de quem referencia e o ID faltante"
     file: "production/epics/catalogo/story-011-validacao-referencia-inexistente.md"

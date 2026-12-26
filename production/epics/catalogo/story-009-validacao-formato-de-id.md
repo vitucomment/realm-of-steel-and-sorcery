@@ -1,12 +1,12 @@
 # Story 009: Validação gera erro de formato para IDs com maiúscula, espaço, acento ou mais de 64 caracteres
 
 > **Epic**: Banco de dados de conteúdo (catálogo)
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: S
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: —
+> **Last Updated**: 2026-12-26
 
 ## Context
 
@@ -31,7 +31,7 @@
 
 *Do GDD `design/gdd/banco-de-dados-de-conteudo.md`, escopo desta story:*
 
-- [ ] **GIVEN** os IDs `Item.Espada`, `item.espada longa`, `item.espáda` e um ID de 65 caracteres, **WHEN** a validação roda, **THEN** cada um gera erro de formato. `item.espada_longa_ferro` passa (AC 2)
+- [x] **GIVEN** os IDs `Item.Espada`, `item.espada longa`, `item.espáda` e um ID de 65 caracteres, **WHEN** a validação roda, **THEN** cada um gera erro de formato. `item.espada_longa_ferro` passa (AC 2)
 
 ---
 
@@ -78,7 +78,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Catalog/ContentValidatorIdFormatTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 453/453 — production/qa/evidence/sprint-007-editmode.xml
 
 ---
 
@@ -86,3 +86,16 @@
 
 - Depends on: `production/epics/catalogo/story-008-validacao-id-duplicado.md`
 - Unlocks: `production/epics/catalogo/story-013-erro-de-validacao-bloqueia-build.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-26
+**Criteria**: 1/1 passing
+**Test Evidence**: `production/qa/evidence/sprint-007-editmode.xml`
+**Reviewed by**: implementação e revisão pelo Igris no Claude Code (modo autônomo autorizado por Victor). EditMode 453/453.
+
+## Calls beyond the design
+
+- ValidationOptions (tamanho máximo, prefixos registrados, apelidos, aposentados) como terceiro parâmetro opcional de ContentValidator.Validate; nulo usa ValidationOptions.ForProject (prefixos por DefinitionTypeAttribute via TypeCache e o primeiro CatalogConfig do projeto)
+- Códigos novos: id_formato e tipo_nao_registrado; o tipo não registrado sai pelo mesmo leitor de prefixo, no máximo um erro por ID
+- ID vazio também é erro de formato
