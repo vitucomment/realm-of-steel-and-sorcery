@@ -16,6 +16,8 @@ namespace Realm.Tests.Support.Attributes
         public const string WarriorId = "atributos.jogador.guerreiro";
         /// <summary>ID do arquétipo de teste.</summary>
         public const string EnemyId = "atributos.teste_inimigo";
+        /// <summary>Arquétipo sem bases próprias: toda chave no padrão (dano_fisico 0, mult_dano_fisico 1).</summary>
+        public const string NeutralId = "atributos.teste_neutro";
         /// <summary>Teto de resistência do jogador.</summary>
         public const float PlayerResistCap = 0.75f;
         /// <summary>Elementos com resistência no MVP.</summary>
@@ -67,6 +69,11 @@ namespace Realm.Tests.Support.Attributes
                     new AttributeBaseData { attribute = "dano_fisico", value = 12 },
                     new AttributeBaseData { attribute = "defesa_fisica", value = 4 },
                 },
+            }));
+            _archetypes.Add(new ContentEntry<ArchetypeData>(new DefHandle(_nextHandle++), NeutralId, new ArchetypeData
+            {
+                actorKind = ActorKind.Enemy,
+                modifierCapacity = 8,
             }));
         }
 

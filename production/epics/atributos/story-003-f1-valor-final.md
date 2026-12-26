@@ -1,12 +1,12 @@
 # Story 003: F1 com espada 30, anel 5, Força +12% e conjunto +20% dá dano físico 35, multiplicador 1,32 e bruto 46,2; espada 20 com F14 dá 22,4
 
 > **Epic**: Atributos, modificadores e recursos
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: M
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: —
+> **Last Updated**: 2026-12-26
 
 ## Context
 
@@ -33,7 +33,7 @@
 
 *Do GDD, AC 1, escopo desta story:*
 
-- [ ] Com catálogo de teste injetado, uma ficha com espada (plano 30) e anel (plano 5) em `dano_fisico` e Força (+0,12) e conjunto (+0,20) como percentuais em `mult_dano_fisico` lê `dano_fisico` 35 e `mult_dano_fisico` 1,32, cujo produto é 46,2; com só a espada 20 e Força +0,12, o produto é 22,4 (tolerância 1e-4)
+- [x] Com catálogo de teste injetado, uma ficha com espada (plano 30) e anel (plano 5) em `dano_fisico` e Força (+0,12) e conjunto (+0,20) como percentuais em `mult_dano_fisico` lê `dano_fisico` 35 e `mult_dano_fisico` 1,32, cujo produto é 46,2; com só a espada 20 e Força +0,12, o produto é 22,4 (tolerância 1e-4)
 
 ---
 
@@ -86,7 +86,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Core/Attributes/AttributeFormulaTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 528/528 — production/qa/evidence/sprint-008-editmode.xml
 
 ---
 
@@ -94,3 +94,17 @@
 
 - Depends on: `production/epics/atributos/story-001-assemblies-leitura-e-escrita.md`, `production/epics/atributos/story-002-definicoes-do-catalogo-e-chaves.md`
 - Unlocks: `production/epics/atributos/story-004-multiplicador-raro.md`, `production/epics/atributos/story-005-remover-fonte.md`, `production/epics/atributos/story-006-mesma-fonte-conta-uma-vez.md`, `production/epics/atributos/story-007-limite-e-marca-no-limite.md`, `production/epics/atributos/story-008-f2-primarios-do-jogador.md`, `production/epics/atributos/story-009-ficha-generica-por-ator.md`, `production/epics/atributos/story-010-f3-multiplicador-de-resistencia.md`, `production/epics/atributos/story-011-leitura-sem-alocacao.md`, `production/epics/atributos/story-012-add-recusado-sem-efeito.md`, `production/epics/atributos/story-013-alterar-recurso.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-26
+**Criteria**: AttributeSheetF1Tests 8/8: espada 30 + anel 5 = 35, Força +0,12 e conjunto +0,20 = 1,32, produto 46,2; espada 20 com F14 = 22,4 (tolerância 1e-4); ordem da F1; recálculo só da chave suja; lista cheia recusa sem efeito; ActorId antigo não lê nem escreve passing
+**Test Evidence**: `production/qa/evidence/sprint-008-editmode.xml`
+**Reviewed by**: implementação e revisão pelo Igris no Claude Code (modo autônomo autorizado por Victor). EditMode 528/528.
+
+## Calls beyond the design
+
+- AttributeService.CreateSheet/ReleaseSheet internos, ficha por slot com dono por geração; leitura de ator sem ficha devolve 0
+- Add e AddRange recusam (falso, sem efeito) quando a lista está cheia; AddRange é tudo ou nada. Diagnóstico da recusa fica para a atributos-012
+- Arquétipo atributos.teste_neutro (sem bases) no TestAttributeCatalog para o exemplo do GDD com base 0
+- Métodos ainda não cobertos lançam NotImplementedException com o nome da story dona

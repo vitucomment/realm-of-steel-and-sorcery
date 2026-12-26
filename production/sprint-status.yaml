@@ -39,11 +39,11 @@ stories:
     name: "F1 com espada 30, anel 5, Força +12% e conjunto +20% dá dano físico 35, multiplicador 1,32 e bruto 46,2; espada 20 com F14 dá 22,4"
     file: "production/epics/atributos/story-003-f1-valor-final.md"
     priority: must-have
-    status: ready-for-dev
+    status: done
     owner: "gameplay-programmer"
     estimate_days: 1
     blocker: ""
-    completed: ""
+    completed: "2026-12-26"
   - id: "atributos-004"
     name: "Multiplicador 1,5 sobre o multiplicador físico leva o bruto a 69,3 e, removido, volta a 46,2"
     file: "production/epics/atributos/story-004-multiplicador-raro.md"
