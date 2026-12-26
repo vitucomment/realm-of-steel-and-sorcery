@@ -1,12 +1,12 @@
 # Story 007: F3 — o corpo completa 180° em 0.25 s e o movimento já aponta para a direção nova
 
 > **Epic**: Locomoção
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: S
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: —
+> **Last Updated**: 2026-12-26
 
 ## Context
 
@@ -31,7 +31,7 @@
 
 *Do GDD, Acceptance Criteria 4 (F3):*
 
-- [ ] **GIVEN** ator virado a norte e intenção para sul, **THEN** o corpo completa 180° em 0.25 s ± 1 passo e o movimento já aponta para sul quando a velocidade volta a subir.
+- [x] **GIVEN** ator virado a norte e intenção para sul, **THEN** o corpo completa 180° em 0.25 s ± 1 passo e o movimento já aponta para sul quando a velocidade volta a subir.
 
 ---
 
@@ -79,7 +79,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Core/Locomotion/FreeTurnTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] Created and passing (6 casos)
 
 ---
 
@@ -87,3 +87,16 @@
 
 - Depends on: story 006
 - Unlocks: story 008, story 012
+
+## Completion Notes
+
+**Completed**: 2026-12-26
+**Criteria**: FreeTurnTests: norte → sul chega a 180° ± 0,01° no passo 14 a 16, no máximo 12° por passo; 180° exatos giram sempre no sentido horário (duas execuções idênticas); com F2 junto, quando |v| volta a subir v aponta para sul (≤ 0,5°); intenção nula mantém o yaw; 10° gira 10° sem passar; 170° → −170° vai pelo caminho curto — passing
+**Test Evidence**: `production/qa/evidence/sprint-010-editmode.xml`
+**Reviewed by**: implementação e revisão pelo Igris no Claude Code (modo autônomo autorizado por Victor). EditMode 644/644.
+
+## Calls beyond the design
+
+- Convenção de yaw igual à do Input (`WorldDirectionMath`): graus de mundo, 0 = +Z, 90 = +X, devolvido em (−180, 180].
+- 180° exatos giram no sentido horário visto de cima (yaw crescente).
+- `LocomotionSolver.Turn` recebe `vel_giro` como parâmetro para a guarda (story 008) reusar com `vel_giro_guarda`; `LocomotionState.Yaw` e a escrita na raiz ficam para a story 003.

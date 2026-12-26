@@ -41,6 +41,52 @@ namespace Realm.Core.Locomotion
             return MoveTowards(velocity, target, rate * dt);
         }
 
+        /// <summary>
+        /// F3: <c>Δψ = clamp(ângulo(frente, direção_intenção), ±vel_giro × dt)</c>. Yaw em graus de mundo, 0 = +Z e
+        /// 90 = +X (mesma convenção do Input, <c>WorldDirectionMath</c>), devolvido em (−180, 180]. Intenção nula
+        /// mantém o yaw. Em 180° exatos gira sempre no sentido horário visto de cima (yaw crescente), para
+        /// trajetórias idênticas. Não passa do alvo e não dá volta inteira ao cruzar ±180°.
+        /// </summary>
+        /// <param name="yawDegrees">Yaw atual do corpo.</param>
+        /// <param name="intentDirection">Direção da intenção no plano XZ (X = mundo X, Y = mundo Z); módulo qualquer.</param>
+        /// <param name="turnSpeedDegrees">vel_giro, °/s (vel_giro_livre no regime Livre).</param>
+        /// <param name="dt">Passo fixo de simulação, s.</param>
+        /// <returns>Yaw novo, em (−180, 180].</returns>
+        public static float Turn(float yawDegrees, Float2 intentDirection, float turnSpeedDegrees, float dt)
+        {
+            if (intentDirection.X == 0f && intentDirection.Y == 0f) return NormalizeDegrees(yawDegrees);
+
+            double target = Math.Atan2(intentDirection.X, intentDirection.Y) * (180.0 / Math.PI);
+            double delta = DeltaDegrees(yawDegrees, target);
+            double max = (double)turnSpeedDegrees * dt;
+            if (delta > max) delta = max;
+            else if (delta < -max) delta = -max;
+            return NormalizeDegrees((float)(yawDegrees + delta));
+        }
+
+        /// <summary>Menor diferença de <paramref name="from"/> até <paramref name="to"/>, em (−180, 180].</summary>
+        /// <param name="from">Ângulo de partida, graus.</param>
+        /// <param name="to">Ângulo de chegada, graus.</param>
+        /// <returns>Diferença em graus; 180° exatos dão +180 (sentido horário).</returns>
+        public static double DeltaDegrees(double from, double to)
+        {
+            double d = (to - from) % 360.0;
+            if (d <= -180.0) d += 360.0;
+            else if (d > 180.0) d -= 360.0;
+            return d;
+        }
+
+        /// <summary>Leva o ângulo para (−180, 180].</summary>
+        /// <param name="degrees">Ângulo em graus.</param>
+        /// <returns>Ângulo equivalente.</returns>
+        public static float NormalizeDegrees(float degrees)
+        {
+            double d = degrees % 360.0;
+            if (d <= -180.0) d += 360.0;
+            else if (d > 180.0) d -= 360.0;
+            return (float)d;
+        }
+
         /// <summary>Módulo do vetor.</summary>
         /// <param name="v">Vetor.</param>
         /// <returns>|v|.</returns>

@@ -48,11 +48,11 @@ stories:
     name: "F3 — o corpo completa 180° em 0.25 s e o movimento já aponta para a direção nova"
     file: "production/epics/locomocao/story-007-f3-giro-de-180-em-0-25-s.md"
     priority: must-have
-    status: ready-for-dev
+    status: done
     owner: "gameplay-programmer"
     estimate_days: 0.5
     blocker: ""
-    completed: ""
+    completed: "2026-12-26"
   - id: "input-009"
     name: "Instantâneo de entrada por passo com intenção, correndo, yaw e alvo travado"
     file: "production/epics/input/story-009-instantaneo-de-entrada-e-correndo.md"
