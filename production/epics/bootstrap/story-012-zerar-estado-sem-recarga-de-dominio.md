@@ -1,12 +1,12 @@
 # Story 012: Uma sessão de Play Mode terminada com pausa ativa começa a seguinte, sem recarga de domínio, com pedidos_pausa = 0 e escala 1
 
 > **Epic**: Bootstrap e estados de jogo
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Integration
 > **Estimate**: M
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: —
+> **Last Updated**: 2026-12-25
 
 ## Context
 
@@ -31,7 +31,7 @@
 
 *Do GDD `design/gdd/bootstrap-e-estados-de-jogo.md`, critério 4:*
 
-- [ ] **GIVEN** uma sessão de Play Mode que terminou com a pausa ativa, **WHEN** o Play Mode é iniciado de novo sem recarga de domínio, **THEN** pedidos_pausa = 0 e a escala de tempo = 1
+- [x] **GIVEN** uma sessão de Play Mode que terminou com a pausa ativa, **WHEN** o Play Mode é iniciado de novo sem recarga de domínio, **THEN** pedidos_pausa = 0 e a escala de tempo = 1
 
 ---
 
@@ -80,7 +80,7 @@
 **Required evidence**:
 - Integration: `realm-of-steel-and-sorcery/Assets/Tests/PlayMode/Bootstrap/PlayModeResetTests.cs` must exist and pass, ou playtest documentado em `production/qa/` se o Test Runner não reentrar no Play Mode no mesmo domínio
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 332/332 — production/qa/evidence/sprint-004-editmode.xml
 
 ---
 
@@ -88,3 +88,18 @@
 
 - Depends on: `production/epics/bootstrap/story-010-composicao-e-ordem-de-inicializacao.md`, `production/epics/bootstrap/story-002-pausa-por-pedidos-e-foco.md`
 - Unlocks: nenhuma story deste épico diretamente
+
+## Completion Notes
+
+**Completed**: 2026-12-25
+**Criteria**: 1/1 passing
+**Test Evidence**: `production/qa/evidence/sprint-004-editmode.xml`
+**Reviewed by**: implementação e revisão pelo Igris no Claude Code (modo autônomo autorizado por Victor). EditMode 332/332.
+
+## Calls beyond the design
+
+- Evidência principal em PlayMode 5/5 (production/qa/evidence/sprint-004-playmode.xml), PlayModeResetTests.
+- Harness escolhido: reinício simulado em PlayMode, destruindo o GameRoot (com pausa Menu e lentidão ativas) e compondo outro no mesmo domínio. Não há gancho SubsystemRegistration porque o Bootstrap não tem estado estático.
+- A varredura por reflexão falha com qualquer campo estático mutável no assembly Realm.Foundation.Bootstrap, inclusive campo de propriedade automática; vista falhando com uma sonda temporária antes do fechamento.
+- O GameRoot usa a mensagem OnApplicationFocus, e não Application.focusChanged, então não há inscrição que possa dobrar; o teste confere que a perda de foco gera um único pedido na segunda sessão.
+- GameRoot.OnDestroy descarta o ServiceRegistry (Dispose em ordem inversa de criação, coberto em RequiredServiceFailureTests.AllHealthy_InitializesInOrderAndStartsLoading).

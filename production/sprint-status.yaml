@@ -75,11 +75,11 @@ stories:
     name: "Uma sessão de Play Mode terminada com pausa ativa começa a seguinte, sem recarga de domínio, com pedidos_pausa = 0 e escala 1"
     file: "production/epics/bootstrap/story-012-zerar-estado-sem-recarga-de-dominio.md"
     priority: must-have
-    status: ready-for-dev
+    status: done
     owner: "engine-programmer"
     estimate_days: 1
     blocker: ""
-    completed: ""
+    completed: "2026-12-25"
   - id: "atores-012"
     name: "Instalado no SceneContext da arena, o registro aplica a fila na etapa 0 de cada Tick e, em quadro sem passo, no LateUpdate depois do flush 6b"
     file: "production/epics/atores/story-012-pre-passo-no-tick-e-no-late-update.md"
