@@ -1,12 +1,12 @@
 # Story 007: mult_vel_acao com percentuais somando +0,6 fica em 1,25 com a marca "no limite" ligada
 
 > **Epic**: Atributos, modificadores e recursos
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: S
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: —
+> **Last Updated**: 2026-12-26
 
 ## Context
 
@@ -31,7 +31,7 @@
 
 *Do GDD, AC 4, escopo desta story:*
 
-- [ ] Numa ficha de jogador, `mult_vel_acao` (base 1, limite 0,8–1,25 na definição) com percentuais somando +0,6 lê 1,25 e `GetFlags` devolve `AtLimit` ligada; com percentuais somando +0,1 lê 1,1 e `AtLimit` desligada
+- [x] Numa ficha de jogador, `mult_vel_acao` (base 1, limite 0,8–1,25 na definição) com percentuais somando +0,6 lê 1,25 e `GetFlags` devolve `AtLimit` ligada; com percentuais somando +0,1 lê 1,1 e `AtLimit` desligada
 
 ---
 
@@ -80,7 +80,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Core/Attributes/AttributeLimitTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 582/582 — production/qa/evidence/sprint-009-editmode.xml
 
 ---
 
@@ -88,3 +88,15 @@
 
 - Depends on: `production/epics/atributos/story-003-f1-valor-final.md`
 - Unlocks: `production/epics/atributos/story-010-f3-multiplicador-de-resistencia.md`, `production/epics/atributos/story-019-parcelas-e-excedente.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-26
+**Criteria**: AttributeLimitTests 5/5: mult_vel_acao +0,6 lê 1,25 com AtLimit; +0,1 lê 1,1 sem AtLimit; abaixo do mínimo vai a 0,8; vida_max ≤ 0 vai a 1; teto de resistência depende do tipo de ator passing
+**Test Evidence**: `production/qa/evidence/sprint-009-editmode.xml`
+**Reviewed by**: implementação e revisão pelo Igris no Claude Code (modo autônomo autorizado por Victor). EditMode 582/582.
+
+## Calls beyond the design
+
+- Limites por tipo de ator copiados para a ficha na criação; AtLimit liga quando o valor antes do limite sai da faixa
+- Aviso no Debug para vida_max ≤ 0 pelo IDiagnosticSink fica para quando o serviço receber o sink (registro na composição)

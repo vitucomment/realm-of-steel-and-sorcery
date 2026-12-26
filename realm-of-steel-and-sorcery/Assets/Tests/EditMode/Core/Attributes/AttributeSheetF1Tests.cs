@@ -104,7 +104,7 @@ namespace Realm.Tests.EditMode.Core.Attributes
         [Test]
         public void FullModifierList_RejectsAddWithoutEffect()
         {
-            for (int i = 0; i < 8; i++) Assert.IsTrue(Writer.Add(Actor, new Modifier(_keys.PhysicalDamage, Sword, ModifierOp.Flat, 1f)));
+            for (int i = 0; i < 8; i++) Assert.IsTrue(Writer.Add(Actor, new Modifier(_keys.PhysicalDamage, new SourceId(SourceKind.Effect, i), ModifierOp.Flat, 1f)));
 
             bool added = Writer.Add(Actor, new Modifier(_keys.PhysicalDamage, Ring, ModifierOp.Flat, 100f));
 
@@ -127,7 +127,7 @@ namespace Realm.Tests.EditMode.Core.Attributes
         public void AddRange_AllOrNothingWhenCapacityShort()
         {
             var many = new Modifier[9];
-            for (int i = 0; i < many.Length; i++) many[i] = new Modifier(_keys.PhysicalDamage, Sword, ModifierOp.Flat, 1f);
+            for (int i = 0; i < many.Length; i++) many[i] = new Modifier(_keys.PhysicalDamage, new SourceId(SourceKind.Effect, i), ModifierOp.Flat, 1f);
 
             Assert.IsFalse(Writer.AddRange(Actor, many));
             Assert.AreEqual(0f, Reader.Get(Actor, _keys.PhysicalDamage), Tolerance);

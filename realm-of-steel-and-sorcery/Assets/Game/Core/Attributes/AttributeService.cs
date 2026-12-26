@@ -31,7 +31,9 @@ namespace Realm.Core.Attributes
         {
             if (archetype == null) throw new ArgumentNullException(nameof(archetype));
             if ((uint)actor.Slot >= (uint)_sheets.Length) throw new ArgumentOutOfRangeException(nameof(actor));
-            _sheets[actor.Slot] = new Sheet(actor, archetype, _catalog.Count);
+            var limits = new AttributeLimit[_catalog.Count];
+            for (int i = 0; i < limits.Length; i++) limits[i] = _catalog[new AttributeKey(i)].LimitFor(archetype.ActorKind);
+            _sheets[actor.Slot] = new Sheet(actor, archetype, limits);
         }
 
         /// <summary>Libera a ficha do ator; um ID de geração antiga não libera a do ocupante novo.</summary>
@@ -53,17 +55,15 @@ namespace Realm.Core.Attributes
         bool IModifierWriter.Add(ActorId actor, in Modifier modifier)
         {
             if (!TryGetSheet(actor, out Sheet sheet) || !sheet.Owns(modifier.Key)) return false;
-            if (sheet.Count == sheet.Modifiers.Length) return false;
-            sheet.Append(modifier);
-            return true;
+            return sheet.AddOrReplace(modifier);
         }
 
         bool IModifierWriter.AddRange(ActorId actor, ReadOnlySpan<Modifier> modifiers)
         {
             if (!TryGetSheet(actor, out Sheet sheet)) return false;
-            if (sheet.Modifiers.Length - sheet.Count < modifiers.Length) return false;
             foreach (Modifier m in modifiers) if (!sheet.Owns(m.Key)) return false;
-            foreach (Modifier m in modifiers) sheet.Append(m);
+            if (sheet.Modifiers.Length - sheet.Count < sheet.CountNewTuples(modifiers)) return false;
+            foreach (Modifier m in modifiers) sheet.AddOrReplace(m);
             return true;
         }
 
@@ -72,7 +72,12 @@ namespace Realm.Core.Attributes
             if (TryGetSheet(actor, out Sheet sheet)) sheet.RemoveSource(source);
         }
 
-        AttributeFlags IAttributeReader.GetFlags(ActorId actor, AttributeKey key) => throw Pending("atributos-007");
+        AttributeFlags IAttributeReader.GetFlags(ActorId actor, AttributeKey key)
+        {
+            if (!TryGetSheet(actor, out Sheet sheet) || !sheet.Owns(key)) return AttributeFlags.None;
+            if (sheet.IsDirty(key)) sheet.Recalculate(key);
+            return sheet.Flags[key.Index];
+        }
         int IAttributeReader.GetBreakdown(ActorId actor, AttributeKey key, Span<ModifierView> destination) => throw Pending("atributos-011");
         float IAttributeReader.GetDamageTakenMultiplier(ActorId actor, ElementKey element) => throw Pending("atributos-010");
         ResourceValue IResourceReader.Get(ActorId actor, ResourceKey resource) => throw Pending("atributos-013");
@@ -95,12 +100,17 @@ namespace Realm.Core.Attributes
             internal readonly float[] Base;
             internal readonly float[] Final;
             internal readonly Modifier[] Modifiers;
+            internal readonly AttributeFlags[] Flags;
+            private readonly AttributeLimit[] _limits;
             private readonly ulong[] _dirty;
             internal int Count;
 
-            internal Sheet(ActorId owner, ArchetypeDefinition archetype, int keyCount)
+            internal Sheet(ActorId owner, ArchetypeDefinition archetype, AttributeLimit[] limits)
             {
+                int keyCount = limits.Length;
                 Owner = owner;
+                _limits = limits;
+                Flags = new AttributeFlags[keyCount];
                 Base = archetype.Bases.ToArray();
                 Final = new float[keyCount];
                 Modifiers = new Modifier[Math.Max(0, archetype.ModifierCapacity)];
@@ -113,10 +123,44 @@ namespace Realm.Core.Attributes
             private void MarkDirty(int index) => _dirty[index >> 6] |= 1UL << (index & 63);
             private void MarkClean(int index) => _dirty[index >> 6] &= ~(1UL << (index & 63));
 
-            internal void Append(in Modifier modifier)
+            /// <summary>
+            /// Mesma <c>(chave, fonte, operação)</c> substitui no lugar, sem consumir capacidade (decisão 16 do lote do
+            /// TD); tupla nova vai ao fim. Lista cheia recusa só tupla nova.
+            /// </summary>
+            internal bool AddOrReplace(in Modifier modifier)
             {
-                Modifiers[Count++] = modifier;
+                int existing = Find(modifier.Key, modifier.Source, modifier.Op, Count);
+                if (existing >= 0) Modifiers[existing] = modifier;
+                else if (Count == Modifiers.Length) return false;
+                else Modifiers[Count++] = modifier;
                 MarkDirty(modifier.Key.Index);
+                return true;
+            }
+
+            /// <summary>Quantas tuplas do lote ainda não estão na ficha nem se repetem antes no próprio lote.</summary>
+            internal int CountNewTuples(ReadOnlySpan<Modifier> batch)
+            {
+                int fresh = 0;
+                for (int i = 0; i < batch.Length; i++)
+                {
+                    ref readonly Modifier m = ref batch[i];
+                    if (Find(m.Key, m.Source, m.Op, Count) >= 0) continue;
+                    bool repeated = false;
+                    for (int j = 0; j < i && !repeated; j++)
+                        repeated = batch[j].Key == m.Key && batch[j].Op == m.Op && batch[j].Source.Equals(m.Source);
+                    if (!repeated) fresh++;
+                }
+                return fresh;
+            }
+
+            private int Find(AttributeKey key, SourceId source, ModifierOp op, int count)
+            {
+                for (int i = 0; i < count; i++)
+                {
+                    ref readonly Modifier m = ref Modifiers[i];
+                    if (m.Key == key && m.Op == op && m.Source.Equals(source)) return i;
+                }
+                return -1;
             }
 
             /// <summary>
@@ -140,7 +184,10 @@ namespace Realm.Core.Attributes
                 Count = write;
             }
 
-            /// <summary>F1 sem o limite (atributos-007): (base + Σ planos) × (1 + Σ percentuais) × Π multiplicadores.</summary>
+            /// <summary>
+            /// F1: limitar((base + Σ planos) × (1 + Σ percentuais) × Π multiplicadores, mín, máx), com os limites do tipo
+            /// de ator. <see cref="AttributeFlags.AtLimit"/> liga quando o valor antes do limite sai da faixa.
+            /// </summary>
             internal void Recalculate(AttributeKey key)
             {
                 float flat = 0f, percent = 0f, product = 1f;
@@ -155,7 +202,11 @@ namespace Realm.Core.Attributes
                         case ModifierOp.Multiplier: product *= m.Value; break;
                     }
                 }
-                Final[key.Index] = (Base[key.Index] + flat) * (1f + percent) * product;
+                float raw = (Base[key.Index] + flat) * (1f + percent) * product;
+                AttributeLimit limit = _limits[key.Index];
+                float clamped = raw < limit.Min ? limit.Min : raw > limit.Max ? limit.Max : raw;
+                Final[key.Index] = clamped;
+                Flags[key.Index] = clamped != raw ? AttributeFlags.AtLimit : AttributeFlags.None;
                 MarkClean(key.Index);
             }
         }

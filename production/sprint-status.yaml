@@ -21,29 +21,29 @@ stories:
     name: "Remover uma fonte com 4 modificadores tira os 4 e devolve as chaves ao valor sem a fonte"
     file: "production/epics/atributos/story-005-remover-fonte.md"
     priority: must-have
-    status: ready-for-dev
+    status: done
     owner: "gameplay-programmer"
     estimate_days: 0.5
     blocker: ""
-    completed: ""
+    completed: "2026-12-26"
   - id: "atributos-006"
     name: "A mesma fonte adicionando o mesmo modificador duas vezes conta uma vez"
     file: "production/epics/atributos/story-006-mesma-fonte-conta-uma-vez.md"
     priority: must-have
-    status: ready-for-dev
+    status: done
     owner: "gameplay-programmer"
     estimate_days: 0.5
     blocker: ""
-    completed: ""
+    completed: "2026-12-26"
   - id: "atributos-007"
     name: "mult_vel_acao com percentuais somando +0,6 fica em 1,25 com a marca 'no limite' ligada"
     file: "production/epics/atributos/story-007-limite-e-marca-no-limite.md"
     priority: must-have
-    status: ready-for-dev
+    status: done
     owner: "gameplay-programmer"
     estimate_days: 0.5
     blocker: ""
-    completed: ""
+    completed: "2026-12-26"
   - id: "frame-data-005"
     name: "Numa esquiva com invencibilidade [2, 18], 'invencível?' responde não no 1, sim do 2 ao 18 e não no 19"
     file: "production/epics/frame-data/story-005-invencibilidade-quadro-a-quadro.md"

@@ -1,12 +1,12 @@
 # Story 005: Remover uma fonte com 4 modificadores tira os 4 e devolve as chaves ao valor sem a fonte
 
 > **Epic**: Atributos, modificadores e recursos
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: S
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: —
+> **Last Updated**: 2026-12-26
 
 ## Context
 
@@ -31,7 +31,7 @@
 
 *Do GDD, AC 7, escopo desta story:*
 
-- [ ] Uma fonte com 4 modificadores em 3 chaves, adicionada a uma ficha que já tinha outros modificadores, ao passar por `RemoveSource` deixa a ficha sem nenhuma entrada daquela fonte, e as 3 chaves leem o mesmo valor que tinham antes da fonte entrar
+- [x] Uma fonte com 4 modificadores em 3 chaves, adicionada a uma ficha que já tinha outros modificadores, ao passar por `RemoveSource` deixa a ficha sem nenhuma entrada daquela fonte, e as 3 chaves leem o mesmo valor que tinham antes da fonte entrar
 
 ---
 
@@ -83,7 +83,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Core/Attributes/ModifierSourceTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 582/582 — production/qa/evidence/sprint-009-editmode.xml
 
 ---
 
@@ -91,3 +91,14 @@
 
 - Depends on: `production/epics/atributos/story-003-f1-valor-final.md`
 - Unlocks: `production/epics/atributos/story-014-f4-proporcao-ao-mudar-maximo.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-26
+**Criteria**: AttributeSourceRulesTests: fonte com 4 modificadores em 3 chaves removida devolve as 3 chaves ao valor anterior e libera a lista; 10.000 ciclos de equipar e desequipar sem deriva passing
+**Test Evidence**: `production/qa/evidence/sprint-009-editmode.xml`
+**Reviewed by**: implementação e revisão pelo Igris no Claude Code (modo autônomo autorizado por Victor). EditMode 582/582.
+
+## Calls beyond the design
+
+- RemoveSource compacta mantendo a ordem de inserção (feito na atributos-004, conferido aqui pelo AC 7)

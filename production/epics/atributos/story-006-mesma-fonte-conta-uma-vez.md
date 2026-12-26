@@ -1,7 +1,7 @@
 # Story 006: A mesma fonte adicionando o mesmo modificador duas vezes conta uma vez
 
 > **Epic**: Atributos, modificadores e recursos
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: S
@@ -30,7 +30,7 @@
 
 *Do GDD, AC 8, escopo desta story:*
 
-- [ ] Uma fonte que chama `Add` duas vezes com a mesma `(chave, fonte, operação)` deixa uma única entrada na ficha: com o mesmo valor, a chave lê como se tivesse uma adição; com valor diferente na segunda, a chave lê o segundo valor; a contagem de entradas usadas não cresce na segunda chamada
+- [x] Uma fonte que chama `Add` duas vezes com a mesma `(chave, fonte, operação)` deixa uma única entrada na ficha: com o mesmo valor, a chave lê como se tivesse uma adição; com valor diferente na segunda, a chave lê o segundo valor; a contagem de entradas usadas não cresce na segunda chamada
 
 ---
 
@@ -78,7 +78,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Core/Attributes/ModifierSourceTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 582/582 — production/qa/evidence/sprint-009-editmode.xml
 
 ---
 
@@ -86,3 +86,14 @@
 
 - Depends on: `production/epics/atributos/story-003-f1-valor-final.md`
 - Unlocks: None
+
+## Completion Notes
+
+**Completed**: 2026-12-26
+**Criteria**: AttributeSourceRulesTests: mesma (chave, fonte, operação) duas vezes fica uma entrada; valor diferente lê o segundo; capacidade não cresce; substituir com lista cheia devolve true; AddRange conta só tuplas novas passing
+**Test Evidence**: `production/qa/evidence/sprint-009-editmode.xml`
+**Reviewed by**: implementação e revisão pelo Igris no Claude Code (modo autônomo autorizado por Victor). EditMode 582/582.
+
+## Calls beyond the design
+
+- Busca linear da tupla; substituição mantém a posição; teste antigo de lista cheia passou a usar fontes distintas
