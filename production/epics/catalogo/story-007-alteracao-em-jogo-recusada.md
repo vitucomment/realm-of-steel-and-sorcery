@@ -1,12 +1,12 @@
 # Story 007: Em build de desenvolvimento, alterar um campo de definição em tempo de jogo é recusado com erro no log
 
 > **Epic**: Banco de dados de conteúdo (catálogo)
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: M
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: —
+> **Last Updated**: 2026-12-26
 
 ## Context
 
@@ -32,7 +32,7 @@
 
 *Do GDD `design/gdd/banco-de-dados-de-conteudo.md`, escopo desta story:*
 
-- [ ] **GIVEN** um build de desenvolvimento, **WHEN** um sistema tenta alterar um campo de uma definição em tempo de jogo, **THEN** a alteração é recusada e há erro no log (AC 12)
+- [x] **GIVEN** um build de desenvolvimento, **WHEN** um sistema tenta alterar um campo de uma definição em tempo de jogo, **THEN** a alteração é recusada e há erro no log (AC 12)
 
 ---
 
@@ -81,7 +81,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Catalog/DefinitionIntegrityTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 400/400 — production/qa/evidence/sprint-006-editmode.xml
 
 ---
 
@@ -89,3 +89,15 @@
 
 - Depends on: `production/epics/catalogo/story-001-consulta-por-id-com-contrato-comum.md`
 - Unlocks: `production/epics/catalogo/story-022-devtools-do-catalogo.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-26
+**Criteria**: 1/1 passing
+**Test Evidence**: `production/qa/evidence/sprint-006-editmode.xml`
+**Reviewed by**: implementação e revisão pelo Igris no Claude Code (modo autônomo autorizado por Victor). EditMode 400/400.
+
+## Calls beyond the design
+
+- DefinitionIntegrity guarda na montagem o JSON (JsonUtility) e o hash de cada definição de runtime; ContentCatalog.VerifyIntegrity() compara, restaura com FromJsonOverwrite, descarta o cache de Tags e registra erro com ID e os campos de primeiro nível que mudaram. Tudo atrás de DEVELOPMENT_BUILD || UNITY_EDITOR.
+- Núcleo em EditMode (não precisou de Play Mode). O agendamento a cada intervalo_hash fica com a catalogo-022 (Debug).

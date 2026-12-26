@@ -26,5 +26,8 @@ namespace Realm.Foundation.Catalog
         /// <summary>Referências somente leitura. Ex.: def.Tags[0].Id.</summary>
         public ReadOnlyCollection<DefinitionRef> Tags =>
             _tags ??= Array.AsReadOnly((DefinitionRef[])tags.Clone());
+
+        /// <summary>Descarta as cópias somente leitura depois de uma restauração da verificação de integridade.</summary>
+        internal void ResetCaches() => _tags = null;
     }
 }

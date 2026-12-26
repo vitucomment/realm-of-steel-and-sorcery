@@ -30,11 +30,11 @@ stories:
     name: "Em build de desenvolvimento, alterar um campo de definição em tempo de jogo é recusado com erro no log"
     file: "production/epics/catalogo/story-007-alteracao-em-jogo-recusada.md"
     priority: must-have
-    status: ready-for-dev
+    status: done
     owner: "engine-programmer"
     estimate_days: 1
     blocker: ""
-    completed: ""
+    completed: "2026-12-26"
   - id: "catalogo-008"
     name: "Validação retorna erro 'ID duplicado' com os dois caminhos de arquivo"
     file: "production/epics/catalogo/story-008-validacao-id-duplicado.md"

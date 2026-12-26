@@ -15,6 +15,9 @@ namespace Realm.Foundation.Catalog
         private Dictionary<string, IReadOnlyList<DefHandle>> _byType;
         private Dictionary<DefHandle, IReadOnlyList<DefHandle>> _byTag;
         private Dictionary<Type, DataTable> _data;
+#if DEVELOPMENT_BUILD || UNITY_EDITOR
+        private DefinitionIntegrity _integrity;
+#endif
 
         /// <summary>Estado da montagem, inicialmente NotInitialized.</summary>
         public CatalogState State { get; private set; }
@@ -46,6 +49,9 @@ namespace Realm.Foundation.Catalog
                 FlattenAliases(manifest.Aliases);
                 BuildIndexes();
                 BuildData();
+#if DEVELOPMENT_BUILD || UNITY_EDITOR
+                _integrity = new DefinitionIntegrity(_definitions);
+#endif
                 State = CatalogState.Ready;
             }
             catch
@@ -98,6 +104,15 @@ namespace Realm.Foundation.Catalog
                 return items;
             return Array.Empty<DefHandle>();
         }
+
+#if DEVELOPMENT_BUILD || UNITY_EDITOR
+        /// <summary>
+        /// Compara cada definição com o conteúdo gravado na montagem; o que divergiu é restaurado e vai ao log como
+        /// erro com ID e campo (ADR-004 §5c). Só em Editor e desenvolvimento. Devolve quantas foram restauradas.
+        /// Ex.: o Debug chama a cada intervalo_hash (catalogo-022).
+        /// </summary>
+        public int VerifyIntegrity() => State == CatalogState.Ready ? _integrity.Verify() : 0;
+#endif
 
         /// <summary>
         /// Leitor dos dados de módulo do DTO <typeparamref name="T"/> (padrão Authoring). O instalador do módulo o
@@ -203,6 +218,9 @@ namespace Realm.Foundation.Catalog
             _byType = null;
             _byTag = null;
             _data = null;
+#if DEVELOPMENT_BUILD || UNITY_EDITOR
+            _integrity = null;
+#endif
             State = CatalogState.NotInitialized;
         }
     }
