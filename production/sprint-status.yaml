@@ -9,83 +9,83 @@
 #   done           ↔  Complete
 #   blocked        ↔  Blocked
 
-sprint: 7
-goal: "Comportamento dos primeiros módulos do Core: atributos, lote de dano, estado do Frame data, buffer do Input, comandos do DevTools."
-start: "2026-12-26"
-end: "2027-01-08"
+sprint: 8
+goal: "Comportamento dos módulos do Core: F1 dos atributos, relógio e fim de ação do Frame data, curto-circuito do lote, zona morta e teclado do Input, ajuda do console."
+start: "2027-01-08"
+end: "2027-01-22"
 generated: "2026-12-26"
 updated: "2026-12-26"
 
 stories:
-  - id: "catalogo-009"
-    name: "Validação gera erro de formato para IDs com maiúscula, espaço, acento ou mais de 64 caracteres"
-    file: "production/epics/catalogo/story-009-validacao-formato-de-id.md"
+  - id: "catalogo-010"
+    name: "Validação retorna erro 'ID aposentado reutilizado' quando uma definição nova usa um ID da lista de aposentados"
+    file: "production/epics/catalogo/story-010-validacao-id-aposentado.md"
     priority: must-have
-    status: done
+    status: ready-for-dev
     owner: "engine-programmer"
     estimate_days: 0.5
     blocker: ""
-    completed: "2026-12-26"
-  - id: "catalogo-011"
-    name: "Validação retorna erro de referência com o caminho de quem referencia e o ID faltante"
-    file: "production/epics/catalogo/story-011-validacao-referencia-inexistente.md"
+  - id: "debug-003"
+    name: "`ajuda` lista os comandos registrados com a ajuda de cada um, e `ajuda <comando>` mostra a ajuda daquele comando"
+    file: "production/epics/debug/story-003-comando-ajuda.md"
     priority: must-have
-    status: done
-    owner: "engine-programmer"
-    estimate_days: 0.5
-    blocker: ""
-    completed: "2026-12-26"
-  - id: "atributos-002"
-    name: "Definições de atributo, arquétipo e classe montadas do catálogo, com chaves densas resolvidas uma vez"
-    file: "production/epics/atributos/story-002-definicoes-do-catalogo-e-chaves.md"
-    priority: must-have
-    status: done
-    owner: "gameplay-programmer"
-    estimate_days: 1
-    blocker: ""
-    completed: "2026-12-26"
-  - id: "frame-data-002"
-    name: "O nascimento de um ator o deixa Livre com buffer e forçados vazios, e a liberação zera o slot sem alocar"
-    file: "production/epics/frame-data/story-002-estado-por-slot-e-ciclo-de-vida.md"
-    priority: must-have
-    status: done
-    owner: "gameplay-programmer"
-    estimate_days: 0.5
-    blocker: ""
-    completed: "2026-12-26"
-  - id: "dano-002"
-    name: "Três acertos no mesmo passo, em ordem aleatória de chegada, resolvem sempre na mesma ordem (quadro, atacante, alvo, golpe_id) em 100 execuções, com empate e pacote ambiental"
-    file: "production/epics/dano/story-002-ordem-deterministica-do-lote.md"
-    priority: must-have
-    status: done
-    owner: "gameplay-programmer"
-    estimate_days: 1
-    blocker: ""
-    completed: "2026-12-26"
-  - id: "debug-002"
-    name: "`AddCommand` registra um comando e o console executa a linha com os argumentos; nome repetido é recusado e nome desconhecido responde 'comando desconhecido'"
-    file: "production/epics/debug/story-002-registro-e-execucao-de-comandos.md"
-    priority: must-have
-    status: done
+    status: ready-for-dev
     owner: "tools-programmer"
-    estimate_days: 1
+    estimate_days: 0.5
     blocker: ""
-    completed: "2026-12-26"
-  - id: "input-002"
-    name: "Limiares, tempos e a tabela gesto → pedido controle.guerreiro vêm da definição de dados do Input no Catálogo, com os padrões do GDD e nenhum valor de ajuste fixo no código"
-    file: "production/epics/input/story-002-definicao-de-dados-do-input.md"
+  - id: "atributos-003"
+    name: "F1 com espada 30, anel 5, Força +12% e conjunto +20% dá dano físico 35, multiplicador 1,32 e bruto 46,2; espada 20 com F14 dá 22,4"
+    file: "production/epics/atributos/story-003-f1-valor-final.md"
     priority: must-have
-    status: done
+    status: ready-for-dev
     owner: "gameplay-programmer"
     estimate_days: 1
     blocker: ""
-    completed: "2026-12-26"
-  - id: "input-003"
-    name: "Cada borda gravada por callback com ctx.time é consumida uma única vez, pelo primeiro passo cujo fim em tempo real é maior ou igual ao seu carimbo, com 0, 1 ou vários passos no quadro"
-    file: "production/epics/input/story-003-buffer-de-bordas-por-passo.md"
+  - id: "atributos-004"
+    name: "Multiplicador 1,5 sobre o multiplicador físico leva o bruto a 69,3 e, removido, volta a 46,2"
+    file: "production/epics/atributos/story-004-multiplicador-raro.md"
     priority: must-have
-    status: done
+    status: ready-for-dev
+    owner: "gameplay-programmer"
+    estimate_days: 0.5
+    blocker: ""
+  - id: "frame-data-003"
+    name: "Depois do Tick, prevFrame e curFrame vêm do relógio de ação do ator, com base −1 após uma troca de ação"
+    file: "production/epics/frame-data/story-003-quadros-do-relogio-apos-o-tick.md"
+    priority: must-have
+    status: ready-for-dev
+    owner: "gameplay-programmer"
+    estimate_days: 0.5
+    blocker: ""
+  - id: "frame-data-004"
+    name: "Em Livre, o pedido do buffer é aceito na etapa 2 e o fim natural da ação devolve o ator a Livre"
+    file: "production/epics/frame-data/story-004-fim-de-acao-volta-a-livre.md"
+    priority: must-have
+    status: ready-for-dev
     owner: "gameplay-programmer"
     estimate_days: 1
     blocker: ""
-    completed: "2026-12-26"
+  - id: "dano-003"
+    name: "Com o estágio 1 respondendo 'invencível', nenhum dos estágios 2 a 6 é chamado e o resultado é invencivel"
+    file: "production/epics/dano/story-003-invencivel-encerra-o-acerto.md"
+    priority: must-have
+    status: ready-for-dev
+    owner: "gameplay-programmer"
+    estimate_days: 0.5
+    blocker: ""
+  - id: "input-005"
+    name: "Com o analógico em |v| = 0.5 a intensidade é 0.4375 ± 0.001, e em |v| = 0.1 é 0"
+    file: "production/epics/input/story-005-zona-morta-radial-f1.md"
+    priority: must-have
+    status: ready-for-dev
+    owner: "gameplay-programmer"
+    estimate_days: 0.5
+    blocker: ""
+  - id: "input-006"
+    name: "Com W + D e giro 0° a direção no mundo é (0.707, 0, 0.707) com intensidade 1, e com W + S a intensidade é 0"
+    file: "production/epics/input/story-006-movimento-pelo-teclado-f4.md"
+    priority: must-have
+    status: ready-for-dev
+    owner: "gameplay-programmer"
+    estimate_days: 0.5
+    blocker: ""
