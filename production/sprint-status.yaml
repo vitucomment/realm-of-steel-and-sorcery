@@ -75,20 +75,20 @@ stories:
     name: "Com WASD em intensidade 1 e o analógico a 0.4 no mesmo quadro, a intenção usa o teclado e não há soma"
     file: "production/epics/input/story-007-teclado-vence-analogico-sem-soma.md"
     priority: must-have
-    status: ready-for-dev
+    status: done
     owner: "gameplay-programmer"
     estimate_days: 0.5
     blocker: ""
-    completed: ""
+    completed: "2026-12-26"
   - id: "input-008"
     name: "Com giro da câmera 90° e o analógico para a frente, a direção no mundo é (1, 0, 0) ± 0.001"
     file: "production/epics/input/story-008-direcao-no-mundo-pelo-yaw-f2.md"
     priority: must-have
-    status: ready-for-dev
+    status: done
     owner: "gameplay-programmer"
     estimate_days: 0.5
     blocker: ""
-    completed: ""
+    completed: "2026-12-26"
   - id: "bootstrap-023"
     name: "O GameStateMachine ativa os mapas gameplay, ui, sistema e debug por estado a partir de dados, com o mapa ui ligado só com tela aberta"
     file: "production/epics/bootstrap/story-023-mapas-de-acao-por-estado.md"

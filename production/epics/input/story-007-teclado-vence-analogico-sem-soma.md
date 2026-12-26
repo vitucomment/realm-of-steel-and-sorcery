@@ -1,12 +1,12 @@
 # Story 007: Com WASD em intensidade 1 e o analógico a 0.4 no mesmo quadro, a intenção usa o teclado e não há soma
 
 > **Epic**: Input e controlador do jogador
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: S
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: —
+> **Last Updated**: 2026-12-26
 
 ## Context
 
@@ -32,7 +32,7 @@
 
 *Do GDD 1, critério 13, escopo desta story:*
 
-- [ ] **GIVEN** WASD com intensidade 1 e o analógico a |v| = 0.4 no mesmo quadro, **THEN** a intenção publicada é a do teclado (direção e intensidade 1), sem soma de vetores; com intensidades iguais, vence o teclado
+- [x] **GIVEN** WASD com intensidade 1 e o analógico a |v| = 0.4 no mesmo quadro, **THEN** a intenção publicada é a do teclado (direção e intensidade 1), sem soma de vetores; com intensidades iguais, vence o teclado
 
 ---
 
@@ -79,7 +79,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Core/Input/MovementIntentSelectorTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 593/593 — production/qa/evidence/sprint-009-editmode.xml
 
 ---
 
@@ -87,3 +87,14 @@
 
 - Depends on: `production/epics/input/story-005-zona-morta-radial-f1.md`, `production/epics/input/story-006-movimento-pelo-teclado-f4.md`
 - Unlocks: `production/epics/input/story-009-instantaneo-de-entrada-e-correndo.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-26
+**Criteria**: MovementSelectionAndWorldTests: WASD intensidade 1 contra analógico |v| 0.4 (m 0.3125) publica o teclado, sem soma; empate fica com o teclado; analógico mais forte vence passing
+**Test Evidence**: `production/qa/evidence/sprint-009-editmode.xml`
+**Reviewed by**: implementação e revisão pelo Igris no Claude Code (modo autônomo autorizado por Victor). EditMode 593/593.
+
+## Calls beyond the design
+
+- MovementIntentSelector.Select puro, em coordenadas de tela

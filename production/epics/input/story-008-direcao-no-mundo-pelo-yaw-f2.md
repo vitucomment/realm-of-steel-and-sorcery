@@ -1,7 +1,7 @@
 # Story 008: Com giro da câmera 90° e o analógico para a frente, a direção no mundo é (1, 0, 0) ± 0.001
 
 > **Epic**: Input e controlador do jogador
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: S
@@ -32,7 +32,7 @@
 
 *Do GDD 1, critério 2 (F2), escopo desta story:*
 
-- [ ] **GIVEN** `ICameraState.Yaw` = 90° e o analógico para a frente (d = (0, 1)), **THEN** a direção no mundo da intenção é (1, 0, 0) ± 0.001
+- [x] **GIVEN** `ICameraState.Yaw` = 90° e o analógico para a frente (d = (0, 1)), **THEN** a direção no mundo da intenção é (1, 0, 0) ± 0.001
 
 ---
 
@@ -78,7 +78,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Core/Input/WorldDirectionMathTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 593/593 — production/qa/evidence/sprint-009-editmode.xml
 
 ---
 
@@ -86,3 +86,15 @@
 
 - Depends on: `production/epics/estrutura/story-002-realm-foundation-abstractions.md` (`ICameraState`), `production/epics/estrutura/story-001-realm-shared.md`
 - Unlocks: `production/epics/input/story-009-instantaneo-de-entrada-e-correndo.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-26
+**Criteria**: MovementSelectionAndWorldTests: yaw 90° com frente dá (1, 0, 0); yaw 0 é identidade; yaw 180° com direita dá −X; direção nula continua nula passing
+**Test Evidence**: `production/qa/evidence/sprint-009-editmode.xml`
+**Reviewed by**: implementação e revisão pelo Igris no Claude Code (modo autônomo autorizado por Victor). EditMode 593/593.
+
+## Calls beyond the design
+
+- WorldDirectionMath.ToWorld devolve Float2 no plano XZ (Y = mundo Z), pronto para MoveIntent.DirectionWorldXZ
+- Yaw do ponto de nascimento antes da primeira publicação da câmera fica para a input-009, que monta o MoveIntent
