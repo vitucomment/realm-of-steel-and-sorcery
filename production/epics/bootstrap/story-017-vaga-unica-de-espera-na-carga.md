@@ -1,12 +1,12 @@
 # Story 017: Dois pedidos Carregar cena (A, depois B) em Carregando resultam em só B carregada ao fim da carga atual
 
 > **Epic**: Bootstrap e estados de jogo
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: S
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: —
+> **Last Updated**: 2026-12-25
 
 ## Context
 
@@ -31,7 +31,7 @@
 
 *Do GDD `design/gdd/bootstrap-e-estados-de-jogo.md`, critério 7:*
 
-- [ ] **GIVEN** o estado Carregando, **WHEN** chegam dois pedidos Carregar cena (A, depois B), **THEN** ao fim da carga atual só B é carregada
+- [x] **GIVEN** o estado Carregando, **WHEN** chegam dois pedidos Carregar cena (A, depois B), **THEN** ao fim da carga atual só B é carregada
 
 ---
 
@@ -78,7 +78,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Bootstrap/PendingLoadSlotTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 316/316 — production/qa/evidence/sprint-004-editmode.xml
 
 ---
 
@@ -86,3 +86,17 @@
 
 - Depends on: `production/epics/bootstrap/story-001-fila-de-transicoes-com-prioridade.md`
 - Unlocks: `production/epics/bootstrap/story-018-encerrar-durante-carregando.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-25
+**Criteria**: 1/1 passing
+**Test Evidence**: `production/qa/evidence/sprint-004-editmode.xml`
+**Reviewed by**: implementação e revisão pelo Igris no Claude Code (modo autônomo autorizado por Victor). EditMode 316/316.
+
+## Calls beyond the design
+
+- TransitionRequest ganhou Scene (string) e TransitionRequest.Load(scene). ISceneTransitioner.BeginLoad(scene) é o contrato mínimo; o fim da carga volta como pedido LoadComplete. O SceneTransitioner real é da bootstrap-014 e 016.
+- Diagnóstico novo PendingLoadDiscarded (19) para a carga substituída. A nova carga começa sem StateChanged, porque o estado continua Carregando.
+- Falha de carga com vaga ocupada vai para Erro e descarta a vaga com registro.
+- FakeSceneTransitioner ficou em Tests/EditMode/Foundation/Bootstrap, e não em Tests/Support, porque Realm.Tests.Support não referencia Realm.Foundation.Bootstrap pela matriz de assemblies.

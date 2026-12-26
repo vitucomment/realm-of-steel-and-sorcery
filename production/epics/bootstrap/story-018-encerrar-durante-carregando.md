@@ -1,12 +1,12 @@
 # Story 018: Encerrar em Carregando espera a carga terminar (ou estourar o timeout) antes de entrar em Encerrando
 
 > **Epic**: Bootstrap e estados de jogo
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: S
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: —
+> **Last Updated**: 2026-12-25
 
 ## Context
 
@@ -31,7 +31,7 @@
 
 *Do GDD `design/gdd/bootstrap-e-estados-de-jogo.md`, critério 8:*
 
-- [ ] **GIVEN** o estado Carregando, **WHEN** chega Encerrar, **THEN** a carga termina (ou estoura o timeout) antes de entrar em Encerrando
+- [x] **GIVEN** o estado Carregando, **WHEN** chega Encerrar, **THEN** a carga termina (ou estoura o timeout) antes de entrar em Encerrando
 
 ---
 
@@ -80,7 +80,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Bootstrap/QuitDuringLoadTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 316/316 — production/qa/evidence/sprint-004-editmode.xml
 
 ---
 
@@ -88,3 +88,16 @@
 
 - Depends on: `production/epics/bootstrap/story-017-vaga-unica-de-espera-na-carga.md`
 - Unlocks: `production/epics/bootstrap/story-021-encerrar-com-timeout-dos-ouvintes.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-25
+**Criteria**: 1/1 passing
+**Test Evidence**: `production/qa/evidence/sprint-004-editmode.xml`
+**Reviewed by**: implementação e revisão pelo Igris no Claude Code (modo autônomo autorizado por Victor). EditMode 316/316.
+
+## Calls beyond the design
+
+- timeout_carregamento entrou no BootstrapConfig (padrão 30 s, faixa 10 a 120) e no construtor da máquina. É medido em UiTime desde o início da carga e conferido no ResolvePending, por isso a precisão é de mais ou menos um quadro. O ramo timeout → Erro sem Encerrar fica para bootstrap-019.
+- Encerrar guardado também vence uma falha de carga: vai para Encerrando, não para Erro (Encerrar > Erro).
+- IApplicationQuitter.Quit() é chamado só no Encerrar durante a Inicialização. Nos outros estados, Encerrando segue a bootstrap-021. Encerrar em Encerrando é ignorado sem registro.

@@ -8,9 +8,11 @@ namespace Realm.Foundation.Bootstrap
     public sealed class BootstrapConfig : ScriptableObject
     {
         internal const float DefaultMinimumSlowdown = 0.05f;
+        internal const float DefaultLoadTimeoutSeconds = 30f;
         internal static bool Development => Debug.isDebugBuild;
         [SerializeField] private bool _pauseOnFocusLoss = true;
         [SerializeField, Range(DefaultMinimumSlowdown, 0.5f)] private float _minimumSlowdown = DefaultMinimumSlowdown;
+        [SerializeField, Range(10f, 120f)] private float _loadTimeoutSeconds = DefaultLoadTimeoutSeconds;
         [SerializeField, Min(1)] private int _maxStepsRelease = 5;
         [SerializeField, Min(1)] private int _maxStepsDevelopment = 16;
 
@@ -19,6 +21,9 @@ namespace Realm.Foundation.Bootstrap
 
         /// <summary>Piso aplicado antes do multiplicador de debug (F1).</summary>
         public float MinimumSlowdown => Mathf.Clamp(_minimumSlowdown, DefaultMinimumSlowdown, 0.5f);
+
+        /// <summary>timeout_carregamento do GDD 59, em segundos reais (10 a 120).</summary>
+        public float LoadTimeoutSeconds => Mathf.Clamp(_loadTimeoutSeconds, 10f, 120f);
 
         /// <summary>Teto de passos do laço para o perfil da build (ADR-003 §4).</summary>
         public int MaxStepsPerFrame => Mathf.Max(1, Development ? _maxStepsDevelopment : _maxStepsRelease);

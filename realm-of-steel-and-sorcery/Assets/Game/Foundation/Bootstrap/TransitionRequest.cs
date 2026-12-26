@@ -23,7 +23,20 @@ namespace Realm.Foundation.Bootstrap
     public readonly struct TransitionRequest
     {
         /// <summary>Cria um pedido. Ex.: <c>new TransitionRequest(TransitionReason.LoadScene)</c>.</summary>
-        public TransitionRequest(TransitionReason reason) => Reason = reason;
+        public TransitionRequest(TransitionReason reason) : this(reason, null) { }
+
+        /// <summary>Cria um pedido com cena. Ex.: <c>new TransitionRequest(TransitionReason.LoadScene, "Arena")</c>.</summary>
+        public TransitionRequest(TransitionReason reason, string scene)
+        {
+            Reason = reason;
+            Scene = scene;
+        }
+
+        /// <summary>Pedido de carga. Ex.: <c>state.RequestTransition(TransitionRequest.Load("Arena"));</c></summary>
+        public static TransitionRequest Load(string scene) => new TransitionRequest(TransitionReason.LoadScene, scene);
+
+        /// <summary>Cena do pedido de carga; nula nos outros motivos.</summary>
+        public string Scene { get; }
 
         /// <summary>Motivo recebido. Ex.: <c>request.Reason == TransitionReason.Quit</c>.</summary>
         public TransitionReason Reason { get; }

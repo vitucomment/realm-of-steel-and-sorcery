@@ -75,5 +75,8 @@ namespace Realm.Foundation.Abstractions
 
         /// <summary>Passo manual de debug recusado: fora de Jogando ou com pausa que não é só de debug.</summary>
         SingleStepRejected = 18,
+
+        /// <summary>Carga pendente substituída ou descartada durante Carregando.</summary>
+        PendingLoadDiscarded = 19,
     }
 }

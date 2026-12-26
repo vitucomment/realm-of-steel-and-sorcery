@@ -39,20 +39,20 @@ stories:
     name: "Dois pedidos Carregar cena (A, depois B) em Carregando resultam em só B carregada ao fim da carga atual"
     file: "production/epics/bootstrap/story-017-vaga-unica-de-espera-na-carga.md"
     priority: must-have
-    status: ready-for-dev
+    status: done
     owner: "engine-programmer"
     estimate_days: 0.5
     blocker: ""
-    completed: ""
+    completed: "2026-12-25"
   - id: "bootstrap-018"
     name: "Encerrar em Carregando espera a carga terminar (ou estourar o timeout) antes de entrar em Encerrando"
     file: "production/epics/bootstrap/story-018-encerrar-durante-carregando.md"
     priority: must-have
-    status: ready-for-dev
+    status: done
     owner: "engine-programmer"
     estimate_days: 0.5
     blocker: ""
-    completed: ""
+    completed: "2026-12-25"
   - id: "bootstrap-010"
     name: "Com a ordem 6 → 1 → 52 → 56 na configuração, os serviços inicializam nessa ordem, registrada no log, e o estado vai para Carregando"
     file: "production/epics/bootstrap/story-010-composicao-e-ordem-de-inicializacao.md"

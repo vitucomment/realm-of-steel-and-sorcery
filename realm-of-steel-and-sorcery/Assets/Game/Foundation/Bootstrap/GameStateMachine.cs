@@ -8,29 +8,61 @@ namespace Realm.Foundation.Bootstrap
     /// Dono do estado global na thread principal (ADR-003 §2). Ex.: <c>machine.ResolvePending();</c>
     /// antes do laço de simulação. Pedidos dos ouvintes ficam para o próximo quadro.
     /// </summary>
+    /// <remarks>
+    /// Em Carregando a carga em curso nunca é abortada: Carregar cena ocupa uma vaga única (vale o mais
+    /// recente) e Encerrar fica guardado até a carga terminar, falhar ou estourar o timeout (GDD 59,
+    /// Edge Cases de Carregando).
+    /// </remarks>
     public sealed class GameStateMachine : IGameState
     {
         private readonly GameClock _clock;
         private readonly IDiagnosticSink _diagnostics;
+        private readonly ISceneTransitioner _transitioner;
+        private readonly IApplicationQuitter _quitter;
+        private readonly double _loadTimeout;
         private TransitionRequest[] _requests;
         private TransitionRequest[] _batch;
         private int _count;
         private bool _resolving;
+        private TransitionRequest _pendingLoad;
+        private bool _hasPendingLoad;
+        private bool _quitHeld;
+        private double _loadStart;
 
         /// <summary>Cria a fila fixa. Ex.: <c>new GameStateMachine(GameStateId.Initializing, clock, diagnostics)</c>.</summary>
-        public GameStateMachine(GameStateId initial, GameClock clock, IDiagnosticSink diagnostics, int capacity = 32)
+        /// <param name="initial">Estado inicial.</param>
+        /// <param name="clock">Relógio cujas pausas a máquina resolve.</param>
+        /// <param name="diagnostics">Destino dos registros de pedidos descartados.</param>
+        /// <param name="capacity">Tamanho da fila de pedidos por quadro.</param>
+        /// <param name="transitioner">Executor das cargas; nulo em testes sem cena.</param>
+        /// <param name="quitter">Fecha o processo no Encerrar durante a Inicialização.</param>
+        /// <param name="loadTimeoutSeconds">timeout_carregamento, em segundos reais de interface.</param>
+        public GameStateMachine(GameStateId initial, GameClock clock, IDiagnosticSink diagnostics, int capacity = 32,
+            ISceneTransitioner transitioner = null, IApplicationQuitter quitter = null,
+            float loadTimeoutSeconds = BootstrapConfig.DefaultLoadTimeoutSeconds)
         {
             if (capacity < 1) throw new ArgumentOutOfRangeException(nameof(capacity));
+            if (!(loadTimeoutSeconds > 0f)) throw new ArgumentOutOfRangeException(nameof(loadTimeoutSeconds));
             _clock = clock ?? throw new ArgumentNullException(nameof(clock));
             _diagnostics = diagnostics ?? throw new ArgumentNullException(nameof(diagnostics));
+            _transitioner = transitioner;
+            _quitter = quitter;
+            _loadTimeout = loadTimeoutSeconds;
             _requests = new TransitionRequest[capacity];
             _batch = new TransitionRequest[capacity];
             Current = initial;
+            _loadStart = clock.UiTime;
             _clock.ResolvePauses(initial == GameStateId.Playing, diagnostics);
         }
 
         /// <inheritdoc/>
         public GameStateId Current { get; private set; }
+
+        /// <summary>Há um Encerrar esperando o fim da carga.</summary>
+        public bool QuitPending => _quitHeld;
+
+        /// <summary>Cena que espera a carga atual terminar, ou nulo.</summary>
+        public string PendingLoadScene => _hasPendingLoad ? _pendingLoad.Scene : null;
 
         /// <inheritdoc/>
         public event Action<GameStateId, GameStateId, TransitionReason> StateChanged;
@@ -47,9 +79,9 @@ namespace Realm.Foundation.Bootstrap
 
             int weakest = 0;
             for (int i = 1; i < _count; i++)
-                if (Priority(_requests[i]) <= Priority(_requests[weakest])) weakest = i;
+                if (QueuePriority(_requests[i]) <= QueuePriority(_requests[weakest])) weakest = i;
 
-            if (Priority(request) > Priority(_requests[weakest]))
+            if (QueuePriority(request) > QueuePriority(_requests[weakest]))
             {
                 TransitionRequest displaced = _requests[weakest];
                 Array.Copy(_requests, weakest + 1, _requests, weakest, _count - weakest - 1);
@@ -68,24 +100,17 @@ namespace Realm.Foundation.Bootstrap
             try
             {
                 GameStateId previous = Current;
-                int winner = SelectWinner();
-                TransitionRequest request = winner < 0 ? default : _requests[winner];
                 int count = _count;
                 (_batch, _requests) = (_requests, _batch);
                 _count = 0;
-                for (int i = 0; i < count; i++)
-                {
-                    if (i != winner && _batch[i].Reason != TransitionReason.Quit)
-                        _diagnostics.Report(DiagnosticCode.TransitionRejected, ActorId.None, _batch[i].DiagnosticDetail);
-                }
 
-                if (winner >= 0)
-                {
-                    Current = request.Target;
-                    if (previous == GameStateId.Playing) _clock.ClearPauses();
-                }
+                TransitionReason reason = Current == GameStateId.Loading
+                    ? ResolveLoading(count)
+                    : ResolveSettled(count);
+
+                if (previous == GameStateId.Playing && Current != GameStateId.Playing) _clock.ClearPauses();
                 _clock.ResolvePauses(Current == GameStateId.Playing, _diagnostics);
-                if (Current != previous) StateChanged?.Invoke(previous, Current, request.Reason);
+                if (Current != previous) StateChanged?.Invoke(previous, Current, reason);
             }
             finally
             {
@@ -93,24 +118,130 @@ namespace Realm.Foundation.Bootstrap
             }
         }
 
-        private int SelectWinner()
+        // Fora de Carregando: vence a maior prioridade; os demais são descartados com registro.
+        private TransitionReason ResolveSettled(int count)
         {
             int winner = -1;
             int highest = 0;
-            for (int i = 0; i < _count; i++)
+            for (int i = 0; i < count; i++)
             {
-                int priority = Priority(_requests[i]);
+                int priority = Priority(_batch[i]);
                 if (priority <= highest) continue;
                 highest = priority;
                 winner = i;
             }
-            return winner;
+            for (int i = 0; i < count; i++)
+                if (i != winner) Reject(_batch[i]);
+            if (winner < 0) return TransitionReason.None;
+
+            TransitionRequest request = _batch[winner];
+            GameStateId previous = Current;
+            Current = request.Target;
+            if (Current == GameStateId.Loading) BeginLoad(request.Scene);
+            // Fechar a janela na Inicialização fecha o processo direto, sem ouvintes (GDD 59, Edge Cases).
+            if (request.Reason == TransitionReason.Quit && previous == GameStateId.Initializing) _quitter?.Quit();
+            return request.Reason;
         }
+
+        // Em Carregando: Encerrar é guardado, Carregar cena vai para a vaga única e só o fim da carga,
+        // a falha ou o timeout (com Encerrar guardado) mudam o estado.
+        private TransitionReason ResolveLoading(int count)
+        {
+            int outcome = -1;
+            for (int i = 0; i < count; i++)
+            {
+                TransitionReason reason = _batch[i].Reason;
+                if (reason == TransitionReason.Quit) _quitHeld = true;
+                else if (reason == TransitionReason.LoadComplete || reason == TransitionReason.Failure)
+                {
+                    if (outcome < 0 || Priority(_batch[i]) > Priority(_batch[outcome])) outcome = i;
+                }
+            }
+            if (_quitHeld) DiscardPendingLoad();
+
+            for (int i = 0; i < count; i++)
+            {
+                TransitionRequest request = _batch[i];
+                switch (request.Reason)
+                {
+                    case TransitionReason.Quit:
+                        break;
+                    case TransitionReason.LoadScene:
+                        if (_quitHeld)
+                        {
+                            _diagnostics.Report(DiagnosticCode.PendingLoadDiscarded, ActorId.None, request.DiagnosticDetail);
+                            break;
+                        }
+                        DiscardPendingLoad();
+                        _pendingLoad = request;
+                        _hasPendingLoad = true;
+                        break;
+                    case TransitionReason.LoadComplete:
+                    case TransitionReason.Failure:
+                        if (i != outcome) Reject(request);
+                        break;
+                    default:
+                        Reject(request);
+                        break;
+                }
+            }
+
+            bool timedOut = _clock.UiTime - _loadStart >= _loadTimeout;
+            if (_quitHeld && (outcome >= 0 || timedOut))
+            {
+                _quitHeld = false;
+                Current = GameStateId.ShuttingDown;
+                return TransitionReason.Quit;
+            }
+            if (outcome < 0) return TransitionReason.None;
+
+            TransitionRequest finished = _batch[outcome];
+            if (finished.Reason == TransitionReason.Failure)
+            {
+                DiscardPendingLoad();
+                Current = GameStateId.Error;
+                return TransitionReason.Failure;
+            }
+            if (_hasPendingLoad)
+            {
+                // A nova carga começa no mesmo ponto da fila, sem passar por Jogando.
+                _hasPendingLoad = false;
+                BeginLoad(_pendingLoad.Scene);
+                _pendingLoad = default;
+                return TransitionReason.None;
+            }
+            Current = GameStateId.Playing;
+            return TransitionReason.LoadComplete;
+        }
+
+        private void BeginLoad(string scene)
+        {
+            _loadStart = _clock.UiTime;
+            _transitioner?.BeginLoad(scene);
+        }
+
+        private void DiscardPendingLoad()
+        {
+            if (!_hasPendingLoad) return;
+            _diagnostics.Report(DiagnosticCode.PendingLoadDiscarded, ActorId.None, _pendingLoad.DiagnosticDetail);
+            _hasPendingLoad = false;
+            _pendingLoad = default;
+        }
+
+        private void Reject(TransitionRequest request)
+        {
+            if (request.Reason != TransitionReason.Quit)
+                _diagnostics.Report(DiagnosticCode.TransitionRejected, ActorId.None, request.DiagnosticDetail);
+        }
+
+        // Na fila cheia, Carregar cena em Carregando vale como pedido válido (vai para a vaga).
+        private int QueuePriority(TransitionRequest request) =>
+            Current == GameStateId.Loading && request.Reason == TransitionReason.LoadScene ? 1 : Priority(request);
 
         // Prioridade zero significa transição inválida no estado de origem (GDD 59, regras 6 e 7).
         private int Priority(TransitionRequest request) => request.Reason switch
         {
-            TransitionReason.Quit => 4,
+            TransitionReason.Quit when Current != GameStateId.ShuttingDown => 4,
             TransitionReason.Failure when Current == GameStateId.Initializing || Current == GameStateId.Loading => 3,
             TransitionReason.PlayerDeath when Current == GameStateId.Playing => 2,
             TransitionReason.LoadScene when CanLoadScene() => 1,
