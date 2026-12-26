@@ -1,7 +1,7 @@
 # Story 002: O nascimento de um ator o deixa Livre com buffer e forçados vazios, e a liberação zera o slot sem alocar
 
 > **Epic**: Frame data e arbitragem
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: S
@@ -32,7 +32,7 @@
 
 *Do ADR-009 §2 e da tabela de estados do GDD, escopo desta story:*
 
-- [ ] `OnSpawned` deixa o slot do ator em Livre, com `currentAction` nulo, buffer e forçados (`forcedNext`, `forcedNow`) vazios; `OnReleased` devolve o slot ao estado zerado; nenhum dos dois aloca, e um `ActorId` de geração antiga não lê nem escreve o estado do ocupante novo
+- [x] `OnSpawned` deixa o slot do ator em Livre, com `currentAction` nulo, buffer e forçados (`forcedNext`, `forcedNow`) vazios; `OnReleased` devolve o slot ao estado zerado; nenhum dos dois aloca, e um `ActorId` de geração antiga não lê nem escreve o estado do ocupante novo
 
 ---
 
@@ -88,7 +88,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Core/FrameData/ArbiterLifecycleTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 478/478 — production/qa/evidence/sprint-007-editmode.xml
 
 ---
 
@@ -96,3 +96,18 @@
 
 - Depends on: `production/epics/frame-data/story-001-ficha-de-runtime-imutavel.md`, `production/epics/atores/story-003-active-slots-em-ordem-crescente.md`, `production/epics/atores/story-007-ordem-dos-participantes-de-ciclo-de-vida.md`, `production/epics/atores/story-008-is-alive-com-id-velho.md`
 - Unlocks: `production/epics/frame-data/story-003-quadros-do-relogio-apos-o-tick.md`, `production/epics/frame-data/story-004-fim-de-acao-volta-a-livre.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-26
+**Criteria**: 1/1 passing
+**Test Evidence**: `production/qa/evidence/sprint-007-editmode.xml`
+**Reviewed by**: implementação e revisão pelo Igris no Claude Code (modo autônomo autorizado por Victor). EditMode 478/478.
+
+## Calls beyond the design
+
+- CombatState preenchido em Abstractions: Free = 0 (slot zerado já nasce Livre), InAction, Reacting, PostureBroken, Dead; RequestSource: Input, Ai, Debug
+- Estado por slot num array só de ArbiterSlot (estado, ação, prev/cur, buffer, forcedNext, forcedNow), acessado por ref; ação nula é ActionId.None
+- ForcedKind ordenado por prioridade (HitReaction < PostureBreak < Death); RequestForced guarda o maior do passo em forcedNext
+- IActionRequestSink e IForcedRequestSink declarados no módulo, como no ADR-009
+- Consultas de janela devolvem neutro até as stories de janelas (005 em diante); FrameDataArbiter interno com InternalsVisibleTo para os testes do Core

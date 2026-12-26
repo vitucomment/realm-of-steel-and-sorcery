@@ -48,11 +48,11 @@ stories:
     name: "O nascimento de um ator o deixa Livre com buffer e forçados vazios, e a liberação zera o slot sem alocar"
     file: "production/epics/frame-data/story-002-estado-por-slot-e-ciclo-de-vida.md"
     priority: must-have
-    status: ready-for-dev
+    status: done
     owner: "gameplay-programmer"
     estimate_days: 0.5
     blocker: ""
-    completed: ""
+    completed: "2026-12-26"
   - id: "dano-002"
     name: "Três acertos no mesmo passo, em ordem aleatória de chegada, resolvem sempre na mesma ordem (quadro, atacante, alvo, golpe_id) em 100 execuções, com empate e pacote ambiental"
     file: "production/epics/dano/story-002-ordem-deterministica-do-lote.md"
