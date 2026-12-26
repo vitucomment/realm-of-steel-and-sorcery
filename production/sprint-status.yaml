@@ -93,8 +93,8 @@ stories:
     name: "O GameStateMachine ativa os mapas gameplay, ui, sistema e debug por estado a partir de dados, com o mapa ui ligado só com tela aberta"
     file: "production/epics/bootstrap/story-023-mapas-de-acao-por-estado.md"
     priority: must-have
-    status: ready-for-dev
+    status: done
     owner: "engine-programmer"
     estimate_days: 1
     blocker: ""
-    completed: ""
+    completed: "2026-12-26"

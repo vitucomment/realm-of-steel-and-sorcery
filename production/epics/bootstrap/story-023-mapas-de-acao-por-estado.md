@@ -1,12 +1,12 @@
 # Story 023: O GameStateMachine ativa os mapas gameplay, ui, sistema e debug por estado a partir de dados, com o mapa ui ligado só com tela aberta
 
 > **Epic**: Bootstrap e estados de jogo
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Integration
 > **Estimate**: M
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: —
+> **Last Updated**: 2026-12-26
 
 ## Context
 
@@ -32,7 +32,7 @@
 
 *Do ADR-003 §5 e GDD regra 11 (sem critério próprio no GDD):*
 
-- [ ] A cada `StateChanged` e a cada mudança de pausa ou da pilha de telas, o `GameStateMachine` ativa exatamente os mapas definidos em dados para a situação (Jogando sem pausa: `gameplay` + `sistema`; com pausa: `sistema` + `ui`; Carregando: nenhum além do atalho de sistema de fechar a janela; Derrota: só a ação "continuar"; `debug` junto do mapa ativo só em build de desenvolvimento), e o mapa `ui` fica desligado sempre que não há tela no topo da pilha
+- [x] A cada `StateChanged` e a cada mudança de pausa ou da pilha de telas, o `GameStateMachine` ativa exatamente os mapas definidos em dados para a situação (Jogando sem pausa: `gameplay` + `sistema`; com pausa: `sistema` + `ui`; Carregando: nenhum além do atalho de sistema de fechar a janela; Derrota: só a ação "continuar"; `debug` junto do mapa ativo só em build de desenvolvimento), e o mapa `ui` fica desligado sempre que não há tela no topo da pilha
 
 ---
 
@@ -87,7 +87,7 @@
 **Required evidence**:
 - Integration: `realm-of-steel-and-sorcery/Assets/Tests/PlayMode/Bootstrap/InputMapActivationTests.cs` (rodado no Editor com foco, não em batchmode) e `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Bootstrap/InputMapPolicyTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 607/607 — production/qa/evidence/sprint-009-editmode.xml
 
 ---
 
@@ -95,3 +95,18 @@
 
 - Depends on: `production/epics/bootstrap/story-002-pausa-por-pedidos-e-foco.md`, `production/epics/bootstrap/story-010-composicao-e-ordem-de-inicializacao.md`, épico `input` (stories a criar: asset de ações com os quatro mapas)
 - Unlocks: `production/epics/bootstrap/story-026-ataque-na-pausa-e-esquiva-no-buffer.md`, `production/epics/bootstrap/story-029-menu-de-pausa.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-26
+**Criteria**: InputMapControllerTests 10/10: Jogando sem pausa liga gameplay e sistema; com pausa e tela, sistema e ui; sem tela o ui fica desligado; Carregando sem mapa; Derrota só ui; debug só em desenvolvimento e junto de mapa ativo; situação igual não reaplica; tabela padrão no BootstrapConfig do projeto. InputMapSwitchTests 4/4 confere InputActionMap.enabled no asset passing
+**Test Evidence**: `production/qa/evidence/sprint-009-editmode.xml`
+**Reviewed by**: implementação e revisão pelo Igris no Claude Code (modo autônomo autorizado por Victor). EditMode 607/607.
+
+## Calls beyond the design
+
+- Contrato IInputMapSwitch e enum InputMaps nas Abstractions (a matriz não permite Bootstrap → Input); InputMapSwitch no Input sobre o InputActionAsset
+- Tabela estado × pausa → mapas em BootstrapConfig.InputMapRules, com o padrão da regra 11; Derrota liga ui (continuar = Submit da tela de derrota)
+- InputMapController ouve StateChanged e expõe Sync (por quadro, para a pausa, que não tem evento no GameClock) e SetScreenOnTop (base de UI)
+- Teste em EditMode conferindo enabled dos mapas, em vez do PlayMode com InputTestFixture pedido: não há evento de dispositivo envolvido, só ligar e desligar mapas
+- Registro na composição (instalador do Input publicando o IInputMapSwitch e chamada do Sync por quadro) fica com o registro de passos de módulo

@@ -28,6 +28,7 @@ namespace Realm.Foundation.Bootstrap
         [SerializeField, Range(0f, 1f)] private float _defeatFreezeSeconds = DefaultDefeatFreezeSeconds;
         [SerializeField, Min(1)] private int _maxStepsRelease = 5;
         [SerializeField, Min(1)] private int _maxStepsDevelopment = 16;
+        [SerializeField] private InputMapRule[] _inputMapRules = DefaultInputMapRules();
 
         /// <summary>Instaladores do jogo na ordem dos Install (ADR-007 §4). Somente leitura em runtime.</summary>
         public System.Collections.Generic.IReadOnlyList<InstallerEntry> Installers => _installers;
@@ -113,6 +114,22 @@ namespace Realm.Foundation.Bootstrap
             DefeatMinSeconds > DefeatAutoSeconds ? "t_derrota_min maior que t_derrota_auto" : null;
 
         /// <summary>Teto de passos do laço para o perfil da build (ADR-003 §4).</summary>
+        /// <summary>Tabela estado × pausa → mapas de ação (ADR-003 §5).</summary>
+        public System.Collections.Generic.IReadOnlyList<InputMapRule> InputMapRules => _inputMapRules;
+
+        /// <summary>
+        /// Padrão da regra 11 do GDD: Jogando sem pausa liga gameplay e sistema; com pausa, sistema e ui; Derrota liga só
+        /// ui (a ação "continuar" é o Submit da tela de derrota); Carregando e os demais estados não ligam nada.
+        /// </summary>
+        internal static InputMapRule[] DefaultInputMapRules() => new[]
+        {
+            new InputMapRule(GameStateId.Playing, false, Realm.Foundation.Abstractions.InputMaps.Gameplay | Realm.Foundation.Abstractions.InputMaps.System),
+            new InputMapRule(GameStateId.Playing, true, Realm.Foundation.Abstractions.InputMaps.System | Realm.Foundation.Abstractions.InputMaps.Ui),
+            new InputMapRule(GameStateId.Defeat, false, Realm.Foundation.Abstractions.InputMaps.Ui),
+            new InputMapRule(GameStateId.Defeat, true, Realm.Foundation.Abstractions.InputMaps.Ui),
+        };
+
+        /// <summary>Máximo de passos por quadro.</summary>
         public int MaxStepsPerFrame => Mathf.Max(1, Development ? _maxStepsDevelopment : _maxStepsRelease);
     }
 }
