@@ -45,6 +45,12 @@ after it runs `project.yaml` holds the real values.
 
 ## Collaboration Protocol
 
+> **Autonomia do Igris (Victor, 2026-12-26, permanente).** O agente Igris decide, implementa,
+> fecha stories e sprints, commita localmente e **instala o que for necessário para o desenvolvimento
+> continuar** (pacotes Unity, ferramentas de desenvolvimento) sem pedir aprovação a cada passo. Isso
+> vale sobre o protocolo abaixo. Ainda pedem confirmação de Victor: push, apagar dados,
+> ações externas e privilégios de administrador. Cada instalação é registrada no diário do Igris.
+
 **User-driven collaboration, not autonomous execution.**
 Every task follows: **Question -> Options -> Decision -> Draft -> Approval**
 
