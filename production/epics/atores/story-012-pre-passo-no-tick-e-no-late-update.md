@@ -1,12 +1,12 @@
 # Story 012: Instalado no SceneContext da arena, o registro aplica a fila na etapa 0 de cada Tick e, em quadro sem passo, no LateUpdate depois do flush 6b
 
 > **Epic**: Registro de atores e spawner da arena
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Integration
 > **Estimate**: M
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: —
+> **Last Updated**: 2026-12-25
 
 ## Context
 
@@ -32,7 +32,7 @@
 
 *Do ADR-009 §1 e ADR-003 §4, escopo desta story:*
 
-- [ ] Em PlayMode, com a arena carregada, um nascimento pedido entre passos é aplicado antes da etapa 1 do próximo `Tick`; com o jogo pausado (nenhum passo no quadro), o mesmo pedido é aplicado no `LateUpdate`, depois do flush dos canais de passo e antes do despachante, e o `ActorGenerationStore` é o mesmo objeto do contexto persistente entre duas cargas da arena
+- [x] Em PlayMode, com a arena carregada, um nascimento pedido entre passos é aplicado antes da etapa 1 do próximo `Tick`; com o jogo pausado (nenhum passo no quadro), o mesmo pedido é aplicado no `LateUpdate`, depois do flush dos canais de passo e antes do despachante, e o `ActorGenerationStore` é o mesmo objeto do contexto persistente entre duas cargas da arena
 
 ---
 
@@ -85,7 +85,7 @@
 **Required evidence**:
 - Integration: `realm-of-steel-and-sorcery/Assets/Tests/PlayMode/Foundation/Bootstrap/ActorRegistryPreStepTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 343/343 — production/qa/evidence/sprint-004-editmode.xml
 
 ---
 
@@ -93,3 +93,18 @@
 
 - Depends on: `production/epics/atores/story-009-geracao-monotonica-entre-recargas.md`; `SimulationLoop` com etapas, orquestrador do `LateUpdate` com flush 6b e `SceneContext` da arena do épico `production/epics/bootstrap/` (stories em criação)
 - Unlocks: `production/epics/atores/story-013-populacao-inicial-na-ordem-da-lista.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-25
+**Criteria**: 1/1 passing
+**Test Evidence**: `production/qa/evidence/sprint-004-editmode.xml`
+**Reviewed by**: implementação e revisão pelo Igris no Claude Code (modo autônomo autorizado por Victor). EditMode 343/343.
+
+## Calls beyond the design
+
+- Evidência PlayMode 9/9 (ActorRegistryPreStepTests, em Tests/PlayMode/Foundation/Bootstrap/): TestArena com SceneContext e o registro de atores; nascimento aplicado no quadro seguinte rodando e no LateUpdate do mesmo quadro pausado; recarga da arena com registro novo, o mesmo ActorGenerationStore e geração maior no mesmo slot.
+- Um caminho só: ActorQueueSlot (persistente, no Bootstrap) é o IActorQueue do SimulationLoop, chamado na etapa 0 de cada Tick e no item 5 do LateUpdate; a arena prende o seu ActorRegistry ao slot por ActorRegistryPreStep, descartado com a cena.
+- Ordem etapa 0 antes da etapa 1, flush antes do despachante e uma aplicação por passo cobertas em EditMode (ActorQueueSlotTests) com o mesmo laço. No PlayMode não há passos falsos nas etapas 1 a 6, porque a composição ainda não recebe passos de módulo; o registro de passos por módulo entra com o primeiro módulo do Core.
+- Assembly novo Realm.Foundation.Bootstrap.Arena (Shared, Abstractions, Actors, Bootstrap) com ArenaActorsInstaller (cena) e ActorGenerationInstaller (global, listado no BootstrapConfig.asset). Realm.Foundation.Actors continua sem engine. link.xml e matriz atualizados.
+- O SceneContext passou a construir na hora todos os serviços da cena depois do selo (ServiceRegistry.InitializeAll), como a composição global faz.

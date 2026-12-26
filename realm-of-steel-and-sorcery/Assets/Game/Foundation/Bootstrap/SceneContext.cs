@@ -32,6 +32,7 @@ namespace Realm.Foundation.Bootstrap
             var composition = new Composition(message => Debug.Log(message, this), _services);
             composition.InstallGame(_installers);
             composition.Seal();
+            _services.InitializeAll();
 
             foreach (GameObject root in gameObject.scene.GetRootGameObjects())
                 foreach (var behaviour in root.GetComponentsInChildren<MonoBehaviour>(true))

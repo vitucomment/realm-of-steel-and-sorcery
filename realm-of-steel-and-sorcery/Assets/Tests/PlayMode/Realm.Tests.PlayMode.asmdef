@@ -5,7 +5,9 @@
         "UnityEngine.TestRunner",
         "Realm.Shared",
         "Realm.Foundation.Abstractions",
+        "Realm.Foundation.Actors",
         "Realm.Foundation.Bootstrap",
+        "Realm.Foundation.Bootstrap.Arena",
         "Realm.Tests.Support",
         "Unity.PerformanceTesting"
     ],

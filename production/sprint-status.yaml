@@ -102,8 +102,8 @@ stories:
     name: "Instalado no SceneContext da arena, o registro aplica a fila na etapa 0 de cada Tick e, em quadro sem passo, no LateUpdate depois do flush 6b"
     file: "production/epics/atores/story-012-pre-passo-no-tick-e-no-late-update.md"
     priority: must-have
-    status: ready-for-dev
+    status: done
     owner: "engine-programmer"
     estimate_days: 1
     blocker: ""
-    completed: ""
+    completed: "2026-12-25"

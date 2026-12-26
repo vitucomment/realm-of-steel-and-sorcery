@@ -27,8 +27,10 @@ namespace Realm.Foundation.Bootstrap
                 r.Resolve<IDiagnosticSink>(), quitter: r.Resolve<IApplicationQuitter>(),
                 loadTimeoutSeconds: r.Resolve<BootstrapConfig>().LoadTimeoutSeconds));
             registry.Register<IGameState>(r => r.Resolve<GameStateMachine>());
+            registry.Register(_ => new ActorQueueSlot());
             registry.Register(r => new SimulationLoop(r.Resolve<GameClock>(), r.Resolve<BootstrapConfig>().MaxStepsPerFrame,
-                new ISimulationStep[] { new PhysicsSyncStep() }, diagnostics: r.Resolve<IDiagnosticSink>()));
+                new ISimulationStep[] { new PhysicsSyncStep() }, diagnostics: r.Resolve<IDiagnosticSink>(),
+                actorQueue: r.Resolve<ActorQueueSlot>()));
             registry.Register<ISimulationDebugControl>(r => r.Resolve<SimulationLoop>());
             registry.Register(r => new LateFrameOrchestrator(r.Resolve<SimulationLoop>()));
         }

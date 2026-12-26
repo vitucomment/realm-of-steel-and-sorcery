@@ -16,6 +16,7 @@ namespace Realm.Foundation.Bootstrap
         private readonly Dictionary<Type, object> _instances = new Dictionary<Type, object>();
         private readonly List<Type> _resolving = new List<Type>();
         private readonly List<object> _created = new List<object>();
+        private readonly List<Type> _order = new List<Type>();
         private bool _disposed;
         private readonly ServiceRegistry _parent;
 
@@ -36,10 +37,17 @@ namespace Realm.Foundation.Bootstrap
             if (IsSealed) throw new InvalidOperationException($"Registro selado: {typeof(T).Name} chegou depois da composição.");
             if (_factories.ContainsKey(typeof(T))) throw new InvalidOperationException($"Serviço registrado duas vezes: {typeof(T).Name}.");
             _factories.Add(typeof(T), r => factory(r));
+            _order.Add(typeof(T));
         }
 
         /// <summary>O tipo tem fábrica neste contexto. Ex.: <c>registry.IsRegistered(typeof(IGameClock))</c>.</summary>
         public bool IsRegistered(Type type) => _factories.ContainsKey(type);
+
+        /// <summary>Constrói, na ordem de registro, todos os serviços registrados neste contexto (não os do pai).</summary>
+        internal void InitializeAll()
+        {
+            for (int i = 0; i < _order.Count; i++) Resolve(_order[i]);
+        }
 
         /// <summary>Fecha o registro depois dos Install. Ex.: <c>registry.Seal();</c></summary>
         public void Seal() => IsSealed = true;

@@ -60,6 +60,7 @@ namespace Realm.Tests.PlayMode.Bootstrap
         {
             Assert.AreEqual("Bootstrap", System.IO.Path.GetFileNameWithoutExtension(SceneUtility.GetScenePathByBuildIndex(0)));
 
+            LogAssert.Expect(LogType.Log, "[Bootstrap] Install ActorGenerationInstaller");
             yield return SceneManager.LoadSceneAsync(0, LoadSceneMode.Single);
             var root = Object.FindFirstObjectByType<GameRoot>();
             _root = root != null ? root.gameObject : null;

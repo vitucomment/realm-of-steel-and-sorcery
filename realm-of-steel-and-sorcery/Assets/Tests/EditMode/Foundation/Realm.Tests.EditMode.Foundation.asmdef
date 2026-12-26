@@ -11,6 +11,7 @@
         "Realm.Foundation.Catalog",
         "Realm.Foundation.Bootstrap",
         "Realm.Foundation.Bootstrap.Editor",
+        "Realm.Foundation.Bootstrap.Arena",
         "Realm.Tests.Support",
         "Realm.Tooling.Editor"
     ],

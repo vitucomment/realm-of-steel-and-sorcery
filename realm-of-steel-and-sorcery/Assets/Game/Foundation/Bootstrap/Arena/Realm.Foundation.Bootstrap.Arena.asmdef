@@ -1,0 +1,19 @@
+{
+    "name": "Realm.Foundation.Bootstrap.Arena",
+    "rootNamespace": "Realm.Foundation.Bootstrap.Arena",
+    "references": [
+        "Realm.Shared",
+        "Realm.Foundation.Abstractions",
+        "Realm.Foundation.Actors",
+        "Realm.Foundation.Bootstrap"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
