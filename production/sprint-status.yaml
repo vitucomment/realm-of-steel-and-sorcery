@@ -48,20 +48,20 @@ stories:
     name: "Numa esquiva com invencibilidade [2, 18], 'invencível?' responde não no 1, sim do 2 ao 18 e não no 19"
     file: "production/epics/frame-data/story-005-invencibilidade-quadro-a-quadro.md"
     priority: must-have
-    status: ready-for-dev
+    status: done
     owner: "gameplay-programmer"
     estimate_days: 0.5
     blocker: ""
-    completed: ""
+    completed: "2026-12-26"
   - id: "frame-data-006"
     name: "Com invencibilidade [5, 5] e o passo pulando do quadro 4 para o 7, o acerto avaliado nesse passo é invencível"
     file: "production/epics/frame-data/story-006-avaliacao-por-intervalo-na-queda-de-quadros.md"
     priority: must-have
-    status: ready-for-dev
+    status: done
     owner: "gameplay-programmer"
     estimate_days: 0.5
     blocker: ""
-    completed: ""
+    completed: "2026-12-26"
   - id: "dano-004"
     name: "Um pacote imbloqueavel não chama o estágio 2, e um pacote sem_defesa não chama nem o 1 nem o 2"
     file: "production/epics/dano/story-004-flags-pulam-estagios.md"

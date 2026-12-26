@@ -1,7 +1,7 @@
 # Story 006: Com invencibilidade [5, 5] e o passo pulando do quadro 4 para o 7, o acerto avaliado nesse passo é invencível
 
 > **Epic**: Frame data e arbitragem
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: S
@@ -30,7 +30,7 @@
 
 *Do GDD, Acceptance Criteria 15:*
 
-- [ ] **GIVEN** uma invencibilidade [5, 5] (1 quadro), **WHEN** a taxa cai e o passo pula do quadro 4 para o 7, **THEN** um acerto avaliado nesse passo é tratado como invencível (avaliação por intervalo)
+- [x] **GIVEN** uma invencibilidade [5, 5] (1 quadro), **WHEN** a taxa cai e o passo pula do quadro 4 para o 7, **THEN** um acerto avaliado nesse passo é tratado como invencível (avaliação por intervalo)
 
 ---
 
@@ -76,7 +76,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Core/FrameData/WindowIntervalTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 582/582 — production/qa/evidence/sprint-009-editmode.xml
 
 ---
 
@@ -84,3 +84,14 @@
 
 - Depends on: `production/epics/frame-data/story-005-invencibilidade-quadro-a-quadro.md`
 - Unlocks: `production/epics/frame-data/story-015-super-armor-e-quebra.md`, `production/epics/frame-data/story-019-sinal-pedido-a-apresentacao.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-26
+**Criteria**: ArbiterWindowTests: invencibilidade [5, 5] com o passo pulando de 4 para 7 é invencível; no passo seguinte não; relógio congelado vale o ponto; janela no quadro 0 detectada na troca; tabela do predicado passing
+**Test Evidence**: `production/qa/evidence/sprint-009-editmode.xml`
+**Reviewed by**: implementação e revisão pelo Igris no Claude Code (modo autônomo autorizado por Victor). EditMode 582/582.
+
+## Calls beyond the design
+
+- IntervalActive: (prev, cur] quando cur > prev, ponto [cur, cur] quando parado; janela de golpe por curFrame

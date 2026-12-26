@@ -31,11 +31,14 @@ namespace Realm.Core.FrameData
     {
         private readonly IActorRegistry _registry;
         private readonly IActionCommandSink _commands;
+        private readonly IActionSheetTable _sheets;
         private readonly ArbiterSlot[] _slots;
 
-        internal FrameDataArbiter(IArenaLimits limits, IActorRegistry registry, IActionCommandSink commands = null)
+        internal FrameDataArbiter(IArenaLimits limits, IActorRegistry registry, IActionCommandSink commands = null,
+            IActionSheetTable sheets = null)
         {
             _commands = commands;
+            _sheets = sheets;
             if (limits == null) throw new ArgumentNullException(nameof(limits));
             _registry = registry ?? throw new ArgumentNullException(nameof(registry));
             if (limits.MaxActors <= 0) throw new ArgumentOutOfRangeException(nameof(limits), "MaxActors precisa ser positivo.");
@@ -147,9 +150,34 @@ namespace Realm.Core.FrameData
 
         public int GetReferenceFrame(ActorId actor) => Owns(actor) ? _slots[actor.Slot].CurFrame : 0;
 
-        // Consultas de janela: neutras até as stories de janelas e intervalos (005 em diante).
-        public bool IsWindowActive(ActorId actor, WindowKind kind) => false;
-        public bool IsInvulnerable(ActorId actor) => false;
+        /// <summary>
+        /// Janela ativa no passo (ADR-009 §5). Janelas de estado usam o intervalo <c>(prevFrame, curFrame]</c>, que pega
+        /// janela curta pulada na queda de quadros; relógio congelado vale o ponto <c>curFrame</c>. A janela de golpe é
+        /// avaliada por <c>curFrame</c>.
+        /// </summary>
+        public bool IsWindowActive(ActorId actor, WindowKind kind)
+        {
+            if (!TryGetSheet(actor, out ActionFrameSheet sheet, out ArbiterSlot s)) return false;
+            ReadOnlySpan<FrameWindow> windows = sheet.Windows(kind);
+            for (int i = 0; i < windows.Length; i++)
+            {
+                bool active = kind == WindowKind.Strike
+                    ? windows[i].Contains(s.CurFrame)
+                    : IntervalActive(windows[i].Start, windows[i].End, s.PrevFrame, s.CurFrame);
+                if (active) return true;
+            }
+            return false;
+        }
+
+        /// <summary>Estágio 1 do Dano: invencibilidade pelo mesmo predicado de intervalo.</summary>
+        public bool IsInvulnerable(ActorId actor) => IsWindowActive(actor, WindowKind.Invulnerability);
+
+        /// <summary>
+        /// Interseção de <c>[start, end]</c> com <c>(prev, cur]</c>; com o relógio parado (<c>cur ≤ prev</c>) vale o ponto
+        /// <c>[cur, cur]</c> (emenda do ADR-009 de 2026-12-25).
+        /// </summary>
+        internal static bool IntervalActive(int start, int end, int prev, int cur) =>
+            cur > prev ? start <= cur && end > prev : start <= cur && cur <= end;
         public int GetSuperArmorLevel(ActorId actor) => 0;
         public float GetTurnLimit(ActorId actor) => 0f;
         public bool HasMobility(ActorId actor) => GetMobilitySpeed(actor) > 0f;
@@ -157,6 +185,17 @@ namespace Realm.Core.FrameData
         public ActionPhase GetPhase(ActorId actor) => ActionPhase.None;
         public bool WouldAccept(ActorId actor, in ActionRequest request) => false;
         public int FramesUntilWindowAccepting(ActorId actor, in ActionRequest request) => -1;
+
+        private bool TryGetSheet(ActorId actor, out ActionFrameSheet sheet, out ArbiterSlot slot)
+        {
+            sheet = null;
+            slot = default;
+            if (_sheets == null || !Owns(actor)) return false;
+            slot = _slots[actor.Slot];
+            if (slot.CurrentAction == ActionId.None) return false;
+            sheet = _sheets.Get(slot.CurrentAction);
+            return sheet != null;
+        }
 
         private bool InRange(int slot) => (uint)slot < (uint)_slots.Length;
 

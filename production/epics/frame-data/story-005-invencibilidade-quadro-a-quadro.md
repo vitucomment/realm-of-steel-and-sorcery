@@ -1,12 +1,12 @@
 # Story 005: Numa esquiva com invencibilidade [2, 18], "invencível?" responde não no 1, sim do 2 ao 18 e não no 19
 
 > **Epic**: Frame data e arbitragem
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: S
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: —
+> **Last Updated**: 2026-12-26
 
 ## Context
 
@@ -31,7 +31,7 @@
 
 *Do GDD, Acceptance Criteria 1 (F1):*
 
-- [ ] **GIVEN** uma esquiva com invencibilidade [2, 18], **WHEN** avançada quadro a quadro, **THEN** "invencível?" (`IsInvulnerable`) responde não no 1, sim do 2 ao 18 e não no 19
+- [x] **GIVEN** uma esquiva com invencibilidade [2, 18], **WHEN** avançada quadro a quadro, **THEN** "invencível?" (`IsInvulnerable`) responde não no 1, sim do 2 ao 18 e não no 19
 
 ---
 
@@ -78,7 +78,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Core/FrameData/WindowQueryTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 582/582 — production/qa/evidence/sprint-009-editmode.xml
 
 ---
 
@@ -86,3 +86,14 @@
 
 - Depends on: `production/epics/frame-data/story-003-quadros-do-relogio-apos-o-tick.md`
 - Unlocks: `production/epics/frame-data/story-006-avaliacao-por-intervalo-na-queda-de-quadros.md`, `production/epics/frame-data/story-007-janela-continua-no-hit-stop.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-26
+**Criteria**: ArbiterWindowTests: esquiva com invencibilidade [2, 18] avançada quadro a quadro responde não no 1, sim do 2 ao 18 e não no 19, em IsInvulnerable e IsWindowActive passing
+**Test Evidence**: `production/qa/evidence/sprint-009-editmode.xml`
+**Reviewed by**: implementação e revisão pelo Igris no Claude Code (modo autônomo autorizado por Victor). EditMode 582/582.
+
+## Calls beyond the design
+
+- IActionSheetTable injetada no FrameDataArbiter; FakeSheetTable monta as fichas com o FrameSheetBuilder real
