@@ -9,92 +9,92 @@
 #   done           ↔  Complete
 #   blocked        ↔  Blocked
 
-sprint: 8
-goal: "Comportamento dos módulos do Core: F1 dos atributos, relógio e fim de ação do Frame data, curto-circuito do lote, zona morta e teclado do Input, ajuda do console."
-start: "2027-01-08"
-end: "2027-01-22"
+sprint: 9
+goal: "Regras básicas do Core: fontes e limites dos atributos, invencibilidade e intervalo do Frame data, flags do lote, teclado e direção no mundo do Input, mapas de ação por estado."
+start: "2027-01-22"
+end: "2027-02-05"
 generated: "2026-12-26"
 updated: "2026-12-26"
 
 stories:
-  - id: "catalogo-010"
-    name: "Validação retorna erro 'ID aposentado reutilizado' quando uma definição nova usa um ID da lista de aposentados"
-    file: "production/epics/catalogo/story-010-validacao-id-aposentado.md"
+  - id: "atributos-005"
+    name: "Remover uma fonte com 4 modificadores tira os 4 e devolve as chaves ao valor sem a fonte"
+    file: "production/epics/atributos/story-005-remover-fonte.md"
     priority: must-have
-    status: done
+    status: ready-for-dev
+    owner: "gameplay-programmer"
+    estimate_days: 0.5
+    blocker: ""
+    completed: ""
+  - id: "atributos-006"
+    name: "A mesma fonte adicionando o mesmo modificador duas vezes conta uma vez"
+    file: "production/epics/atributos/story-006-mesma-fonte-conta-uma-vez.md"
+    priority: must-have
+    status: ready-for-dev
+    owner: "gameplay-programmer"
+    estimate_days: 0.5
+    blocker: ""
+    completed: ""
+  - id: "atributos-007"
+    name: "mult_vel_acao com percentuais somando +0,6 fica em 1,25 com a marca 'no limite' ligada"
+    file: "production/epics/atributos/story-007-limite-e-marca-no-limite.md"
+    priority: must-have
+    status: ready-for-dev
+    owner: "gameplay-programmer"
+    estimate_days: 0.5
+    blocker: ""
+    completed: ""
+  - id: "frame-data-005"
+    name: "Numa esquiva com invencibilidade [2, 18], 'invencível?' responde não no 1, sim do 2 ao 18 e não no 19"
+    file: "production/epics/frame-data/story-005-invencibilidade-quadro-a-quadro.md"
+    priority: must-have
+    status: ready-for-dev
+    owner: "gameplay-programmer"
+    estimate_days: 0.5
+    blocker: ""
+    completed: ""
+  - id: "frame-data-006"
+    name: "Com invencibilidade [5, 5] e o passo pulando do quadro 4 para o 7, o acerto avaliado nesse passo é invencível"
+    file: "production/epics/frame-data/story-006-avaliacao-por-intervalo-na-queda-de-quadros.md"
+    priority: must-have
+    status: ready-for-dev
+    owner: "gameplay-programmer"
+    estimate_days: 0.5
+    blocker: ""
+    completed: ""
+  - id: "dano-004"
+    name: "Um pacote imbloqueavel não chama o estágio 2, e um pacote sem_defesa não chama nem o 1 nem o 2"
+    file: "production/epics/dano/story-004-flags-pulam-estagios.md"
+    priority: must-have
+    status: ready-for-dev
+    owner: "gameplay-programmer"
+    estimate_days: 0.5
+    blocker: ""
+    completed: ""
+  - id: "input-007"
+    name: "Com WASD em intensidade 1 e o analógico a 0.4 no mesmo quadro, a intenção usa o teclado e não há soma"
+    file: "production/epics/input/story-007-teclado-vence-analogico-sem-soma.md"
+    priority: must-have
+    status: ready-for-dev
+    owner: "gameplay-programmer"
+    estimate_days: 0.5
+    blocker: ""
+    completed: ""
+  - id: "input-008"
+    name: "Com giro da câmera 90° e o analógico para a frente, a direção no mundo é (1, 0, 0) ± 0.001"
+    file: "production/epics/input/story-008-direcao-no-mundo-pelo-yaw-f2.md"
+    priority: must-have
+    status: ready-for-dev
+    owner: "gameplay-programmer"
+    estimate_days: 0.5
+    blocker: ""
+    completed: ""
+  - id: "bootstrap-023"
+    name: "O GameStateMachine ativa os mapas gameplay, ui, sistema e debug por estado a partir de dados, com o mapa ui ligado só com tela aberta"
+    file: "production/epics/bootstrap/story-023-mapas-de-acao-por-estado.md"
+    priority: must-have
+    status: ready-for-dev
     owner: "engine-programmer"
-    estimate_days: 0.5
-    blocker: ""
-    completed: "2026-12-26"
-  - id: "debug-003"
-    name: "`ajuda` lista os comandos registrados com a ajuda de cada um, e `ajuda <comando>` mostra a ajuda daquele comando"
-    file: "production/epics/debug/story-003-comando-ajuda.md"
-    priority: must-have
-    status: done
-    owner: "tools-programmer"
-    estimate_days: 0.5
-    blocker: ""
-    completed: "2026-12-26"
-  - id: "atributos-003"
-    name: "F1 com espada 30, anel 5, Força +12% e conjunto +20% dá dano físico 35, multiplicador 1,32 e bruto 46,2; espada 20 com F14 dá 22,4"
-    file: "production/epics/atributos/story-003-f1-valor-final.md"
-    priority: must-have
-    status: done
-    owner: "gameplay-programmer"
     estimate_days: 1
     blocker: ""
-    completed: "2026-12-26"
-  - id: "atributos-004"
-    name: "Multiplicador 1,5 sobre o multiplicador físico leva o bruto a 69,3 e, removido, volta a 46,2"
-    file: "production/epics/atributos/story-004-multiplicador-raro.md"
-    priority: must-have
-    status: done
-    owner: "gameplay-programmer"
-    estimate_days: 0.5
-    blocker: ""
-    completed: "2026-12-26"
-  - id: "frame-data-003"
-    name: "Depois do Tick, prevFrame e curFrame vêm do relógio de ação do ator, com base −1 após uma troca de ação"
-    file: "production/epics/frame-data/story-003-quadros-do-relogio-apos-o-tick.md"
-    priority: must-have
-    status: done
-    owner: "gameplay-programmer"
-    estimate_days: 0.5
-    blocker: ""
-    completed: "2026-12-26"
-  - id: "frame-data-004"
-    name: "Em Livre, o pedido do buffer é aceito na etapa 2 e o fim natural da ação devolve o ator a Livre"
-    file: "production/epics/frame-data/story-004-fim-de-acao-volta-a-livre.md"
-    priority: must-have
-    status: done
-    owner: "gameplay-programmer"
-    estimate_days: 1
-    blocker: ""
-    completed: "2026-12-26"
-  - id: "dano-003"
-    name: "Com o estágio 1 respondendo 'invencível', nenhum dos estágios 2 a 6 é chamado e o resultado é invencivel"
-    file: "production/epics/dano/story-003-invencivel-encerra-o-acerto.md"
-    priority: must-have
-    status: done
-    owner: "gameplay-programmer"
-    estimate_days: 0.5
-    blocker: ""
-    completed: "2026-12-26"
-  - id: "input-005"
-    name: "Com o analógico em |v| = 0.5 a intensidade é 0.4375 ± 0.001, e em |v| = 0.1 é 0"
-    file: "production/epics/input/story-005-zona-morta-radial-f1.md"
-    priority: must-have
-    status: done
-    owner: "gameplay-programmer"
-    estimate_days: 0.5
-    blocker: ""
-    completed: "2026-12-26"
-  - id: "input-006"
-    name: "Com W + D e giro 0° a direção no mundo é (0.707, 0, 0.707) com intensidade 1, e com W + S a intensidade é 0"
-    file: "production/epics/input/story-006-movimento-pelo-teclado-f4.md"
-    priority: must-have
-    status: done
-    owner: "gameplay-programmer"
-    estimate_days: 0.5
-    blocker: ""
-    completed: "2026-12-26"
+    completed: ""
