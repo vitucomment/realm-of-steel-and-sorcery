@@ -67,12 +67,17 @@ namespace Realm.Core.Damage
 
         private HitResult Resolve(in HitPacket packet)
         {
+            // Tabela de pulos (ADR-001): sem_defesa pula 1 e 2; imbloqueável pula só 2 (a esquiva ainda funciona).
+            bool noDefense = packet.Has(HitPacketFlags.NoDefense);
+
             // Estágio 1: uma consulta por acerto; invencível encerra sem chamar 2 a 6 (o acerto ainda conta como consumido).
-            if (_arbiter.IsInvulnerable(packet.Target))
+            if (!noDefense && _arbiter.IsInvulnerable(packet.Target))
                 return new HitResult(default, default, default, default, 0, default, HitResultFlags.Invulnerable);
 
             HitResult soFar = default;
-            if (_defense.Resolve(in packet, in soFar, out DefenseOutcome defense) == StageVerdict.Stop)
+            DefenseOutcome defense = DefenseOutcome.NoDefense;
+            if (!noDefense && !packet.Has(HitPacketFlags.Unblockable)
+                && _defense.Resolve(in packet, in soFar, out defense) == StageVerdict.Stop)
                 return new HitResult(in defense, default, default, default, 0, default, HitResultFlags.None);
             soFar = new HitResult(in defense, default, default, default, 0, default, HitResultFlags.None);
 

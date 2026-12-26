@@ -1,12 +1,12 @@
 # Story 004: Um pacote imbloqueavel não chama o estágio 2, e um pacote sem_defesa não chama nem o 1 nem o 2
 
 > **Epic**: Dano e pipeline de acerto
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: S
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: —
+> **Last Updated**: 2026-12-26
 
 ## Context
 
@@ -31,7 +31,7 @@
 
 *Do GDD 15, Acceptance Criteria 6 (dois GIVENs do mesmo ramo de código, por isso numa story):*
 
-- [ ] **GIVEN** um pacote com a flag `imbloqueavel`, **THEN** o `IDefenseStage` falso não é chamado e o estágio 1 é; **GIVEN** um pacote com `sem_defesa`, **THEN** nem o estágio 1 (`IsInvulnerable`) nem o 2 são chamados; nos dois casos os estágios 3, 4 e 6 rodam e o `DefenseOutcome` anotado é `None`
+- [x] **GIVEN** um pacote com a flag `imbloqueavel`, **THEN** o `IDefenseStage` falso não é chamado e o estágio 1 é; **GIVEN** um pacote com `sem_defesa`, **THEN** nem o estágio 1 (`IsInvulnerable`) nem o 2 são chamados; nos dois casos os estágios 3, 4 e 6 rodam e o `DefenseOutcome` anotado é `None`
 
 ---
 
@@ -80,7 +80,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Core/Damage/HitStageFlowTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 593/593 — production/qa/evidence/sprint-009-editmode.xml
 
 ---
 
@@ -88,3 +88,14 @@
 
 - Depends on: `production/epics/dano/story-003-invencivel-encerra-o-acerto.md`
 - Unlocks: `production/epics/dano/story-011-ambiente-sem-atacante.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-26
+**Criteria**: StageSkipFlagsTests 4/4: imbloqueável não chama a defesa mas consulta o estágio 1; sem_defesa não chama 1 nem 2; nos dois os estágios seguintes rodam e a defesa anotada é None; imbloqueável respeita invencibilidade passing
+**Test Evidence**: `production/qa/evidence/sprint-009-editmode.xml`
+**Reviewed by**: implementação e revisão pelo Igris no Claude Code (modo autônomo autorizado por Victor). EditMode 593/593.
+
+## Calls beyond the design
+
+- Decisão de pulo antes dos estágios 1 e 2 no HitBatchResolver.Resolve
