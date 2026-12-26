@@ -10,7 +10,9 @@
         "Realm.Core.Damage",
         "Realm.Core.Attributes",
         "Realm.Core.Attributes.Writing",
-        "Realm.Core.FrameData"
+        "Realm.Core.FrameData",
+        "Realm.Core.Input",
+        "Unity.InputSystem"
     ],
     "includePlatforms": [
         "Editor"

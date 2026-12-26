@@ -1,12 +1,12 @@
 # Story 001: O asset de ações do projeto tem os mapas gameplay, ui, sistema e debug e os esquemas Teclado+Mouse e Controle com os padrões da regra 7, e a classe gerada compila em Realm.Core.Input com o assembly do Input System verificado no 6.7
 
 > **Epic**: Input e controlador do jogador
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Core
 > **Type**: Integration
 > **Estimate**: M
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: —
+> **Last Updated**: 2026-12-26
 
 ## Context
 
@@ -33,7 +33,7 @@
 
 *Do GDD 1 (regras 1, 2, 3 e 7) e ADR-003 §5, escopo desta story:*
 
-- [ ] O `InputActionAsset` atribuído como ações do projeto tem os mapas `gameplay`, `ui` (Navigate, Submit, Cancel, Point, Click, ScrollWheel), `sistema` (pausa, inventário) e `debug` (` / F1, F2, F3, F4, F5), os esquemas Teclado+Mouse e Controle com os bindings padrão da regra 7, e a classe C# gerada compila dentro de `Realm.Core.Input`, cujo asmdef referencia o assembly do Input System pelo nome verificado no 6.7 e passa no `Check-Assemblies.ps1`
+- [x] O `InputActionAsset` atribuído como ações do projeto tem os mapas `gameplay`, `ui` (Navigate, Submit, Cancel, Point, Click, ScrollWheel), `sistema` (pausa, inventário) e `debug` (` / F1, F2, F3, F4, F5), os esquemas Teclado+Mouse e Controle com os bindings padrão da regra 7, e a classe C# gerada compila dentro de `Realm.Core.Input`, cujo asmdef referencia o assembly do Input System pelo nome verificado no 6.7 e passa no `Check-Assemblies.ps1`
 
 ---
 
@@ -90,7 +90,7 @@
 **Required evidence**:
 - Integration: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Core/Input/InputActionAssetTests.cs`: must exist and pass; `Check-Assemblies.ps1` verde com a linha do Input; nota de verificação em `production/qa/evidence/`
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 437/437 — production/qa/evidence/sprint-006-editmode.xml
 
 ---
 
@@ -98,3 +98,19 @@
 
 - Depends on: `production/epics/estrutura/story-002-realm-foundation-abstractions.md`, `production/epics/estrutura/story-007-matriz-e-check-assemblies.md`, `production/epics/estrutura/story-009-nivel-de-api-e-template-de-asmdef.md`
 - Unlocks: todas as demais stories deste épico; `production/epics/bootstrap/story-023-mapas-de-acao-por-estado.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-26
+**Criteria**: 1/1 passing
+**Test Evidence**: `production/qa/evidence/sprint-006-editmode.xml`
+**Reviewed by**: implementação e revisão pelo Igris no Claude Code (modo autônomo autorizado por Victor). EditMode 437/437.
+
+## Calls beyond the design
+
+- Asset padrão do projeto movido (com o .meta, mesmo GUID) para Assets/Game/Core/Input/RealmInputActions.inputactions e reescrito; a atribuição de ações do projeto em EditorBuildSettings continua válida sem editar ProjectSettings
+- Nomes das ações sem acento para a classe gerada: Contramagica, Orbita, Inventario; debug com Console (crase) e F1–F5
+- Slots no Controle como composite OneModifier (LB + face); a disputa LB+X com Fraco fica para a story 003 (buffer de bordas)
+- Realm.Tests.EditMode.Core referencia Unity.InputSystem e Realm.Core.Input (linha da matriz ampliada) para testar o asset
+- Teste da classe gerada libera o asset com DestroyImmediate: o Dispose gerado usa Destroy, recusado no modo de edição
+- Navigate da ui aceita WASD, setas, analógico e d-pad; Point, Click e ScrollWheel só no Teclado+Mouse

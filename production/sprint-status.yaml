@@ -84,8 +84,8 @@ stories:
     name: "O asset de ações do projeto tem os mapas gameplay, ui, sistema e debug e os esquemas Teclado+Mouse e Controle com os padrões da regra 7, e a classe gerada compila em Realm.Core.Input com o assembly do Input System verificado no 6.7"
     file: "production/epics/input/story-001-asset-de-acoes-e-assembly-do-input.md"
     priority: must-have
-    status: ready-for-dev
+    status: done
     owner: "gameplay-programmer"
     estimate_days: 1
     blocker: ""
-    completed: ""
+    completed: "2026-12-26"
