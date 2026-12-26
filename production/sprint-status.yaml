@@ -39,11 +39,11 @@ stories:
     name: "Definições de atributo, arquétipo e classe montadas do catálogo, com chaves densas resolvidas uma vez"
     file: "production/epics/atributos/story-002-definicoes-do-catalogo-e-chaves.md"
     priority: must-have
-    status: ready-for-dev
+    status: done
     owner: "gameplay-programmer"
     estimate_days: 1
     blocker: ""
-    completed: ""
+    completed: "2026-12-26"
   - id: "frame-data-002"
     name: "O nascimento de um ator o deixa Livre com buffer e forçados vazios, e a liberação zera o slot sem alocar"
     file: "production/epics/frame-data/story-002-estado-por-slot-e-ciclo-de-vida.md"

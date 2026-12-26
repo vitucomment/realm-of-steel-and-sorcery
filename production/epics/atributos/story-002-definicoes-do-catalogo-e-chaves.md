@@ -1,12 +1,12 @@
 # Story 002: Definições de atributo, arquétipo e classe montadas do catálogo, com chaves densas resolvidas uma vez
 
 > **Epic**: Atributos, modificadores e recursos
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: M
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: —
+> **Last Updated**: 2026-12-26
 
 ## Context
 
@@ -33,7 +33,7 @@
 
 *Do GDD, regras 1 e 2, e ADR-008 §1, escopo desta story:*
 
-- [ ] Com um catálogo de teste injetado contendo as chaves da regra 2 do GDD, a classe `guerreiro` e um arquétipo de teste, a montagem atribui a cada `atributo.<nome>` um `AttributeKey` denso de 0 a N−1 e a `vida`, `mana` e `postura` um `ResourceKey`, preenche o `AttributeKeys` injetado por nome uma única vez, e `IDataCatalog<T>` devolve estruturas de runtime imutáveis com tipo (inteiro ou fração), padrão, limites por tipo de ator e marca de exibida de cada chave, e com os primários F14 V12 D10 I6 e as bases 80/60/0 da classe
+- [x] Com um catálogo de teste injetado contendo as chaves da regra 2 do GDD, a classe `guerreiro` e um arquétipo de teste, a montagem atribui a cada `atributo.<nome>` um `AttributeKey` denso de 0 a N−1 e a `vida`, `mana` e `postura` um `ResourceKey`, preenche o `AttributeKeys` injetado por nome uma única vez, e `IDataCatalog<T>` devolve estruturas de runtime imutáveis com tipo (inteiro ou fração), padrão, limites por tipo de ator e marca de exibida de cada chave, e com os primários F14 V12 D10 I6 e as bases 80/60/0 da classe
 
 ---
 
@@ -93,7 +93,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Core/Attributes/AttributeCatalogTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 471/471 — production/qa/evidence/sprint-007-editmode.xml
 
 ---
 
@@ -101,3 +101,20 @@
 
 - Depends on: `production/epics/atributos/story-001-assemblies-leitura-e-escrita.md`; `IDataCatalog<T>`, `Definition`, `DefinitionTypeAttribute` e a montagem do catálogo do épico `catalogo` (`production/epics/catalogo/`, stories a criar)
 - Unlocks: `production/epics/atributos/story-003-f1-valor-final.md`, `production/epics/atributos/story-008-f2-primarios-do-jogador.md`, `production/epics/atributos/story-020-validacao-de-build-dos-modificadores.md`, `production/epics/atributos/story-021-definicoes-do-mvp.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-26
+**Criteria**: 1/1 passing
+**Test Evidence**: `production/qa/evidence/sprint-007-editmode.xml`
+**Reviewed by**: implementação e revisão pelo Igris no Claude Code (modo autônomo autorizado por Victor). EditMode 471/471.
+
+## Calls beyond the design
+
+- IAttributeContent (entradas com handle, ID e DTO) é a entrada da montagem; o adaptador sobre o ContentCatalog entra com o instalador do módulo
+- Chaves densas pela ordem ordinal dos IDs atributo.*; o nome da chave é o segundo nível do ID, sem campo de nome no DTO
+- Classe do jogador composta no ArchetypeData (playerClass, válido só com ActorKind.Player), porque arquétipo e classe dividem o prefixo atributos
+- Limites: Player usa playerLimit; Enemy, Boss e os demais usam enemyLimit; ausente vira infinito
+- Recursos com ResourceKey fixos: vida 0, mana 1, postura 2, no próprio AttributeKeys; segunda resolução do AttributeKeys é recusada (o contador da fixture virou essa recusa)
+- Chave inexistente nas bases de um arquétipo falha a montagem; ausente usa o padrão da chave
+- Teste de estático mutável dos atributos passa a ignorar caches de lambda do compilador

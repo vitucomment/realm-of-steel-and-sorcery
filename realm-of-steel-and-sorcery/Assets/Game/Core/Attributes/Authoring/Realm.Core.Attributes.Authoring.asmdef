@@ -1,0 +1,19 @@
+{
+    "name": "Realm.Core.Attributes.Authoring",
+    "rootNamespace": "Realm.Core.Attributes.Authoring",
+    "references": [
+        "Realm.Shared",
+        "Realm.Foundation.Abstractions",
+        "Realm.Foundation.Catalog",
+        "Realm.Core.Attributes"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -96,7 +96,8 @@ namespace Realm.Tests.EditMode.Core.Attributes
             Assembly[] assemblies = { typeof(IAttributeReader).Assembly, typeof(IResourceWriter).Assembly };
 
             // Act
-            var mutable = assemblies.SelectMany(a => a.GetTypes())
+            // Caches de lambda do compilador (<>c) não são estado de jogo.
+            var mutable = assemblies.SelectMany(a => a.GetTypes()).Where(t => !IsCompilerGenerated(t))
                 .SelectMany(t => t.GetFields(all).Where(f => !f.IsLiteral && !f.IsInitOnly).Select(f => t.Name + "." + f.Name))
                 .ToArray();
 

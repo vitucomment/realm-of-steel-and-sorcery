@@ -3,7 +3,8 @@
     "rootNamespace": "Realm.Tests.Support",
     "references": [
         "Realm.Shared",
-        "Realm.Foundation.Abstractions"
+        "Realm.Foundation.Abstractions",
+        "Realm.Core.Attributes"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
