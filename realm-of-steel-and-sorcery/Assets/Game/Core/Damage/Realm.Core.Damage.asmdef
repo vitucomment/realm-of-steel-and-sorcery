@@ -3,7 +3,9 @@
     "rootNamespace": "Realm.Core.Damage",
     "references": [
         "Realm.Shared",
-        "Realm.Foundation.Abstractions"
+        "Realm.Foundation.Abstractions",
+        "Realm.Core.Attributes",
+        "Realm.Core.Attributes.Writing"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

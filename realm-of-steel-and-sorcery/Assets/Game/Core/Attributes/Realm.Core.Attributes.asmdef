@@ -1,0 +1,19 @@
+{
+    "name": "Realm.Core.Attributes",
+    "rootNamespace": "Realm.Core.Attributes",
+    "references": [
+        "Realm.Shared",
+        "Realm.Foundation.Abstractions",
+        "Realm.Foundation.Events",
+        "Realm.Core.Attributes.Writing"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": true
+}

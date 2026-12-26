@@ -37,7 +37,9 @@ ExpectOk 'limpo' $true     # pureModules da matriz sem asmdef: WARN, nao falha
 ExpectOk 'isencoes' $false
 ExpectOk 'ignorados' $false
 ExpectOk 'template/com-linha' $false
+ExpectOk 'regra-1-escrita-ok' $false   # atributos-001: leitor listado na matriz pode referenciar Writing
 Expect 'regra-1' @(@(1,'Realm.Foundation.Abstractions','Realm.Foundation.Events fora da matriz'), @(1,'Realm.Foundation.Abstractions','Unity.InputSystem fora da matriz'))
+Expect 'regra-1-escrita' @(,@(1,'Realm.Fake.Leitor','Realm.Core.Attributes.Writing fora da matriz'))
 Expect 'regra-2' @(@(2,'Realm.A','Realm.A.Editor'), @(2,'Realm.B','Realm.Other.Authoring'), @(2,'Realm.C','Realm.Tests.Y'), @(2,'Realm.Foo','Realm.Foo.DevTools'))
 Expect 'regra-3' @(,@(3,'Realm.Orphan','sem linha na matriz'))
 Expect 'regra-3-duplicado' @(,@(3,'Realm.Shared','asmdef duplicado'))

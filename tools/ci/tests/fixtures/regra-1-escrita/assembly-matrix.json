@@ -1,0 +1,1 @@
+{"pureModules":[],"assemblies":{"Realm.Shared":{"internal":[],"external":[]},"Realm.Core.Attributes.Writing":{"internal":["Realm.Shared"],"external":[]},"Realm.Fake.Leitor":{"internal":["Realm.Shared"],"external":[]}}}

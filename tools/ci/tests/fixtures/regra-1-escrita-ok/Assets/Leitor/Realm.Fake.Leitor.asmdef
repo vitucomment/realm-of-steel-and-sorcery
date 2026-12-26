@@ -1,0 +1,7 @@
+{
+  "name": "Realm.Fake.Leitor",
+  "references": ["Realm.Shared", "Realm.Core.Attributes.Writing"],
+  "includePlatforms": [],
+  "autoReferenced": false,
+  "noEngineReferences": true
+}

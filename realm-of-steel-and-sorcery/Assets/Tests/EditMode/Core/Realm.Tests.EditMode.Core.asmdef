@@ -7,7 +7,9 @@
         "Realm.Shared",
         "Realm.Foundation.Abstractions",
         "Realm.Tests.Support",
-        "Realm.Core.Damage"
+        "Realm.Core.Damage",
+        "Realm.Core.Attributes",
+        "Realm.Core.Attributes.Writing"
     ],
     "includePlatforms": [
         "Editor"

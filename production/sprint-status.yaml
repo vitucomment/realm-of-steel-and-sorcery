@@ -66,11 +66,11 @@ stories:
     name: "Assemblies de leitura e escrita, com o serviço interno inalcançável pelo leitor"
     file: "production/epics/atributos/story-001-assemblies-leitura-e-escrita.md"
     priority: must-have
-    status: ready-for-dev
+    status: done
     owner: "gameplay-programmer"
     estimate_days: 1
     blocker: ""
-    completed: ""
+    completed: "2026-12-26"
   - id: "frame-data-001"
     name: "Na montagem, o DTO ActionFrameData vira uma ficha de runtime imutável com janelas ordenadas, bitmask e ligações resolvidas"
     file: "production/epics/frame-data/story-001-ficha-de-runtime-imutavel.md"

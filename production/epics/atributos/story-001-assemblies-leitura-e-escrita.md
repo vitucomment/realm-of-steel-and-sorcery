@@ -1,7 +1,7 @@
 # Story 001: Assemblies de leitura e escrita, com o serviço interno inalcançável pelo leitor
 
 > **Epic**: Atributos, modificadores e recursos
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: M
@@ -33,7 +33,7 @@
 
 *Do ADR-008 §3 e Validation Criteria, escopo desta story:*
 
-- [ ] Os asmdefs `Realm.Core.Attributes` e `Realm.Core.Attributes.Writing` (este com `autoReferenced: false` e só interfaces e tipos de escrita) existem sem engine, cada um com sua linha em `tools/ci/assembly-matrix.json`; um asmdef fora da matriz que referencie `Writing` faz o `Check-Assemblies.ps1` falhar, e um teste confirma que nenhum tipo público de `Realm.Core.Attributes` implementa `IResourceWriter`, `IModifierWriter` ou `IPrimaryStatsWriter`
+- [x] Os asmdefs `Realm.Core.Attributes` e `Realm.Core.Attributes.Writing` (este com `autoReferenced: false` e só interfaces e tipos de escrita) existem sem engine, cada um com sua linha em `tools/ci/assembly-matrix.json`; um asmdef fora da matriz que referencie `Writing` faz o `Check-Assemblies.ps1` falhar, e um teste confirma que nenhum tipo público de `Realm.Core.Attributes` implementa `IResourceWriter`, `IModifierWriter` ou `IPrimaryStatsWriter`
 
 ---
 
@@ -96,7 +96,7 @@
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Core/Attributes/AttributesAssemblyTests.cs`: must exist and pass
 - Logic: `tools/ci/tests/Test-CheckAssemblies.ps1` com o caso do leitor fora da matriz: must pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 422/422 — production/qa/evidence/sprint-006-editmode.xml
 
 ---
 
@@ -104,3 +104,18 @@
 
 - Depends on: `production/epics/estrutura/story-001-realm-shared.md`, `production/epics/estrutura/story-002-realm-foundation-abstractions.md`, `production/epics/estrutura/story-003-step-event-channel-buffer-duplo.md`, `production/epics/estrutura/story-007-matriz-e-check-assemblies.md`, `production/epics/estrutura/story-008-asmdefs-de-teste-e-execucao-cli.md`, `production/epics/estrutura/story-009-nivel-de-api-e-template-de-asmdef.md`
 - Unlocks: `production/epics/atributos/story-002-definicoes-do-catalogo-e-chaves.md`, `production/epics/atributos/story-003-f1-valor-final.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-26
+**Criteria**: 1/1 passing
+**Test Evidence**: `production/qa/evidence/sprint-006-editmode.xml`
+**Reviewed by**: implementação e revisão pelo Igris no Claude Code (modo autônomo autorizado por Victor). EditMode 422/422.
+
+## Calls beyond the design
+
+- ModifierOp (Flat, Percent, Multiplier) adicionado ao Realm.Shared, onde o ADR-008 o põe e ainda faltava
+- Valores de ResourceWriteReason: Damage, Heal, Cost, Regeneration, Posture, Reset, Debug
+- Esqueleto do AttributeService lança NotImplementedException até a story atributos-003 em vez de devolver padrões silenciosos
+- Realm.Core.Attributes não referencia o catálogo: IDataCatalog<T> está em Realm.Foundation.Abstractions
+- Realm.Core.Damage passa a referenciar Attributes e Attributes.Writing (pendência da dano-001); fixtures regra-1-escrita e regra-1-escrita-ok em tools/ci/tests (saída em production/qa/evidence/sprint-006-check-assemblies-fixtures.txt)

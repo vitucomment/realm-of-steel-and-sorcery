@@ -1,0 +1,16 @@
+{
+    "name": "Realm.Core.Attributes.Writing",
+    "rootNamespace": "Realm.Core.Attributes.Writing",
+    "references": [
+        "Realm.Shared"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": true
+}
