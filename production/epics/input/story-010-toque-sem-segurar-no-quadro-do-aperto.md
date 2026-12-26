@@ -1,12 +1,12 @@
 # Story 010: Com o botão de fraco sem segurar mapeado, um aperto no quadro 100 põe o pedido fraco no buffer do Frame data no quadro 100
 
 > **Epic**: Input e controlador do jogador
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: M
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: 2026-12-25 (lote do TD)
+> **Last Updated**: 2026-12-26
 
 ## Context
 
@@ -32,7 +32,7 @@
 
 *Do GDD 1, critério 4 (F3), escopo desta story:*
 
-- [ ] **GIVEN** o botão de fraco sem `segurar` mapeado em `controle.guerreiro`, **WHEN** apertado com carimbo dentro do passo do quadro 100, **THEN** o pedido `fraco` (origem `input`, ator jogador) chega a `IActionRequestSink.Request` na etapa 1 do quadro 100, sem esperar a soltura
+- [x] **GIVEN** o botão de fraco sem `segurar` mapeado em `controle.guerreiro`, **WHEN** apertado com carimbo dentro do passo do quadro 100, **THEN** o pedido `fraco` (origem `input`, ator jogador) chega a `IActionRequestSink.Request` na etapa 1 do quadro 100, sem esperar a soltura
 
 ---
 
@@ -83,7 +83,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Core/Input/TapGestureTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] Created and passing (9 casos)
 
 ---
 
@@ -91,3 +91,18 @@
 
 - Depends on: `production/epics/input/story-002-definicao-de-dados-do-input.md`, `production/epics/input/story-003-buffer-de-bordas-por-passo.md`; `IActionRequestSink` e `ActionRequest` do épico frame-data (`production/epics/frame-data/`) e de `production/epics/estrutura/story-002-realm-foundation-abstractions.md`
 - Unlocks: `production/epics/input/story-011-defesa-aperto-segurar-soltar.md`, `production/epics/input/story-012-ordem-por-carimbo-e-desempate.md`, `production/epics/input/story-013-aperto-fresco-ao-religar-mapa.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-26
+**Criteria**: TapGestureTests (com controle.guerreiro, input.ajustes e o mapa gameplay reais): aperto de Fraco no passo 100 entrega LightAttack, origem Input, ator jogador, no passo 100 sem soltura, e a soltura não entrega nada; carimbo exatamente no fim do passo 99 sai no 99; dois apertos de Fraco no mesmo passo geram dois pedidos em ordem de carimbo (com Forte entre eles); Slot1 vazio é entregue igual; Interagir (com segurar) não emite no aperto e emite toque na soltura antes de t_segurar, e nada depois dele; botão sem linha na tabela não pede; Consume aquecido não aloca — passing
+**Test Evidence**: `production/qa/evidence/sprint-010-editmode.xml`
+**Reviewed by**: implementação e revisão pelo Igris no Claude Code (modo autônomo autorizado por Victor). EditMode 663/663, Check-Assemblies OK.
+
+## Calls beyond the design
+
+- **Contradição relatada (como a story pede):** o GDD 1, regra 8, diz que o pedido carrega quadro de criação e direção da intenção; o `ActionRequest` do ADR-009 tem só `Category`, `Specific` e `Source`. Implementado pelo ADR-009: a direção vem de `InputStepSnapshot.PlayerIntent` (input-009) e a idade é do buffer do Frame data. O GDD 1 regra 8 precisa ser alinhado ao ADR.
+- `GestureRecognizer` é struct por índice de ação; só a fase `Started` conta como aperto (`Performed` de botão sem interação chega junto e é ignorado), e `Canceled` é a soltura.
+- `GestureRequestRouter` resolve a tabela uma vez no construtor (pedido de toque pré-montado por índice); o passo só indexa. `specificAction` é resolvido por `IActionIdResolver` do Frame data; vazio vira `ActionId.None`.
+- Capacidade de bordas por passo (`edgesPerStep`) no construtor; o excedente fica no buffer para o passo seguinte.
+- O registro do roteador na etapa 1 (junto do `InputSimulationStep`) fica para o registro de passos de módulo na composição (trecho 6 do M1).

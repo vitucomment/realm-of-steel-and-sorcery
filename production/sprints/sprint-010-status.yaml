@@ -66,11 +66,11 @@ stories:
     name: "Toque sem segurar põe o pedido fraco no buffer no quadro do aperto"
     file: "production/epics/input/story-010-toque-sem-segurar-no-quadro-do-aperto.md"
     priority: must-have
-    status: ready-for-dev
+    status: done
     owner: "gameplay-programmer"
     estimate_days: 1
     blocker: ""
-    completed: ""
+    completed: "2026-12-26"
   - id: "atributos-013"
     name: "alterar(vida, −25) com vida 10 deixa 0 com um único zerou; +500 com máximo 200 deixa 200"
     file: "production/epics/atributos/story-013-alterar-recurso.md"
