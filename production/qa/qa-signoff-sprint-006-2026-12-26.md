@@ -32,3 +32,9 @@ Condições: (1) `AttributeService` é esqueleto que lança `NotImplementedExcep
 ### Next Step
 
 Instalar URP e VFX Graph no projeto principal (ADR-016, configuração do spike) e depois planejar o sprint 7: comportamento da ficha (atributos-002/003), resolvedor do lote (dano-002), validação das fichas e leitura do relógio (frame-data), buffer de bordas do Input (input-002/003), registro de passos de módulo na composição.
+
+### Adendo (2026-12-26, depois do fechamento)
+
+- O VFX Graph (`com.unity.visualeffectgraph` 17.7.0) foi instalado no projeto principal; EditMode 437/437 e PlayMode 18 + 1 inconclusivo depois da instalação.
+- Correção do sign-off do sprint 5: o projeto principal **já tinha** o URP 17.7.0, com `PC_RPAsset` e `Mobile_RPAsset` nos níveis de qualidade (template URP). O que faltava era só o VFX Graph. A migração da renderização do ADR-016 (Forward+, APV, perfis, Surface Cache GI desligado) continua marcada para o primeiro sprint de arte, como o próprio ADR manda.
+- O adaptador real de `VisualEffect` sobre `IPlayRateTarget` (condição da bootstrap-024) fica para o épico de VFX, agora desbloqueado.
