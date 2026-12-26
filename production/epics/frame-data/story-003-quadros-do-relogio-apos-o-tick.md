@@ -1,7 +1,7 @@
 # Story 003: Depois do Tick, prevFrame e curFrame vêm do relógio de ação do ator, com base −1 após uma troca de ação
 
 > **Epic**: Frame data e arbitragem
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: S
@@ -32,7 +32,7 @@
 
 *Do ADR-009 §2 e §5, escopo desta story:*
 
-- [ ] Ao processar o lote do fim da etapa 3, o 5 grava `curFrame` = `ReferenceFrame` do relógio do ator e `prevFrame` = o `curFrame` anterior; num passo em que a etapa 2 chamou `PlayAction`, `prevFrame` vale −1; com o relógio congelado, `prevFrame` = `curFrame`
+- [x] Ao processar o lote do fim da etapa 3, o 5 grava `curFrame` = `ReferenceFrame` do relógio do ator e `prevFrame` = o `curFrame` anterior; num passo em que a etapa 2 chamou `PlayAction`, `prevFrame` vale −1; com o relógio congelado, `prevFrame` = `curFrame`
 
 ---
 
@@ -85,7 +85,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Core/FrameData/ReferenceFrameTrackingTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 557/557 — production/qa/evidence/sprint-008-editmode.xml
 
 ---
 
@@ -93,3 +93,15 @@
 
 - Depends on: `production/epics/frame-data/story-002-estado-por-slot-e-ciclo-de-vida.md`
 - Unlocks: `production/epics/frame-data/story-005-invencibilidade-quadro-a-quadro.md`, `production/epics/frame-data/story-006-avaliacao-por-intervalo-na-queda-de-quadros.md`, `production/epics/frame-data/story-010-idade-do-buffer-congela-no-hit-stop.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-26
+**Criteria**: ArbiterClockTests 5/5: curFrame do relógio e prevFrame do curFrame anterior; passo com PlayAction dá prevFrame −1 e o bit é consumido uma vez; relógio congelado dá prevFrame = curFrame; FrameClockStep na etapa 3 passing
+**Test Evidence**: `production/qa/evidence/sprint-008-editmode.xml`
+**Reviewed by**: implementação e revisão pelo Igris no Claude Code (modo autônomo autorizado por Victor). EditMode 557/557.
+
+## Calls beyond the design
+
+- Bit SwitchedThisStep no ArbiterSlot, ligado pela etapa 2 e consumido em ReadClocks; relógio nulo (ator sem relógio) é pulado
+- FakeActionClockProvider e demais fakes em Tests/EditMode/Core/FrameData/Fakes

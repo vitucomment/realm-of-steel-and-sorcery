@@ -1,7 +1,7 @@
 # Story 004: Em Livre, o pedido do buffer é aceito na etapa 2 e o fim natural da ação devolve o ator a Livre
 
 > **Epic**: Frame data e arbitragem
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: M
@@ -32,7 +32,7 @@
 
 *Do ADR-009 §3–4 e da regra 7 do GDD, escopo desta story:*
 
-- [ ] Com o ator em Livre e um pedido válido no buffer, a etapa 2 chama `PlayAction(ação, isCancel: false)` no mesmo passo, grava EmAcao e limpa o buffer; `ActionFinished` com o `currentAction` passa o ator a Livre e o pedido pendente sai na etapa 2 seguinte; `ActionFinished` de outra ação não muda nada
+- [x] Com o ator em Livre e um pedido válido no buffer, a etapa 2 chama `PlayAction(ação, isCancel: false)` no mesmo passo, grava EmAcao e limpa o buffer; `ActionFinished` com o `currentAction` passa o ator a Livre e o pedido pendente sai na etapa 2 seguinte; `ActionFinished` de outra ação não muda nada
 
 ---
 
@@ -89,7 +89,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Core/FrameData/FreeStateAcceptanceTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 557/557 — production/qa/evidence/sprint-008-editmode.xml
 
 ---
 
@@ -97,3 +97,16 @@
 
 - Depends on: `production/epics/frame-data/story-002-estado-por-slot-e-ciclo-de-vida.md`, `production/epics/frame-data/story-003-quadros-do-relogio-apos-o-tick.md`
 - Unlocks: `production/epics/frame-data/story-028-custo-da-arbitragem-com-20-atores.md` (executar logo depois desta), `production/epics/frame-data/story-008-aceitacao-por-janela-de-cancelamento.md`, `production/epics/frame-data/story-013-matriz-de-forcados.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-26
+**Criteria**: ArbiterFreeAcceptanceTests 6/6: em Livre o pedido toca PlayAction(ação, false) no mesmo passo, grava EmAcao e limpa o buffer; ActionFinished da ação corrente volta a Livre e o pendente sai na etapa 2 seguinte; ActionFinished de outra ação não muda nada; fim no passo do pedido não perde o pedido passing
+**Test Evidence**: `production/qa/evidence/sprint-008-editmode.xml`
+**Reviewed by**: implementação e revisão pelo Igris no Claude Code (modo autônomo autorizado por Victor). EditMode 557/557.
+
+## Calls beyond the design
+
+- FrameDataArbiter recebe IActionCommandSink e implementa IActionFinishedSink; ArbitrationStep na etapa 2
+- Só pedidos com ação específica resolvem; o mapa categoria → ação de entrada fica em aberto (conteúdo do Ataque 12/Defesa 13), como o relatório do épico registra
+- PlayAction recusado limpa o buffer e mantém Livre

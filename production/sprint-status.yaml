@@ -57,20 +57,20 @@ stories:
     name: "Depois do Tick, prevFrame e curFrame vêm do relógio de ação do ator, com base −1 após uma troca de ação"
     file: "production/epics/frame-data/story-003-quadros-do-relogio-apos-o-tick.md"
     priority: must-have
-    status: ready-for-dev
+    status: done
     owner: "gameplay-programmer"
     estimate_days: 0.5
     blocker: ""
-    completed: ""
+    completed: "2026-12-26"
   - id: "frame-data-004"
     name: "Em Livre, o pedido do buffer é aceito na etapa 2 e o fim natural da ação devolve o ator a Livre"
     file: "production/epics/frame-data/story-004-fim-de-acao-volta-a-livre.md"
     priority: must-have
-    status: ready-for-dev
+    status: done
     owner: "gameplay-programmer"
     estimate_days: 1
     blocker: ""
-    completed: ""
+    completed: "2026-12-26"
   - id: "dano-003"
     name: "Com o estágio 1 respondendo 'invencível', nenhum dos estágios 2 a 6 é chamado e o resultado é invencivel"
     file: "production/epics/dano/story-003-invencivel-encerra-o-acerto.md"

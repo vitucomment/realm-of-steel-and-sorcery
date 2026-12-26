@@ -14,6 +14,8 @@ namespace Realm.Core.FrameData
         internal VoluntaryRequest Buffer;
         internal ForcedRequest ForcedNext;
         internal ForcedRequest ForcedNow;
+        /// <summary>A etapa 2 trocou de ação neste passo; consumido pela leitura dos relógios (prevFrame = −1).</summary>
+        internal bool SwitchedThisStep;
 
         /// <summary>Slot zerado: Livre, sem ação, buffer e forçados vazios.</summary>
         internal static ArbiterSlot Empty() => new ArbiterSlot { State = CombatState.Free, CurrentAction = ActionId.None };
@@ -22,15 +24,18 @@ namespace Realm.Core.FrameData
     /// <summary>
     /// Arbitragem do Frame data (ADR-009): arrays por slot dimensionados com <see cref="IArenaLimits.MaxActors"/>; todo
     /// acesso por <see cref="ActorId"/> confere a geração no registro, e ID velho é ignorado (consultas neutras).
-    /// Esta versão cobre o ciclo de vida do slot; a etapa 2, janelas e consultas vêm nas stories seguintes.
+    /// Cobre o ciclo de vida do slot, a aceitação em Livre na etapa 2, o fim natural da ação e a leitura dos quadros do
+    /// relógio no fim da etapa 3; janelas, cancelamentos e forçados vêm nas stories seguintes.
     /// </summary>
-    internal sealed class FrameDataArbiter : IActionArbiter, IActionRequestSink, IForcedRequestSink, IActorLifecycleParticipant
+    internal sealed class FrameDataArbiter : IActionArbiter, IActionRequestSink, IForcedRequestSink, IActorLifecycleParticipant, IActionFinishedSink
     {
         private readonly IActorRegistry _registry;
+        private readonly IActionCommandSink _commands;
         private readonly ArbiterSlot[] _slots;
 
-        internal FrameDataArbiter(IArenaLimits limits, IActorRegistry registry)
+        internal FrameDataArbiter(IArenaLimits limits, IActorRegistry registry, IActionCommandSink commands = null)
         {
+            _commands = commands;
             if (limits == null) throw new ArgumentNullException(nameof(limits));
             _registry = registry ?? throw new ArgumentNullException(nameof(registry));
             if (limits.MaxActors <= 0) throw new ArgumentOutOfRangeException(nameof(limits), "MaxActors precisa ser positivo.");
@@ -65,6 +70,75 @@ namespace Realm.Core.FrameData
             if (!Owns(actor) || request.Kind == ForcedKind.None) return;
             ref ForcedRequest next = ref _slots[actor.Slot].ForcedNext;
             if (request.Kind > next.Kind) next = request;
+        }
+
+        /// <summary>
+        /// Etapa 2 (ADR-009 §3): ator em Livre com pedido válido no buffer toca a ação no mesmo passo
+        /// (<c>PlayAction(ação, isCancel: false)</c>), passa a EmAcao e o buffer é limpo. Só pedidos com ação específica
+        /// resolvem por ora; o mapa categoria → ação de entrada é conteúdo de outro épico.
+        /// </summary>
+        internal void Arbitrate()
+        {
+            if (_commands == null) return;
+            ReadOnlySpan<int> active = _registry.ActiveSlots;
+            for (int i = 0; i < active.Length; i++)
+            {
+                int slot = active[i];
+                if (!InRange(slot)) continue;
+                ActorId actor = _registry.FromSlot(slot);
+                if (!_registry.IsAlive(actor)) continue;
+                ref ArbiterSlot s = ref _slots[slot];
+                if (s.State != CombatState.Free || !s.Buffer.Valid) continue;
+                ActionId action = s.Buffer.Request.Specific;
+                if (action == ActionId.None) continue;
+                PlayResult result = _commands.PlayAction(actor, action, false);
+                s.Buffer = default;
+                if (result != PlayResult.Played) continue;
+                s.State = CombatState.InAction;
+                s.CurrentAction = action;
+                s.SwitchedThisStep = true;
+            }
+        }
+
+        /// <summary>
+        /// Fim natural de ações (lote ordenado por <see cref="ActorId"/>, fim da etapa 3): só o da ação corrente devolve o
+        /// ator a Livre; o pedido pendente sai na etapa 2 seguinte.
+        /// </summary>
+        public void OnActionsFinished(ReadOnlySpan<ActionFinished> orderedBatch)
+        {
+            for (int i = 0; i < orderedBatch.Length; i++)
+            {
+                ActionFinished finished = orderedBatch[i];
+                if (!Owns(finished.ActorId)) continue;
+                ref ArbiterSlot s = ref _slots[finished.ActorId.Slot];
+                if (s.State != CombatState.InAction || s.CurrentAction != finished.ActionId) continue;
+                s.State = CombatState.Free;
+                s.CurrentAction = ActionId.None;
+            }
+        }
+
+        /// <summary>
+        /// Fim da etapa 3 (ADR-009 §2 e §5): <c>curFrame</c> = quadro de referência do relógio do ator e
+        /// <c>prevFrame</c> = o <c>curFrame</c> anterior, ou −1 se a etapa 2 trocou de ação neste passo. Relógio
+        /// congelado dá <c>prevFrame = curFrame</c>. A referência do relógio não é guardada.
+        /// </summary>
+        internal void ReadClocks(IActionClockProvider clocks)
+        {
+            if (clocks == null) throw new ArgumentNullException(nameof(clocks));
+            ReadOnlySpan<int> active = _registry.ActiveSlots;
+            for (int i = 0; i < active.Length; i++)
+            {
+                int slot = active[i];
+                if (!InRange(slot)) continue;
+                ActorId actor = _registry.FromSlot(slot);
+                if (!_registry.IsAlive(actor)) continue;
+                IActionClock clock = clocks.Get(actor);
+                if (clock == null) continue;
+                ref ArbiterSlot s = ref _slots[slot];
+                s.PrevFrame = s.SwitchedThisStep ? -1 : s.CurFrame;
+                s.CurFrame = clock.ReferenceFrame;
+                s.SwitchedThisStep = false;
+            }
         }
 
         public CombatState GetState(ActorId actor) => Owns(actor) ? _slots[actor.Slot].State : CombatState.Free;
