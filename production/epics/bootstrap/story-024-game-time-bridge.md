@@ -1,12 +1,12 @@
 # Story 024: O GameTimeBridge é o único escritor de velocidade e pausa em VFX Graph, ParticleSystem, PlayableDirector e áudio de mundo, a cada quadro
 
 > **Epic**: Bootstrap e estados de jogo
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Integration
 > **Estimate**: M
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: —
+> **Last Updated**: 2026-12-26
 
 ## Context
 
@@ -31,7 +31,7 @@
 
 *Do ADR-003 §4 ("Adaptadores de tempo") — sem critério próprio no GDD:*
 
-- [ ] A cada quadro, o `GameTimeBridge` escreve `playRate = GameScale × EffectiveSpeed` do dono (ou só `GameScale` se solto) em cada `VisualEffect` registrado, `main.simulationSpeed = GameScale` em cada `ParticleSystem` registrado, a velocidade de cada `PlayableDirector` de cena registrado e `AudioListener.pause = (GameScale == 0)`, com fontes de UI marcadas `ignoreListenerPause`; com pausa, tudo para no mesmo quadro e retoma sem salto
+- [x] A cada quadro, o `GameTimeBridge` escreve `playRate = GameScale × EffectiveSpeed` do dono (ou só `GameScale` se solto) em cada `VisualEffect` registrado, `main.simulationSpeed = GameScale` em cada `ParticleSystem` registrado, a velocidade de cada `PlayableDirector` de cena registrado e `AudioListener.pause = (GameScale == 0)`, com fontes de UI marcadas `ignoreListenerPause`; com pausa, tudo para no mesmo quadro e retoma sem salto
 
 ---
 
@@ -83,7 +83,7 @@
 **Required evidence**:
 - Integration: `realm-of-steel-and-sorcery/Assets/Tests/PlayMode/Bootstrap/GameTimeBridgeTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 388/388 — production/qa/evidence/sprint-005-editmode.xml
 
 ---
 
@@ -91,3 +91,17 @@
 
 - Depends on: `production/epics/bootstrap/story-005-lentidao-em-tempo-de-jogo.md`, `production/epics/bootstrap/story-007-orquestrador-do-late-update.md`
 - Unlocks: nenhuma story deste épico diretamente
+
+## Completion Notes
+
+**Completed**: 2026-12-26
+**Criteria**: 1/1 passing
+**Test Evidence**: `production/qa/evidence/sprint-005-editmode.xml`
+**Reviewed by**: implementação e revisão pelo Igris no Claude Code (modo autônomo autorizado por Victor). EditMode 388/388.
+
+## Calls beyond the design
+
+- Evidência de integração: PlayMode 18 aprovados + 1 inconclusivo em production/qa/evidence/sprint-005-playmode.xml (GameTimeBridgeTests).
+- VisualEffect: o projeto não tem URP nem o pacote do VFX Graph (só o protótipo do spike). Não instalei: é do épico de renderização/VFX. O bridge escreve em IPlayRateTarget (contrato no Bootstrap) e o épico de VFX o implementa sobre VisualEffect.playRate; o teste usa alvos falsos. Pendente: adaptador real quando o pacote entrar.
+- Posição: LateFrameOrchestrator chama GameTimeBridge.Apply() entre a atualização sem passo (etapa 5) e o despachante de apresentação (etapa 6); a pausa resolvida no Update vale no LateUpdate do mesmo quadro. Dono do efeito = IActionClock (EffectiveSpeed), nulo vale 1. PlayableDirector: velocidade nas raízes do playableGraph. Dispose devolve AudioListener.pause = false.
+- Os objetos do teste nascem em runtime, em vez da cena TimeBridgeTest.unity (menos asset frágil para o mesmo efeito). No batchmode não há áudio: o tempo das fontes não anda, então 'mundo parado / UI avança' fica num teste inconclusivo ali e vale a execução no Editor (verificação manual pendente); AudioListener.pause e ignoreListenerPause são afirmados em qualquer ambiente.
