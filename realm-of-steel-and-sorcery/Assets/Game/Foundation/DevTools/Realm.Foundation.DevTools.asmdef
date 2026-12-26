@@ -1,0 +1,21 @@
+{
+    "name": "Realm.Foundation.DevTools",
+    "rootNamespace": "Realm.Foundation.DevTools",
+    "references": [
+        "Realm.Shared",
+        "Realm.Foundation.Abstractions",
+        "Realm.Foundation.Bootstrap",
+        "Realm.Foundation.Catalog"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_EDITOR || DEVELOPMENT_BUILD"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

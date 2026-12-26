@@ -1,7 +1,7 @@
 # Story 001: O assembly `Realm.Foundation.DevTools` existe só em Editor e build de desenvolvimento, sempre linkado, e o `DevToolsInstaller` (Order 0) registra o `IDevRegistry`
 
 > **Epic**: Debug e balanceamento
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: S
@@ -33,7 +33,7 @@
 
 *Do GDD `design/gdd/debug-e-balanceamento.md` (regras 1 e 11) e ADR-007 §5, escopo desta story:*
 
-- [ ] O asmdef `Realm.Foundation.DevTools` existe em `Assets/Game/Foundation/DevTools/` com `defineConstraints: ["UNITY_EDITOR || DEVELOPMENT_BUILD"]`, `autoReferenced: false` e linha na matriz; o assembly declara `[assembly: AlwaysLinkAssembly]` e `[assembly: DevInstaller(typeof(DevToolsInstaller), Order = 0)]`; o `DevToolsInstaller` (construtor sem parâmetros, `[Preserve]`) publica o `IDevRegistry` no `IDevScope` que recebe em `Install`
+- [x] O asmdef `Realm.Foundation.DevTools` existe em `Assets/Game/Foundation/DevTools/` com `defineConstraints: ["UNITY_EDITOR || DEVELOPMENT_BUILD"]`, `autoReferenced: false` e linha na matriz; o assembly declara `[assembly: AlwaysLinkAssembly]` e `[assembly: DevInstaller(typeof(DevToolsInstaller), Order = 0)]`; o `DevToolsInstaller` (construtor sem parâmetros, `[Preserve]`) publica o `IDevRegistry` no `IDevScope` que recebe em `Install`
 
 ---
 
@@ -96,7 +96,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/DevTools/DevToolsInstallerTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 411/411 — production/qa/evidence/sprint-006-editmode.xml
 
 ---
 
@@ -104,3 +104,16 @@
 
 - Depends on: `production/epics/estrutura/story-002-realm-foundation-abstractions.md` (`IDevInstaller`, `DevInstallerAttribute`, `IDevScope`, `IServiceResolver`), `production/epics/estrutura/story-007-matriz-e-check-assemblies.md`, `production/epics/estrutura/story-008-asmdefs-de-teste-e-execucao-cli.md`, `production/epics/estrutura/story-009-nivel-de-api-e-template-de-asmdef.md`
 - Unlocks: `production/epics/debug/story-002-registro-e-execucao-de-comandos.md`, `production/epics/debug/story-004-estados-e-atalhos-do-debug.md`, `production/epics/debug/story-015-paleta-fora-das-cores-reservadas.md`; as extensões `*.DevTools` dos outros épicos
+
+## Completion Notes
+
+**Completed**: 2026-12-26
+**Criteria**: 5/5 passing
+**Test Evidence**: `production/qa/evidence/sprint-006-editmode.xml`
+**Reviewed by**: implementação e revisão pelo Igris no Claude Code (modo autônomo autorizado por Victor). EditMode 411/411.
+
+## Calls beyond the design
+
+- DevDrawContext mínimo (frame e uiTime) agora; a story do console amplia
+- DevRegistry recusa painel ou comando repetido com InvalidOperationException (comandos sem diferenciar maiúsculas)
+- Assembly DevTools entra nas linhas de teste EditMode.Foundation e PlayMode da matriz

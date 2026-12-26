@@ -48,11 +48,11 @@ stories:
     name: "O assembly `Realm.Foundation.DevTools` existe só em Editor e build de desenvolvimento, sempre linkado, e o `DevToolsInstaller` (Order 0) registra o `IDevRegistry`"
     file: "production/epics/debug/story-001-assembly-nucleo-devtools.md"
     priority: must-have
-    status: ready-for-dev
+    status: done
     owner: "tools-programmer"
     estimate_days: 0.5
     blocker: ""
-    completed: ""
+    completed: "2026-12-26"
   - id: "dano-001"
     name: "HitPacket, HitResult e as saídas de estágio são readonly struct unmanaged em Realm.Core.Damage, assembly sem engine que passa na verificação da matriz"
     file: "production/epics/dano/story-001-tipos-do-lote-e-assembly.md"

@@ -8,6 +8,7 @@
         "Realm.Foundation.Actors",
         "Realm.Foundation.Bootstrap",
         "Realm.Foundation.Bootstrap.Arena",
+        "Realm.Foundation.DevTools",
         "Realm.Tests.Support",
         "Unity.PerformanceTesting"
     ],
