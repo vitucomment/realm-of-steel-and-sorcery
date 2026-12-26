@@ -1,0 +1,347 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="19" result="Passed" total="19" passed="18" failed="0" inconclusive="1" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-26 06:08:07Z" end-time="2026-12-26 06:08:15Z" duration="7,9495325">
+  <test-suite type="TestSuite" id="1037" name="realm-of-steel-and-sorcery" fullname="realm-of-steel-and-sorcery" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-12-26 06:08:07Z" end-time="2026-12-26 06:08:15Z" duration="7.949533" total="19" passed="18" failed="0" inconclusive="1" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1064" name="Realm.Tests.PlayMode.dll" fullname="C:/Igris/projetos/rpg-3d/realm-of-steel-and-sorcery/Library/ScriptAssemblies/Realm.Tests.PlayMode.dll" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-12-26 06:08:07Z" end-time="2026-12-26 06:08:15Z" duration="7.943884" total="19" passed="18" failed="0" inconclusive="1" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="35384" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1065" name="Realm" fullname="Realm" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-12-26 06:08:07Z" end-time="2026-12-26 06:08:15Z" duration="7.943432" total="19" passed="18" failed="0" inconclusive="1" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1066" name="Tests" fullname="Realm.Tests" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-12-26 06:08:07Z" end-time="2026-12-26 06:08:15Z" duration="7.943234" total="19" passed="18" failed="0" inconclusive="1" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1067" name="PlayMode" fullname="Realm.Tests.PlayMode" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-12-26 06:08:07Z" end-time="2026-12-26 06:08:15Z" duration="7.943039" total="19" passed="18" failed="0" inconclusive="1" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1070" name="Bootstrap" fullname="Realm.Tests.PlayMode.Bootstrap" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-12-26 06:08:07Z" end-time="2026-12-26 06:08:10Z" duration="2.809768" total="13" passed="12" failed="0" inconclusive="1" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1047" name="GameTimeBridgeTests" fullname="Realm.Tests.PlayMode.Bootstrap.GameTimeBridgeTests" classname="Realm.Tests.PlayMode.Bootstrap.GameTimeBridgeTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-12-26 06:08:07Z" end-time="2026-12-26 06:08:08Z" duration="0.208142" total="8" passed="7" failed="0" inconclusive="1" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1054" name="DestroyedWithoutUnregister_DoesNotThrow" fullname="Realm.Tests.PlayMode.Bootstrap.GameTimeBridgeTests.DestroyedWithoutUnregister_DoesNotThrow" methodname="DestroyedWithoutUnregister_DoesNotThrow" classname="Realm.Tests.PlayMode.Bootstrap.GameTimeBridgeTests" runstate="Runnable" seed="1270930843" result="Passed" start-time="2026-12-26 06:08:07Z" end-time="2026-12-26 06:08:07Z" duration="0.046997" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+                </test-case>
+                <test-case id="1055" name="Dispose_ReleasesListenerPause" fullname="Realm.Tests.PlayMode.Bootstrap.GameTimeBridgeTests.Dispose_ReleasesListenerPause" methodname="Dispose_ReleasesListenerPause" classname="Realm.Tests.PlayMode.Bootstrap.GameTimeBridgeTests" runstate="Runnable" seed="895963240" result="Passed" start-time="2026-12-26 06:08:07Z" end-time="2026-12-26 06:08:08Z" duration="0.016075" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+                </test-case>
+                <test-case id="1048" name="HalfScale_WritesEveryTarget" fullname="Realm.Tests.PlayMode.Bootstrap.GameTimeBridgeTests.HalfScale_WritesEveryTarget" methodname="HalfScale_WritesEveryTarget" classname="Realm.Tests.PlayMode.Bootstrap.GameTimeBridgeTests" runstate="Runnable" seed="1345417821" result="Passed" start-time="2026-12-26 06:08:08Z" end-time="2026-12-26 06:08:08Z" duration="0.015089" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+                </test-case>
+                <test-case id="1052" name="OwnerSpeedChange_ReadEveryFrame" fullname="Realm.Tests.PlayMode.Bootstrap.GameTimeBridgeTests.OwnerSpeedChange_ReadEveryFrame" methodname="OwnerSpeedChange_ReadEveryFrame" classname="Realm.Tests.PlayMode.Bootstrap.GameTimeBridgeTests" runstate="Runnable" seed="1701483970" result="Passed" start-time="2026-12-26 06:08:08Z" end-time="2026-12-26 06:08:08Z" duration="0.024558" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+                </test-case>
+                <test-case id="1049" name="Pause_StopsAllInSameFrame_UiAudioKeepsPlaying" fullname="Realm.Tests.PlayMode.Bootstrap.GameTimeBridgeTests.Pause_StopsAllInSameFrame_UiAudioKeepsPlaying" methodname="Pause_StopsAllInSameFrame_UiAudioKeepsPlaying" classname="Realm.Tests.PlayMode.Bootstrap.GameTimeBridgeTests" runstate="Runnable" seed="1731341444" result="Passed" start-time="2026-12-26 06:08:08Z" end-time="2026-12-26 06:08:08Z" duration="0.018182" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+                </test-case>
+                <test-case id="1050" name="Pause_WorldAudioTimeFrozen_UiAudioTimeAdvances" fullname="Realm.Tests.PlayMode.Bootstrap.GameTimeBridgeTests.Pause_WorldAudioTimeFrozen_UiAudioTimeAdvances" methodname="Pause_WorldAudioTimeFrozen_UiAudioTimeAdvances" classname="Realm.Tests.PlayMode.Bootstrap.GameTimeBridgeTests" runstate="Runnable" seed="1582787802" result="Inconclusive" start-time="2026-12-26 06:08:08Z" end-time="2026-12-26 06:08:08Z" duration="0.021392" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <reason>
+                    <message><![CDATA[  Sem áudio neste ambiente.
+  Expected: True
+  But was:  False
+]]></message>
+                  </reason>
+                  <output><![CDATA[There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+                </test-case>
+                <test-case id="1053" name="RegisterDuringPause_BornStopped" fullname="Realm.Tests.PlayMode.Bootstrap.GameTimeBridgeTests.RegisterDuringPause_BornStopped" methodname="RegisterDuringPause_BornStopped" classname="Realm.Tests.PlayMode.Bootstrap.GameTimeBridgeTests" runstate="Runnable" seed="1876261201" result="Passed" start-time="2026-12-26 06:08:08Z" end-time="2026-12-26 06:08:08Z" duration="0.035165" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+                </test-case>
+                <test-case id="1051" name="Unpause_ResumesWithoutJump" fullname="Realm.Tests.PlayMode.Bootstrap.GameTimeBridgeTests.Unpause_ResumesWithoutJump" methodname="Unpause_ResumesWithoutJump" classname="Realm.Tests.PlayMode.Bootstrap.GameTimeBridgeTests" runstate="Runnable" seed="1768992018" result="Passed" start-time="2026-12-26 06:08:08Z" end-time="2026-12-26 06:08:08Z" duration="0.018529" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1056" name="InitialSceneLoadTests" fullname="Realm.Tests.PlayMode.Bootstrap.InitialSceneLoadTests" classname="Realm.Tests.PlayMode.Bootstrap.InitialSceneLoadTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-26 06:08:08Z" end-time="2026-12-26 06:08:09Z" duration="0.860887" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1057" name="InitialScene_IsLoadedAdditivelyAndGameReachesPlaying" fullname="Realm.Tests.PlayMode.Bootstrap.InitialSceneLoadTests.InitialScene_IsLoadedAdditivelyAndGameReachesPlaying" methodname="InitialScene_IsLoadedAdditivelyAndGameReachesPlaying" classname="Realm.Tests.PlayMode.Bootstrap.InitialSceneLoadTests" runstate="Runnable" seed="1073799854" result="Passed" start-time="2026-12-26 06:08:08Z" end-time="2026-12-26 06:08:09Z" duration="0.860150" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[Bootstrap] DevInstall DevToolsInstaller
+[Bootstrap] Transição para Assets/Tests/PlayMode/Bootstrap/Scenes/TestArena.unity: t_espera 0,002 s.
+]]></output>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1058" name="PlayModeResetTests" fullname="Realm.Tests.PlayMode.Bootstrap.PlayModeResetTests" classname="Realm.Tests.PlayMode.Bootstrap.PlayModeResetTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-26 06:08:09Z" end-time="2026-12-26 06:08:10Z" duration="1.708510" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1060" name="BootstrapAssembly_HasNoMutableStaticState" fullname="Realm.Tests.PlayMode.Bootstrap.PlayModeResetTests.BootstrapAssembly_HasNoMutableStaticState" methodname="BootstrapAssembly_HasNoMutableStaticState" classname="Realm.Tests.PlayMode.Bootstrap.PlayModeResetTests" runstate="Runnable" seed="1503368290" result="Passed" start-time="2026-12-26 06:08:09Z" end-time="2026-12-26 06:08:09Z" duration="0.002154" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1059" name="SecondSession_StartsWithoutPausesOrSlowdowns" fullname="Realm.Tests.PlayMode.Bootstrap.PlayModeResetTests.SecondSession_StartsWithoutPausesOrSlowdowns" methodname="SecondSession_StartsWithoutPausesOrSlowdowns" classname="Realm.Tests.PlayMode.Bootstrap.PlayModeResetTests" runstate="Runnable" seed="44674175" result="Passed" start-time="2026-12-26 06:08:09Z" end-time="2026-12-26 06:08:10Z" duration="1.704998" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[Bootstrap] DevInstall DevToolsInstaller
+[Bootstrap] Transição para Fake/Arena.unity: t_espera 0,000 s.
+[Bootstrap] DevInstall DevToolsInstaller
+[Bootstrap] Transição para Fake/Arena.unity: t_espera 0,000 s.
+]]></output>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1061" name="ServiceInitOrderTests" fullname="Realm.Tests.PlayMode.Bootstrap.ServiceInitOrderTests" classname="Realm.Tests.PlayMode.Bootstrap.ServiceInitOrderTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-26 06:08:10Z" end-time="2026-12-26 06:08:10Z" duration="0.031081" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1063" name="BootstrapScene_IsFirstInBuildAndWiresRealConfig" fullname="Realm.Tests.PlayMode.Bootstrap.ServiceInitOrderTests.BootstrapScene_IsFirstInBuildAndWiresRealConfig" methodname="BootstrapScene_IsFirstInBuildAndWiresRealConfig" classname="Realm.Tests.PlayMode.Bootstrap.ServiceInitOrderTests" runstate="Runnable" seed="415148746" result="Passed" start-time="2026-12-26 06:08:10Z" end-time="2026-12-26 06:08:10Z" duration="0.024926" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[Bootstrap] Install ActorGenerationInstaller
+[Bootstrap] DevInstall DevToolsInstaller
+]]></output>
+                </test-case>
+                <test-case id="1062" name="GameRoot_InstallsInConfigOrderAndEntersLoading" fullname="Realm.Tests.PlayMode.Bootstrap.ServiceInitOrderTests.GameRoot_InstallsInConfigOrderAndEntersLoading" methodname="GameRoot_InstallsInConfigOrderAndEntersLoading" classname="Realm.Tests.PlayMode.Bootstrap.ServiceInitOrderTests" runstate="Runnable" seed="926004727" result="Passed" start-time="2026-12-26 06:08:10Z" end-time="2026-12-26 06:08:10Z" duration="0.004845" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[Bootstrap] Install FakeCatalogInstaller
+[Bootstrap] Install FakeInputInstaller
+[Bootstrap] Install FakeAudioInstaller
+[Bootstrap] DevInstall DevToolsInstaller
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+            <test-suite type="TestSuite" id="1068" name="Foundation" fullname="Realm.Tests.PlayMode.Foundation" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-26 06:08:10Z" end-time="2026-12-26 06:08:15Z" duration="5.129260" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestSuite" id="1069" name="Bootstrap" fullname="Realm.Tests.PlayMode.Foundation.Bootstrap" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-26 06:08:10Z" end-time="2026-12-26 06:08:15Z" duration="5.128600" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-suite type="TestFixture" id="1040" name="ActorRegistryPreStepTests" fullname="Realm.Tests.PlayMode.Foundation.Bootstrap.ActorRegistryPreStepTests" classname="Realm.Tests.PlayMode.Foundation.Bootstrap.ActorRegistryPreStepTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-26 06:08:10Z" end-time="2026-12-26 06:08:14Z" duration="3.412713" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                  <properties />
+                  <test-case id="1043" name="ArenaReload_KeepsGenerationStoreAndCreatesNewRegistry" fullname="Realm.Tests.PlayMode.Foundation.Bootstrap.ActorRegistryPreStepTests.ArenaReload_KeepsGenerationStoreAndCreatesNewRegistry" methodname="ArenaReload_KeepsGenerationStoreAndCreatesNewRegistry" classname="Realm.Tests.PlayMode.Foundation.Bootstrap.ActorRegistryPreStepTests" runstate="Runnable" seed="767299344" result="Passed" start-time="2026-12-26 06:08:10Z" end-time="2026-12-26 06:08:12Z" duration="1.706396" asserts="0">
+                    <properties>
+                      <property name="_JOINTYPE" value="UnityCombinatorial" />
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                    <output><![CDATA[[Bootstrap] Install ActorGenerationInstaller
+[Bootstrap] DevInstall DevToolsInstaller
+[Bootstrap] Install TestArenaLimitsInstaller
+[Bootstrap] Install ArenaActorsInstaller
+[Bootstrap] Transição para Assets/Tests/PlayMode/Bootstrap/Scenes/TestArena.unity: t_espera 0,001 s.
+[Bootstrap] Install TestArenaLimitsInstaller
+[Bootstrap] Install ArenaActorsInstaller
+[Bootstrap] Transição para Assets/Tests/PlayMode/Bootstrap/Scenes/TestArena.unity: t_espera 0,002 s.
+]]></output>
+                  </test-case>
+                  <test-case id="1042" name="Paused_SpawnIsAppliedInLateUpdateOfSameFrame" fullname="Realm.Tests.PlayMode.Foundation.Bootstrap.ActorRegistryPreStepTests.Paused_SpawnIsAppliedInLateUpdateOfSameFrame" methodname="Paused_SpawnIsAppliedInLateUpdateOfSameFrame" classname="Realm.Tests.PlayMode.Foundation.Bootstrap.ActorRegistryPreStepTests" runstate="Runnable" seed="1335717164" result="Passed" start-time="2026-12-26 06:08:12Z" end-time="2026-12-26 06:08:13Z" duration="0.852843" asserts="0">
+                    <properties>
+                      <property name="_JOINTYPE" value="UnityCombinatorial" />
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                    <output><![CDATA[[Bootstrap] Install ActorGenerationInstaller
+[Bootstrap] DevInstall DevToolsInstaller
+[Bootstrap] Install TestArenaLimitsInstaller
+[Bootstrap] Install ArenaActorsInstaller
+[Bootstrap] Transição para Assets/Tests/PlayMode/Bootstrap/Scenes/TestArena.unity: t_espera 0,001 s.
+]]></output>
+                  </test-case>
+                  <test-case id="1041" name="Running_SpawnIsAppliedByNextFrame" fullname="Realm.Tests.PlayMode.Foundation.Bootstrap.ActorRegistryPreStepTests.Running_SpawnIsAppliedByNextFrame" methodname="Running_SpawnIsAppliedByNextFrame" classname="Realm.Tests.PlayMode.Foundation.Bootstrap.ActorRegistryPreStepTests" runstate="Runnable" seed="645389069" result="Passed" start-time="2026-12-26 06:08:13Z" end-time="2026-12-26 06:08:14Z" duration="0.852601" asserts="0">
+                    <properties>
+                      <property name="_JOINTYPE" value="UnityCombinatorial" />
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                    <output><![CDATA[[Bootstrap] Install ActorGenerationInstaller
+[Bootstrap] DevInstall DevToolsInstaller
+[Bootstrap] Install TestArenaLimitsInstaller
+[Bootstrap] Install ArenaActorsInstaller
+[Bootstrap] Transição para Assets/Tests/PlayMode/Bootstrap/Scenes/TestArena.unity: t_espera 0,001 s.
+]]></output>
+                  </test-case>
+                </test-suite>
+                <test-suite type="TestFixture" id="1044" name="ArenaSpawnerInitialPopulationTests" fullname="Realm.Tests.PlayMode.Foundation.Bootstrap.ArenaSpawnerInitialPopulationTests" classname="Realm.Tests.PlayMode.Foundation.Bootstrap.ArenaSpawnerInitialPopulationTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-26 06:08:14Z" end-time="2026-12-26 06:08:15Z" duration="1.715581" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                  <properties />
+                  <test-case id="1046" name="OtherCompletionAndHierarchy_SameSlots" fullname="Realm.Tests.PlayMode.Foundation.Bootstrap.ArenaSpawnerInitialPopulationTests.OtherCompletionAndHierarchy_SameSlots" methodname="OtherCompletionAndHierarchy_SameSlots" classname="Realm.Tests.PlayMode.Foundation.Bootstrap.ArenaSpawnerInitialPopulationTests" runstate="Runnable" seed="2106009684" result="Passed" start-time="2026-12-26 06:08:14Z" end-time="2026-12-26 06:08:15Z" duration="0.859212" asserts="0">
+                    <properties>
+                      <property name="_JOINTYPE" value="UnityCombinatorial" />
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                    <output><![CDATA[[Bootstrap] Install ActorGenerationInstaller
+[Bootstrap] DevInstall DevToolsInstaller
+[Bootstrap] Install FixtureArenaInstaller
+[Bootstrap] Install ArenaActorsInstaller
+[Bootstrap] Install RecorderInstaller
+[Bootstrap] Transição para Assets/Tests/PlayMode/Bootstrap/Scenes/TestArena.unity: t_espera 0,007 s.
+]]></output>
+                  </test-case>
+                  <test-case id="1045" name="ReverseCompletion_ShuffledHierarchy_SlotsFollowList" fullname="Realm.Tests.PlayMode.Foundation.Bootstrap.ArenaSpawnerInitialPopulationTests.ReverseCompletion_ShuffledHierarchy_SlotsFollowList" methodname="ReverseCompletion_ShuffledHierarchy_SlotsFollowList" classname="Realm.Tests.PlayMode.Foundation.Bootstrap.ArenaSpawnerInitialPopulationTests" runstate="Runnable" seed="388555104" result="Passed" start-time="2026-12-26 06:08:15Z" end-time="2026-12-26 06:08:15Z" duration="0.855176" asserts="0">
+                    <properties>
+                      <property name="_JOINTYPE" value="UnityCombinatorial" />
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                    <output><![CDATA[[Bootstrap] Install ActorGenerationInstaller
+[Bootstrap] DevInstall DevToolsInstaller
+[Bootstrap] Install FixtureArenaInstaller
+[Bootstrap] Install ArenaActorsInstaller
+[Bootstrap] Install RecorderInstaller
+[Bootstrap] Transição para Assets/Tests/PlayMode/Bootstrap/Scenes/TestArena.unity: t_espera 0,003 s.
+]]></output>
+                  </test-case>
+                </test-suite>
+              </test-suite>
+            </test-suite>
+            <test-suite type="TestFixture" id="1038" name="PlayModeInfrastructureTests" fullname="Realm.Tests.PlayMode.PlayModeInfrastructureTests" classname="Realm.Tests.PlayMode.PlayModeInfrastructureTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-26 06:08:15Z" end-time="2026-12-26 06:08:15Z" duration="0.003722" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1039" name="PlayModeRunner_SeesSupportAssembly_RunsTest" fullname="Realm.Tests.PlayMode.PlayModeInfrastructureTests.PlayModeRunner_SeesSupportAssembly_RunsTest" methodname="PlayModeRunner_SeesSupportAssembly_RunsTest" classname="Realm.Tests.PlayMode.PlayModeInfrastructureTests" runstate="Runnable" seed="250667419" result="Passed" start-time="2026-12-26 06:08:15Z" end-time="2026-12-26 06:08:15Z" duration="0.000234" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: C:/Users/victo/AppData/LocalLow/DefaultCompany/realm-of-steel-and-sorcery\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
