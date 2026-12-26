@@ -67,13 +67,17 @@ namespace Realm.Core.Attributes
             return true;
         }
 
+        void IModifierWriter.RemoveSource(ActorId actor, SourceId source)
+        {
+            if (TryGetSheet(actor, out Sheet sheet)) sheet.RemoveSource(source);
+        }
+
         AttributeFlags IAttributeReader.GetFlags(ActorId actor, AttributeKey key) => throw Pending("atributos-007");
         int IAttributeReader.GetBreakdown(ActorId actor, AttributeKey key, Span<ModifierView> destination) => throw Pending("atributos-011");
         float IAttributeReader.GetDamageTakenMultiplier(ActorId actor, ElementKey element) => throw Pending("atributos-010");
         ResourceValue IResourceReader.Get(ActorId actor, ResourceKey resource) => throw Pending("atributos-013");
         ResourceChange IResourceWriter.Alter(ActorId actor, ResourceKey resource, float delta, SourceId source, ResourceWriteReason reason) => throw Pending("atributos-013");
         void IResourceWriter.SetFloor(ActorId actor, ResourceKey resource, float floor, SourceId source) => throw Pending("atributos-013");
-        void IModifierWriter.RemoveSource(ActorId actor, SourceId source) => throw Pending("atributos-005");
         void IPrimaryStatsWriter.SetPrimaries(ActorId actor, in PrimaryStats primaries) => throw Pending("atributos-008");
 
         private bool TryGetSheet(ActorId actor, out Sheet sheet)
@@ -113,6 +117,27 @@ namespace Realm.Core.Attributes
             {
                 Modifiers[Count++] = modifier;
                 MarkDirty(modifier.Key.Index);
+            }
+
+            /// <summary>
+            /// Tira todas as entradas da fonte, compactando a lista sem mudar a ordem das restantes, e suja as chaves
+            /// afetadas. Fonte ausente não faz nada.
+            /// </summary>
+            internal void RemoveSource(SourceId source)
+            {
+                int write = 0;
+                for (int read = 0; read < Count; read++)
+                {
+                    if (Modifiers[read].Source.Equals(source))
+                    {
+                        MarkDirty(Modifiers[read].Key.Index);
+                        continue;
+                    }
+                    if (write != read) Modifiers[write] = Modifiers[read];
+                    write++;
+                }
+                for (int i = write; i < Count; i++) Modifiers[i] = default;
+                Count = write;
             }
 
             /// <summary>F1 sem o limite (atributos-007): (base + Σ planos) × (1 + Σ percentuais) × Π multiplicadores.</summary>

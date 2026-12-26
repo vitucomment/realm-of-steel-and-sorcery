@@ -1,12 +1,12 @@
 # Story 004: Multiplicador 1,5 sobre o multiplicador físico leva o bruto a 69,3 e, removido, volta a 46,2
 
 > **Epic**: Atributos, modificadores e recursos
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: S
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: —
+> **Last Updated**: 2026-12-26
 
 ## Context
 
@@ -31,7 +31,7 @@
 
 *Do GDD, AC 2, escopo desta story:*
 
-- [ ] Sobre a ficha do caso da story 003, um modificador `Multiplier` 1,5 em `mult_dano_fisico` faz o produto `dano_fisico × mult_dano_fisico` dar 69,3; removido esse modificador (pela sua fonte), o produto volta a 46,2 (tolerância 1e-4)
+- [x] Sobre a ficha do caso da story 003, um modificador `Multiplier` 1,5 em `mult_dano_fisico` faz o produto `dano_fisico × mult_dano_fisico` dar 69,3; removido esse modificador (pela sua fonte), o produto volta a 46,2 (tolerância 1e-4)
 
 ---
 
@@ -79,7 +79,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Core/Attributes/AttributeFormulaTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 535/535 — production/qa/evidence/sprint-008-editmode.xml
 
 ---
 
@@ -87,3 +87,14 @@
 
 - Depends on: `production/epics/atributos/story-003-f1-valor-final.md`
 - Unlocks: None
+
+## Completion Notes
+
+**Completed**: 2026-12-26
+**Criteria**: AttributeRareMultiplierTests 3/3: multiplicador 1,5 em mult_dano_fisico dá bruto 69,3; RemoveSource da fonte volta a 46,2; outras fontes intactas e capacidade liberada passing
+**Test Evidence**: `production/qa/evidence/sprint-008-editmode.xml`
+**Reviewed by**: implementação e revisão pelo Igris no Claude Code (modo autônomo autorizado por Victor). EditMode 535/535.
+
+## Calls beyond the design
+
+- RemoveSource implementado já nesta story (compacta a lista mantendo a ordem e suja as chaves afetadas); o AC completo de 4 modificadores em 3 chaves continua com a atributos-005

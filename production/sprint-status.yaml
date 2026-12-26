@@ -48,11 +48,11 @@ stories:
     name: "Multiplicador 1,5 sobre o multiplicador físico leva o bruto a 69,3 e, removido, volta a 46,2"
     file: "production/epics/atributos/story-004-multiplicador-raro.md"
     priority: must-have
-    status: ready-for-dev
+    status: done
     owner: "gameplay-programmer"
     estimate_days: 0.5
     blocker: ""
-    completed: ""
+    completed: "2026-12-26"
   - id: "frame-data-003"
     name: "Depois do Tick, prevFrame e curFrame vêm do relógio de ação do ator, com base −1 após uma troca de ação"
     file: "production/epics/frame-data/story-003-quadros-do-relogio-apos-o-tick.md"
