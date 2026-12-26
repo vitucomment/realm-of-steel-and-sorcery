@@ -6,6 +6,11 @@ namespace Realm.Foundation.Abstractions
     /// <remarks>Uso: <c>queue.RequestSignal(type, actor, endFrame)</c>.</remarks>
     public enum SignalType
     {
-        // valores: story do épico apresentação
+        /// <summary>Sem sinal.</summary>
+        None = 0,
+        /// <summary>Golpe imbloqueável.</summary>
+        Unblockable,
+        /// <summary>Golpe aparável.</summary>
+        Parry,
     }
 }

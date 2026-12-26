@@ -84,5 +84,8 @@ namespace Realm.Foundation.Abstractions
 
         /// <summary>Instalador de dev lançou exceção; o jogo segue sem ele.</summary>
         DevInstallerFailed = 21,
+
+        /// <summary>Ligação de combo da ficha aponta para ação inexistente; omitida (detail = handle da ação).</summary>
+        FrameDataLinkUnresolved = 22,
     }
 }

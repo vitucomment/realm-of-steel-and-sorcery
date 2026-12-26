@@ -1,7 +1,7 @@
 # Story 001: Na montagem, o DTO ActionFrameData vira uma ficha de runtime imutável com janelas ordenadas, bitmask e ligações resolvidas
 
 > **Epic**: Frame data e arbitragem
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: M
@@ -32,7 +32,7 @@
 
 *Do ADR-009 §2 e da regra 2 do GDD, escopo desta story:*
 
-- [ ] Na montagem, o DTO `ActionFrameData` vira uma `ActionFrameSheet` imutável: fases, janelas por tipo em arrays ordenados por início, categorias aceitas em bitmask, ligações de combo resolvidas para `ActionId` e atributos da ação (`categoria`, `prioridade_forcada`, `imbloqueavel`, `parryavel`), sem referência ao DTO de origem
+- [x] Na montagem, o DTO `ActionFrameData` vira uma `ActionFrameSheet` imutável: fases, janelas por tipo em arrays ordenados por início, categorias aceitas em bitmask, ligações de combo resolvidas para `ActionId` e atributos da ação (`categoria`, `prioridade_forcada`, `imbloqueavel`, `parryavel`), sem referência ao DTO de origem
 
 ---
 
@@ -88,7 +88,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Core/FrameData/FrameSheetBuilderTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 430/430 — production/qa/evidence/sprint-006-editmode.xml
 
 ---
 
@@ -96,3 +96,19 @@
 
 - Depends on: `production/epics/estrutura/story-001-realm-shared.md`, `production/epics/estrutura/story-002-realm-foundation-abstractions.md`, `production/epics/estrutura/story-009-nivel-de-api-e-template-de-asmdef.md`, épico `catalogo` (`IDataCatalog<T>` e montagem: `production/epics/catalogo/`, stories em criação)
 - Unlocks: todas as demais stories deste épico
+
+## Completion Notes
+
+**Completed**: 2026-12-26
+**Criteria**: 1/1 passing
+**Test Evidence**: `production/qa/evidence/sprint-006-editmode.xml`
+**Reviewed by**: implementação e revisão pelo Igris no Claude Code (modo autônomo autorizado por Victor). EditMode 430/430.
+
+## Calls beyond the design
+
+- Valores dos enums WindowKind (8 tipos), ActionCategory (None mais as 9 categorias da regra 2) e SignalType (None, Unblockable, Parry) preenchidos em Realm.Foundation.Abstractions
+- Ficha guarda as janelas num array só, agrupado por tipo e ordenado por início com inserção estável, mais offsets por tipo; Windows(kind) devolve ReadOnlySpan sem alocação
+- IActionIdResolver no próprio módulo resolve o ID textual na montagem; ligação não resolvida gera DiagnosticCode.FrameDataLinkUnresolved (22) com detail = handle da ação
+- ActionDefinition (acao) em Realm.Core.FrameData.Authoring projeta por ora só ActionFrameData; a projeção ActionAnimationData entra com Realm.Foundation.Animation
+- Fase ativa ausente: activeStart negativo, PhaseAt devolve Preparacao até o fim da ação
+- Realm.Core.Damage passa a referenciar Realm.Core.FrameData, fechando a linha da matriz da dano-001

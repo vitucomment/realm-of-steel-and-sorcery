@@ -9,7 +9,8 @@
         "Realm.Tests.Support",
         "Realm.Core.Damage",
         "Realm.Core.Attributes",
-        "Realm.Core.Attributes.Writing"
+        "Realm.Core.Attributes.Writing",
+        "Realm.Core.FrameData"
     ],
     "includePlatforms": [
         "Editor"

@@ -5,7 +5,8 @@
         "Realm.Shared",
         "Realm.Foundation.Abstractions",
         "Realm.Core.Attributes",
-        "Realm.Core.Attributes.Writing"
+        "Realm.Core.Attributes.Writing",
+        "Realm.Core.FrameData"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

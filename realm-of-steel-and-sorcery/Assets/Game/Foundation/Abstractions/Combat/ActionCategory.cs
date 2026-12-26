@@ -6,6 +6,25 @@ namespace Realm.Foundation.Abstractions
     /// <remarks>Uso: <c>new ActionRequest(category, id, source)</c>.</remarks>
     public enum ActionCategory
     {
-        // valores: story do épico frame-data
+        /// <summary>Sem categoria (pedido de ação específica).</summary>
+        None = 0,
+        /// <summary>ataque_fraco.</summary>
+        LightAttack,
+        /// <summary>ataque_forte.</summary>
+        HeavyAttack,
+        /// <summary>skill.</summary>
+        Skill,
+        /// <summary>magia.</summary>
+        Magic,
+        /// <summary>esquiva.</summary>
+        Dodge,
+        /// <summary>defesa.</summary>
+        Defense,
+        /// <summary>reacao.</summary>
+        Reaction,
+        /// <summary>morte.</summary>
+        Death,
+        /// <summary>interacao.</summary>
+        Interaction,
     }
 }
