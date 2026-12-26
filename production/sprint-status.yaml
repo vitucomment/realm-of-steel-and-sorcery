@@ -66,11 +66,11 @@ stories:
     name: "`AddCommand` registra um comando e o console executa a linha com os argumentos; nome repetido é recusado e nome desconhecido responde 'comando desconhecido'"
     file: "production/epics/debug/story-002-registro-e-execucao-de-comandos.md"
     priority: must-have
-    status: ready-for-dev
+    status: done
     owner: "tools-programmer"
     estimate_days: 1
     blocker: ""
-    completed: ""
+    completed: "2026-12-26"
   - id: "input-002"
     name: "Limiares, tempos e a tabela gesto → pedido controle.guerreiro vêm da definição de dados do Input no Catálogo, com os padrões do GDD e nenhum valor de ajuste fixo no código"
     file: "production/epics/input/story-002-definicao-de-dados-do-input.md"

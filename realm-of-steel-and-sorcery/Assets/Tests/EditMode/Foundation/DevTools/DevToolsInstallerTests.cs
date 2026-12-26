@@ -15,6 +15,14 @@ namespace Realm.Tests.EditMode.Foundation.DevTools
     {
         private static readonly Assembly DevAssembly = typeof(DevToolsInstaller).Assembly;
 
+        // Em produção o BootstrapInstaller registra o IDiagnosticSink, que o DevToolsInstaller resolve (debug-002).
+        private static ServiceRegistry RuntimeWith(IDiagnosticSink diagnostics)
+        {
+            var registry = new ServiceRegistry();
+            registry.Register<IDiagnosticSink>(_ => diagnostics);
+            return registry;
+        }
+
         [Test]
         public void Assembly_AlwaysLinkedWithOrderZeroInstaller()
         {
@@ -33,7 +41,8 @@ namespace Realm.Tests.EditMode.Foundation.DevTools
         public void Install_PublishesRegistryInScope()
         {
             // Arrange
-            var scope = new DevScope(new ServiceRegistry(), new DiagnosticLog());
+            var diagnostics = new DiagnosticLog();
+            var scope = new DevScope(RuntimeWith(diagnostics), diagnostics);
             var installer = (IDevInstaller)Activator.CreateInstance(typeof(DevToolsInstaller));
 
             // Act
@@ -48,7 +57,7 @@ namespace Realm.Tests.EditMode.Foundation.DevTools
         public void InstallTwice_RejectedWithDiagnosticNeverDuplicated()
         {
             var log = new DiagnosticLog();
-            var scope = new DevScope(new ServiceRegistry(), log);
+            var scope = new DevScope(RuntimeWith(log), log);
             var installer = new DevToolsInstaller();
             installer.Install(scope);
             IDevRegistry first = scope.Resolve<IDevRegistry>();
@@ -65,8 +74,10 @@ namespace Realm.Tests.EditMode.Foundation.DevTools
             var registry = new DevRegistry();
             registry.AddCommand("tempo", "muda o tempo", _ => new DevCommandResult("ok"));
 
-            Assert.Throws<InvalidOperationException>(() => registry.AddCommand("TEMPO", "", _ => default));
+            // debug-002: repetido é recusado com diagnóstico, sem exceção; o primeiro continua valendo.
+            registry.AddCommand("TEMPO", "", _ => default);
             Assert.AreEqual(1, registry.Commands.Count);
+            Assert.AreEqual(1, registry.RejectedCommands);
         }
 
         [Test]

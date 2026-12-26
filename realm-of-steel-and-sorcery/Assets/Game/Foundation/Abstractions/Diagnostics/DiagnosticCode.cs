@@ -87,5 +87,8 @@ namespace Realm.Foundation.Abstractions
 
         /// <summary>Ligação de combo da ficha aponta para ação inexistente; omitida (detail = handle da ação).</summary>
         FrameDataLinkUnresolved = 22,
+
+        /// <summary>Comando de dev com nome repetido; o primeiro registro continua valendo.</summary>
+        DevCommandRejected = 23,
     }
 }

@@ -1,7 +1,7 @@
 # Story 002: `AddCommand` registra um comando e o console executa a linha com os argumentos; nome repetido é recusado e nome desconhecido responde "comando desconhecido"
 
 > **Epic**: Debug e balanceamento
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: M
@@ -32,7 +32,7 @@
 
 *Do GDD `design/gdd/debug-e-balanceamento.md` (regra 3) e ADR-007 Key Interfaces, escopo desta story:*
 
-- [ ] `IDevRegistry.AddCommand(nome, ajuda, handler)` registra um comando; executar a linha `nome a b` chama o handler uma vez com os argumentos `[a, b]` e a resposta vai ao histórico do console; um nome repetido é recusado com diagnóstico e o primeiro registro continua valendo; uma linha com nome desconhecido responde "comando desconhecido: <nome>" sem chamar nenhum handler
+- [x] `IDevRegistry.AddCommand(nome, ajuda, handler)` registra um comando; executar a linha `nome a b` chama o handler uma vez com os argumentos `[a, b]` e a resposta vai ao histórico do console; um nome repetido é recusado com diagnóstico e o primeiro registro continua valendo; uma linha com nome desconhecido responde "comando desconhecido: <nome>" sem chamar nenhum handler
 
 ---
 
@@ -90,7 +90,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/DevTools/CommandRegistryTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 493/493 — production/qa/evidence/sprint-007-editmode.xml
 
 ---
 
@@ -98,3 +98,17 @@
 
 - Depends on: `production/epics/debug/story-001-assembly-nucleo-devtools.md`
 - Unlocks: `production/epics/debug/story-003-comando-ajuda.md`, `production/epics/debug/story-008-comando-tempo.md`, `production/epics/debug/story-009-recarregar-valido.md`, `production/epics/debug/story-010-log-de-diagnosticos.md`, `production/epics/debug/story-013-comandos-indisponiveis-fora-de-jogando.md`, `production/epics/debug/story-017-build-final-sem-debug.md`, `production/epics/debug/story-018-interface-do-console.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-26
+**Criteria**: 1/1 passing
+**Test Evidence**: `production/qa/evidence/sprint-007-editmode.xml`
+**Reviewed by**: implementação e revisão pelo Igris no Claude Code (modo autônomo autorizado por Victor). EditMode 493/493.
+
+## Calls beyond the design
+
+- Nome repetido deixa de lançar (comportamento da debug-001) e passa a ser recusado com DiagnosticCode.DevCommandRejected (23); o teste da debug-001 foi atualizado
+- DevRegistry recebe o IDiagnosticSink do escopo de dev (registrado pelo BootstrapInstaller); os testes do instalador registram um no runtime
+- Execução num DevConsole (Console/DevConsole.cs) em vez de um CommandRegistry separado: o registro continua sendo o DevRegistry da debug-001
+- Nomes guardados em minúsculas; o handler recebe uma cópia dos argumentos

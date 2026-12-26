@@ -18,7 +18,7 @@ namespace Realm.Foundation.DevTools
         public void Install(IDevScope scope)
         {
             if (scope == null) throw new ArgumentNullException(nameof(scope));
-            scope.Publish<IDevRegistry>(new DevRegistry());
+            scope.Publish<IDevRegistry>(new DevRegistry(scope.Resolve<IDiagnosticSink>()));
         }
     }
 }
