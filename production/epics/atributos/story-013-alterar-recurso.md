@@ -1,12 +1,12 @@
 # Story 013: alterar(vida, −25) com vida 10 deixa 0 com um único evento de zerou; alterar(vida, +500) com máximo 200 deixa 200
 
 > **Epic**: Atributos, modificadores e recursos
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: M
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: —
+> **Last Updated**: 2026-12-26
 
 ## Context
 
@@ -34,7 +34,7 @@
 
 *Do GDD, AC 9, escopo desta story:*
 
-- [ ] Com vida 10/200, `Alter(vida, −25, fonte, Damage)` devolve `Before` 10, `After` 0 e `Zeroed` verdadeiro, e o flush seguinte entrega um único `ResourceChanged` desse ator e recurso com `Zeroed` verdadeiro; com vida 150/200, `Alter(vida, +500, fonte, Heal)` devolve `After` 200 e `Zeroed` falso; com vida já em 0, um novo `Alter` negativo devolve `Zeroed` falso (zerou é só a transição, decisão do Igris 2026-12-25)
+- [x] Com vida 10/200, `Alter(vida, −25, fonte, Damage)` devolve `Before` 10, `After` 0 e `Zeroed` verdadeiro, e o flush seguinte entrega um único `ResourceChanged` desse ator e recurso com `Zeroed` verdadeiro; com vida 150/200, `Alter(vida, +500, fonte, Heal)` devolve `After` 200 e `Zeroed` falso; com vida já em 0, um novo `Alter` negativo devolve `Zeroed` falso (zerou é só a transição, decisão do Igris 2026-12-25)
 
 ---
 
@@ -94,7 +94,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Core/Attributes/ResourceAlterTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] Created and passing (9 casos)
 
 ---
 
@@ -102,3 +102,18 @@
 
 - Depends on: `production/epics/atributos/story-003-f1-valor-final.md`, `production/epics/estrutura/story-004-canal-fundido-por-chave.md`
 - Unlocks: `production/epics/atributos/story-014-f4-proporcao-ao-mudar-maximo.md`, `production/epics/atributos/story-015-fusao-de-resource-changed.md`, `production/epics/atributos/story-017-modo-deus-set-floor.md`, `production/epics/atributos/story-018-actor-id-velho.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-26
+**Criteria**: ResourceAlterTests: recursos nascem no máximo; vida 10/200 com Alter −25 devolve 10 → 0, Max 200, Zeroed, leitura imediata 0, nada antes do flush e um único ResourceChanged com Zeroed depois; 150 + 500 → 200 sem Zeroed; já em 0, −5 não zera de novo; de 0, +10 dá LeftZero; delta 0 não muda nada; postura segue a mesma regra; ator sem ficha e delta NaN devolvem IsValid falso sem efeito — passing
+**Test Evidence**: `production/qa/evidence/sprint-010-editmode.xml`
+**Reviewed by**: implementação e revisão pelo Igris no Claude Code (modo autônomo autorizado por Victor). EditMode 672/672, Check-Assemblies OK.
+
+## Calls beyond the design
+
+- Construtor novo `AttributeService(catalog, slots, keys, canal)`; o de dois argumentos continua para fichas só de atributos (Get devolve `default` e Alter devolve inválido sem chaves).
+- O canal entra como `StepEventChannel<ResourceChanged>` (o `MergingStepEventChannel` da composição); nesta story o teste usa merge "fica o último", e a função de fusão de verdade é da story 015.
+- O atual guarda o valor sem reaplicar o máximo na leitura; o ajuste quando o máximo muda é da story 014 (F4).
+- `SetFloor` continua pendente e agora aponta para a story 017.
+- `Realm.Tests.EditMode.Core` passou a referenciar `Realm.Foundation.Events` (matriz atualizada).

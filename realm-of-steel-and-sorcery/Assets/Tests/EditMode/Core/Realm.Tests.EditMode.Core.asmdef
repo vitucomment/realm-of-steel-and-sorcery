@@ -6,6 +6,7 @@
         "UnityEditor.TestRunner",
         "Realm.Shared",
         "Realm.Foundation.Abstractions",
+        "Realm.Foundation.Events",
         "Realm.Tests.Support",
         "Realm.Core.Damage",
         "Realm.Core.Attributes",

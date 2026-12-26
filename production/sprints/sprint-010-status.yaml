@@ -75,11 +75,11 @@ stories:
     name: "alterar(vida, −25) com vida 10 deixa 0 com um único zerou; +500 com máximo 200 deixa 200"
     file: "production/epics/atributos/story-013-alterar-recurso.md"
     priority: must-have
-    status: ready-for-dev
+    status: done
     owner: "gameplay-programmer"
     estimate_days: 1
     blocker: ""
-    completed: ""
+    completed: "2026-12-26"
   - id: "dano-008"
     name: "F1 do dano base: 20 × 1,12 × 1,8 contra defesa 4 dá 36"
     file: "production/epics/dano/story-008-f1-dano-base.md"
