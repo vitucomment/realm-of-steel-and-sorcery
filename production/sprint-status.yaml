@@ -21,29 +21,29 @@ stories:
     name: "Um serviço opcional que falha gera aviso no log e o estado chega a Jogando"
     file: "production/epics/bootstrap/story-015-servico-opcional-falha.md"
     priority: must-have
-    status: ready-for-dev
+    status: done
     owner: "engine-programmer"
     estimate_days: 0.5
     blocker: ""
-    completed: ""
+    completed: "2026-12-26"
   - id: "bootstrap-020"
     name: "Um pedido para cena inexistente leva a Erro "Cena desconhecida" sem carregar nada"
     file: "production/epics/bootstrap/story-020-cena-inexistente.md"
     priority: must-have
-    status: ready-for-dev
+    status: done
     owner: "engine-programmer"
     estimate_days: 0.5
     blocker: ""
-    completed: ""
+    completed: "2026-12-26"
   - id: "bootstrap-019"
     name: "Um participante de prontidão que nunca responde leva a Erro aos 10 s (± 1 quadro), com o nome dele no log"
     file: "production/epics/bootstrap/story-019-timeout-de-prontidao.md"
     priority: must-have
-    status: ready-for-dev
+    status: done
     owner: "engine-programmer"
     estimate_days: 0.5
     blocker: ""
-    completed: ""
+    completed: "2026-12-26"
   - id: "bootstrap-016"
     name: "Cargas de 0, 0,3 e 0,5 s transitam em 0,85, 1,15 e 1,35 s sem tela; carga de 0,6 s com tela visível em 0,5 ou 0,55 s a mostra por 1,0 s e transita em 2,35 ou 2,40 s"
     file: "production/epics/bootstrap/story-016-duracao-da-transicao-f2.md"

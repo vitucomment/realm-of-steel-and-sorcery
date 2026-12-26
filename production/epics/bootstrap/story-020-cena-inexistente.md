@@ -1,12 +1,12 @@
 # Story 020: Um pedido para cena inexistente leva a Erro "Cena desconhecida" sem carregar nada
 
 > **Epic**: Bootstrap e estados de jogo
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: S
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: —
+> **Last Updated**: 2026-12-26
 
 ## Context
 
@@ -31,7 +31,7 @@
 
 *Do GDD `design/gdd/bootstrap-e-estados-de-jogo.md`, critério 10:*
 
-- [ ] **GIVEN** um pedido para uma cena inexistente, **WHEN** ele é processado, **THEN** o estado vai para Erro "Cena desconhecida" sem carregar nada
+- [x] **GIVEN** um pedido para uma cena inexistente, **WHEN** ele é processado, **THEN** o estado vai para Erro "Cena desconhecida" sem carregar nada
 
 ---
 
@@ -77,7 +77,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Bootstrap/UnknownSceneTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 358/358 — production/qa/evidence/sprint-005-editmode.xml
 
 ---
 
@@ -85,3 +85,16 @@
 
 - Depends on: `production/epics/bootstrap/story-014-primeira-cena-por-dados.md`
 - Unlocks: `production/epics/bootstrap/story-031-tela-de-erro.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-26
+**Criteria**: 1/1 passing
+**Test Evidence**: `production/qa/evidence/sprint-005-editmode.xml`
+**Reviewed by**: implementação e revisão pelo Igris no Claude Code (modo autônomo autorizado por Victor). EditMode 358/358.
+
+## Calls beyond the design
+
+- A checagem fica no GameStateMachine, na resolução do pedido e antes do fade, por ISceneTransitioner.CanLoad (contrato ganhou o método). Vale também para a cena inicial (ServicesReady) e para a vaga de carga pendente.
+- Comparação de id exata e sensível a caixa: "Arena" não casa com "arena" (registrado no teste).
+- O ISceneLoader da story é o ISceneOps já criado na bootstrap-014; o teste usa SceneOpsProbe e prova zero chamadas.

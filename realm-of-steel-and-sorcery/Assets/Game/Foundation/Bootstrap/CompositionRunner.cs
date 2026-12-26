@@ -41,7 +41,13 @@ namespace Realm.Foundation.Bootstrap
             _log = log ?? throw new ArgumentNullException(nameof(log));
             _transitioner = transitioner;
             _composition = new Composition(log);
+            Warn = log;
+            _composition.Registry.DisposeFailed = (instance, error) =>
+                Warn(Composition.LogPrefix + "Aviso: Dispose de " + instance.GetType().Name + " falhou: " + error.Message);
         }
+
+        /// <summary>Destino dos avisos (nível Warning), como a falha de opcional. Padrão: o log.</summary>
+        public Action<string> Warn { get; set; }
 
         /// <summary>Registro do contexto global; descartar no fim da sessão.</summary>
         public ServiceRegistry Services => _composition.Registry;
@@ -75,7 +81,12 @@ namespace Realm.Foundation.Bootstrap
                 groups[i] = recording.Types;
                 _log(Composition.LogPrefix + "Install " + installers[i].GetType().Name);
                 try { installers[i].Install(recording); }
-                catch (Exception error) { if (!Failed(config.Installers[i], installers[i], error)) return Abort(); }
+                catch (Exception error)
+                {
+                    if (!Failed(config.Installers[i], installers[i], error)) return Abort();
+                    registry.MarkAbsent(recording.Types);
+                    groups[i] = null;
+                }
             }
             _composition.Seal();
 
@@ -84,15 +95,23 @@ namespace Realm.Foundation.Bootstrap
             int mark = registry.CreatedCount;
             for (int i = 0; i < installers.Length; i++)
             {
+                if (groups[i] == null) continue;
+                int groupMark = registry.CreatedCount;
                 try { foreach (Type type in groups[i]) registry.Resolve(type); }
                 catch (Exception error)
                 {
-                    if (Failed(config.Installers[i], installers[i], error)) continue;
+                    if (Failed(config.Installers[i], installers[i], error))
+                    {
+                        registry.DisposeCreatedSince(groupMark);
+                        registry.MarkAbsent(groups[i]);
+                        continue;
+                    }
                     registry.DisposeCreatedSince(mark);
                     return Abort();
                 }
             }
 
+            _composition.Warn = Warn;
             if (devInstallers != null) _composition.InstallDev(devInstallers, registry.Resolve<IDiagnosticSink>());
             FirstScene = InitialSceneSelector.Select(config, InitialScene?.ScenePath, _log);
             Machine.RequestTransition(new TransitionRequest(TransitionReason.ServicesReady, FirstScene));
@@ -105,7 +124,7 @@ namespace Realm.Foundation.Bootstrap
             string name = ServiceName(installer.GetType());
             if (!entry.Required)
             {
-                _log(Composition.LogPrefix + "Aviso: serviço opcional " + name + " falhou: " + error.Message);
+                Warn(Composition.LogPrefix + "Aviso: serviço opcional " + name + " falhou: " + error.Message);
                 return true;
             }
             FailedService = name;

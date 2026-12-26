@@ -9,7 +9,9 @@ namespace Realm.Tests.EditMode.Foundation.Bootstrap
     internal sealed class FakeSceneTransitioner : ISceneTransitioner
     {
         internal readonly List<string> Loads = new List<string>();
+        internal readonly HashSet<string> Unknown = new HashSet<string>();
         public void BeginLoad(string scene) => Loads.Add(scene);
+        public bool CanLoad(string scene) => scene == null || !Unknown.Contains(scene);
     }
 
     internal sealed class FakeQuitter : IApplicationQuitter

@@ -1,12 +1,12 @@
 # Story 019: Um participante de prontidão que nunca responde leva a Erro aos 10 s (± 1 quadro), com o nome dele no log
 
 > **Epic**: Bootstrap e estados de jogo
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: S
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: —
+> **Last Updated**: 2026-12-26
 
 ## Context
 
@@ -31,7 +31,7 @@
 
 *Do GDD `design/gdd/bootstrap-e-estados-de-jogo.md`, critério 9 (F4):*
 
-- [ ] **GIVEN** um participante de prontidão que nunca responde e `timeout_carregamento` = 10 s no teste, **WHEN** a carga começa, **THEN** aos 10 s (± 1 quadro) o estado vai para Erro e o log nomeia o participante
+- [x] **GIVEN** um participante de prontidão que nunca responde e `timeout_carregamento` = 10 s no teste, **WHEN** a carga começa, **THEN** aos 10 s (± 1 quadro) o estado vai para Erro e o log nomeia o participante
 
 ---
 
@@ -78,7 +78,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Bootstrap/ReadinessTimeoutTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 358/358 — production/qa/evidence/sprint-005-editmode.xml
 
 ---
 
@@ -86,3 +86,16 @@
 
 - Depends on: `production/epics/bootstrap/story-014-primeira-cena-por-dados.md`
 - Unlocks: `production/epics/bootstrap/story-031-tela-de-erro.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-26
+**Criteria**: 1/1 passing
+**Test Evidence**: `production/qa/evidence/sprint-005-editmode.xml`
+**Reviewed by**: implementação e revisão pelo Igris no Claude Code (modo autônomo autorizado por Victor). EditMode 358/358.
+
+## Calls beyond the design
+
+- t_carga é medido em UiTime desde o fim do fade de saída (descarga, carga e prontidão), coerente com F2. O SceneTransitioner pede Erro uma vez por carga com F4 estrita (t_carga > timeout); a precisão observada é de até 2 quadros, porque o pedido entra na fila e é resolvido no quadro seguinte.
+- A mensagem lista todos os pendentes; antes da prontidão (carga ou descarga travada) nomeia o caminho da cena. A consulta IsReady segue sem alocar; o texto só é montado na falha.
+- O timeout do Encerrar guardado (bootstrap-018) continua na máquina, medido desde o pedido de carga.

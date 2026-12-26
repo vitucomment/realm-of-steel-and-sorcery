@@ -142,6 +142,14 @@ namespace Realm.Foundation.Bootstrap
 
             TransitionRequest request = _batch[winner];
             GameStateId previous = Current;
+            if (request.Target == GameStateId.Loading && !CanLoad(request.Scene))
+            {
+                // Checagem antes do fade de saída: o jogo nunca carrega uma cena em branco (GDD 59, Edge Cases).
+                Current = GameStateId.Error;
+                ErrorMessage = UnknownScene(request.Scene);
+                _diagnostics.Report(DiagnosticCode.TransitionRejected, ActorId.None, request.DiagnosticDetail);
+                return TransitionReason.Failure;
+            }
             Current = request.Target;
             if (Current == GameStateId.Error) ErrorMessage = request.Message;
             if (Current == GameStateId.Loading) BeginLoad(request.Scene);
@@ -210,6 +218,14 @@ namespace Realm.Foundation.Bootstrap
                 ErrorMessage = finished.Message;
                 return TransitionReason.Failure;
             }
+            if (_hasPendingLoad && !CanLoad(_pendingLoad.Scene))
+            {
+                _hasPendingLoad = false;
+                Current = GameStateId.Error;
+                ErrorMessage = UnknownScene(_pendingLoad.Scene);
+                _pendingLoad = default;
+                return TransitionReason.Failure;
+            }
             if (_hasPendingLoad)
             {
                 // A nova carga começa no mesmo ponto da fila, sem passar por Jogando.
@@ -221,6 +237,10 @@ namespace Realm.Foundation.Bootstrap
             Current = GameStateId.Playing;
             return TransitionReason.LoadComplete;
         }
+
+        private bool CanLoad(string scene) => _transitioner == null || _transitioner.CanLoad(scene);
+
+        private static string UnknownScene(string scene) => "Cena desconhecida: " + (scene ?? string.Empty);
 
         private void BeginLoad(string scene)
         {

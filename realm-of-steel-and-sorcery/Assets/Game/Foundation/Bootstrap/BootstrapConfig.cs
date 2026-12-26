@@ -53,6 +53,9 @@ namespace Realm.Foundation.Bootstrap
             return null;
         }
 
+        /// <summary>Só para testes: timeout_carregamento.</summary>
+        internal void SetLoadTimeout(float seconds) => _loadTimeoutSeconds = seconds;
+
         /// <summary>Só para testes e para o gerador de assets do Editor.</summary>
         internal void SetScenes(SceneEntry[] scenes, string initialScene)
         {

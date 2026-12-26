@@ -50,6 +50,7 @@ namespace Realm.Foundation.Bootstrap
             ISceneOps ops = _sceneOps ?? new UnitySceneOps();
             var runner = new CompositionRunner(_config, message => Debug.Log(message, this), r =>
                 _transitioner = new SceneTransitioner(_config, r.Services.Resolve<IGameClock>(), r.Machine, ops, r.Services));
+            runner.Warn = message => Debug.LogWarning(message, this);
             _services = runner.Services;
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
 #if UNITY_EDITOR

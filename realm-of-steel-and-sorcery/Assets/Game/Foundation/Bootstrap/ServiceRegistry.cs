@@ -17,6 +17,10 @@ namespace Realm.Foundation.Bootstrap
         private readonly List<Type> _resolving = new List<Type>();
         private readonly List<object> _created = new List<object>();
         private readonly List<Type> _order = new List<Type>();
+        private readonly HashSet<Type> _absent = new HashSet<Type>();
+
+        /// <summary>Recebe falhas de Dispose; sem ele, a primeira falha é relançada depois de descartar todos.</summary>
+        public Action<object, Exception> DisposeFailed { get; set; }
         private bool _disposed;
         private readonly ServiceRegistry _parent;
 
@@ -64,6 +68,7 @@ namespace Realm.Foundation.Bootstrap
         {
             if (_disposed) throw new ObjectDisposedException(nameof(ServiceRegistry));
             if (_instances.TryGetValue(type, out object existing)) return existing;
+            if (_absent.Contains(type)) return null;
             if (!_factories.TryGetValue(type, out var factory))
             {
                 if (_parent != null) return _parent.Resolve(type);
@@ -90,6 +95,7 @@ namespace Realm.Foundation.Bootstrap
         /// <summary>Descarta, em ordem inversa, as instâncias criadas a partir de <paramref name="mark"/> e as esquece.</summary>
         internal void DisposeCreatedSince(int mark)
         {
+            Exception first = null;
             for (int i = _created.Count - 1; i >= mark; i--)
             {
                 object instance = _created[i];
@@ -97,7 +103,24 @@ namespace Realm.Foundation.Bootstrap
                 var keys = new List<Type>();
                 foreach (var pair in _instances) if (ReferenceEquals(pair.Value, instance)) keys.Add(pair.Key);
                 foreach (Type key in keys) _instances.Remove(key);
-                (instance as IDisposable)?.Dispose();
+                try { (instance as IDisposable)?.Dispose(); }
+                catch (Exception error)
+                {
+                    if (DisposeFailed != null) DisposeFailed(instance, error);
+                    else first ??= error;
+                }
+            }
+            if (first != null) throw first;
+        }
+
+        /// <summary>Marca tipos de um opcional que falhou como ausentes: Resolve passa a devolver nulo.</summary>
+        internal void MarkAbsent(IEnumerable<Type> types)
+        {
+            foreach (Type type in types)
+            {
+                _factories.Remove(type);
+                _instances.Remove(type);
+                _absent.Add(type);
             }
         }
 

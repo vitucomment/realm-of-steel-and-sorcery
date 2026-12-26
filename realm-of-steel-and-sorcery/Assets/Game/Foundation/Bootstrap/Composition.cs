@@ -36,6 +36,9 @@ namespace Realm.Foundation.Bootstrap
 
         private readonly Action<string> _log;
 
+        /// <summary>Destino dos avisos (nível Warning). Padrão: o mesmo do log.</summary>
+        public Action<string> Warn { get; set; }
+
         /// <summary>Cria a composição com o destino do log de ordem.</summary>
         public Composition(Action<string> log) : this(log, new ServiceRegistry()) { }
 
@@ -102,7 +105,7 @@ namespace Realm.Foundation.Bootstrap
                 catch (Exception error)
                 {
                     diagnostics.Report(DiagnosticCode.DevInstallerFailed, ActorId.None, entry.Order);
-                    _log(LogPrefix + "DevInstall falhou " + entry.Type?.Name + ": " + error.Message);
+                    (Warn ?? _log)(LogPrefix + "DevInstall falhou " + entry.Type?.Name + ": " + error.Message);
                 }
             }
             scope.Close();

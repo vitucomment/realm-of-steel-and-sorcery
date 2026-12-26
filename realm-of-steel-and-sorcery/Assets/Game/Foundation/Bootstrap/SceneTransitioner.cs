@@ -25,6 +25,8 @@ namespace Realm.Foundation.Bootstrap
         private string _targetPath;
         private ISceneOperation _operation;
         private IReadOnlyList<IReadinessParticipant> _participants = None;
+        private double _loadStart;
+        private bool _timedOut;
 
         /// <summary>Cria o transicionador da composição.</summary>
         public SceneTransitioner(BootstrapConfig config, IGameClock clock, IGameState state, ISceneOps ops, ServiceRegistry services)
@@ -43,14 +45,17 @@ namespace Realm.Foundation.Bootstrap
         public bool IsBusy => _phase != Phase.Idle;
 
         /// <inheritdoc/>
+        public bool CanLoad(string scene) => !string.IsNullOrEmpty(scene) && !string.IsNullOrEmpty(_config.PathOf(scene));
+
+        /// <inheritdoc/>
         public void BeginLoad(string scene)
         {
             _targetPath = _config.PathOf(scene);
             if (string.IsNullOrEmpty(_targetPath))
             {
-                // Tratamento completo de cena inexistente: bootstrap-020.
+                // A máquina já recusa cena desconhecida antes do fade (bootstrap-020); isto só protege chamadas diretas.
                 _phase = Phase.Idle;
-                _state.RequestTransition(TransitionRequest.Fail("Cena inexistente: " + scene));
+                _state.RequestTransition(TransitionRequest.Fail("Cena desconhecida: " + scene));
                 return;
             }
             Enter(Phase.FadeOut);
@@ -63,6 +68,8 @@ namespace Realm.Foundation.Bootstrap
             {
                 case Phase.FadeOut:
                     if (Elapsed < _config.FadeOutSeconds) return;
+                    _loadStart = _clock.UiTime;
+                    _timedOut = false;
                     if (CurrentScenePath != null)
                     {
                         _operation = _ops.Unload(CurrentScenePath);
@@ -74,16 +81,25 @@ namespace Realm.Foundation.Bootstrap
                     return;
                 case Phase.Unloading:
                     if (_operation == null || _operation.IsDone) StartLoad();
+                    else CheckTimeout();
                     return;
                 case Phase.Loading:
-                    if (!_operation.IsDone) return;
+                    if (!_operation.IsDone)
+                    {
+                        CheckTimeout();
+                        return;
+                    }
                     CurrentScenePath = _targetPath;
                     _participants = _ops.Activate(_targetPath, _services) ?? None;
                     Enter(Phase.Readiness);
                     goto case Phase.Readiness;
                 case Phase.Readiness:
                     for (int i = 0; i < _participants.Count; i++)
-                        if (!_participants[i].IsReady) return;
+                    {
+                        if (_participants[i].IsReady) continue;
+                        CheckTimeout();
+                        return;
+                    }
                     Enter(Phase.FadeIn);
                     return;
                 case Phase.FadeIn:
@@ -95,6 +111,30 @@ namespace Realm.Foundation.Bootstrap
         }
 
         private double Elapsed => _clock.UiTime - _phaseStart;
+
+        /// <summary>t_carga: tempo real desde o fim do fade de saída (descarga, carga e prontidão; GDD 59 F2 e F4).</summary>
+        public double LoadSeconds => _clock.UiTime - _loadStart;
+
+        // F4: falha_carga = t_carga > timeout_carregamento. O Erro entra pela fila, uma vez por carga.
+        private void CheckTimeout()
+        {
+            if (_timedOut || !(LoadSeconds > _config.LoadTimeoutSeconds)) return;
+            _timedOut = true;
+            _state.RequestTransition(TransitionRequest.Fail("Carregamento não concluído: " + PendingNames()));
+        }
+
+        private string PendingNames()
+        {
+            if (_phase != Phase.Readiness) return _targetPath;
+            var names = new System.Text.StringBuilder();
+            for (int i = 0; i < _participants.Count; i++)
+            {
+                if (_participants[i].IsReady) continue;
+                if (names.Length > 0) names.Append(", ");
+                names.Append(_participants[i].ParticipantName);
+            }
+            return names.ToString();
+        }
 
         private void StartLoad()
         {

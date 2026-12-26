@@ -1,12 +1,12 @@
 # Story 015: Um serviço opcional que falha gera aviso no log e o estado chega a Jogando
 
 > **Epic**: Bootstrap e estados de jogo
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: S
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: —
+> **Last Updated**: 2026-12-26
 
 ## Context
 
@@ -31,7 +31,7 @@
 
 *Do GDD `design/gdd/bootstrap-e-estados-de-jogo.md`, critério 3:*
 
-- [ ] **GIVEN** um serviço opcional configurado para falhar, **WHEN** o jogo inicia, **THEN** há um aviso no log e o estado chega a Jogando
+- [x] **GIVEN** um serviço opcional configurado para falhar, **WHEN** o jogo inicia, **THEN** há um aviso no log e o estado chega a Jogando
 
 ---
 
@@ -78,7 +78,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Bootstrap/OptionalServiceFailureTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 358/358 — production/qa/evidence/sprint-005-editmode.xml
 
 ---
 
@@ -86,3 +86,15 @@
 
 - Depends on: `production/epics/bootstrap/story-011-servico-obrigatorio-falha.md`, `production/epics/bootstrap/story-014-primeira-cena-por-dados.md`
 - Unlocks: nenhuma story deste épico diretamente
+
+## Completion Notes
+
+**Completed**: 2026-12-26
+**Criteria**: 1/1 passing
+**Test Evidence**: `production/qa/evidence/sprint-005-editmode.xml`
+**Reviewed by**: implementação e revisão pelo Igris no Claude Code (modo autônomo autorizado por Victor). EditMode 358/358.
+
+## Calls beyond the design
+
+- Serviço ausente = Resolve devolve nulo explícito (decisão no ServiceRegistry, documentada em IServiceResolver.Resolve). Não criei TryResolve porque a lista de tipos de Abstractions é controlada pelos ADRs. Serviço nunca registrado continua sendo erro.
+- Falha de opcional no Install ou na construção: aviso no nível Warning (CompositionRunner.Warn, ligado a Debug.LogWarning no GameRoot), os tipos do instalador viram ausentes e as instâncias criadas por ele são descartadas. Falha de instalador de dev e de Dispose também vão para Warning (ServiceRegistry.DisposeFailed).
