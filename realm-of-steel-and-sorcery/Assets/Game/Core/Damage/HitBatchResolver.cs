@@ -18,6 +18,7 @@ namespace Realm.Core.Damage
         private readonly IPostureStage _posture;
         private readonly IStatusEffectStage _status;
         private readonly IImpactStage _impact;
+        private readonly DamageStage _damage;
         private int _count;
 
         /// <summary>
@@ -25,7 +26,15 @@ namespace Realm.Core.Damage
         /// opcional (VS); os outros três são obrigatórios.
         /// </summary>
         public HitBatchResolver(int capacity, IActionArbiter arbiter, IDefenseStage defense, IPostureStage posture, IStatusEffectStage status, IImpactStage impact)
+            : this(capacity, arbiter, defense, null, posture, status, impact)
         {
+        }
+
+        /// <summary>Cria o resolvedor com o estágio 3 (dano, story dano-008). Com <paramref name="damage"/> nulo o dano fica 0.</summary>
+        public HitBatchResolver(int capacity, IActionArbiter arbiter, IDefenseStage defense, DamageStage damage,
+            IPostureStage posture, IStatusEffectStage status, IImpactStage impact)
+        {
+            _damage = damage;
             if (capacity <= 0) throw new ArgumentOutOfRangeException(nameof(capacity));
             _arbiter = arbiter ?? throw new ArgumentNullException(nameof(arbiter));
             _defense = defense ?? throw new ArgumentNullException(nameof(defense));
@@ -79,19 +88,24 @@ namespace Realm.Core.Damage
             if (!noDefense && !packet.Has(HitPacketFlags.Unblockable)
                 && _defense.Resolve(in packet, in soFar, out defense) == StageVerdict.Stop)
                 return new HitResult(in defense, default, default, default, 0, default, HitResultFlags.None);
-            soFar = new HitResult(in defense, default, default, default, 0, default, HitResultFlags.None);
+
+            // Estágio 3: F1 com os atributos lidos agora; a vida é escrita por IResourceWriter.Alter (ADR-001, ADR-008).
+            int damage = 0;
+            DamageTerms terms = default;
+            if (_damage != null) damage = _damage.Resolve(in packet, in defense, out terms, out _);
+            soFar = new HitResult(in defense, default, default, default, damage, in terms, HitResultFlags.None);
 
             if (_posture.Resolve(in packet, in soFar, out PostureOutcome posture) == StageVerdict.Stop)
-                return new HitResult(in defense, in posture, default, default, 0, default, HitResultFlags.None);
-            soFar = new HitResult(in defense, in posture, default, default, 0, default, HitResultFlags.None);
+                return new HitResult(in defense, in posture, default, default, damage, in terms, HitResultFlags.None);
+            soFar = new HitResult(in defense, in posture, default, default, damage, in terms, HitResultFlags.None);
 
             StatusOutcome status = default;
             if (_status != null && _status.Resolve(in packet, in soFar, out status) == StageVerdict.Stop)
-                return new HitResult(in defense, in posture, in status, default, 0, default, HitResultFlags.None);
-            soFar = new HitResult(in defense, in posture, in status, default, 0, default, HitResultFlags.None);
+                return new HitResult(in defense, in posture, in status, default, damage, in terms, HitResultFlags.None);
+            soFar = new HitResult(in defense, in posture, in status, default, damage, in terms, HitResultFlags.None);
 
             _impact.Resolve(in packet, in soFar, out ImpactOutcome impact);
-            return new HitResult(in defense, in posture, in status, in impact, 0, default, HitResultFlags.None);
+            return new HitResult(in defense, in posture, in status, in impact, damage, in terms, HitResultFlags.None);
         }
     }
 }

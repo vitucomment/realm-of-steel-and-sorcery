@@ -9,6 +9,7 @@ namespace Realm.Tests.EditMode.Core.Damage.Fakes
     {
         internal readonly HashSet<ActorId> Invulnerable = new HashSet<ActorId>();
         internal readonly List<ActorId> InvulnerableQueries = new List<ActorId>();
+        internal readonly Dictionary<ActorId, CombatState> States = new Dictionary<ActorId, CombatState>();
 
         public bool IsInvulnerable(ActorId actor)
         {
@@ -16,7 +17,7 @@ namespace Realm.Tests.EditMode.Core.Damage.Fakes
             return Invulnerable.Contains(actor);
         }
 
-        public CombatState GetState(ActorId actor) => CombatState.Free;
+        public CombatState GetState(ActorId actor) => States.TryGetValue(actor, out CombatState s) ? s : CombatState.Free;
         public ActionId GetCurrentAction(ActorId actor) => default;
         public int GetReferenceFrame(ActorId actor) => 0;
         public bool IsWindowActive(ActorId actor, WindowKind kind) => false;

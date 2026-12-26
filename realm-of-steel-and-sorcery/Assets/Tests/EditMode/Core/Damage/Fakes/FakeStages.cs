@@ -9,12 +9,13 @@ namespace Realm.Tests.EditMode.Core.Damage.Fakes
         internal readonly List<uint> DefenseOrder = new List<uint>();
         internal readonly List<string> Calls = new List<string>();
         internal StageVerdict DefenseVerdict = StageVerdict.Continue;
+        internal DefenseOutcome DefenseResult = DefenseOutcome.NoDefense;
 
         public StageVerdict Resolve(in HitPacket p, in HitResult soFar, out DefenseOutcome o)
         {
             DefenseOrder.Add(p.HitId);
             Calls.Add("defesa");
-            o = DefenseOutcome.NoDefense;
+            o = DefenseResult;
             return DefenseVerdict;
         }
 

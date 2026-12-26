@@ -1,12 +1,12 @@
 # Story 008: Com dano_atk 20, mult_dano_fisico 1,12, golpe forte 1,8, defesa 4 e resistência 0, o dano final é 36
 
 > **Epic**: Dano e pipeline de acerto
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: M
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: —
+> **Last Updated**: 2026-12-26
 
 ## Context
 
@@ -33,7 +33,7 @@
 
 *Do GDD 15, Acceptance Criteria 1:*
 
-- [ ] **GIVEN** atacante com `dano_fisico` 20 e `mult_dano_fisico` 1,12, golpe físico com `mult_golpe` 1,8, alvo com `defesa_fisica` 4 e resistência física 0, sem ponto fraco, contra ou quebra, sem bloqueio, **WHEN** o lote resolve o acerto, **THEN** o dano final é 36 e o `IResourceWriter` falso recebe `Alter(alvo, vida, −36, …, ResourceWriteReason.Damage)`
+- [x] **GIVEN** atacante com `dano_fisico` 20 e `mult_dano_fisico` 1,12, golpe físico com `mult_golpe` 1,8, alvo com `defesa_fisica` 4 e resistência física 0, sem ponto fraco, contra ou quebra, sem bloqueio, **WHEN** o lote resolve o acerto, **THEN** o dano final é 36 e o `IResourceWriter` falso recebe `Alter(alvo, vida, −36, …, ResourceWriteReason.Damage)`
 
 ---
 
@@ -88,7 +88,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Core/Damage/DamageFormulaTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] Created and passing (12 casos)
 
 ---
 
@@ -96,3 +96,19 @@
 
 - Depends on: `production/epics/dano/story-003-invencivel-encerra-o-acerto.md`, `production/epics/atributos/` (`IAttributeReader`, `IResourceWriter`, `ResourceChange` e a F3 de resistência)
 - Unlocks: `production/epics/dano/story-009-f1-ponto-fraco-e-contra.md`, `production/epics/dano/story-010-f1-piso-e-imunidade.md`, `production/epics/dano/story-011-ambiente-sem-atacante.md`, `production/epics/dano/story-012-dano-atk-zero-com-aviso.md`, `production/epics/dano/story-014-mesmo-dano-para-jogador-e-inimigo.md`, `production/epics/dano/story-017-morte-no-lote.md`, `production/epics/dano/story-022-ajustes-do-dano-por-dados.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-26
+**Criteria**: DamageFormulaTests: caso do GDD dá 36 (bruto 40,32; após defesa 36,32) e o IResourceWriter falso recebe Alter(alvo, vida, −36, Damage), com os termos no HitResult; arredondamento meio para longe do zero (36,5 → 37; 2,5 → 3); bloqueio 0,2 → 7; tipo não físico ignora a defesa (40); resistência −0,5 → 54; atributos lidos na resolução (mudar entre lotes muda o resultado); postura quebrada × 1,5 → 56; alvo imune → 0 sem escrita; mínimo 1; ambiente usa o dano do pacote; tipo desconhecido não causa dano — passing
+**Test Evidence**: `production/qa/evidence/sprint-010-editmode.xml`
+**Reviewed by**: implementação e revisão pelo Igris no Claude Code (modo autônomo autorizado por Victor). EditMode 684/684, Check-Assemblies OK.
+
+## Calls beyond the design
+
+- `DamageStage` é uma classe do estágio 3 injetada num construtor novo do `HitBatchResolver` (entre defesa e postura); o construtor antigo continua, sem dano.
+- `IDamageTypeTable` (handle do pacote → físico ou não, e elemento) é a interface para os tipos de dano do catálogo; a implementação sobre o catálogo fica para quando a arena montar o pipeline.
+- A resistência vem de `IAttributeReader.GetDamageTakenMultiplier(alvo, elemento)`, lido como `1 − resist`. **Atenção:** no `AttributeService` real esse método ainda lança "pendente atributos-010", e a atributos-010 saiu do sprint 10. Ela precisa entrar antes do trecho 5 do M1 (dano na arena).
+- Atacante com slot ≤ 0 (ambiente ou `None`) usa `HitPacket.BaseDamage` com mult_tipo_atk 1.
+- `mult_situacao` aqui só tem a quebra; ponto fraco e contra são das stories 009 e 013. O `ResourceChange` devolvido ainda não decide a morte (épico dano, stories seguintes).
+- A escrita de vida usa `SourceId` padrão; a fonte do golpe entra quando o log do Debug (story 025) precisar.

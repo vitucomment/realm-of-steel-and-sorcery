@@ -84,8 +84,8 @@ stories:
     name: "F1 do dano base: 20 × 1,12 × 1,8 contra defesa 4 dá 36"
     file: "production/epics/dano/story-008-f1-dano-base.md"
     priority: should-have
-    status: ready-for-dev
+    status: done
     owner: "gameplay-programmer"
     estimate_days: 1
     blocker: ""
-    completed: ""
+    completed: "2026-12-26"
