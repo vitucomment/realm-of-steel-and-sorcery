@@ -9,83 +9,83 @@
 #   done           ↔  Complete
 #   blocked        ↔  Blocked
 
-sprint: 5
-goal: "Fechar os caminhos de falha, tempo e encerramento do Bootstrap e povoar a arena na ordem da lista."
+sprint: 6
+goal: "Abrir os primeiros módulos do Core do M1: catálogo para dados de módulo, assemblies de Atributos, Dano, Frame data, Input e núcleo do DevTools."
 start: "2026-12-26"
 end: "2027-01-08"
 generated: "2026-12-26"
 updated: "2026-12-26"
 
 stories:
-  - id: "bootstrap-015"
-    name: "Um serviço opcional que falha gera aviso no log e o estado chega a Jogando"
-    file: "production/epics/bootstrap/story-015-servico-opcional-falha.md"
+  - id: "catalogo-006"
+    name: "Módulo sem engine lê os dados da sua definição por IDataCatalog<T>, a partir de uma cópia imutável montada no boot"
+    file: "production/epics/catalogo/story-006-data-catalog-padrao-authoring.md"
     priority: must-have
-    status: done
-    owner: "engine-programmer"
-    estimate_days: 0.5
-    blocker: ""
-    completed: "2026-12-26"
-  - id: "bootstrap-020"
-    name: "Um pedido para cena inexistente leva a Erro "Cena desconhecida" sem carregar nada"
-    file: "production/epics/bootstrap/story-020-cena-inexistente.md"
-    priority: must-have
-    status: done
-    owner: "engine-programmer"
-    estimate_days: 0.5
-    blocker: ""
-    completed: "2026-12-26"
-  - id: "bootstrap-019"
-    name: "Um participante de prontidão que nunca responde leva a Erro aos 10 s (± 1 quadro), com o nome dele no log"
-    file: "production/epics/bootstrap/story-019-timeout-de-prontidao.md"
-    priority: must-have
-    status: done
-    owner: "engine-programmer"
-    estimate_days: 0.5
-    blocker: ""
-    completed: "2026-12-26"
-  - id: "bootstrap-016"
-    name: "Cargas de 0, 0,3 e 0,5 s transitam em 0,85, 1,15 e 1,35 s sem tela; carga de 0,6 s com tela visível em 0,5 ou 0,55 s a mostra por 1,0 s e transita em 2,35 ou 2,40 s"
-    file: "production/epics/bootstrap/story-016-duracao-da-transicao-f2.md"
-    priority: must-have
-    status: done
+    status: ready-for-dev
     owner: "engine-programmer"
     estimate_days: 1
     blocker: ""
-    completed: "2026-12-26"
-  - id: "bootstrap-021"
-    name: "Com um ouvinte de encerramento de 10 s e timeout_encerramento = 5 s, o processo fecha aos 5 s (± 1 quadro)"
-    file: "production/epics/bootstrap/story-021-encerrar-com-timeout-dos-ouvintes.md"
+    completed: ""
+  - id: "catalogo-007"
+    name: "Em build de desenvolvimento, alterar um campo de definição em tempo de jogo é recusado com erro no log"
+    file: "production/epics/catalogo/story-007-alteracao-em-jogo-recusada.md"
     priority: must-have
-    status: done
+    status: ready-for-dev
     owner: "engine-programmer"
+    estimate_days: 1
+    blocker: ""
+    completed: ""
+  - id: "catalogo-008"
+    name: "Validação retorna erro 'ID duplicado' com os dois caminhos de arquivo"
+    file: "production/epics/catalogo/story-008-validacao-id-duplicado.md"
+    priority: must-have
+    status: ready-for-dev
+    owner: "engine-programmer"
+    estimate_days: 1
+    blocker: ""
+    completed: ""
+  - id: "debug-001"
+    name: "O assembly `Realm.Foundation.DevTools` existe só em Editor e build de desenvolvimento, sempre linkado, e o `DevToolsInstaller` (Order 0) registra o `IDevRegistry`"
+    file: "production/epics/debug/story-001-assembly-nucleo-devtools.md"
+    priority: must-have
+    status: ready-for-dev
+    owner: "tools-programmer"
     estimate_days: 0.5
     blocker: ""
-    completed: "2026-12-26"
-  - id: "bootstrap-022"
-    name: "Na tela de derrota, "continuar" em 1,0 s é ignorado, em 1,6 s começa a recarga, e sem aperto a recarga começa em 2,5 s"
-    file: "production/epics/bootstrap/story-022-derrota-e-continuar-f3.md"
+    completed: ""
+  - id: "dano-001"
+    name: "HitPacket, HitResult e as saídas de estágio são readonly struct unmanaged em Realm.Core.Damage, assembly sem engine que passa na verificação da matriz"
+    file: "production/epics/dano/story-001-tipos-do-lote-e-assembly.md"
     priority: must-have
-    status: done
-    owner: "engine-programmer"
+    status: ready-for-dev
+    owner: "gameplay-programmer"
+    estimate_days: 0.5
+    blocker: ""
+    completed: ""
+  - id: "atributos-001"
+    name: "Assemblies de leitura e escrita, com o serviço interno inalcançável pelo leitor"
+    file: "production/epics/atributos/story-001-assemblies-leitura-e-escrita.md"
+    priority: must-have
+    status: ready-for-dev
+    owner: "gameplay-programmer"
     estimate_days: 1
     blocker: ""
-    completed: "2026-12-26"
-  - id: "atores-013"
-    name: "A população inicial é aplicada num passo 0 antes do primeiro Tick, com slots na ordem da lista da arena, qualquer que seja a ordem de término das cargas"
-    file: "production/epics/atores/story-013-populacao-inicial-na-ordem-da-lista.md"
+    completed: ""
+  - id: "frame-data-001"
+    name: "Na montagem, o DTO ActionFrameData vira uma ficha de runtime imutável com janelas ordenadas, bitmask e ligações resolvidas"
+    file: "production/epics/frame-data/story-001-ficha-de-runtime-imutavel.md"
     priority: must-have
-    status: done
-    owner: "engine-programmer"
+    status: ready-for-dev
+    owner: "gameplay-programmer"
     estimate_days: 1
     blocker: ""
-    completed: "2026-12-26"
-  - id: "bootstrap-024"
-    name: "O GameTimeBridge é o único escritor de velocidade e pausa em VFX Graph, ParticleSystem, PlayableDirector e áudio de mundo, a cada quadro"
-    file: "production/epics/bootstrap/story-024-game-time-bridge.md"
+    completed: ""
+  - id: "input-001"
+    name: "O asset de ações do projeto tem os mapas gameplay, ui, sistema e debug e os esquemas Teclado+Mouse e Controle com os padrões da regra 7, e a classe gerada compila em Realm.Core.Input com o assembly do Input System verificado no 6.7"
+    file: "production/epics/input/story-001-asset-de-acoes-e-assembly-do-input.md"
     priority: must-have
-    status: done
-    owner: "engine-programmer"
-    estimate_days: 1.5
+    status: ready-for-dev
+    owner: "gameplay-programmer"
+    estimate_days: 1
     blocker: ""
-    completed: "2026-12-26"
+    completed: ""
