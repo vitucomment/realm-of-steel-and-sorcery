@@ -90,5 +90,8 @@ namespace Realm.Foundation.Abstractions
 
         /// <summary>Comando de dev com nome repetido; o primeiro registro continua valendo.</summary>
         DevCommandRejected = 23,
+
+        /// <summary>Definição do Input ausente do catálogo (detail = handle pedido); sem constante de reserva.</summary>
+        InputDefinitionMissing = 24,
     }
 }

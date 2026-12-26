@@ -12,6 +12,8 @@
         "Realm.Core.Attributes.Writing",
         "Realm.Core.FrameData",
         "Realm.Core.Input",
+        "Realm.Core.Input.Authoring",
+        "Realm.Foundation.Catalog",
         "Unity.InputSystem"
     ],
     "includePlatforms": [

@@ -75,11 +75,11 @@ stories:
     name: "Limiares, tempos e a tabela gesto → pedido controle.guerreiro vêm da definição de dados do Input no Catálogo, com os padrões do GDD e nenhum valor de ajuste fixo no código"
     file: "production/epics/input/story-002-definicao-de-dados-do-input.md"
     priority: must-have
-    status: ready-for-dev
+    status: done
     owner: "gameplay-programmer"
     estimate_days: 1
     blocker: ""
-    completed: ""
+    completed: "2026-12-26"
   - id: "input-003"
     name: "Cada borda gravada por callback com ctx.time é consumida uma única vez, pelo primeiro passo cujo fim em tempo real é maior ou igual ao seu carimbo, com 0, 1 ou vários passos no quadro"
     file: "production/epics/input/story-003-buffer-de-bordas-por-passo.md"

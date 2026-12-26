@@ -1,12 +1,12 @@
 # Story 002: Limiares, tempos e a tabela gesto → pedido controle.guerreiro vêm da definição de dados do Input no Catálogo, com os padrões do GDD e nenhum valor de ajuste fixo no código
 
 > **Epic**: Input e controlador do jogador
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Core
 > **Type**: Config/Data
 > **Estimate**: M
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: —
+> **Last Updated**: 2026-12-26
 
 ## Context
 
@@ -32,7 +32,7 @@
 
 *Do GDD 1 (regra 7 e Tuning Knobs), escopo desta story:*
 
-- [ ] O Input lê da definição de dados `zona_morta` 0.15, `zona_externa` 0.05, `intensidade_andar` 0.5, `t_segurar` 0.25 s, `limiar_atividade` 0.3, `escala_vibracao` 1.0, `vibracao_max` 0.8, `duracao_max_vibracao` 0.5 s e `alternar_correr` falso, e da definição `controle.guerreiro` a tabela ação de input → gesto → pedido da regra 7; trocar um valor na definição muda o comportamento sem recompilar, e nenhum desses números aparece como literal no código do módulo
+- [x] O Input lê da definição de dados `zona_morta` 0.15, `zona_externa` 0.05, `intensidade_andar` 0.5, `t_segurar` 0.25 s, `limiar_atividade` 0.3, `escala_vibracao` 1.0, `vibracao_max` 0.8, `duracao_max_vibracao` 0.5 s e `alternar_correr` falso, e da definição `controle.guerreiro` a tabela ação de input → gesto → pedido da regra 7; trocar um valor na definição muda o comportamento sem recompilar, e nenhum desses números aparece como literal no código do módulo
 
 ---
 
@@ -91,7 +91,7 @@
 **Required evidence**:
 - Config/Data: smoke check em `production/qa/smoke-[data].md`; `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Core/Input/InputDefinitionTests.cs` must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 499/499 — production/qa/evidence/sprint-007-editmode.xml
 
 ---
 
@@ -99,3 +99,16 @@
 
 - Depends on: `production/epics/input/story-001-asset-de-acoes-e-assembly-do-input.md`; consulta por ID e padrão de definição do épico catalogo (`production/epics/catalogo/`)
 - Unlocks: `production/epics/input/story-005-zona-morta-radial-f1.md`, `production/epics/input/story-006-movimento-pelo-teclado-f4.md`, `production/epics/input/story-010-toque-sem-segurar-no-quadro-do-aperto.md`, `production/epics/input/story-011-defesa-aperto-segurar-soltar.md`, `production/epics/input/story-016-troca-automatica-de-esquema.md`, `production/epics/input/story-019-vibracao-escala-teto-e-pausa.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-26
+**Criteria**: Ajustes e controle.guerreiro lidos da definição (input.ajustes, controle.guerreiro em Assets/Content/Definitions); fixture alterada lida sem recompilar; varredura sem literais; smoke production/qa/smoke-2026-12-26.md passing
+**Test Evidence**: `production/qa/evidence/sprint-007-editmode.xml`
+**Reviewed by**: implementação e revisão pelo Igris no Claude Code (modo autônomo autorizado por Victor). EditMode 499/499.
+
+## Calls beyond the design
+
+- Realm.Core.Input.Authoring criado (ADR-007: SO de definição fora do módulo), linha na matriz
+- Definição ausente reporta DiagnosticCode.InputDefinitionMissing=24 e deixa a parte nula, sem constante de reserva
+- Slots 1–4 na categoria Skill; Interagir na categoria None até o GDD 22 definir
