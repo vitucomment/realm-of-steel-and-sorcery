@@ -20,6 +20,7 @@ namespace Realm.Foundation.Bootstrap
         private SimulationLoop _loop;
         private LateFrameOrchestrator _late;
         private FocusPauseAdapter _focus;
+        private ShutdownSequence _shutdown;
         private SceneTransitioner _transitioner;
         private ISceneOps _sceneOps;
 
@@ -67,6 +68,9 @@ namespace Realm.Foundation.Bootstrap
             _loop = _services.Resolve<SimulationLoop>();
             _late = _services.Resolve<LateFrameOrchestrator>();
             _focus = new FocusPauseAdapter(_services.Resolve<IGameClock>(), _machine, _config);
+            _services.Resolve<ApplicationQuitAdapter>().Attach(_machine);
+            _shutdown = _services.Resolve<ShutdownSequence>();
+            _shutdown.Log = message => Debug.LogWarning(message, this);
             if (!ok) Debug.LogError("[Bootstrap] Falha ao iniciar: " + runner.FailedService, this);
         }
 
@@ -74,6 +78,7 @@ namespace Realm.Foundation.Bootstrap
         {
             _machine.ResolvePending();
             _transitioner?.Tick();
+            _shutdown.Tick();
             _loop.Advance(Time.unscaledDeltaTime);
         }
 

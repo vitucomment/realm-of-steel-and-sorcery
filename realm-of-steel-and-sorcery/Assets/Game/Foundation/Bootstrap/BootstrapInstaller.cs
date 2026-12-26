@@ -1,5 +1,4 @@
 using Realm.Foundation.Abstractions;
-using UnityEngine;
 using UnityEngine.Scripting;
 
 namespace Realm.Foundation.Bootstrap
@@ -20,13 +19,18 @@ namespace Realm.Foundation.Bootstrap
             registry.Register(_ => new DiagnosticHub());
             registry.Register<IDiagnosticSink>(r => r.Resolve<DiagnosticHub>());
             registry.Register<IDiagnosticTap>(r => r.Resolve<DiagnosticHub>());
-            registry.Register<IApplicationQuitter>(_ => new UnityApplicationQuitter());
+            registry.Register(_ => new ApplicationQuitAdapter());
+            registry.Register<IApplicationQuitter>(r => r.Resolve<ApplicationQuitAdapter>());
+            registry.Register(_ => new ShutdownListenerSet());
             registry.Register(r => new GameClock(r.Resolve<BootstrapConfig>()));
             registry.Register<IGameClock>(r => r.Resolve<GameClock>());
             registry.Register(r => new GameStateMachine(GameStateId.Initializing, r.Resolve<GameClock>(),
                 r.Resolve<IDiagnosticSink>(), quitter: r.Resolve<IApplicationQuitter>(),
                 loadTimeoutSeconds: r.Resolve<BootstrapConfig>().LoadTimeoutSeconds));
             registry.Register<IGameState>(r => r.Resolve<GameStateMachine>());
+            registry.Register(r => new ShutdownSequence(r.Resolve<IGameClock>(), r.Resolve<IGameState>(),
+                r.Resolve<IApplicationQuitter>(), r.Resolve<ShutdownListenerSet>(),
+                r.Resolve<BootstrapConfig>().ShutdownTimeoutSeconds));
             registry.Register(_ => new ActorQueueSlot());
             registry.Register(r => new SimulationLoop(r.Resolve<GameClock>(), r.Resolve<BootstrapConfig>().MaxStepsPerFrame,
                 new ISimulationStep[] { new PhysicsSyncStep() }, diagnostics: r.Resolve<IDiagnosticSink>(),
@@ -34,11 +38,5 @@ namespace Realm.Foundation.Bootstrap
             registry.Register<ISimulationDebugControl>(r => r.Resolve<SimulationLoop>());
             registry.Register(r => new LateFrameOrchestrator(r.Resolve<SimulationLoop>()));
         }
-    }
-
-    /// <summary>Adaptador de Application.Quit para o Encerrar durante a Inicialização.</summary>
-    internal sealed class UnityApplicationQuitter : IApplicationQuitter
-    {
-        public void Quit() => Application.Quit();
     }
 }

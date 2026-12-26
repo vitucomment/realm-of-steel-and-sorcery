@@ -57,11 +57,11 @@ stories:
     name: "Com um ouvinte de encerramento de 10 s e timeout_encerramento = 5 s, o processo fecha aos 5 s (± 1 quadro)"
     file: "production/epics/bootstrap/story-021-encerrar-com-timeout-dos-ouvintes.md"
     priority: must-have
-    status: ready-for-dev
+    status: done
     owner: "engine-programmer"
     estimate_days: 0.5
     blocker: ""
-    completed: ""
+    completed: "2026-12-26"
   - id: "bootstrap-022"
     name: "Na tela de derrota, "continuar" em 1,0 s é ignorado, em 1,6 s começa a recarga, e sem aperto a recarga começa em 2,5 s"
     file: "production/epics/bootstrap/story-022-derrota-e-continuar-f3.md"

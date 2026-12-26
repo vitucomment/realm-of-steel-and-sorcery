@@ -9,6 +9,7 @@ namespace Realm.Foundation.Bootstrap
     {
         internal const float DefaultMinimumSlowdown = 0.05f;
         internal const float DefaultLoadTimeoutSeconds = 30f;
+        internal const float DefaultShutdownTimeoutSeconds = 5f;
         internal static bool Development => Debug.isDebugBuild;
         [SerializeField] private InstallerEntry[] _installers = System.Array.Empty<InstallerEntry>();
         [SerializeField] private SceneEntry[] _scenes = System.Array.Empty<SceneEntry>();
@@ -20,6 +21,7 @@ namespace Realm.Foundation.Bootstrap
         [SerializeField] private bool _pauseOnFocusLoss = true;
         [SerializeField, Range(DefaultMinimumSlowdown, 0.5f)] private float _minimumSlowdown = DefaultMinimumSlowdown;
         [SerializeField, Range(10f, 120f)] private float _loadTimeoutSeconds = DefaultLoadTimeoutSeconds;
+        [SerializeField, Range(1f, 15f)] private float _shutdownTimeoutSeconds = DefaultShutdownTimeoutSeconds;
         [SerializeField, Min(1)] private int _maxStepsRelease = 5;
         [SerializeField, Min(1)] private int _maxStepsDevelopment = 16;
 
@@ -79,6 +81,12 @@ namespace Realm.Foundation.Bootstrap
 
         /// <summary>timeout_carregamento do GDD 59, em segundos reais (10 a 120).</summary>
         public float LoadTimeoutSeconds => Mathf.Clamp(_loadTimeoutSeconds, 10f, 120f);
+
+        /// <summary>timeout_encerramento do GDD 59, em segundos reais (1 a 15).</summary>
+        public float ShutdownTimeoutSeconds => Mathf.Clamp(_shutdownTimeoutSeconds, 1f, 15f);
+
+        /// <summary>Só para testes: timeout_encerramento.</summary>
+        internal void SetShutdownTimeout(float seconds) => _shutdownTimeoutSeconds = seconds;
 
         /// <summary>Teto de passos do laço para o perfil da build (ADR-003 §4).</summary>
         public int MaxStepsPerFrame => Mathf.Max(1, Development ? _maxStepsDevelopment : _maxStepsRelease);

@@ -1,12 +1,12 @@
 # Story 021: Com um ouvinte de encerramento de 10 s e timeout_encerramento = 5 s, o processo fecha aos 5 s (± 1 quadro)
 
 > **Epic**: Bootstrap e estados de jogo
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: S
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: —
+> **Last Updated**: 2026-12-26
 
 ## Context
 
@@ -31,7 +31,7 @@
 
 *Do GDD `design/gdd/bootstrap-e-estados-de-jogo.md`, critério 23 (F4):*
 
-- [ ] **GIVEN** um ouvinte de encerramento que leva 10 s e `timeout_encerramento` = 5 s, **WHEN** chega Encerrar, **THEN** o processo fecha aos 5 s (± 1 quadro)
+- [x] **GIVEN** um ouvinte de encerramento que leva 10 s e `timeout_encerramento` = 5 s, **WHEN** chega Encerrar, **THEN** o processo fecha aos 5 s (± 1 quadro)
 
 ---
 
@@ -80,7 +80,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Bootstrap/ShutdownTimeoutTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 378/378 — production/qa/evidence/sprint-005-editmode.xml
 
 ---
 
@@ -88,3 +88,16 @@
 
 - Depends on: `production/epics/bootstrap/story-018-encerrar-durante-carregando.md`
 - Unlocks: `production/epics/bootstrap/story-029-menu-de-pausa.md`, `production/epics/bootstrap/story-031-tela-de-erro.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-26
+**Criteria**: 1/1 passing
+**Test Evidence**: `production/qa/evidence/sprint-005-editmode.xml`
+**Reviewed by**: implementação e revisão pelo Igris no Claude Code (modo autônomo autorizado por Victor). EditMode 378/378.
+
+## Calls beyond the design
+
+- ShutdownSequence observa a máquina entrar em Encerrando (sem mudar o GameStateMachine), chama Begin() uma vez por ouvinte e fecha quando todos terminam ou aos timeout_encerramento (tolerância de 1 µs, como no transicionador), registrando os pendentes em Warning. Encerrar na Inicialização continua fechando pela máquina, e a sequência não age.
+- Os ouvintes se inscrevem num ShutdownListenerSet registrado pelo BootstrapInstaller (o registro não resolve listas de serviços). timeout_encerramento (1–15, padrão 5) no BootstrapConfig.
+- ApplicationQuitAdapter substitui o UnityApplicationQuitter: inscreve em Application.wantsToQuit (compilou no 6.7), devolve falso e pede Encerrar até a sequência chamar Quit(); desinscreve no Dispose da composição. Não usa campo estático próprio, então nada a limpar em SubsystemRegistration.
