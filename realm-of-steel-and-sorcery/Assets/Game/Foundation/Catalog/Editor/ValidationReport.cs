@@ -24,6 +24,15 @@ namespace Realm.Foundation.Catalog.Editor
 
         /// <summary>Prefixo do ID não é um tipo registrado (GDD 6, regra 7).</summary>
         public const string UnregisteredType = "tipo_nao_registrado";
+
+        /// <summary>DefinitionRef aponta para ID que não existe nem é apelido (GDD 6, AC 4).</summary>
+        public const string MissingReference = "referencia_inexistente";
+
+        /// <summary>DefinitionRef aponta para ID aposentado.</summary>
+        public const string RetiredReference = "referencia_aposentada";
+
+        /// <summary>Campo serializado do tipo Definition em vez de DefinitionRef (ADR-004).</summary>
+        public const string DefinitionField = "campo_definition";
     }
 
     /// <summary>Uma entrada do relatório: gravidade, código, mensagem, ID e caminhos dos assets.</summary>

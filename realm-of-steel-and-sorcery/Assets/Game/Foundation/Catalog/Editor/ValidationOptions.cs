@@ -33,7 +33,33 @@ namespace Realm.Foundation.Catalog.Editor
                 var config = AssetDatabase.LoadAssetAtPath<CatalogConfig>(AssetDatabase.GUIDToAssetPath(guid));
                 if (config != null) options.MaxIdLength = config.MaxIdLength;
             }
+            string manifestGuid = AssetDatabase.FindAssets("t:" + nameof(CatalogManifest)).FirstOrDefault();
+            if (manifestGuid != null)
+            {
+                var manifest = AssetDatabase.LoadAssetAtPath<CatalogManifest>(AssetDatabase.GUIDToAssetPath(manifestGuid));
+                if (manifest != null) ReadManifest(manifest, options);
+            }
             return options;
+        }
+
+        /// <summary>Copia apelidos e aposentados do manifesto (campos internos, lidos pelo SerializedObject).</summary>
+        public static void ReadManifest(CatalogManifest manifest, ValidationOptions options)
+        {
+            using var serialized = new SerializedObject(manifest);
+            var aliases = new Dictionary<string, string>(StringComparer.Ordinal);
+            SerializedProperty list = serialized.FindProperty("aliases");
+            for (int i = 0; i < list.arraySize; i++)
+            {
+                SerializedProperty entry = list.GetArrayElementAtIndex(i);
+                string source = entry.FindPropertyRelative("source").stringValue;
+                string target = entry.FindPropertyRelative("target").stringValue;
+                if (!string.IsNullOrEmpty(source) && !string.IsNullOrEmpty(target)) aliases[source] = target;
+            }
+            var retired = new List<string>();
+            SerializedProperty retiredList = serialized.FindProperty("retired");
+            for (int i = 0; i < retiredList.arraySize; i++) retired.Add(retiredList.GetArrayElementAtIndex(i).stringValue);
+            options.Aliases = aliases;
+            options.Retired = retired;
         }
 
         /// <summary>Prefixos declarados pelos tipos de definição do projeto.</summary>

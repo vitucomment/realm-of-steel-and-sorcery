@@ -42,6 +42,7 @@ namespace Realm.Foundation.Catalog.Editor
             var report = new ValidationReport();
             CheckIdFormat(items, options, report);
             CheckDuplicateIds(items, report);
+            ReferenceRule.Check(items, options, report);
             RunOwnerValidators(items, ownerValidators ?? DiscoverValidators(), report);
             return report;
         }

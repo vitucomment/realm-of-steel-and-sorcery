@@ -30,11 +30,11 @@ stories:
     name: "Validação retorna erro de referência com o caminho de quem referencia e o ID faltante"
     file: "production/epics/catalogo/story-011-validacao-referencia-inexistente.md"
     priority: must-have
-    status: ready-for-dev
+    status: done
     owner: "engine-programmer"
     estimate_days: 0.5
     blocker: ""
-    completed: ""
+    completed: "2026-12-26"
   - id: "atributos-002"
     name: "Definições de atributo, arquétipo e classe montadas do catálogo, com chaves densas resolvidas uma vez"
     file: "production/epics/atributos/story-002-definicoes-do-catalogo-e-chaves.md"
