@@ -13,10 +13,14 @@ namespace Realm.Foundation.Bootstrap
         private readonly ILateFrameParticipant _camera;
         private readonly ILateFrameParticipant[] _presentation;
         private readonly ILateFrameParticipant _ui;
+        private readonly GameTimeBridge _timeBridge;
 
         /// <summary>Congela os participantes da composição. Ex.: new LateFrameOrchestrator(loop, participants).</summary>
-        public LateFrameOrchestrator(SimulationLoop loop, ILateFrameParticipant[] participants = null)
+        /// <param name="timeBridge">Escritor de tempo da engine, entre as etapas 5 e 6; nulo em testes sem engine.</param>
+        public LateFrameOrchestrator(SimulationLoop loop, ILateFrameParticipant[] participants = null,
+            GameTimeBridge timeBridge = null)
         {
+            _timeBridge = timeBridge;
             _loop = loop ?? throw new ArgumentNullException(nameof(loop));
             var pose = new List<ILateFrameParticipant>();
             var attachments = new List<ILateFrameParticipant>();
@@ -52,6 +56,7 @@ namespace Realm.Foundation.Bootstrap
             foreach (var participant in _attachments) participant.LateTick();
             _camera?.LateTick();
             _loop.ApplyWithoutStep();
+            _timeBridge?.Apply();
             foreach (var participant in _presentation) participant.LateTick();
             _ui?.LateTick();
         }

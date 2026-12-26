@@ -37,7 +37,8 @@ namespace Realm.Foundation.Bootstrap
                 new ISimulationStep[] { new PhysicsSyncStep() }, diagnostics: r.Resolve<IDiagnosticSink>(),
                 actorQueue: r.Resolve<ActorQueueSlot>()));
             registry.Register<ISimulationDebugControl>(r => r.Resolve<SimulationLoop>());
-            registry.Register(r => new LateFrameOrchestrator(r.Resolve<SimulationLoop>()));
+            registry.Register(r => new GameTimeBridge(r.Resolve<IGameClock>()));
+            registry.Register(r => new LateFrameOrchestrator(r.Resolve<SimulationLoop>(), timeBridge: r.Resolve<GameTimeBridge>()));
         }
     }
 }
