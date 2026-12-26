@@ -15,6 +15,8 @@ namespace Realm.Foundation.Bootstrap
         [SerializeField] private string _initialScene = "Arena";
         [SerializeField, Range(0.1f, 1f)] private float _fadeOutSeconds = 0.35f;
         [SerializeField, Range(0.1f, 1.5f)] private float _fadeInSeconds = 0.5f;
+        [SerializeField, Range(0.2f, 1f)] private float _screenThresholdSeconds = 0.5f;
+        [SerializeField, Range(0.5f, 2f)] private float _minScreenSeconds = 1f;
         [SerializeField] private bool _pauseOnFocusLoss = true;
         [SerializeField, Range(DefaultMinimumSlowdown, 0.5f)] private float _minimumSlowdown = DefaultMinimumSlowdown;
         [SerializeField, Range(10f, 120f)] private float _loadTimeoutSeconds = DefaultLoadTimeoutSeconds;
@@ -38,6 +40,12 @@ namespace Realm.Foundation.Bootstrap
 
         /// <summary>t_fade_entrada, em segundos reais (0,1 a 1,5).</summary>
         public float FadeInSeconds => Mathf.Clamp(_fadeInSeconds, 0.1f, 1.5f);
+
+        /// <summary>limiar_tela, em segundos reais (0,2 a 1): até ele, inclusive, só o fade.</summary>
+        public float ScreenThresholdSeconds => Mathf.Clamp(_screenThresholdSeconds, 0.2f, 1f);
+
+        /// <summary>t_min_tela, em segundos reais (0,5 a 2): tempo mínimo da tela de carregamento quando ela aparece.</summary>
+        public float MinScreenSeconds => Mathf.Clamp(_minScreenSeconds, 0.5f, 2f);
 
         /// <summary>Caminho da cena de id <paramref name="id"/>, ou nulo. Ex.: <c>config.PathOf("Arena")</c>.</summary>
         public string PathOf(string id)

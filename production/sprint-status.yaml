@@ -48,11 +48,11 @@ stories:
     name: "Cargas de 0, 0,3 e 0,5 s transitam em 0,85, 1,15 e 1,35 s sem tela; carga de 0,6 s com tela visível em 0,5 ou 0,55 s a mostra por 1,0 s e transita em 2,35 ou 2,40 s"
     file: "production/epics/bootstrap/story-016-duracao-da-transicao-f2.md"
     priority: must-have
-    status: ready-for-dev
+    status: done
     owner: "engine-programmer"
     estimate_days: 1
     blocker: ""
-    completed: ""
+    completed: "2026-12-26"
   - id: "bootstrap-021"
     name: "Com um ouvinte de encerramento de 10 s e timeout_encerramento = 5 s, o processo fecha aos 5 s (± 1 quadro)"
     file: "production/epics/bootstrap/story-021-encerrar-com-timeout-dos-ouvintes.md"

@@ -1,12 +1,12 @@
 # Story 016: Cargas de 0, 0,3 e 0,5 s transitam em 0,85, 1,15 e 1,35 s sem tela; carga de 0,6 s com tela visível em 0,5 ou 0,55 s a mostra por 1,0 s e transita em 2,35 ou 2,40 s
 
 > **Epic**: Bootstrap e estados de jogo
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: M
 > **Manifest Version**: 2026-12-26
-> **Last Updated**: —
+> **Last Updated**: 2026-12-26
 
 ## Context
 
@@ -32,7 +32,7 @@
 
 *Do GDD `design/gdd/bootstrap-e-estados-de-jogo.md`, critério 18 (F2):*
 
-- [ ] **GIVEN** cargas de 0, 0.3 e 0.5 s, **THEN** sem tela e transições de 0.85, 1.15 e 1.35 s. **GIVEN** carga de 0.6 s com primeiro quadro visível em 0.5 ou 0.55 s, **THEN** a tela aparece por 1.0 s e a transição dura 2.35 ou 2.40 s, respectivamente (± 1 quadro)
+- [x] **GIVEN** cargas de 0, 0.3 e 0.5 s, **THEN** sem tela e transições de 0.85, 1.15 e 1.35 s. **GIVEN** carga de 0.6 s com primeiro quadro visível em 0.5 ou 0.55 s, **THEN** a tela aparece por 1.0 s e a transição dura 2.35 ou 2.40 s, respectivamente (± 1 quadro)
 
 ---
 
@@ -82,7 +82,7 @@
 **Required evidence**:
 - Logic: `realm-of-steel-and-sorcery/Assets/Tests/EditMode/Foundation/Bootstrap/TransitionTimingTests.cs`: must exist and pass
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode 373/373 — production/qa/evidence/sprint-005-editmode.xml
 
 ---
 
@@ -90,3 +90,16 @@
 
 - Depends on: `production/epics/bootstrap/story-014-primeira-cena-por-dados.md`
 - Unlocks: `production/epics/bootstrap/story-028-tela-de-carregamento-e-fade.md`
+
+## Completion Notes
+
+**Completed**: 2026-12-26
+**Criteria**: 1/1 passing
+**Test Evidence**: `production/qa/evidence/sprint-005-editmode.xml`
+**Reviewed by**: implementação e revisão pelo Igris no Claude Code (modo autônomo autorizado por Victor). EditMode 373/373.
+
+## Calls beyond the design
+
+- F2 em TransitionTiming (puro) e aplicada no SceneTransitioner. limiar_tela e t_min_tela entram no BootstrapConfig (ScreenThresholdSeconds 0,2–1, MinScreenSeconds 0,5–2).
+- Com a carga ainda em curso ao chegar ao limiar, a tela é pedida já no limiar (ScreenRequested), para poder estar visível nele; carga que termina no limiar exato não mostra tela. A tela avisa o primeiro quadro visível por ReportScreenVisible; sem aviso, vale o instante do pedido (a bootstrap-028 liga o aviso).
+- Prazos e limiar toleram 1 µs, porque UiTime é soma de quadros (30 × 1/60 não dá 0,5 exato e acendia a tela no limiar inclusivo). t_espera fica em LastWaitSeconds e vai ao log a cada transição. A duração medida vai até o pedido de LoadComplete; a fila o resolve no quadro seguinte.
